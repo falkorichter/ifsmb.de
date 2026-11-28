@@ -201,10 +201,13 @@
             if (imgs.length === 1 && classes.indexOf("gallery-small") < 0 && classes.indexOf("gallery-single") < 0) {
               classes.push("gallery-single");
             }
+            var small = classes.indexOf("gallery-small") >= 0;
             var links = imgs.map(function (imgTag) {
-              var srcMatch = imgTag.match(/\bsrc="([^"]*)"/);
-              var href = srcMatch ? srcMatch[1] : "";
-              return '  <a class="lightbox" href="' + href + '">' + imgTag + "</a>";
+              var srcMatch = imgTag.match(/\bsrc="([^"]*)"/), altMatch = imgTag.match(/\balt="([^"]*)"/);
+              var href = srcMatch ? srcMatch[1] : "", alt = altMatch ? altMatch[1] : "";
+              var link = '<a class="lightbox" href="' + href + '">' + imgTag + "</a>";
+              // alt text below the photo, like _plugins/galerie.rb (alt is already escaped)
+              return small || !alt.replace(/[.…\-–\s]/g, "") ? "  " + link : '  <figure class="gallery-item">' + link + "<figcaption>" + alt + "</figcaption></figure>";
             });
             html.push('<div class="' + classes.join(" ") + '">\n' + links.join("\n") + "\n</div>");
           }

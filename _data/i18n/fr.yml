@@ -679,3 +679,17 @@ modell3d:
   loading: "Chargement de la vue 3D …"
   failed: "Impossible d’afficher la vue 3D – téléchargez le fichier ci-dessous."
   load: "🧊 Charger la vue 3D ({size})"
+
+diashow:
+  button:
+    one: "▶ Diaporama : 1 photo"
+    other: "▶ Diaporama : {n} photos de {posts} articles"
+  title: Diaporama
+  previous: Photo précédente
+  next: Photo suivante
+  seconds: secondes par photo
+  fullscreen: Plein écran
+  close: Fermer le diaporama
+  pause: Pause
+  play: Lecture
+  keys: "Espace : pause · ← → : défiler · Échap : fermer"

@@ -526,6 +526,9 @@ a.fed-missing { text-decoration: line-through; opacity: .7; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform .2s; }
 .gallery a:hover img { transform: scale(1.05); }
 .gallery-single { grid-template-columns: 1fr; }
+.gallery-item { margin: 0; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.gallery-item figcaption { font-size: .85rem; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gallery-single .gallery-item figcaption { -webkit-line-clamp: unset; }
 /* small thumbnails inside a list (e.g. ideas page) */
 .gallery-small { grid-template-columns: repeat(auto-fill, 110px); margin: .5rem 0 .8rem; }
 .gallery-single a { aspect-ratio: auto; }
@@ -1307,3 +1310,20 @@ kbd { display: inline-block; font-family: var(--mono); font-size: .8em; line-hei
 .language-switch button[aria-pressed="true"] { background: var(--footer-link); border-color: var(--footer-link); color: var(--footer-bg); }
 .language-switch button:focus-visible { outline: 3px solid var(--footer-link-hover); outline-offset: 2px; }
 .language-switch-note { color: var(--footer-note); font-size: .8rem; }
+
+/* Slideshow of a project (assets/js/diashow.js) */
+.diashow-start { margin: .5rem 0 1.25rem; }
+.diashow { position: fixed; inset: 0; z-index: 1000; background: #0b0b0e; color: #eee; display: flex; flex-direction: column; outline: none; }
+.diashow-bild { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 1rem .5rem; gap: .6rem; }
+.diashow-bild img { max-width: 100%; max-height: calc(100% - 4.5rem); object-fit: contain; border: 0; border-radius: 4px; }
+.diashow-bild figcaption { text-align: center; max-width: 60rem; display: flex; flex-direction: column; gap: .2rem; }
+.diashow-alt { font-size: 1.05rem; }
+.diashow-quelle { color: #b9b7ff; font-size: .9rem; }
+.diashow-leiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem .8rem; padding: .6rem 1rem 1rem; font-size: .9rem; }
+.diashow-leiste button { font: inherit; font-size: 1.2rem; min-width: 2.6rem; height: 2.6rem; border-radius: 999px; border: 1px solid #555; background: #1c1c22; color: #eee; cursor: pointer; }
+.diashow-leiste button:hover, .diashow-leiste button:focus-visible { background: #2c2c35; }
+.diashow-sek input { width: 3.5rem; font: inherit; padding: .2rem .3rem; border-radius: 6px; border: 1px solid #555; background: #1c1c22; color: #eee; }
+.diashow-zahl { font-variant-numeric: tabular-nums; color: #aaa; }
+.diashow-tasten { color: #888; font-size: .8rem; flex-basis: 100%; text-align: center; }
+.diashow-pause .diashow-zahl::after { content: " ⏸"; }
+@media (max-width: 640px) { .diashow-tasten { display: none; } }

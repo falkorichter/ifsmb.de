@@ -687,3 +687,17 @@ modell3d:
   loading: "3D-Ansicht wird geladen …"
   failed: "Die 3D-Ansicht ließ sich nicht anzeigen – unten herunterladen."
   load: "🧊 3D-Ansicht laden ({size})"
+
+diashow:
+  button:
+    one: "▶ Diashow: 1 Foto"
+    other: "▶ Diashow: {n} Fotos aus {posts} Beiträgen"
+  title: Diashow
+  previous: Vorheriges Foto
+  next: Nächstes Foto
+  seconds: Sekunden pro Foto
+  fullscreen: Vollbild
+  close: Diashow schließen
+  pause: Pause
+  play: Abspielen
+  keys: "Leertaste: Pause · ← →: blättern · Esc: schließen"
