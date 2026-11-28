@@ -794,6 +794,10 @@ var NeuFormular = (function () {
   // ---------- dialog ----------
   function baueDialog() {
     d = F.dialog({ id: "neu-dialog", klasse: "neu-dialog", kopf: '<a class="neu-vorlage small" data-vorlage target="_blank" rel="noopener"></a>' });
+    // Working in a pull request: images that are only in the PR (not on the site yet) can't load from the site – an
+    // image in the form (file list, social card) that fails is fetched from the PR's branch through the GitHub API
+    // and shown as a blob: URL (error events don't bubble, hence capture).
+    d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") direct.imageFromPull(e.target); }, true);
     d.insertAdjacentHTML("beforeend",
       '<form class="neu-form" autocomplete="off">'
       + '<div class="neu-spalten"><div class="neu-links"><p class="neu-hinweis muted small"></p><div class="neu-felder"></div>'
@@ -1972,11 +1976,62 @@ var NeuFormular = (function () {
       aktiv.files.splice(i, 1);
       direct.showFiles();
     },
+    imageFromPull: function (img) {
+      var src = img.getAttribute("src") || "", pr = aktiv && aktiv.prBase;
+      // only site paths: a blob: URL that fails too doesn't match, so there is no loop; the cache keeps it to one request
+      if (!pr || !/^\/assets\/[^?#]+\.(jpe?g|png|webp|gif)$/i.test(src) || !direct.active()) return;
+      var cache = direct.prImages = direct.prImages || {}, key = pr.branch + ":" + src;
+      var load = cache[key] || (cache[key] = GitHubApi.readBinaryFile(src.slice(1), pr.branch).then(function (bytes) {
+        if (!bytes) return null;
+        return URL.createObjectURL(new Blob([bytes], { type: /\.png$/i.test(src) ? "image/png" : /\.webp$/i.test(src) ? "image/webp" : /\.gif$/i.test(src) ? "image/gif" : "image/jpeg" }));
+      }).catch(function () { return null; }));
+      load.then(function (url) { if (url && img.getAttribute("src") === src) img.src = url; });
+    },
+    // Encryption switched off on a page that was encrypted: its attachments (<name>.blob) are decrypted again and stored
+    // under their own name (photos with an NN-600w.jpg preview, like uploads), the .blob files are deleted – otherwise the
+    // now plain page points to images that don't exist. Attachments the text no longer uses are only deleted.
+    decryptAttachments: function (state, files, text) {
+      var c = state.crypto, atts = c && c.wasEncrypted && c.unlocked && c.initialPayload && c.initialPayload.attachments;
+      if (!atts || !atts.length || state.w.encrypted) return Promise.resolve();
+      var ref = state.prBase && state.prBase.branch, payload = c.initialPayload;
+      function b64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+      return withCrypto().then(function (CP) {
+        return CP.deriveKey(c.initialPassword || c.password, b64(payload.kdf.salt), payload.kdf.iterations || 600000).then(function (key) {
+          return Promise.all(atts.map(function (att) {
+            var name = String(att.name || ""), blobPath = String(att.blob || name + ".blob").replace(/^\//, "");
+            if (!/^\/assets\//.test(name)) return null;
+            return GitHubApi.readBinaryFile(blobPath, ref).then(function (bytes) {
+              if (!bytes) return;
+              files.push({ path: blobPath, delete: true });
+              if (String(text).indexOf(name) < 0) return; // not used any more: only delete
+              return CP.decryptData(bytes.subarray(12), bytes.subarray(0, 12), key).then(function (plain) {
+                var blob = new Blob([plain], { type: att.mime || "application/octet-stream" });
+                files.push({ path: name.slice(1), blob: blob });
+                if (/^image\/jpeg$/.test(att.mime) && !/-(600w|social)\.jpg$/.test(name)) {
+                  return direct.thumb600(blob).then(function (t) { if (t) files.push({ path: name.slice(1).replace(/\.jpg$/i, "-600w.jpg"), blob: t }); });
+                }
+              });
+            });
+          }));
+        });
+      });
+    },
+    // NN-600w.jpg preview for a decrypted photo (same size as uploads from the photo editor); null if the browser can't
+    thumb600: function (blob) {
+      if (typeof createImageBitmap !== "function") return Promise.resolve(null);
+      return createImageBitmap(blob).then(function (img) {
+        var k = Math.min(1, 600 / img.width), cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        return new Promise(function (ok) { cv.toBlob(function (b) { ok(b); }, "image/jpeg", 0.85); });
+      }).catch(function () { return null; });
+    },
     submit: function () {
       var newText = dateiInhalt(), path, title, u;
       // sent already and nothing changed since → no second pull request with the same content
       if (aktiv.sent && aktiv.sent.text === newText) {
-        status.innerHTML = 'Schon gesendet: <a href="' + esc(aktiv.sent.url) + '" target="_blank" rel="noopener">Pull Request #' + aktiv.sent.number + "</a>.";
+        var link = '<a href="' + esc(aktiv.sent.url) + '" target="_blank" rel="noopener">#' + aktiv.sent.number + "</a>";
+        status.innerHTML = "✅ " + t("form.already_saved_html", { link: link }, "Alles ist schon in " + link + " gespeichert – seitdem nichts geändert.");
         return;
       }
       if (aktiv.edit) {
@@ -2002,15 +2057,18 @@ var NeuFormular = (function () {
             if (u.plain) { files.push({ path: base, blob: u.p.full }); files.push({ path: base.replace(/\.jpg$/, "-600w.jpg"), blob: u.p.thumb }); }
             if (u.social && u.p.social) files.push({ path: base.replace(/\.jpg$/, "-social.jpg"), blob: u.p.social.full });
           });
-          if (!removedFiles.length) return Promise.resolve();
+          var decrypting = direct.decryptAttachments(state, files, newText);
+          if (!removedFiles.length) return decrypting;
           // photos/attachments whose embed was removed: delete them too – only if they are (still) there on the target branch
           var paths = [].concat.apply([], removedFiles.map(direct.deletePaths)), byDir = {};
           paths.forEach(function (p) { var d0 = p.slice(0, p.lastIndexOf("/")); (byDir[d0] = byDir[d0] || []).push(p); });
-          return Promise.all(Object.keys(byDir).map(function (d0) {
-            return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
-              byDir[d0].forEach(function (p) { if (names.indexOf(p.slice(d0.length + 1)) >= 0) files.push({ path: p, delete: true }); });
-            });
-          }));
+          return decrypting.then(function () {
+            return Promise.all(Object.keys(byDir).map(function (d0) {
+              return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
+                byDir[d0].forEach(function (p) { if (names.indexOf(p.slice(d0.length + 1)) >= 0) files.push({ path: p, delete: true }); });
+              });
+            }));
+          });
         }
         // Encrypted page: encrypt all gallery photos as .blob files (never upload unencrypted .jpg/-600w.jpg),
         // upload social_media_preview_image (-social.jpg) unencrypted if chosen, and migrate any existing
@@ -2474,6 +2532,31 @@ var NeuFormular = (function () {
     var data = JSON.parse(link.getAttribute("data-edit")), schema = TYPEN[data.type];
     if (!schema) return Promise.reject(new Error("type"));
     return fetch(data.source, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (source) {
+      openEdit(data, source, null);
+    });
+  }
+  // Which form a file in the repository belongs to (folder of the type, see TYPEN) – null for files without a form
+  function typeForPath(path) {
+    var dir = String(path || "").split("/").slice(0, -1).join("/");
+    if (!/\.(md|markdown|html|ya?ml)$/.test(path) || !dir) return null;
+    var hit = Object.keys(TYPEN).filter(function (k) { return TYPEN[k].ordner === dir; })[0]; // _projects → projekt
+    return hit || null;
+  }
+  // Continue in an open pull request from /mitmachen/offen/ (assets/js/open-work.js): the file as it is on the PR's
+  // branch, saving adds a commit there – also for pages that only exist in that pull request (not on the site yet).
+  // pr = { number, url, branch }, path = file in the repository. → Promise
+  function editPull(pr, path) {
+    var type = typeForPath(path);
+    if (!type) return Promise.reject(new Error("Für " + path + " gibt es kein Formular."));
+    return window.ladeSkripte(["github-api.js"]).then(function () { return GitHubApi.readFile(path, pr.branch); }).then(function (source) {
+      if (source == null) throw new Error(path + " gibt es im Branch von #" + pr.number + " nicht.");
+      openEdit({ type: type, path: path, url: "" }, source, pr);
+    });
+  }
+  // data = { type, path, url }, source = the file's text, pr = open pull request to save into (or null)
+  function openEdit(data, source, pr) {
+    var schema = TYPEN[data.type];
+    {
       var loaded = readSource(schema, source, data.path);
       if (!loaded) throw new Error("no front matter");
       if (!d) baueDialog();
@@ -2504,14 +2587,19 @@ var NeuFormular = (function () {
       }
       status.textContent = draftFits ? t("form.draft_restored", null, "Entwurf wiederhergestellt.") : "";
       if (!d.open) d.showModal();
+      F.ladeIndex();
+      if (pr) { // from /mitmachen/offen/: straight into that pull request (no hash – the page is the overview)
+        aktiv.prBase = { number: pr.number, url: pr.url, branch: pr.branch };
+        direct.showPrMode();
+        return;
+      }
       if (draft && !draftFits && draft.source) direct.restoreDraft(draft);
       if (!EDIT_HASH.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search + "#bearbeiten");
-      F.ladeIndex();
       var hasToken = false;
       try { hasToken = !!(sessionStorage.getItem("ifsmb-github-token") || localStorage.getItem("ifsmb-github-token")); } catch (e) { /* storage blocked */ }
       if (hasToken && window.ladeSkripte) window.ladeSkripte(["github-api.js"]).then(function () { direct.update(); direct.checkOpenPulls(); }).catch(function () {});
       else direct.checkOpenPulls();
-    });
+    }
   }
 
   // Headless helpers for automated tests (_scripts/test_crypto.js):
@@ -2544,7 +2632,7 @@ var NeuFormular = (function () {
     });
   }
 
-  return { oeffnen: oeffnen, edit: edit, datei: datei, editedFile: editedFile, decryptFileForEdit: decryptFileForEdit,
+  return { oeffnen: oeffnen, edit: edit, editPull: editPull, typeForPath: typeForPath, datei: datei, editedFile: editedFile, decryptFileForEdit: decryptFileForEdit,
     encryptEditedFile: encryptEditedFile, TYPEN: TYPEN, THEMES: THEMES, alleFelder: alleFelder, checkHtml: checkHtml,
     connect: function () { return direct.connectDialog(); } };
 })();
