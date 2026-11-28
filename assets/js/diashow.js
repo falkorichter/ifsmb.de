@@ -7,6 +7,10 @@
  *   Seconds      on screen, remembered in this browser (localStorage "ifsmb-diashow-sekunden")
  *
  * Under each photo: its alt text, and the post it comes from (title, date, link). The next photo is loaded ahead.
+ *
+ * Deep links: <project>/#diashow starts the slideshow, #diashow-12 at photo 12 (counted from 1, oldest first). While
+ * it runs the address follows the current photo (#diashow-N, without new history entries), so it can be shared at any
+ * time; 🔗 copies that link. Closing removes the #diashow part again.
  * No library; loaded only when someone clicks "▶ Diashow".
  */
 (function () {
@@ -25,6 +29,34 @@
     var s = DEFAULT_S;
     try { s = +localStorage.getItem(KEY) || DEFAULT_S; } catch (e) { /* storage blocked */ }
     return Math.min(60, Math.max(1, s));
+  }
+  // the address follows the slideshow without new history entries (back still leaves the page)
+  function setHash(h) {
+    if (!window.history || !history.replaceState) return;
+    history.replaceState(history.state, "", location.pathname + location.search + h);
+  }
+  function copyLink(btn) {
+    var url = location.href, done = function () {
+      btn.textContent = "✓";
+      btn.setAttribute("title", t("copied", null, "Link kopiert"));
+      setTimeout(function () { btn.textContent = "🔗"; btn.setAttribute("title", t("link", null, "Link zu diesem Foto kopieren")); }, 1500);
+    };
+    // no clipboard (http, older browser): show the link selected next to the button, to copy by hand
+    var fallback = function () {
+      var f = btn.parentNode.querySelector(".diashow-link") || document.createElement("input");
+      f.className = "diashow-link"; f.readOnly = true; f.value = url;
+      if (!f.parentNode) btn.after(f);
+      f.focus(); f.select();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+    else fallback();
+  }
+  // #diashow → 0, #diashow-12 → 11, anything else → -1
+  function startFromHash(n) {
+    var m = String(location.hash).match(/^#diashow(?:-(\d+))?$/);
+    if (!m) return -1;
+    var k = m[1] ? +m[1] - 1 : 0;
+    return Math.min(Math.max(k, 0), n - 1);
   }
   function caption(alt) { return alt && String(alt).replace(/[.…\-–\s]/g, "") ? alt : ""; }
 
@@ -45,6 +77,7 @@
       + '<button type="button" data-d="next" aria-label="' + esc(t("next", null, "Nächstes Foto")) + '">›</button>'
       + '<label class="diashow-sek"><input type="number" min="1" max="60" step="1" value="' + secs + '" data-d="secs"> <span>' + esc(t("seconds", null, "Sekunden pro Foto")) + "</span></label>"
       + '<span class="diashow-zahl" aria-live="polite"></span>'
+      + '<button type="button" data-d="link" aria-label="' + esc(t("link", null, "Link zu diesem Foto kopieren")) + '" title="' + esc(t("link", null, "Link zu diesem Foto kopieren")) + '">🔗</button>'
       + '<button type="button" data-d="full" aria-label="' + esc(t("fullscreen", null, "Vollbild")) + '" title="' + esc(t("fullscreen", null, "Vollbild")) + '">⛶</button>'
       + '<button type="button" data-d="close" aria-label="' + esc(t("close", null, "Diashow schließen")) + '">×</button>'
       + '<span class="diashow-tasten">' + esc(t("keys", null, "Leertaste: Pause · ← →: blättern · Esc: schließen")) + "</span>"
@@ -62,6 +95,7 @@
       src.textContent = (p.post || "") + (p.date ? " · " + p.date : "");
       src.href = p.url || "#";
       count.textContent = (i + 1) + " / " + photos.length;
+      setHash("#diashow-" + (i + 1));
       preload.src = photos[(i + 1) % photos.length].src;
       schedule();
     }
@@ -78,6 +112,7 @@
     }
     function close() {
       clearTimeout(timer);
+      setHash("");
       document.removeEventListener("keydown", onKey, true);
       if (document.fullscreenElement === box && document.exitFullscreen) document.exitFullscreen().catch(function () {});
       box.remove();
@@ -101,6 +136,7 @@
       else if (d === "next") show(i + 1);
       else if (d === "play") setPlaying(!playing);
       else if (d === "close") close();
+      else if (d === "link") copyLink(b);
       else if (d === "full") {
         if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
         else if (box.requestFullscreen) box.requestFullscreen().catch(function () {});
@@ -138,6 +174,13 @@
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-diashow]");
       if (b) { e.preventDefault(); open(photos, 0); }
+    });
+    // deep link: start right away (and again when someone changes #diashow-N in the address bar)
+    var k = startFromHash(photos.length);
+    if (k >= 0) open(photos, k);
+    window.addEventListener("hashchange", function () {
+      var n = startFromHash(photos.length);
+      if (n >= 0 && !document.querySelector(".diashow")) open(photos, n);
     });
   }
   window.Diashow = { open: open };

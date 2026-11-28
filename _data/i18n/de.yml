@@ -701,3 +701,5 @@ diashow:
   pause: Pause
   play: Abspielen
   keys: "Leertaste: Pause · ← →: blättern · Esc: schließen"
+  link: Link zu diesem Foto kopieren
+  copied: Link kopiert

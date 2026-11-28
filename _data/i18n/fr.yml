@@ -693,3 +693,5 @@ diashow:
   pause: Pause
   play: Lecture
   keys: "Espace : pause · ← → : défiler · Échap : fermer"
+  link: Copier le lien vers cette photo
+  copied: Lien copié

@@ -1324,6 +1324,7 @@ kbd { display: inline-block; font-family: var(--mono); font-size: .8em; line-hei
 .diashow-leiste button:hover, .diashow-leiste button:focus-visible { background: #2c2c35; }
 .diashow-sek input { width: 3.5rem; font: inherit; padding: .2rem .3rem; border-radius: 6px; border: 1px solid #555; background: #1c1c22; color: #eee; }
 .diashow-zahl { font-variant-numeric: tabular-nums; color: #aaa; }
+.diashow-link { font: inherit; font-size: .8rem; width: 18rem; max-width: 60vw; padding: .2rem .4rem; border-radius: 6px; border: 1px solid #555; background: #1c1c22; color: #eee; }
 .diashow-tasten { color: #888; font-size: .8rem; flex-basis: 100%; text-align: center; }
 .diashow-pause .diashow-zahl::after { content: " ⏸"; }
 @media (max-width: 640px) { .diashow-tasten { display: none; } }

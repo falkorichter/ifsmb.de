@@ -692,3 +692,5 @@ diashow:
   pause: Pause
   play: Play
   keys: "Space: pause · ← →: browse · Esc: close"
+  link: Copy link to this photo
+  copied: Link copied
