@@ -13,7 +13,7 @@ social_media_preview_image: /assets/images/news/ikea-kranz-halterung/05-social.j
 uuid: d524ba58-5f5c-49d8-b14f-3b879d0b88ca
 ---
 
-Susi bekommt auf Instagram jetzt "My husband has a 3D-Printer" content. Also konstruiere ich schnell
+Susi bekommt auf Instagram jetzt "My husband has a 3D-Printer" content. Also habe ich schnell etwas konstruiert.
 
 <iframe width="725" height="453" src="https://www.tinkercad.com/embed/1Btm1GCWz6h?editbtn=1&simlab=1" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
