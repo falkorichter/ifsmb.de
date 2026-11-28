@@ -268,7 +268,9 @@
         var thumb = links[i].querySelector('img');
         img.src = links[i].href;
         img.alt = thumb ? thumb.alt : '';
-        cap.textContent = (i + 1) + ' / ' + links.length;
+        // alt text (the description of the photo) and the position; placeholders like "..." are left out
+        var alt = img.alt && img.alt.replace(/[.…\-–\s]/g, '') ? img.alt : '';
+        cap.textContent = (alt ? alt + ' · ' : '') + (i + 1) + ' / ' + links.length;
         box.hidden = false;
         document.body.style.overflow = 'hidden';
       }

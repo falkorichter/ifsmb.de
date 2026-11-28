@@ -678,3 +678,17 @@ modell3d:
   loading: "Loading 3D view …"
   failed: "The 3D view couldn't be shown – download the file below."
   load: "🧊 Load 3D view ({size})"
+
+diashow:
+  button:
+    one: "▶ Slideshow: 1 photo"
+    other: "▶ Slideshow: {n} photos from {posts} posts"
+  title: Slideshow
+  previous: Previous photo
+  next: Next photo
+  seconds: seconds per photo
+  fullscreen: Full screen
+  close: Close slideshow
+  pause: Pause
+  play: Play
+  keys: "Space: pause · ← →: browse · Esc: close"

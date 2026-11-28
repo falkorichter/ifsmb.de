@@ -1,0 +1,81 @@
+// Slideshow of a project (_plugins/diashow.rb, assets/js/diashow.js) and alt texts below gallery photos
+// (_plugins/galerie.rb). Uses the real site: the project with the most slideshow photos.
+"use strict";
+const { test, before, after, afterEach } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { startEnv, SITE } = require("./lib/helpers.js");
+
+let env;
+before(async () => { env = await startEnv(); });
+after(() => env.close());
+afterEach(async (t) => { if (!t.passed) env.logs().forEach((l) => console.log(l)); await env.closePeople(); });
+
+// a project page with a slideshow, from the built site → { url, photos }
+function projectWithSlideshow() {
+  const dir = path.join(SITE, "projects");
+  let best = null;
+  for (const name of fs.readdirSync(dir)) {
+    const f = path.join(dir, name, "index.html");
+    if (!fs.existsSync(f)) continue;
+    const m = fs.readFileSync(f, "utf8").match(/<script type="application\/json" id="diashow-daten">([\s\S]*?)<\/script>/);
+    if (!m) continue;
+    const photos = JSON.parse(m[1]);
+    if (!best || photos.length > best.photos.length) best = { url: "/projects/" + name + "/", photos };
+  }
+  return best;
+}
+
+test("▶ Diashow: Button auf der Projektseite, Fotos in Reihenfolge, ← → blättern, Leertaste pausiert, Sekunden einstellbar, Esc schließt", async () => {
+  const p = projectWithSlideshow();
+  assert.ok(p && p.photos.length >= 3, "ein Projekt mit mindestens 3 Fotos in der Diashow");
+  const alice = await env.person(null);
+  await alice.open(p.url);
+  await alice.page.click("[data-diashow]");
+  await alice.page.waitForSelector(".diashow img");
+  const src = () => alice.page.evaluate(() => new URL(document.querySelector(".diashow img").src).pathname);
+  const count = () => alice.page.text(".diashow-zahl");
+  assert.equal(await src(), p.photos[0].src);
+  assert.equal(await count(), "1 / " + p.photos.length);
+  assert.match(await alice.page.text(".diashow-quelle"), new RegExp(p.photos[0].post.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })));
+  assert.equal(await src(), p.photos[1].src);
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
+  assert.equal(await src(), p.photos[p.photos.length - 1].src, "← vom ersten Foto springt ans Ende (Schleife)");
+
+  // 1 second per photo → it moves on by itself
+  await alice.page.evaluate(() => { const i = document.querySelector('.diashow [data-d="secs"]'); i.value = "1"; i.dispatchEvent(new Event("change", { bubbles: true })); });
+  await alice.page.waitFor(() => document.querySelector(".diashow-zahl").textContent.startsWith("1 / "), [], { timeout: 3000, message: "läuft nicht weiter" });
+  // space pauses: nothing moves for 1.5 s
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true })));
+  const paused = await count();
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.equal(await count(), paused, "pausiert");
+  assert.equal(await alice.page.evaluate(() => localStorage.getItem("ifsmb-diashow-sekunden")), "1", "Sekunden gemerkt");
+
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  assert.equal(await alice.page.evaluate(() => !!document.querySelector(".diashow")), false, "Esc schließt");
+});
+
+test("🖼️ Galerie: Alt-Text unter dem Foto und in der Lightbox, Platzhalter wie „...“ ohne Text", async () => {
+  // a post with a gallery: any built page with .gallery-item
+  const p = projectWithSlideshow();
+  const alice = await env.person(null);
+  await alice.open(p.photos[0].url);
+  await alice.page.waitForSelector(".gallery .gallery-item figcaption");
+  const first = await alice.page.evaluate(() => {
+    const f = document.querySelector(".gallery .gallery-item");
+    return { cap: f.querySelector("figcaption").textContent, alt: f.querySelector("img").alt };
+  });
+  assert.equal(first.cap, first.alt);
+  await alice.page.click(".gallery .gallery-item a.lightbox");
+  await alice.page.waitFor(() => !document.getElementById("lightbox").hidden);
+  assert.match(await alice.page.text("#lightbox figcaption"), new RegExp("^" + first.alt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " · 1 / \\d+$"));
+  // no caption for placeholder alt texts anywhere on the built site
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name === "index.html" ? [path.join(d, e.name)] : []);
+  const bad = walk(path.join(SITE, "news")).filter((f) => /<\/a><figcaption>\s*[.…\-–]*\s*<\/figcaption>/.test(fs.readFileSync(f, "utf8")));
+  assert.deepEqual(bad, [], "keine leeren/Platzhalter-Bildunterschriften");
+});
