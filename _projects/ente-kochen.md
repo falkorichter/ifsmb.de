@@ -18,3 +18,7 @@ Plastikboxen gekauft.
 Kurz vor Schluss Oberhitze, nicht beträufeln.
 
 dazu Entenklein kaufen, 1kg, auf dem blech anrösten, dann damit Soße kochen
+
+rotwein einkochen und nochmal 
+
+Gemüse anbraten 3x mit rotwein
