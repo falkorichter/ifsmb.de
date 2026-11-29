@@ -7,7 +7,7 @@ important: true
 urgent: true
 team: [falko-richter, jan]
 projects: [ifsmb-de]
-linked: [/calendar/2027-01-01-eroeffnung-makespace-rosalind-franklin-gymnasium/]
+linked: [/partners/tjfbg/]
 links:
   - url: https://www.schule-am-nordhafen.de/schultage/ags/
     category: link
