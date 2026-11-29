@@ -16,3 +16,5 @@ Plastikboxen gekauft.
 140°C mit Wasser auf dem Blech, Ente auf dem Gitter
 
 Kurz vor Schluss Oberhitze, nicht beträufeln.
+
+dazu Entenklein kaufen, 1kg, auf dem blech anrösten, dann damit Soße kochen
