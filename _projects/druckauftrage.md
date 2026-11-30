@@ -12,3 +12,5 @@ uuid: ceb7b989-aa7f-418c-8d3d-1c61fbfb7625
 - `elas Katastropen Kitzsteinhorn bitte drucken.stl` oben soll hellblau (Spitze), unten schwarz
 
 ![elas Katastropen Kitzsteinhorn bitte drucken](/assets/dateien/projekte/druckauftrage/elas-katastropen-kitzsteinhorn-bitte-drucken.stl)
+
+![elas Katastropen Kitzsteinhorn bitte drucken](/assets/dateien/projekte/druckauftrage/elas-katastropen-kitzsteinhorn-bitte-drucken.3mf)
