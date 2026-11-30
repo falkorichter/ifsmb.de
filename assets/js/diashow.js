@@ -5,6 +5,8 @@
  *   ← / →        previous / next photo (the timer starts again)
  *   Esc          close
  *   Seconds      on screen, remembered in this browser (localStorage "ifsmb-diashow-sekunden")
+ *   L / 🏷️       logo of the site top left on/off (a copy of the header's .brand, so it fits the instance and theme;
+ *                remembered in localStorage "ifsmb-diashow-logo", on by default)
  *
  * Under each photo: its alt text, and the post it comes from (title, date, link). The next photo is loaded ahead.
  *
@@ -16,7 +18,11 @@
 (function () {
   "use strict";
   if (window.Diashow) return;
-  var KEY = "ifsmb-diashow-sekunden", DEFAULT_S = 5;
+  var KEY = "ifsmb-diashow-sekunden", DEFAULT_S = 5, LOGO_KEY = "ifsmb-diashow-logo";
+  function logoOn(v) {
+    if (v != null) { try { localStorage.setItem(LOGO_KEY, v ? "1" : "0"); } catch (e) { /* storage blocked */ } return v; }
+    try { return localStorage.getItem(LOGO_KEY) !== "0"; } catch (e) { return true; }
+  }
 
   function t(key, params, fallback) {
     if (!window.I18n) return fallback;
@@ -77,14 +83,31 @@
       + '<button type="button" data-d="next" aria-label="' + esc(t("next", null, "Nächstes Foto")) + '">›</button>'
       + '<label class="diashow-sek"><input type="number" min="1" max="60" step="1" value="' + secs + '" data-d="secs"> <span>' + esc(t("seconds", null, "Sekunden pro Foto")) + "</span></label>"
       + '<span class="diashow-zahl" aria-live="polite"></span>'
+      + '<button type="button" data-d="logo" aria-pressed="true" aria-label="' + esc(t("logo", null, "Logo ein/aus (L)")) + '" title="' + esc(t("logo", null, "Logo ein/aus (L)")) + '">🏷️</button>'
       + '<button type="button" data-d="link" aria-label="' + esc(t("link", null, "Link zu diesem Foto kopieren")) + '" title="' + esc(t("link", null, "Link zu diesem Foto kopieren")) + '">🔗</button>'
       + '<button type="button" data-d="full" aria-label="' + esc(t("fullscreen", null, "Vollbild")) + '" title="' + esc(t("fullscreen", null, "Vollbild")) + '">⛶</button>'
       + '<button type="button" data-d="close" aria-label="' + esc(t("close", null, "Diashow schließen")) + '">×</button>'
-      + '<span class="diashow-tasten">' + esc(t("keys", null, "Leertaste: Pause · ← →: blättern · Esc: schließen")) + "</span>"
+      + '<span class="diashow-tasten">' + esc(t("keys", null, "Leertaste: Pause · ← →: blättern · L: Logo · Esc: schließen")) + "</span>"
       + "</div>";
     var img = box.querySelector("img"), alt = box.querySelector(".diashow-alt"), src = box.querySelector(".diashow-quelle");
     var playBtn = box.querySelector('[data-d="play"]'), count = box.querySelector(".diashow-zahl"), secsInput = box.querySelector('[data-d="secs"]');
     var preload = new Image();
+    // the site's logo from the page header, as a card top left (not a link: a click would leave the slideshow)
+    var brand = document.querySelector(".site-header .brand"), logoBox = null, logoBtn = box.querySelector('[data-d="logo"]');
+    if (brand) {
+      logoBox = document.createElement("div");
+      logoBox.className = "diashow-logo";
+      logoBox.setAttribute("aria-hidden", "true");
+      logoBox.innerHTML = brand.innerHTML;
+      box.appendChild(logoBox);
+    } else logoBtn.hidden = true;
+    function setLogo(on) {
+      if (!logoBox) return;
+      logoBox.hidden = !on;
+      logoBtn.setAttribute("aria-pressed", String(on));
+      logoOn(on);
+    }
+    setLogo(logoOn());
 
     function show(n) {
       i = (n + photos.length) % photos.length;
@@ -125,6 +148,7 @@
       else if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
       else if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if ((e.key === "l" || e.key === "L") && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); setLogo(logoBox ? logoBox.hidden : false); }
       else return;
       e.stopPropagation();
     }
@@ -137,6 +161,7 @@
       else if (d === "play") setPlaying(!playing);
       else if (d === "close") close();
       else if (d === "link") copyLink(b);
+      else if (d === "logo") setLogo(logoBox ? logoBox.hidden : false);
       else if (d === "full") {
         if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
         else if (box.requestFullscreen) box.requestFullscreen().catch(function () {});

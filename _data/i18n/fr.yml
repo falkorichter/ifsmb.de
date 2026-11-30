@@ -683,7 +683,7 @@ modell3d:
 diashow:
   button:
     one: "▶ Diaporama : 1 photo"
-    other: "▶ Diaporama : {n} photos de {posts} articles"
+    other: "▶ Diaporama : {n} photos"
   title: Diaporama
   previous: Photo précédente
   next: Photo suivante
@@ -692,6 +692,7 @@ diashow:
   close: Fermer le diaporama
   pause: Pause
   play: Lecture
-  keys: "Espace : pause · ← → : défiler · Échap : fermer"
+  keys: "Espace : pause · ← → : défiler · L : logo · Échap : fermer"
+  logo: Logo oui/non (L)
   link: Copier le lien vers cette photo
   copied: Lien copié

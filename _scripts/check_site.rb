@@ -104,6 +104,8 @@ html_of.each do |file, html|
 
     if uri.fragment && !uri.fragment.empty? && target.end_with?(".html") && !HASH_ROUTES.include?(url_path_for(target))
       frag = CGI.unescape(uri.fragment)
+      # #diashow-N (assets/js/diashow.js) opens the slideshow at photo N – fine wherever the page has one (id="diashow")
+      frag = "diashow" if frag =~ /\Adiashow-\d+\z/
       broken[page] << "Anker fehlt: #{ref}" unless ids_of[target].include?(frag)
     end
 
