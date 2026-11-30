@@ -4,7 +4,6 @@ status: aktuell
 start: 2026-12-01
 period: seit 2026
 event_tag: crm-fur-beziehungen-pflegen-civicrm
-team: [falko-richter]
 part_of: [vorstand-beim-vow]
 personal: true
 encrypted: true
