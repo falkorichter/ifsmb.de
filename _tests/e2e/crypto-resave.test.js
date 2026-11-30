@@ -114,7 +114,10 @@ async function encryptedWithOwnPull(remembered) {
 
     // change and save into the PR: still encrypted, new plain text
     await alice.fill({ text: "Stand im PR – schon weiter.\n\nUnd noch ein Satz.\n" });
-    await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled);
+    await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled).catch(async (e) => {
+      e.message += " – " + JSON.stringify(await alice.page.evaluate(() => ({ text: document.querySelector('#neu-dialog [name="text"]').value.slice(0, 60), vorschau: document.querySelector("#neu-dialog .neu-vorschau").textContent.slice(-120), status: document.querySelector("#neu-dialog [data-status]").textContent })));
+      throw e;
+    });
     await alice.submit();
     await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 30000 });
     const saved = env.control.readFile({ ref: "web/alice-geheim", path: page.path }).text;

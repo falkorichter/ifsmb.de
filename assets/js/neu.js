@@ -635,7 +635,9 @@ var NeuFormular = (function () {
     var c = state.crypto;
     return withCrypto().then(function (CP) {
       return CP.decryptMarkdown(c.initialPayload, password).then(function (plain) {
-        if (aktiv !== state) return plain;
+        // the form moved on meanwhile (other page, or a new base from a PR – rebase() unlocks that one itself), or it is
+        // unlocked already (a second, late unlock must not reset text typed since)
+        if (aktiv !== state || state.crypto !== c || c.unlocked) return plain;
         var norm = String(plain || "").replace(/^\n+/, "").replace(/\s+$/, "");
         c.unlocked = true;
         c.error = "";
