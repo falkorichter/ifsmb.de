@@ -22,4 +22,11 @@ Susi bekommt auf Instagram jetzt "My husband has a 3D-Printer" content. Also hab
 ![Funktioniert super](/assets/images/news/ikea-kranz-halterung/03.jpg)
 ![Fertig gedruckt](/assets/images/news/ikea-kranz-halterung/02.jpg)
 ![Fertig gedruckt](/assets/images/news/ikea-kranz-halterung/01.jpg)
+![Iteration 1 und 2 mit mehr und weniger Support](/assets/images/news/ikea-kranz-halterung/06.jpg)
 {: .gallery}
+
+### Version 2 
+![Ikea hook_2](/assets/dateien/news/ikea-kranz-halterung/ikea-hook-2.stl)
+
+### Version 1
+![Ikea hook](/assets/dateien/news/ikea-kranz-halterung/ikea-hook.stl)
