@@ -20,7 +20,8 @@ videos:
   - src: /assets/video/news/jugend-hackt-congress-2026/116216.mp4
     poster: /assets/video/news/jugend-hackt-congress-2026/116216.jpg
     caption: "Vom Jugend Hackt Congress 2026: Druck läuft, Laptop angeschlossen"
-tags: [lulzbot-mini, lulzbot, 3d-drucker, flexibles-filament]
+tags: [lulzbot-mini, lulzbot, 3d-drucker, flexibles-filament, tpu]
+linked: [/equipment/lulzbot-taz-6/]
 uuid: db992b1e-37a9-47e0-82d0-c3abc26f2357
 ---
 
