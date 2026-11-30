@@ -3,10 +3,12 @@ title: Toller Tag der offenen Tür 🖖
 date: 2026-11-28 15:33:00 +0100
 author: falko-richter
 tags: [rosalind-franklin-gym]
-linked: [/news/2026/11/26/zusatztermin-alle-drucker-bereiten-den-tag-der-offenen-tur-v/]
+linked: [/news/2026/11/26/zusatztermin-alle-drucker-bereiten-den-tag-der-offenen-tur-v/, /partners/rosalind-franklin-gymnasium/]
 social_media_preview_image: /assets/images/news/toller-tag-der-offenen-tur/16-social.jpg
 uuid: 6f79116f-fc4b-4238-ad8a-72778d955021
 ---
+
+Toller Vor
 
 ![Der Mogster kommt heute mit](/assets/images/news/toller-tag-der-offenen-tur/01.jpg)
 ![Wir haben eine Spendenkasse vom Förderverein bekommen](/assets/images/news/toller-tag-der-offenen-tur/02.jpg)
@@ -25,4 +27,5 @@ uuid: 6f79116f-fc4b-4238-ad8a-72778d955021
 ![Alle Drucker haben fleißig gedruckt](/assets/images/news/toller-tag-der-offenen-tur/15.jpg)
 ![Wir haben auch einen Rechner ❤️](/assets/images/news/toller-tag-der-offenen-tur/16.jpg)
 ![Unsere Spenden](/assets/images/news/toller-tag-der-offenen-tur/17.jpg)
+![Haken hält](/assets/images/news/toller-tag-der-offenen-tur/18.jpg)
 {: .gallery}
