@@ -10,12 +10,6 @@ image: /assets/images/ausstattung/lasercutter-ktg/illustration.svg
 image_alt: "Illustration eines Lasercutters mit geöffnetem Deckel, Laserkopf und einem ausgeschnittenen Stempel (kein Foto des Geräts)"
 image_is_illustration: true
 tags: [lasercutter, blockface, ktg]
-updates:
-  - date: 2026-11-30
-    text: |
-      Der Laser ist am Anycubic montiert und graviert: Als erster Test brennt er einen verschnörkelten Dinosaurier in eine Sperrholzplatte.
-
-      ![Der blaue Laser am Anycubic graviert einen verschnörkelten Dinosaurier in eine Sperrholzplatte](/assets/video/ausstattung/lasercutter-ktg/01.mp4)
 uuid: 43eedda4-adc0-498b-b44a-23872ce51a55
 ---
 

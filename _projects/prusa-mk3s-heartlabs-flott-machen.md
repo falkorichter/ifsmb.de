@@ -8,13 +8,6 @@ period: seit November 2026
 location: 35services e.V.
 event_tag: prusa-mk3s-heartlabs
 tags: [prusa-mk3s-heartlabs]
-updates:
-  - date: 2026-11-07
-    text: >-
-      Anton von 35services hat ein **neues Kabel für das Druckbett** bestellt:
-      das [Heatbed-Einsy-Stromkabel (verschraubt) von Prusa](https://www.prusa3d.com/de/produkt/heatbed-einsy-power-cable-screw-attached/).
-      Das alte Kabel war nach vielen Jahren komplett durch: Es hing nur noch an wenigen Kupferadern,
-      hat nicht mehr zuverlässig Strom geführt und ist dabei heiß geworden.
 team:
   - falko-richter
   - anton

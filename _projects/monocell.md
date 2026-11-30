@@ -10,10 +10,6 @@ tags: [monocell, retro, linux, altrechner]
 team:
   - alexander-riedel
 image: /assets/images/projekte/monocell/01.png
-updates:
-  - date: 2026-11-16
-    text: |-
-      **Auf drei Rechnern im Einsatz:** Version 1.4.1 läuft auf dem X61s, auf dem Yoga und auf der Workstation, jeweils mit denselben 877 Tests. Dazu kamen zuletzt Paint (ein ASCII-Malprogramm mit Stift- und Touchbedarf), JezzBall, die externen Konsolenspiele und ein YouTube-Bereich mit persönlichen Vorschlägen.
 uuid: 91c61984-bc6e-4bdd-b3b4-4994a3f5b2ca
 ---
 

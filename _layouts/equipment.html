@@ -2,7 +2,8 @@
 layout: default
 ---
 {%- if page.location_partner -%}{%- assign sp = site.data.partners | where: "name", page.location_partner | first -%}{%- endif -%}
-{%- assign eq_updates = "" | split: "" -%}{%- if page.updates -%}{%- assign eq_updates = page.updates | sort: "datum" | reverse -%}{%- endif -%}
+{%- comment -%}Stand / Updates: posts with this device in `linked` (newest first – site.posts is sorted that way){%- endcomment -%}
+{%- assign eq_updates = "" | split: "" -%}{%- for po in site.posts -%}{%- if po.linked contains page.url -%}{%- assign eq_updates = eq_updates | push: po -%}{%- endif -%}{%- endfor -%}
 {%- assign eq_last = eq_updates | first -%}
 <main class="container page narrow">
   <article>
@@ -47,15 +48,18 @@ layout: default
     </figure>
     {% endfor %}
     {% endif %}
-    {%- comment -%}Stand / Updates: short dated notes (`updates`: datum + text in Markdown, may contain a {: .gallery}), newest first – like on project pages.{%- endcomment -%}
+    {%- comment -%}Stand / Updates: every post that links to this device (a post per update, #335) – like on project pages.{%- endcomment -%}
     {% if eq_updates.size > 0 %}
     <section class="project-updates" id="updates">
       <h2 data-i18n="project.updates">{{ "project.updates" | t }}</h2>
       <ol class="update-list">
-        {%- for u in eq_updates %}
-        <li class="update-item">
-          <span class="meta update-date">{{ u.date | i18n_date }}</span>
-          <div class="update-text">{{ u.text | markdownify }}</div>
+        {%- for po in eq_updates %}
+        <li class="update-item update-post">
+          <span class="meta update-date">{{ po.date | i18n_date }}{% if po.author %} · {% include autoren.html author=po.author %}{% endif %}{% if po.personal and page.personal != true %} · <span class="badge badge-personal" data-i18n="badge.personal">{{ "badge.personal" | t }}</span>{% endif %}</span>
+          <div class="update-text">
+            <p><a href="{{ po.url | relative_url }}"><strong>{{ po.title }}</strong></a></p>
+            {%- assign ex = po.excerpt | strip_html | strip -%}{% if ex != "" %}<p>{{ ex | truncatewords: 30 }}</p>{% endif %}
+          </div>
         </li>
         {%- endfor %}
       </ol>

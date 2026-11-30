@@ -22,9 +22,6 @@ theme:   # Aussehen der Seite, leer = wie die ganze Website; ifsmb, offene-werks
 social_media_preview_image:   # Vorschaubild beim Teilen (1200×630 px, ohne Metadaten), z. B. /assets/images/og-….jpg
 short_link:   # Kurzlink /s/<code>/, z. B. ktg (Buchstaben, Ziffern, - und _) – leer = kein Kurzlink
 encrypted: false   # true = Inhalt der Seite im Browser mit Passwort verschlüsseln
-updates:   # kurze Notizen ohne eigenen Beitrag, neueste zuerst – längere Updates lieber als Beitrag mit dem event_tag
-#  - date: JJJJ-MM-TT
-#    text: Was passiert ist, in Markdown.
 uuid: UUID-NEU   # zufällige Kennung für die Gelesen-Markierung – wird beim Klick erzeugt, nicht ändern
 ---
 
