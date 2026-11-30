@@ -1,15 +1,16 @@
 ---
-title: "Modellbau-AG an der KTG"
-summary: "Falkos private Modellbau-AG an der Kurt-Tucholsky-Grundschule: Für 40 Euro im Monat pro Kind bauen wir 3D-gedruckte ferngesteuerte Fahrzeuge – inspiriert von unserer Ideensammlung, den RC-Projekten im Team und CyberBrick."
+title: Modellbau-AG an der KTG/Rosalind
+summary: "Falkos private 3D-Modellbau-AGs an der KTG/Rosalind: Für 40 Euro im Monat pro Kind bauen wir 3D-gedruckte ferngesteuerte Fahrzeuge – inspiriert von unserer Ideensammlung, den RC-Projekten im Team und CyberBrick."
 status: aktuell
 personal: true
-start: 2026-11-15
+start: 2026-12-07
 period: seit November 2026
 location: Kurt-Tucholsky-Grundschule, Moabit
-event_tag: modellbau-ag-ktg
+event_tag: modellbau-ag
 tags: [rc-modellbau, 3d-drucker, ktg, u1]
 partners:
   - Kurt-Tucholsky-Grundschule
+  - Rosalind-Franklin-Gymnasium
 linked: [/project/ideas/, /projects/rc-tractor-professorboots/, /projects/3dsets-mogster-bauen/]
 team:
   - falko-richter
@@ -18,7 +19,7 @@ uuid: 8d61c539-4a12-4d3b-9b7a-63e1f2049c81
 ---
 # Der vorläufige Plan:
 
-Ergänzend zur ehrenamtlichen [3D-Druck AG an der KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) startet [Falko]({{ '/team/falko-richter/' | relative_url }}) als privates Projekt eine **Modellbau-AG an der [Kurt-Tucholsky-Grundschule]({{ '/partners/' | relative_url }}#kurt-tucholsky-grundschule) (KTG)**: Für **40 Euro im Monat pro Kind** (für Filament, Elektronik, Motoren, Kleinteile und Druckzeit) bauen die Kinder Schritt für Schritt ihre eigenen **3D-gedruckten ferngesteuerten Fahrzeuge**. Es gibt 16 Euro Rabatt, wenn ihr selber einen Drucker oder Zugang zu einem Drucker habt. Ihr wollt dann ja auch selber drucken.
+Ergänzend zur ehrenamtlichen [3D-Druck AG an der KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) und zur [Rosalind-AG]({{ '/projects/3d-druck-ag-rosalind-franklin-gymnasium/' | relative_url }}) startet [Falko]({{ '/team/falko-richter/' | relative_url }}) als privates Projekt eine **3D-Modellbau-AG an der [Kurt-Tucholsky-Grundschule]({{ '/partners/' | relative_url }}#kurt-tucholsky-grundschule) (KTG)**: Für **40 Euro im Monat pro Kind** (für Filament, Elektronik, Motoren, Kleinteile und Druckzeit) bauen die Kinder Schritt für Schritt ihre eigenen **3D-gedruckten ferngesteuerten Fahrzeuge**. Es gibt 16 Euro Rabatt, wenn ihr selber einen Drucker oder Zugang zu einem Drucker habt. Ihr wollt dann ja auch selber drucken.
 
 Gedruckt wird unter anderem auf dem [Snapmaker U1 an der KTG](https://35services.ifsmb.de/equipment/snapmaker-u1/) und im Keller auf [Falkos privatem Snapmaker U1]({{ '/equipment/snapmaker-u1-falko/' | relative_url }}), sodass auch größere Bausätze, mehrfarbige Karosserieteile und flexible Reifen aus TPU oder NinjaFlex (zum Beispiel auf dem [LulzBot Mini]({{ '/equipment/lulzbot-mini/' | relative_url }})) zuverlässig entstehen.
 

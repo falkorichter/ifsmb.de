@@ -26,7 +26,7 @@ updates:
 uuid: d52eb86e-cca5-42bb-b594-f1ea25a9f680
 ---
 
-Falko hat sich **privat einen Snapmaker U1 mit Deckel** zugelegt – den gleichen Drucker, der auch in der [3D-Druck AG an der KTG](https://35services.ifsmb.de/equipment/snapmaker-u1/) steht. Damit kann er im Keller endlich **zuverlässig drucken**. Vielleicht unterstützt er damit auch AGs, die er kommerziell anbietet – wie die [Modellbau-AG an der KTG]({{ '/projects/modellbau-ag-ktg/' | relative_url }}). Inzwischen ist er angekommen, steht im Keller und druckt schon fleißig – nach dem mehrfarbigen Test-Drachen läuft darauf bereits der [RC Tractor von ProfessorBoots]({{ '/projects/rc-tractor-professorboots/' | relative_url }}).
+Falko hat sich **privat einen Snapmaker U1 mit Deckel** zugelegt – den gleichen Drucker, der auch in der [3D-Druck AG an der KTG](https://35services.ifsmb.de/equipment/snapmaker-u1/) steht. Damit kann er im Keller endlich **zuverlässig drucken**. Vielleicht unterstützt er damit auch AGs, die er kommerziell anbietet – wie die [Modellbau-AG an der KTG]({{ '/projects/modellbau-ag/' | relative_url }}). Inzwischen ist er angekommen, steht im Keller und druckt schon fleißig – nach dem mehrfarbigen Test-Drachen läuft darauf bereits der [RC Tractor von ProfessorBoots]({{ '/projects/rc-tractor-professorboots/' | relative_url }}).
 
 ### Die U1-Community wächst
 
