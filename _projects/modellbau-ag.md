@@ -3,7 +3,7 @@ title: Modellbau-AG an der KTG/Rosalind
 summary: "Falkos private 3D-Modellbau-AGs an der KTG/Rosalind: Für 40 Euro im Monat pro Kind bauen wir 3D-gedruckte ferngesteuerte Fahrzeuge – inspiriert von unserer Ideensammlung, den RC-Projekten im Team und CyberBrick."
 status: aktuell
 personal: true
-start: 2026-11-15
+start: 2026-12-07
 period: seit November 2026
 location: Kurt-Tucholsky-Grundschule, Moabit
 event_tag: modellbau-ag
