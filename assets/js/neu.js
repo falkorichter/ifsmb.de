@@ -1473,6 +1473,14 @@ var NeuFormular = (function () {
         if (aktiv !== state) return;
         if (theirs == null) throw new Error("Die Datei gibt es im Branch von #" + pr.number + " nicht.");
         state.prBase = { number: pr.number, url: pr.url, branch: pr.branch };
+        // encrypted page: lines of ciphertext can't be merged – take the PR's version; rebase() unlocks it with the
+        // known password and keeps text typed here (#338: the editor showed the encrypted JSON)
+        if (state.crypto && (state.crypto.wasEncrypted || state.w.encrypted)) {
+          direct.rebase(theirs, theirs);
+          direct.showPrMode(text);
+          status.textContent = quiet ? "" : "Stand aus #" + pr.number + " geladen.";
+          return;
+        }
         var r = FileMerge.merge(base, mine, theirs);
         if (r.conflicts.length) { direct.showConflicts(r, theirs, "#" + pr.number); direct.showPrMode(text); return; }
         direct.rebase(theirs, r.build());
@@ -1481,11 +1489,29 @@ var NeuFormular = (function () {
       }).catch(function (err) { direct.showError(err); }).then(function () { state.pickingUp = false; });
     },
     // put the form onto a new base (the file as it is now on main or a PR branch) with values from result
+    // Encrypted pages: the new base carries its own encrypted block – the form goes back to "locked" for it and unlocks
+    // it again with the password it already knows (typed or remembered); plain text typed here before is kept.
     rebase: function (baseText, resultText) {
+      var prev = aktiv.crypto, pw = prev ? prev.password || prev.initialPassword || "" : "";
+      var typed = prev && prev.wasEncrypted && prev.unlocked && aktiv.w.text !== prev.initialPlaintext ? aktiv.w.text : null;
       var loaded = readSource(aktiv.schema, baseText, aktiv.path), res = readSource(aktiv.schema, resultText, aktiv.path);
       if (!loaded || !res) throw new Error("Die Datei hat kein Front Matter.");
       aktiv.edit = loaded; aktiv.beruehrt = allTouched();
       aktiv.w = JSON.parse(JSON.stringify(res.w0));
+      if (parseEncryptedBlock(loaded.w0.text)) {
+        var state = aktiv;
+        initCryptoState(state, true); // locked: the plain text field is empty until unlocked
+        state.w.encrypted = true;
+        baueFelder(); zeigeVorschau();
+        withCrypto().then(function (CP) {
+          var known = pw || CP.getUnlockedPassword(state.w.uuid) || CP.getUnlockedPassword(state.url);
+          if (!known || aktiv !== state) return;
+          return unlockCryptoForEdit(state, known, true).then(function () {
+            if (typed != null && aktiv === state) { state.w.text = typed; baueFelder(); zeigeVorschau(); scheduleCryptoEncrypt(state); }
+          });
+        }).catch(function () { /* wrong or no password: the form asks */ });
+        return;
+      }
       baueFelder(); zeigeVorschau(); speichereEntwurf();
     },
     // a draft from earlier that doesn't fit the current file any more: merge it onto the current state (K14/K15)

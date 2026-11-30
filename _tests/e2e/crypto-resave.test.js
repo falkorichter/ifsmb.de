@@ -76,3 +76,56 @@ test("🔓 Verschlüsselung ausschalten → Klartext, Fotos wieder als NN.jpg + 
     fs.writeFileSync(sitePath, before);
   }
 });
+
+// Encrypted page with an own open pull request: opening ✏️ continues in that PR (pickUp). The form must show the
+// decrypted text of the PR's version – not the encrypted JSON – and stay encrypted (screenshot from #338).
+async function encryptedWithOwnPull(remembered) {
+  const fs = require("node:fs"), path = require("node:path");
+  const { editPage, ROOT } = require("./lib/helpers.js");
+  const CP = require("../../assets/js/crypto-page.js");
+  const page = editPage("projekt", (p) => !/^encrypted: true$/m.test(fs.readFileSync(path.join(ROOT, p.path), "utf8")));
+  const original = fs.readFileSync(path.join(ROOT, page.path), "utf8");
+  const fm = original.match(/^---\n([\s\S]*?)\n---\n/)[1].split("\n").filter((l) => !/^(encrypted|search):/.test(l)).join("\n");
+  const make = async (body) => "---\n" + fm + "\nencrypted: true\nsearch: false\n---\n\n" + CP.formatEncryptedBody((await CP.encryptPage(body, "pidgeonhole", [])).payload) + "\n";
+  const onMain = await make("Stand auf main.\n"), inPr = await make("Stand im PR – schon weiter.\n");
+  env.control.seed({ files: { [page.path]: onMain } });
+  env.control.commit({ branch: "web/alice-geheim", from: "main", files: { [page.path]: inPr }, login: "alice" });
+  env.control.openPull({ head: "web/alice-geheim", title: "Geheimes Projekt geändert", login: "alice" });
+  const sitePath = path.join(ROOT, "_site/source", page.path), before = fs.readFileSync(sitePath, "utf8");
+  fs.writeFileSync(sitePath, onMain);
+  try {
+    const alice = await env.person("token-alice");
+    // remembered password: the form unlocks on its own first, then switches into the PR (the order in the screenshot)
+    const uuid = (onMain.match(/^uuid: (.+)$/m) || [])[1];
+    if (remembered) await alice.page.evaluate((u) => localStorage.setItem("ifsmb-crypto:" + u, "pidgeonhole"), uuid);
+    await alice.openEdit(page.url);
+    await alice.page.waitFor(() => /In #1 speichern/.test(document.querySelector("#neu-dialog [data-submit]").textContent), [], { timeout: 15000, message: "nicht im PR-Modus" });
+    // unlock (if the form asks) – then the PR's plain text must be there
+    const askPw = await alice.page.evaluate(() => !!document.querySelector("#neu-dialog [data-crypto-unlock-pw]"));
+    if (askPw) {
+      await alice.page.fill("#neu-dialog [data-crypto-unlock-pw]", "pidgeonhole");
+      await alice.page.click("#neu-dialog [data-crypto-unlock-btn]");
+    }
+    await alice.page.waitFor(() => /Stand im PR/.test(document.querySelector('#neu-dialog [name="text"]').value), [], { timeout: 15000, message: "Klartext aus dem PR fehlt" }).catch(async (e) => {
+      e.message += " – Text: " + (await alice.value("text")).slice(0, 80); throw e;
+    });
+    assert.doesNotMatch(await alice.value("text"), /encrypted-data/, "kein verschlüsselter Block im Editor");
+    assert.equal(await alice.page.evaluate(() => document.querySelector('#neu-dialog [name="encrypted"]').checked), true, "bleibt verschlüsselt");
+
+    // change and save into the PR: still encrypted, new plain text
+    await alice.fill({ text: "Stand im PR – schon weiter.\n\nUnd noch ein Satz.\n" });
+    await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled);
+    await alice.submit();
+    await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 30000 });
+    const saved = env.control.readFile({ ref: "web/alice-geheim", path: page.path }).text;
+    assert.match(saved, /^encrypted: true$/m);
+    assert.doesNotMatch(saved, /Und noch ein Satz/, "kein Klartext in der Datei");
+    const payload = CP.parseEncryptedBody(saved.split(/\n---\n/).slice(1).join("\n---\n"));
+    const plain = await CP.decryptMarkdown(payload, "pidgeonhole");
+    assert.match(plain, /Und noch ein Satz/);
+  } finally {
+    fs.writeFileSync(sitePath, before);
+  }
+}
+test("🔒 verschlüsselte Seite mit eigenem offenem PR → ✏️ zeigt den entschlüsselten Stand aus dem PR, bleibt verschlüsselt", () => encryptedWithOwnPull(false));
+test("🔒 … dasselbe mit gemerktem Passwort (entsperrt sich selbst, dann Wechsel in den PR)", () => encryptedWithOwnPull(true));
