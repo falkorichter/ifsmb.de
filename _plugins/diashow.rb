@@ -86,3 +86,26 @@ end
 Jekyll::Hooks.register :site, :pre_render do |site|
   Diashow.build(site)
 end
+
+# /network/fotos.json: every photo of every (not encrypted) post with the post's date – the network view's timeline
+# builds its slideshow for a month, a week or a dragged range from it (assets/js/netzwerk.js).
+module Diashow
+  class FotosJson < Jekyll::Generator
+    priority :low
+
+    def generate(site)
+      posts = site.posts.docs.reject { |p| p.data['encrypted'] }
+      list = posts.sort_by(&:date).flat_map do |p|
+        Diashow.photos(p).map do |src, alt|
+          { 'src' => src, 'alt' => alt.to_s.strip, 'post' => p.data['title'].to_s, 'url' => p.url,
+            'date' => p.date.strftime('%d.%m.%Y'), 'day' => p.date.strftime('%Y-%m-%d') }
+        end
+      end
+      page = Jekyll::PageWithoutAFile.new(site, site.source, 'network', 'fotos.json')
+      page.content = JSON.generate({ 'format' => 'ifsmb-fotos', 'version' => 1, 'photos' => list })
+      page.data['layout'] = nil
+      page.data['sitemap'] = false
+      site.pages << page
+    end
+  end
+end

@@ -5,7 +5,7 @@
  *   ← / →        previous / next photo (the timer starts again)
  *   Esc          close
  *   Seconds      on screen, remembered in this browser (localStorage "ifsmb-diashow-sekunden")
- *   L / 🏷️       logo of the site top left on/off (a copy of the header's .brand, so it fits the instance and theme;
+ *   L / 🏷️       logo of the site top left on/off (a copy of the header's .brand-mark, so it fits the instance and theme;
  *                remembered in localStorage "ifsmb-diashow-logo", on by default)
  *
  * Under each photo: its alt text, and the post it comes from (title, date, link). The next photo is loaded ahead.
@@ -66,8 +66,10 @@
   }
   function caption(alt) { return alt && String(alt).replace(/[.…\-–\s]/g, "") ? alt : ""; }
 
-  function open(photos, start) {
+  // opts.hash === false: don't touch the address (the network view uses #… for itself)
+  function open(photos, start, opts) {
     if (!photos || !photos.length) return;
+    var useHash = !(opts && opts.hash === false);
     var box = document.createElement("div"), i = Math.max(0, start || 0), timer = null, playing = true, secs = seconds();
     var lastFocus = document.activeElement;
     box.className = "diashow";
@@ -92,13 +94,15 @@
     var img = box.querySelector("img"), alt = box.querySelector(".diashow-alt"), src = box.querySelector(".diashow-quelle");
     var playBtn = box.querySelector('[data-d="play"]'), count = box.querySelector(".diashow-zahl"), secsInput = box.querySelector('[data-d="secs"]');
     var preload = new Image();
-    // the site's logo from the page header, as a card top left (not a link: a click would leave the slideshow)
+    if (!useHash) box.querySelector('[data-d="link"]').hidden = true; // no #diashow-N here, nothing to copy
+    // the site's logo mark from the page header, top left (not a link: a click would leave the slideshow)
     var brand = document.querySelector(".site-header .brand"), logoBox = null, logoBtn = box.querySelector('[data-d="logo"]');
     if (brand) {
       logoBox = document.createElement("div");
       logoBox.className = "diashow-logo";
       logoBox.setAttribute("aria-hidden", "true");
-      logoBox.innerHTML = brand.innerHTML;
+      var mark = brand.querySelector(".brand-mark"); // only the mark, without the name next to it
+      logoBox.innerHTML = mark ? mark.outerHTML : brand.innerHTML;
       box.appendChild(logoBox);
     } else logoBtn.hidden = true;
     function setLogo(on) {
@@ -118,7 +122,7 @@
       src.textContent = (p.post || "") + (p.date ? " · " + p.date : "");
       src.href = p.url || "#";
       count.textContent = (i + 1) + " / " + photos.length;
-      setHash("#diashow-" + (i + 1));
+      if (useHash) setHash("#diashow-" + (i + 1));
       preload.src = photos[(i + 1) % photos.length].src;
       schedule();
     }
@@ -135,7 +139,7 @@
     }
     function close() {
       clearTimeout(timer);
-      setHash("");
+      if (useHash) setHash("");
       document.removeEventListener("keydown", onKey, true);
       if (document.fullscreenElement === box && document.exitFullscreen) document.exitFullscreen().catch(function () {});
       box.remove();

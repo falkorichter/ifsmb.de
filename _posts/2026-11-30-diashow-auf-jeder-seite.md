@@ -22,4 +22,6 @@ So funktioniert sie:
 - Oben links das Logo – zum Angeben 🙂, mit **L** oder 🏷️ auszuschalten.
 - Jede Stelle lässt sich verlinken: `#diashow` startet die Diashow, `#diashow-30` bei Foto 30. 🔗 kopiert den Link zum aktuellen Foto.
 
+Und im [Netzwerk](/network/): In der Zeitleiste einen Monat anklicken – oder auf **Wochen** umschalten und mit der Maus über mehrere ziehen – und „▶ Diashow“ zeigt alle Fotos aus den Beiträgen dieser Zeit. Auch das lässt sich verlinken, z. B. [November 2026](/network/#zeit:2026-11).
+
 Außerdem neu: In allen Galerien steht die Bildbeschreibung jetzt **unter jedem Foto** und in der großen Ansicht.

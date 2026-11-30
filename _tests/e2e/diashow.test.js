@@ -98,12 +98,13 @@ test("🔗 Diashow per Link: #diashow-3 startet bei Foto 3, Adresse folgt dem Fo
   assert.equal(await alice.page.text(".diashow-zahl"), p.photos.length + " / " + p.photos.length);
 });
 
-test("🏷️ Diashow: Logo oben links (Kopie aus dem Kopf), mit L und 🏷️ aus- und einschalten, gemerkt", async () => {
+test("🏷️ Diashow: Logo oben links (nur das Zeichen aus dem Kopf), mit L und 🏷️ aus- und einschalten, gemerkt", async () => {
   const p = projectWithSlideshow();
   const alice = await env.person(null);
   await alice.open(p.url + "#diashow");
   await alice.page.waitForSelector(".diashow .diashow-logo .brand-mark");
   assert.equal(await alice.page.text(".diashow-logo .brand-mark"), await alice.page.text(".site-header .brand-mark"));
+  assert.equal(await alice.page.evaluate(() => !!document.querySelector(".diashow-logo .brand-name")), false, "nur das Zeichen, ohne den Namen");
   assert.equal(await alice.page.evaluate(() => document.querySelector(".diashow-logo").hidden), false, "standardmäßig an");
   await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "l", bubbles: true })));
   assert.equal(await alice.page.evaluate(() => document.querySelector(".diashow-logo").hidden), true, "L schaltet aus");
