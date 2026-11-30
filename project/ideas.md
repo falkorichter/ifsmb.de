@@ -48,6 +48,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **1:10-Militär-Truck** ([Instructables](https://www.instructables.com/3d-Printed-RC-Military-Truck/), [Video](https://youtu.be/Lvq_5YbNifo))
 - **VW-Bus T3** (Volkswagen Transporter) mit 313 mm Radstand ([Modell auf Cults](https://cults3d.com/de/modell-3d/werkzeuge/stl-3d-model-volkswagen-transporter-t3-313mm-wheelbase))
 - **Tatra 1:10** mit Metallgetriebe ([youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5))
+- **Unimog 6x6 von Casadio** – komplett 3D-gedruckter Unimog U5023 im Maßstab 1:7,4, als 4x4 oder 6x6 ([Modell auf Cults](https://cults3d.com/de/modell-3d/spiel/unimog-u5023-replica-tribute-full-3d-printed-rc-truck), [Casadio auf Cults](https://cults3d.com/en/users/CASADIO), [Video](https://www.youtube.com/watch?v=fuqo5s-lsUY))
 
 ### Gelände, Ketten und Traktoren
 
