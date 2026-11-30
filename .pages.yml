@@ -133,7 +133,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: body
         label: Beschreibung
@@ -251,7 +251,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: body
         label: Text
@@ -353,7 +353,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: team
         label: Team (Kürzel, z. B. falko-richter)
@@ -460,7 +460,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: links
         label: Links
@@ -578,7 +578,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: linked
         label: Verlinkt mit (Adressen, z. B. /projects/openpress-bauen/ oder /team/anton/)
@@ -739,7 +739,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: body
         label: Beschreibung
@@ -831,7 +831,7 @@ content:
         type: image
       - name: short_link
         label: Kurzlink (optional)
-        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal. Ohne Angabe gibt es automatisch einen Code aus der uuid.
+        description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
       - name: body
         label: Text

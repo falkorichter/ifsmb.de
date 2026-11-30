@@ -127,8 +127,8 @@ var NeuFormular = (function () {
   }
   var THEMES = [["", "Wie die ganze Website"]].concat(themeList());
   var themeField = function () { return auswahl("theme", "🎨 Theme (Aussehen)", THEMES, { mehr: true, hilfe: "Besucher*innen können unten auf der Seite trotzdem selbst wählen" }); };
-  // short link /s/<code>/ (_plugins/short_links.rb); empty = automatic code from the uuid
-  var kurzlink = function () { return text("short_link", "🔗 Kurzlink /s/…", { mehr: true, platzhalter: "z. B. ktg – leer = automatisch aus der uuid", hilfe: "Die Seite ist zusätzlich unter /s/<code>/ erreichbar. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal." }); };
+  // short link /s/<code>/ (_plugins/short_links.rb); empty = no short link
+  var kurzlink = function () { return text("short_link", "🔗 Kurzlink /s/…", { mehr: true, platzhalter: "z. B. ktg – leer = kein Kurzlink", hilfe: "Die Seite ist zusätzlich unter /s/<code>/ erreichbar. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal." }); };
   var socialBild = function () { return text("social_media_preview_image", "Social-Media-Vorschaubild (1200×630 px)", { mehr: true, platzhalter: "/assets/images/og-….jpg – leer = erstes Bild oder Standard" }); };
 
   // ---------- values ----------

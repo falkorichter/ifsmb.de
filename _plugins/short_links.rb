@@ -1,26 +1,17 @@
-# Short links: every content page is also reachable at /s/<code>/.
+# Short links: a page can also be reachable at /s/<code>/.
 #
-#   - `short_link: <code>` in the front matter picks the code (letters, digits, - and _; stored lowercase),
-#     e.g. `short_link: ktg` → /s/ktg/
-#   - every page with a `uuid` also gets an automatic code: the first 6 hex digits of the uuid
-#     (stable, because a uuid never changes – even when the file moves). It keeps working after a
-#     `short_link` is added later, so links already shared don't break.
+#   `short_link: <code>` in the front matter (letters, digits, - and _; stored lowercase),
+#   e.g. `short_link: ktg` → /s/ktg/. Pages without it get no short link – there are no automatic codes.
 #
 # For every code this generator adds a redirect page (layout `weiterleitung`, `short_link: true`) and sets
-# `short_url` on the page itself (the chosen code if there is one), so layouts can show it
-# (_includes/microdata-info.html).
+# `short_url` on the page itself, so layouts can show it (_includes/microdata-info.html).
 #
-# Rules:
-#   - a chosen code may be used only once (case-insensitive) → build error naming both files
-#   - a chosen code beats an automatic one; an automatic code that collides (with a chosen code or another
-#     automatic one) gets longer (8, 10 … hex digits) and the build warns
-#   - redirect pages and overview pages (`search: false`) get no automatic code
+# A code may be used only once (case-insensitive) and must not be an existing page → build error naming the files.
 require "set"
 
 module IfsmbShortLinks
   PREFIX = "/s/".freeze
   CODE = /\A[a-z0-9][a-z0-9_-]{0,63}\z/
-  AUTO_LENGTH = 6
 
   class Generator < Jekyll::Generator
     safe true
@@ -40,16 +31,6 @@ module IfsmbShortLinks
         taken[code] = s
       end
 
-      automatic(sources).each do |s, hex|
-        len = AUTO_LENGTH
-        len += 2 while taken.key?(hex[0, len]) && len < hex.length
-        code = hex[0, len]
-        next Jekyll.logger.warn("Kurzlink:", "kein freier Code für #{path(s)}") if taken.key?(code)
-
-        Jekyll.logger.warn("Kurzlink:", "/s/#{hex[0, AUTO_LENGTH]}/ ist schon vergeben – #{path(s)} bekommt /s/#{code}/") if len > AUTO_LENGTH
-        taken[code] = s
-      end
-
       urls = site.pages.map(&:url).to_set
       taken.each do |code, s|
         url = "#{PREFIX}#{code}/"
@@ -57,7 +38,7 @@ module IfsmbShortLinks
           raise Jekyll::Errors::FatalException, "Kurzlink #{url} (#{path(s)}) ist schon eine eigene Seite."
         end
 
-        s.data["short_url"] = url if s.data["short_url"].nil? || chosen_code?(s, code)
+        s.data["short_url"] = url
         site.pages << redirect(site, code, s)
       end
     end
@@ -74,34 +55,13 @@ module IfsmbShortLinks
         raw = s.data["short_link"]
         next if raw.nil? || raw.to_s.strip.empty?
 
-        code = normalize(raw)
+        code = raw.to_s.strip.downcase.delete_prefix(PREFIX).delete_prefix("/").delete_suffix("/")
         unless CODE.match?(code)
           raise Jekyll::Errors::FatalException,
                 "Kurzlink „#{raw}“ in #{path(s)}: nur Buchstaben, Ziffern, - und _ (höchstens 64 Zeichen)."
         end
         [code, s]
       end.sort_by { |_, s| path(s) }
-    end
-
-    def normalize(raw)
-      raw.to_s.strip.downcase.delete_prefix(PREFIX).delete_prefix("/").delete_suffix("/")
-    end
-
-    def chosen_code?(s, code)
-      !s.data["short_link"].nil? && normalize(s.data["short_link"]) == code
-    end
-
-    # [source, hex digits of the uuid] for pages with a uuid,
-    # sorted by path so the same set of pages always gets the same codes
-    def automatic(sources)
-      sources.filter_map do |s|
-        next if s.data["search"] == false
-
-        hex = s.data["uuid"].to_s.downcase.delete("-")
-        next unless hex.match?(/\A[0-9a-f]{32}\z/)
-
-        [s, hex]
-      end.sort_by { |s, _| path(s) }
     end
 
     def redirect(site, code, s)

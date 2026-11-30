@@ -321,17 +321,14 @@ Links auf Seiten, die eine Instanz nicht hat (`/spenden/`, `/angebot/`, `/todos/
 
 ## Kurzlinks
 
-Jede Seite mit `uuid` ist zusätzlich unter `/s/<code>/` erreichbar (`_plugins/short_links.rb`, Weiterleitung):
+Eine Seite mit `short_link` im Front Matter ist zusätzlich unter `/s/<code>/` erreichbar (`_plugins/short_links.rb`, Weiterleitung). Ohne `short_link` gibt es keinen Kurzlink.
 
 ```
  _projects/3d-druck-ag-ktg.md
-   uuid: 25935665-…        ──► /s/259356/  (automatisch, erste 6 Zeichen der uuid)
-   short_link: ktg         ──► /s/ktg/     (optional, eigener Code – wird angezeigt)
-                                   │
-                                   └──► /projects/3d-druck-ag-ktg/
+   short_link: ktg   ──► /s/ktg/  ──► /projects/3d-druck-ag-ktg/
 ```
 
-Eigene Codes müssen eindeutig sein (sonst Build-Fehler); automatische werden bei Kollision länger (8, 10 … Zeichen).
+Jeder Code nur einmal (sonst Build-Fehler).
 
 ## Sichtbarkeit
 

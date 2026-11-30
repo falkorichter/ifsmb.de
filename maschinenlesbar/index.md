@@ -28,7 +28,7 @@ Wir nutzen dafür [Microdata](https://developer.mozilla.org/en-US/docs/Web/HTML/
 
 - **`itemid`** ist die volle Adresse der Seite – sie sagt, *wo* etwas zu finden ist, und ist überall eindeutig.
 - **`identifier`** ist die **uuid** der Seite – sie sagt, *was* es ist, und bleibt gleich, auch wenn die Seite umzieht. Ist dieselbe Person, dasselbe Gerät oder derselbe Beitrag auf mehreren Websites dieser Art vertreten, trägt es überall dieselbe uuid.
-- **Kurzlink** – jede Seite ist zusätzlich unter `/s/<code>/` erreichbar: automatisch mit den ersten Zeichen der uuid, auf Wunsch mit einem eigenen Code (`short_link` im Front Matter).
+- **Kurzlink** – hat eine Seite einen eigenen Code (`short_link` im Front Matter), ist sie zusätzlich unter `/s/<code>/` erreichbar.
 
 ## Social-Media-Vorschau {#social-media}
 
