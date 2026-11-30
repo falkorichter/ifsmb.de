@@ -6,10 +6,11 @@ personal: true
 start: 2026-11-15
 period: seit November 2026
 location: Kurt-Tucholsky-Grundschule, Moabit
-event_tag: modellbau-ag-ktg
+event_tag: modellbau-ag
 tags: [rc-modellbau, 3d-drucker, ktg, u1]
 partners:
   - Kurt-Tucholsky-Grundschule
+  - rosalind-franklin-gymnasium
 linked: [/project/ideas/, /projects/rc-tractor-professorboots/, /projects/3dsets-mogster-bauen/]
 team:
   - falko-richter
