@@ -10,7 +10,7 @@ event_tag: modellbau-ag-ktg
 tags: [rc-modellbau, 3d-drucker, ktg, u1]
 partners:
   - Kurt-Tucholsky-Grundschule
-linked: [/project/ideas/]
+linked: [/project/ideas/, /projects/rc-tractor-professorboots/, /projects/3dsets-mogster-bauen/]
 team:
   - falko-richter
 short_link: modellbau
