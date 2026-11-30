@@ -1,5 +1,5 @@
 ---
-title: "Falko erkundet die all about automation"
+title: Falko erkundet die all about automation - für Kinder
 date: 2026-01-30 08:29:07 +0100
 author: falko-richter
 original_url: https://35services.de/2026/falko-erkundet-die-all-about-automation/
