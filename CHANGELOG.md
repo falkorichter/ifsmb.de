@@ -6,6 +6,10 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Kurzlinks `/s/<code>/`:** Jede Inhaltsseite mit `uuid` ist zusätzlich unter einer kurzen Adresse erreichbar – automatisch mit den ersten 6 Zeichen der uuid (z. B. `/s/259356/`, bleibt gleich, auch wenn die Datei umzieht). Mit `short_link: ktg` im Front Matter bekommt eine Seite einen eigenen Code (`/s/ktg/`); der automatische funktioniert weiter, damit schon geteilte Links nicht kaputtgehen. Ein eigener Code darf nur einmal vorkommen, sonst bricht der Build mit beiden Dateinamen ab. Der Kurzlink steht in der Box „🤖 Maschinenlesbar“; das Feld gibt es in den ➕/✏️-Formularen (unter „Mehr Optionen“), in den Vorlagen und in Pages CMS. Plugin: `_plugins/short_links.rb`.
+
 ### Geändert
 
 - **Fix: Partner und Presseberichte im ➕-Formular** – nach dem Anlegen des Pull Requests stand „Cannot read properties of undefined (reading 'w0')“, und weitere Änderungen ließen sich nicht in den PR speichern (#293). Das Formular liest jetzt auch reine YAML-Dateien (`_data/partner/*.yml`, `_data/press_report/*.yml`) wieder ein; Test in `_tests/e2e/data-forms.test.js`.

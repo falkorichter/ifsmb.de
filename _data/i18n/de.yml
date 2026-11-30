@@ -669,6 +669,7 @@ microdata:
   intro: "Diese Seite beschreibt sich auch für Programme und andere Websites – unsichtbar im HTML, als Microdata nach schema.org:"
   type: "Art"
   id: "Adresse (itemid)"
+  short_link: "Kurzlink"
   uuid: "Kennung (uuid)"
   name: "Name"
   more: "Was ist das? →"

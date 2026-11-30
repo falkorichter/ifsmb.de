@@ -660,6 +660,7 @@ microdata:
   intro: "This page also describes itself for programs and other websites – invisibly in the HTML, as Microdata based on schema.org:"
   type: "Type"
   id: "Address (itemid)"
+  short_link: "Short link"
   uuid: "Identifier (uuid)"
   name: "Name"
   more: "What is this? →"

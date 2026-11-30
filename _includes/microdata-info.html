@@ -1,6 +1,7 @@
 {%- comment -%}
   Visible summary of the page's Microdata at the bottom of every resource page („🤖 Maschinenlesbar“, collapsed):
-  what this page tells programs and other sites (schema.org type, address = itemid, uuid, name) – the same values as
+  what this page tells programs and other sites (schema.org type, address = itemid, short link from
+  _plugins/short_links.rb, uuid, name) – the same values as
   the hidden block of _includes/microdata.html. Explained on /maschinenlesbar/. Params: page, narrow (true/false).
 {%- endcomment -%}
 {%- include microdata-type.html page=include.page -%}
@@ -14,6 +15,10 @@
       <dd><a href="https://schema.org/{{ md_type }}" target="_blank" rel="noopener"><code>schema.org/{{ md_type }}</code></a></dd>
       <dt data-i18n="microdata.id">{{ "microdata.id" | t }}</dt>
       <dd><code>{{ md_p.url | absolute_url }}</code></dd>
+      {%- if md_p.short_url %}
+      <dt data-i18n="microdata.short_link">{{ "microdata.short_link" | t }}</dt>
+      <dd><a href="{{ md_p.short_url | relative_url }}" class="short-link"><code>{{ md_p.short_url | absolute_url }}</code></a></dd>
+      {%- endif %}
       {%- if md_p.uuid %}
       <dt data-i18n="microdata.uuid">{{ "microdata.uuid" | t }}</dt>
       <dd><code>{{ md_p.uuid }}</code></dd>

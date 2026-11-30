@@ -127,6 +127,8 @@ var NeuFormular = (function () {
   }
   var THEMES = [["", "Wie die ganze Website"]].concat(themeList());
   var themeField = function () { return auswahl("theme", "🎨 Theme (Aussehen)", THEMES, { mehr: true, hilfe: "Besucher*innen können unten auf der Seite trotzdem selbst wählen" }); };
+  // short link /s/<code>/ (_plugins/short_links.rb); empty = automatic code from the uuid
+  var kurzlink = function () { return text("short_link", "🔗 Kurzlink /s/…", { mehr: true, platzhalter: "z. B. ktg – leer = automatisch aus der uuid", hilfe: "Die Seite ist zusätzlich unter /s/<code>/ erreichbar. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal." }); };
   var socialBild = function () { return text("social_media_preview_image", "Social-Media-Vorschaubild (1200×630 px)", { mehr: true, platzhalter: "/assets/images/og-….jpg – leer = erstes Bild oder Standard" }); };
 
   // ---------- values ----------
@@ -176,6 +178,7 @@ var NeuFormular = (function () {
       inhalt("Ziel, Stand, was gebraucht wird …"),
       text("image", "Titelbild", { mehr: true, platzhalter: "/assets/images/projekte/<name>/01.jpg – ohne Metadaten" }),
       socialBild(),
+      kurzlink(),
       themeField()
     ];
   }
@@ -196,6 +199,7 @@ var NeuFormular = (function () {
         adresse("original_url", "Original-Adresse", { mehr: true, hilfe: "nur bei übernommenen Beiträgen" }),
         text("original_site", "Original-Website", { mehr: true, platzhalter: "z. B. 35services.de" }),
         socialBild(),
+        kurzlink(),
         themeField()
       ]
     },
@@ -221,6 +225,7 @@ var NeuFormular = (function () {
         inhalt("Was passiert, wer kann kommen, was mitbringen …"),
         text("date_label", "Text statt Datum", { mehr: true, platzhalter: "z. B. „Januar 2027 – genauer Termin folgt“" }),
         socialBild(),
+        kurzlink(),
         themeField()
       ]
     },
@@ -260,6 +265,7 @@ var NeuFormular = (function () {
         text("image_alt", "Beschreibung des Fotos", { mehr: true }),
         haken("image_is_illustration", "Foto ist eine eigene SVG-Illustration", { mehr: true }),
         socialBild(),
+        kurzlink(),
         themeField()
       ],
       pruefe: function (w) {
@@ -288,6 +294,7 @@ var NeuFormular = (function () {
         datum("solved_on", "Gelöst am", { mehr: true }),
         feld("langtext", "solution", "Lösung (Markdown)", { mehr: true, markdown: true, zeilen: 4 }),
         socialBild(),
+        kurzlink(),
         themeField()
       ]
     },
@@ -305,6 +312,7 @@ var NeuFormular = (function () {
         text("photo", "Foto", { mehr: true, platzhalter: "/assets/images/team/<kürzel>-480w.jpg – nur mit Erlaubnis" }),
         text("photo_credit", "Bildnachweis", { mehr: true, hilfe: "Pflicht bei Fremdfotos (Presse, Agentur)" }),
         socialBild(),
+        kurzlink(),
         themeField()
       ]
     },
@@ -321,6 +329,7 @@ var NeuFormular = (function () {
         inhalt("**Berlin, Datum** – Erster Absatz mit dem Wichtigsten: wer, was, wann, wo, warum."),
         text("contact_name", "Pressekontakt", { mehr: true, hilfe: "leer = Pressekontakt aus _data/press.yml" }),
         socialBild(),
+        kurzlink(),
         themeField()
       ]
     },
@@ -350,6 +359,7 @@ var NeuFormular = (function () {
         verschluesselt(),
         inhalt("Text der Seite in Markdown"),
         socialBild(),
+        kurzlink(),
         themeField()
       ]
     },
@@ -364,6 +374,7 @@ var NeuFormular = (function () {
         feld("langtext", "text", "🧑‍💻 HTML der Seite", { intern: true, mehr: true, code: true, zeilen: 18, klasse: "form-field-code",
           hilfe: "Für Mutige: Listen und Karten entstehen aus Liquid ({% for %} …). Vor dem Speichern wird geprüft, ob alle HTML-Tags und Liquid-Blöcke geschlossen sind." }),
         socialBild(),
+        kurzlink(),
         themeField()
       ],
       // only check the HTML when it was changed – a title change must never be blocked by the checker
