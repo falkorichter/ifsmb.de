@@ -10,18 +10,10 @@ event_tag: modellbau-ag-ktg
 tags: [rc-modellbau, 3d-drucker, ktg, u1]
 partners:
   - Kurt-Tucholsky-Grundschule
-linked:
-  - /project/ideas/
-  - /projects/rc-tractor-professorboots/
-  - /projects/3dsets-mogster-bauen/
-  - /projects/ktg-ag-jahr-1/
-  - /projects/3d-druck-ag-ktg/
-  - /projects/tarmo5/
-  - /equipment/snapmaker-u1-falko/
-  - https://35services.ifsmb.de/equipment/snapmaker-u1/
-  - /equipment/lulzbot-mini/
+linked: [/project/ideas/, /projects/rc-tractor-professorboots/, /projects/3dsets-mogster-bauen/]
 team:
   - falko-richter
+short_link: modellbau
 uuid: 8d61c539-4a12-4d3b-9b7a-63e1f2049c81
 ---
 # Der vorläufige Plan:
