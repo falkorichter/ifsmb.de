@@ -79,3 +79,51 @@ test("🖼️ Galerie: Alt-Text unter dem Foto und in der Lightbox, Platzhalter 
   const bad = walk(path.join(SITE, "news")).filter((f) => /<\/a><figcaption>\s*[.…\-–]*\s*<\/figcaption>/.test(fs.readFileSync(f, "utf8")));
   assert.deepEqual(bad, [], "keine leeren/Platzhalter-Bildunterschriften");
 });
+
+test("🔗 Diashow per Link: #diashow-3 startet bei Foto 3, Adresse folgt dem Foto, Schließen entfernt #diashow", async () => {
+  const p = projectWithSlideshow();
+  const alice = await env.person(null);
+  await alice.page.evaluate(() => localStorage.setItem("ifsmb-diashow-sekunden", "60"));
+  await alice.open(p.url + "#diashow-3");
+  await alice.page.waitForSelector(".diashow img");
+  assert.equal(await alice.page.evaluate(() => new URL(document.querySelector(".diashow img").src).pathname), p.photos[2].src);
+  assert.equal(await alice.page.evaluate(() => location.hash), "#diashow-3");
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })));
+  assert.equal(await alice.page.evaluate(() => location.hash), "#diashow-4", "Adresse folgt");
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  assert.equal(await alice.page.evaluate(() => location.hash), "");
+  // changing #diashow-N in the address bar opens it again; a number past the end shows the last photo
+  await alice.page.evaluate(() => { location.hash = "#diashow-99999"; });
+  await alice.page.waitForSelector(".diashow img");
+  assert.equal(await alice.page.text(".diashow-zahl"), p.photos.length + " / " + p.photos.length);
+});
+
+test("🏷️ Diashow: Logo oben links (nur das Zeichen aus dem Kopf), mit L und 🏷️ aus- und einschalten, gemerkt", async () => {
+  const p = projectWithSlideshow();
+  const alice = await env.person(null);
+  await alice.open(p.url + "#diashow");
+  await alice.page.waitForSelector(".diashow .diashow-logo .brand-mark");
+  assert.equal(await alice.page.text(".diashow-logo .brand-mark"), await alice.page.text(".site-header .brand-mark"));
+  assert.equal(await alice.page.evaluate(() => !!document.querySelector(".diashow-logo .brand-name")), false, "nur das Zeichen, ohne den Namen");
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".diashow-logo").hidden), false, "standardmäßig an");
+  await alice.page.evaluate(() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "l", bubbles: true })));
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".diashow-logo").hidden), true, "L schaltet aus");
+  assert.equal(await alice.page.evaluate(() => localStorage.getItem("ifsmb-diashow-logo")), "0");
+  await alice.page.click('.diashow [data-d="logo"]');
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".diashow-logo").hidden), false, "🏷️ schaltet wieder an");
+});
+
+test("▶ Diashow auf allen Seitenarten – und nur mit Fotos aus Beiträgen (nicht von verknüpften Geräten/Seiten)", () => {
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : e.name === "index.html" ? [path.join(d, e.name)] : []);
+  const kinds = new Set();
+  for (const f of walk(SITE)) {
+    const m = fs.readFileSync(f, "utf8").match(/<script type="application\/json" id="diashow-daten">([\s\S]*?)<\/script>/);
+    if (!m) continue;
+    kinds.add(path.relative(SITE, f).split(path.sep)[0]);
+    for (const ph of JSON.parse(m[1])) {
+      assert.match(ph.url, /^\/news\//, path.relative(SITE, f) + ": Foto nicht aus einem Beitrag: " + ph.src);
+      assert.match(ph.src, /^\/assets\/images\//);
+    }
+  }
+  for (const k of ["projects", "team", "partners", "equipment", "calendar"]) assert.ok(kinds.has(k), "Diashow auf " + k);
+});

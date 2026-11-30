@@ -697,7 +697,7 @@ modell3d:
 diashow:
   button:
     one: "▶ Diashow: 1 Foto"
-    other: "▶ Diashow: {n} Fotos aus {posts} Beiträgen"
+    other: "▶ Diashow: {n} Fotos"
   title: Diashow
   previous: Vorheriges Foto
   next: Nächstes Foto
@@ -706,4 +706,7 @@ diashow:
   close: Diashow schließen
   pause: Pause
   play: Abspielen
-  keys: "Leertaste: Pause · ← →: blättern · Esc: schließen"
+  keys: "Leertaste: Pause · ← →: blättern · L: Logo · Esc: schließen"
+  logo: Logo ein/aus (L)
+  link: Link zu diesem Foto kopieren
+  copied: Link kopiert

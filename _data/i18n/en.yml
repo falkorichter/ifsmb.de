@@ -688,7 +688,7 @@ modell3d:
 diashow:
   button:
     one: "▶ Slideshow: 1 photo"
-    other: "▶ Slideshow: {n} photos from {posts} posts"
+    other: "▶ Slideshow: {n} photos"
   title: Slideshow
   previous: Previous photo
   next: Next photo
@@ -697,4 +697,7 @@ diashow:
   close: Close slideshow
   pause: Pause
   play: Play
-  keys: "Space: pause · ← →: browse · Esc: close"
+  keys: "Space: pause · ← →: browse · L: logo · Esc: close"
+  logo: Logo on/off (L)
+  link: Copy link to this photo
+  copied: Link copied

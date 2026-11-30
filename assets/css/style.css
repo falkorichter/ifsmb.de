@@ -1316,6 +1316,12 @@ kbd { display: inline-block; font-family: var(--mono); font-size: .8em; line-hei
 .language-switch-note { color: var(--footer-note); font-size: .8rem; }
 
 /* Slideshow of a project (assets/js/diashow.js) */
+.diashow-logo { position: absolute; top: 1.2rem; left: 1.2rem; z-index: 1; color: var(--header-ink); pointer-events: none; }
+/* on the dark slideshow the mark gets a white shadow below its black one, so it stands out */
+.diashow-logo .brand-mark { display: inline-block; font-size: 1.6rem; box-shadow: 3px 3px 0 var(--shadow-color), 7px 7px 0 #fff; }
+.diashow-logo[hidden] { display: none; }
+.diashow-leiste [aria-pressed="false"] { opacity: .5; }
+@media (max-width: 640px) { .diashow-logo { top: .6rem; left: .6rem; } .diashow-logo .brand-mark { font-size: 1.15rem; } }
 .diashow-start { margin: .5rem 0 1.25rem; }
 .diashow { position: fixed; inset: 0; z-index: 1000; background: #0b0b0e; color: #eee; display: flex; flex-direction: column; outline: none; }
 .diashow-bild { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem 1rem .5rem; gap: .6rem; }
@@ -1328,6 +1334,14 @@ kbd { display: inline-block; font-family: var(--mono); font-size: .8em; line-hei
 .diashow-leiste button:hover, .diashow-leiste button:focus-visible { background: #2c2c35; }
 .diashow-sek input { width: 3.5rem; font: inherit; padding: .2rem .3rem; border-radius: 6px; border: 1px solid #555; background: #1c1c22; color: #eee; }
 .diashow-zahl { font-variant-numeric: tabular-nums; color: #aaa; }
+.diashow-link { font: inherit; font-size: .8rem; width: 18rem; max-width: 60vw; padding: .2rem .4rem; border-radius: 6px; border: 1px solid #555; background: #1c1c22; color: #eee; }
 .diashow-tasten { color: #888; font-size: .8rem; flex-basis: 100%; text-align: center; }
 .diashow-pause .diashow-zahl::after { content: " ⏸"; }
 @media (max-width: 640px) { .diashow-tasten { display: none; } }
+
+/* Timeline of the network: zoom, dragged range, slideshow button (assets/js/netzwerk.js) */
+.netz-zeit-zoom { display: flex; gap: .4rem; margin: .2rem 0 .4rem; }
+.netz-zeit-zoom [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+#netz-zeit-svg { user-select: none; -webkit-user-select: none; }
+.tl-hit.tl-drag { fill: rgba(47, 91, 234, .16); }
+.netz-diashow { margin: .3rem 0 .6rem; }
