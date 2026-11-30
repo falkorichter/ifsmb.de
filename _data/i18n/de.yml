@@ -673,6 +673,11 @@ microdata:
   uuid: "Kennung (uuid)"
   name: "Name"
   more: "Was ist das? →"
+  social_heading: "Social-Media-Vorschau"
+  social_intro: "So erscheint ein Link auf diese Seite in WhatsApp, Signal, Mastodon, LinkedIn oder X – aus den Open-Graph- und Twitter-Card-Angaben im HTML:"
+  social_source_chosen: "Eigens gewählt (social_media_preview_image)"
+  social_source_auto: "Automatisch: das erste Bild der Seite"
+  social_source_default: "Standardbild der Website – mit social_media_preview_image lässt sich ein eigenes wählen"
 
 files:
   title: "📎 Dateien"

@@ -664,6 +664,11 @@ microdata:
   uuid: "Identifier (uuid)"
   name: "Name"
   more: "What is this? →"
+  social_heading: "Social media preview"
+  social_intro: "This is how a link to this page appears in WhatsApp, Signal, Mastodon, LinkedIn or X – from the Open Graph and Twitter Card tags in the HTML:"
+  social_source_chosen: "Chosen for this page (social_media_preview_image)"
+  social_source_auto: "Automatic: the first image on the page"
+  social_source_default: "The site’s default image – set social_media_preview_image to choose your own"
 
 files:
   title: "📎 Files"

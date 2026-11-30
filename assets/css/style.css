@@ -316,6 +316,10 @@ a.fed-missing { text-decoration: line-through; opacity: .7; }
 .microdata-info dt { color: var(--muted); }
 .microdata-info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .microdata-info p { margin: .4rem 0; }
+.microdata-social { margin-top: .9rem; padding-top: .7rem; border-top: 1.5px dashed var(--line); }
+.microdata-social h3 { font-size: 1rem; margin: 0 0 .3rem; }
+.microdata-social-karte { max-width: 26rem; margin: .5rem 0; }
+.microdata-social-quelle { color: var(--muted); }
 @media (max-width: 560px) { .microdata-info dl { grid-template-columns: 1fr; } .microdata-info dd { margin-bottom: .3rem; } }
 /* form field "🌍 Externe Links" (assets/js/neu.js): one box per link – address, title, kind */
 .form-links-liste { list-style: none; margin: .3rem 0 .5rem; padding: 0; display: grid; gap: .5rem; }
