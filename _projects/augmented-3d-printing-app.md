@@ -46,7 +46,7 @@ Der U1 läuft mit Klipper und hat Moonraker eingebaut. Über Moonraker lassen si
 | Weg | Wie | Vorteil | Nachteil |
 | --- | --- | --- | --- |
 | **A: Quelldatei** | STL/3MF aus dem Slicer (oder von Printables/Thingiverse) nehmen und nach GLB umwandeln | sauberes, kleines Modell, Farben aus dem 3MF | Quelle muss man finden und zuordnen |
-| **B: G-Code** | Die Druckbahnen aus dem G-Code lesen und daraus ein Modell bauen | genau das, was gedruckt wurde – mit den Farben der vier Druckköpfe | rechenintensiv, muss stark vereinfacht werden |
+| **B: G-Code** | Die Druckbahnen aus dem G-Code lesen und daraus ein Würfel-Modell bauen ([Klötzchen-Modus](#kloetzchen)) | genau das, was gedruckt wurde – mit den Farben der vier Druckköpfe, auch live | grob, sieht aus wie Minecraft (gewollt) |
 
 Beides übernimmt der **Druck-Server** auf dem Mac Mini (siehe unten). Auf die Website kommt nie automatisch etwas – jedes Objekt geht über einen Pull Request.
 
@@ -56,15 +56,38 @@ Ein kleines Serverprogramm läuft zu Hause auf Falkos **Mac Mini** und beobachte
 
 1. **Beobachten:** Er hält eine Websocket-Verbindung zu Moonraker und merkt, wenn ein Druck fertig ist (`print_stats` wechselt auf `complete`).
 2. **Herunterladen:** Er lädt die G-Code-Datei und ihre Vorschaubilder vom Drucker und legt sie in einem eigenen Archiv ab – mit Datum, Druckdauer, Filament und Farben.
-3. **Modell bauen:** Er sucht die passende Quelldatei (Weg A) oder baut aus dem G-Code ein vereinfachtes Modell (Weg B) und erzeugt daraus GLB und 3MF.
+3. **Modell bauen:** Er baut aus dem G-Code ein Würfel-Modell (Weg B, [Klötzchen-Modus](#kloetzchen)) und, wenn es die Quelldatei gibt, zusätzlich ein glattes Modell (Weg A).
 4. **Vorschlagen:** Er zeigt eine Liste der fertigen Drucke. Mit einem Klick wird daraus ein Pull Request für ifsmb.de – mit Modell, Vorschaubild und leeren `placements`, die man in der App oder im Formular ausfüllt.
+
+### Klötzchen-Modus: Modelle aus dem G-Code im Minecraft-Stil {#kloetzchen}
+
+Statt aus dem G-Code ein schönes Modell zu bauen, machen wir es absichtlich grob und lustig: **Jedes Stück gedruckte Bahn wird zu kleinen Würfeln** – wie in Minecraft. Das ist einfach, schnell und braucht kaum Speicher.
+
+**So geht's:**
+
+1. **Raster:** Der Druckraum des U1 wird in Würfel geteilt, zum Beispiel 2 mm groß. Bei 270 × 270 × 270 mm sind das etwa 135 × 135 × 135 ≈ 2,5 Millionen Zellen – als Bit-Raster nur ein paar hundert Kilobyte. Die 16 GB des Mac Mini sind dafür riesig.
+2. **G-Code lesen:** Der Server geht Zeile für Zeile durch. Jede Bewegung, bei der Filament gefördert wird (`G1` mit E-Wert), läuft durch das Raster; jede Zelle, die sie berührt, wird ein Würfel.
+3. **Farbe:** Der aktive Druckkopf (`T0`–`T3`) gibt die Farbe – der Würfel bekommt die Filamentfarbe dieses Kopfes.
+4. **Merken, wann:** Zu jedem Würfel speichert der Server die **Stelle im G-Code** (Byte-Position) und die **Schicht**, an der er zum ersten Mal entsteht.
+5. **Ausgabe:** Für fertige Drucke werden aus den Würfeln Flächen zusammengefasst (nur die sichtbaren Außenseiten, benachbarte gleichfarbige Flächen verschmolzen) und als GLB gespeichert – das ist dann das Modell für ifsmb.de.
+
+Die Würfelgröße ist einstellbar: 1 mm für mehr Details, 4 mm für richtig klobig. Mit dem Faktor 100× wird aus einem 2-mm-Würfel ein 20-cm-Block in der Stadt.
 
 ### Live-Druck in AR {#live}
 
-Die verrückte Idee: Der Druck-Server stellt auch den **Live-Zustand** bereit – welche Datei gedruckt wird, Fortschritt, aktuelle Schicht und Position. Die App kann daraus den **halbfertigen Druck** zeigen: das Modell bis zur aktuellen Schicht, das Schicht für Schicht wächst – auf dem Tisch neben dem Drucker oder 100× vergrößert irgendwo in der Stadt.
+Weil jeder Würfel weiß, an welcher Stelle im G-Code er entsteht, ist der Live-Modus fast geschenkt:
 
-- Moonraker liefert dafür den Fortschritt im Druckauftrag (Dateiposition, aktuelle Schicht, Position des Druckkopfs). Der Server schneidet das Modell aus dem G-Code an dieser Stelle ab und schickt der App nur die neuen Schichten.
-- Später vielleicht auch das Bild der eingebauten Kamera des U1.
+- Sobald ein Druck startet, rechnet der Server den **ganzen G-Code einmal vorab** in Würfel um (Sekunden, nicht Minuten).
+- Moonraker meldet laufend, wie weit der Drucker in der Datei ist (Dateiposition) und auf welcher Schicht er gerade ist.
+- Der Server schickt der App über einen Websocket nur die **neuen Würfel** seit der letzten Meldung: „Diese 37 Würfel sind jetzt gedruckt.“
+- Die App setzt sie dazu – das Modell wächst Schicht für Schicht mit, auf dem Tisch neben dem Drucker oder 100× vergrößert draußen.
+- Wer später einsteigt, bekommt zuerst alle bisherigen Würfel und dann die neuen.
+
+Der Drucker plant ein paar Bewegungen im Voraus, deshalb hängt die Anzeige vielleicht ein, zwei Sekunden hinterher – fürs Zuschauen egal.
+
+**In der App:** Würfel als „Instanzen“ eines einzigen Würfel-Modells zeichnen (eine Zeichenanweisung für alle) – so schafft auch ein normales Handy zehntausende Würfel. Neue Würfel können kurz aufleuchten oder von oben hineinfallen.
+
+Später vielleicht auch das Bild der eingebauten Kamera des U1.
 
 ### Verbindung über Tailscale {#tailscale}
 
@@ -196,10 +219,11 @@ placements:
 1. Datenmodell festlegen (offene Fragen unten).
 2. Sammlung `_ar/` mit Layout, `/ar/index.json` und Prüfskript anlegen, dazu zwei Testobjekte (ein Druck, ein Bild).
 3. Druck-Server, erste Stufe: Moonraker beobachten, fertige Drucke mit G-Code und Vorschaubild archivieren.
-4. Prototyp der App: Liste von ifsmb.de laden, ein Objekt per Geländeanker zeigen.
-5. Umwandlung nach GLB (erst aus STL/3MF, dann aus G-Code) und „Pull Request mit einem Klick“.
-6. Bilder an Wänden mit Streetscape Geometry ausprobieren, dann der Platzieren-Modus.
-7. Live-Druck über Tailscale.
+4. Klötzchen-Modus: G-Code → Würfel → GLB, erst als Kommandozeilen-Werkzeug mit ein paar alten G-Code-Dateien testen.
+5. Prototyp der App: Liste von ifsmb.de laden, ein Objekt per Geländeanker zeigen.
+6. „Pull Request mit einem Klick“ aus dem Druck-Server.
+7. Bilder an Wänden mit Streetscape Geometry ausprobieren, dann der Platzieren-Modus.
+8. Live-Druck über Tailscale: Würfel streamen.
 
 ## Offene Fragen {#offene-fragen}
 
@@ -208,6 +232,7 @@ placements:
 - Sollen Drucke aus den AGs automatisch vorgeschlagen werden oder nur auf Wunsch?
 - Wie groß dürfen Modelle werden, und wie vereinfachen wir sie (Polygonzahl)?
 - Wo liegen App und Druck-Server: je ein eigenes Repository (Vorschlag) oder eines für beide?
-- Wie findet der Druck-Server zum G-Code die Quelldatei – über den Dateinamen, einen Ordner auf dem Mac Mini oder per Hand?
+- Brauchen wir die Quelldatei überhaupt noch, oder reicht für den Anfang das Würfel-Modell aus dem G-Code?
+- Welche Würfelgröße (1, 2 oder 4 mm) – fest oder pro Objekt einstellbar (`voxel_size`)?
 - Darf die App den Live-Druck auch Leuten ohne Tailscale zeigen (zum Beispiel in der AG), oder bleibt das privat?
 - Soll der Faktor von 100× auch für Bilder gelten, oder geben wir dort nur die Breite in Metern an?
