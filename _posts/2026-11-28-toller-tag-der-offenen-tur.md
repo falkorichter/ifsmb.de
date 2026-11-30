@@ -27,4 +27,5 @@ Toller Vor
 ![Alle Drucker haben fleißig gedruckt](/assets/images/news/toller-tag-der-offenen-tur/15.jpg)
 ![Wir haben auch einen Rechner ❤️](/assets/images/news/toller-tag-der-offenen-tur/16.jpg)
 ![Unsere Spenden](/assets/images/news/toller-tag-der-offenen-tur/17.jpg)
+![Haken hält](/assets/images/news/toller-tag-der-offenen-tur/18.jpg)
 {: .gallery}
