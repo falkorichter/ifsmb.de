@@ -7,6 +7,7 @@ period: seit 2026
 event_tag: augmented-3d-printing-app
 team: [falko-richter]
 partners: [Siebdruck Sebastian]
+personal: true
 uuid: 2e7dd378-dd3c-405a-819a-59ac5d01c0e4
 ---
 
