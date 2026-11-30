@@ -1,7 +1,7 @@
 ---
 title: "Slogans gesucht: Was soll auf unserer Startseite stehen?"
 date: 2026-11-18 12:00:00 +0100
-author: falko-richter
+author: [falko-richter, alexander-riedel]
 tags: [ifsmb-de]
 uuid: 237e4f2e-a937-4602-8e12-4aecaf1ecb6a
 ---
