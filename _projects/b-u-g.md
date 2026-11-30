@@ -6,6 +6,7 @@ period: seit 2026
 event_tag: b-u-g
 team: [falko-richter]
 encrypted: true
+personal: true
 uuid: 781cd78f-8969-486c-ae23-b275020c4ff4
 ---
 
