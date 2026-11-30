@@ -210,3 +210,29 @@ test("SafeMarkdown: Renders {: .gallery} blocks as <div class='gallery'> with li
   assert.ok(html.includes('<a class="lightbox" href="blob:mock://img1"><img src="blob:mock://img1" alt="Foto 1" loading="lazy"></a>'));
   assert.ok(html.includes('<a class="lightbox" href="blob:mock://img2"><img src="blob:mock://img2" alt="Foto 2" loading="lazy"></a>'));
 });
+
+test("SafeMarkdown: Renders Markdown tables like kramdown (header, alignment, escaped pipes, HTML escaped)", () => {
+  const md = "Vorher\n\n| Teil | Anzahl | Preis |\n|:-----|:-----:|------:|\n| Rahmen <b onclick=x> | `a|b` | 2 \\| 3 € |\n| **fett** | 2 | [Link](https://example.org) |\n\n| ohne | Kopf |\n| a | b |\n";
+  const html = SafeMarkdown.render(md);
+  assert.ok(html.includes("<p>Vorher</p>\n<table>\n<thead>"), "table starts its own block after a paragraph");
+  assert.ok(html.includes('<th style="text-align: left">Teil</th><th style="text-align: center">Anzahl</th><th style="text-align: right">Preis</th>'));
+  assert.ok(html.includes('<td style="text-align: left">Rahmen &lt;b onclick=x&gt;</td>'), "HTML in cells stays escaped");
+  assert.ok(html.includes('<td style="text-align: center"><code>a|b</code></td>'), "pipe inside a code span doesn't split");
+  assert.ok(html.includes('<td style="text-align: right">2 | 3 €</td>'), "\\| is a literal pipe");
+  assert.ok(html.includes("<strong>fett</strong>") && html.includes('<a href="https://example.org"'), "inline Markdown in cells");
+  assert.ok(html.includes("<table>\n<tbody>\n<tr><td>ohne</td><td>Kopf</td></tr>"), "without separator row all rows are body rows");
+  assert.ok(!html.includes("<b onclick"), "no raw HTML");
+});
+
+test("SafeMarkdown: 3D-Modelle, Audio, Video als eigene Zeile + „📎 Dateien“ am Ende (entschlüsselte Anhänge)", () => {
+  const md = "Text\n\n![Modell <x>](/assets/dateien/news/a/m.3mf)\n\n![Ton](/assets/dateien/news/a/t.mp3)\n\n![Clip](/assets/dateien/news/a/c.mp4)\n";
+  const html = SafeMarkdown.render(md, { "/assets/dateien/news/a/m.3mf": "blob:m", "/assets/dateien/news/a/t.mp3": "blob:t", "/assets/dateien/news/a/c.mp4": "blob:c" });
+  assert.ok(html.includes('<figure class="modell-3d" data-model="blob:m" data-format="3mf" data-alt="Modell &lt;x&gt;"><figcaption>Modell &lt;x&gt;</figcaption></figure>'), html);
+  assert.ok(html.includes('<audio controls preload="metadata" src="blob:t" aria-label="Ton">'), html);
+  assert.ok(html.includes('<video class="post-video" controls preload="metadata" playsinline src="blob:c" aria-label="Clip">'), html);
+  assert.ok(html.includes('<a href="blob:m" download="m.3mf">m.3mf</a>'), html);
+  assert.ok(!/<script|onerror/.test(html));
+  // a javascript: URL never becomes a model or download
+  const bad = SafeMarkdown.render("![x](javascript:alert(1).stl)\n");
+  assert.ok(!bad.includes("javascript:"), bad);
+});

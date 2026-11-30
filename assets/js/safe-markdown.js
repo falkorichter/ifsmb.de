@@ -1,6 +1,6 @@
 // assets/js/safe-markdown.js
 // Minimal, safe Markdown renderer (0 dependencies).
-// Escapes raw HTML to prevent XSS, resolves decrypted attachment blobs, and renders {: .gallery} blocks.
+// Escapes raw HTML to prevent XSS, resolves decrypted attachment blobs, and renders {: .gallery} blocks and tables.
 (function (root, factory) {
   if (typeof module !== "undefined" && module.exports) module.exports = factory();
   else root.SafeMarkdown = factory();
@@ -66,6 +66,88 @@
     return out;
   }
 
+  // Splits a table row "| a | b \\| c | `x|y` |" into cells. Like kramdown: "\\|" is a literal pipe, and a pipe inside
+  // a code span doesn't split either.
+  function splitRow(line) {
+    var t = line.trim().replace(/^\|/, "");
+    if (/\|$/.test(t) && !/\\\|$/.test(t)) t = t.slice(0, -1);
+    var cells = [], cur = "", inCode = false;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      if (ch === "\\" && t[i + 1] === "|") { cur += "|"; i++; continue; }
+      if (ch === "`") inCode = !inCode;
+      if (ch === "|" && !inCode) { cells.push(cur.trim()); cur = ""; continue; }
+      cur += ch;
+    }
+    cells.push(cur.trim());
+    return cells;
+  }
+
+  // Separator row "|---|:--:|--:|" → ["", "center", "right"]; null if the line isn't one.
+  function parseSeparator(line) {
+    var cells = splitRow(line);
+    if (!cells.every(function (c) { return /^:?-+:?$/.test(c); })) return null;
+    return cells.map(function (c) {
+      var l = c[0] === ":", r = c[c.length - 1] === ":";
+      return l && r ? "center" : r ? "right" : l ? "left" : "";
+    });
+  }
+
+  // Markdown table (lines starting with "|") as kramdown renders it: the row before a separator row is the header,
+  // the separator sets the alignment. Without a separator all rows are body rows.
+  function renderTable(rows, attachments) {
+    var align = [], head = null, body = [];
+    if (rows.length > 1 && parseSeparator(rows[1])) {
+      head = splitRow(rows[0]);
+      align = parseSeparator(rows[1]);
+      rows = rows.slice(2);
+    }
+    rows.forEach(function (r) { if (!parseSeparator(r)) body.push(splitRow(r)); });
+    function cell(tag, text, i) {
+      var a = align[i] ? ' style="text-align: ' + align[i] + '"' : "";
+      return "<" + tag + a + ">" + renderInline(text, attachments) + "</" + tag + ">";
+    }
+    var out = ["<table>"];
+    if (head) out.push("<thead>\n<tr>" + head.map(function (c, i) { return cell("th", c, i); }).join("") + "</tr>\n</thead>");
+    if (body.length) {
+      out.push("<tbody>");
+      body.forEach(function (r) { out.push("<tr>" + r.map(function (c, i) { return cell("td", c, i); }).join("") + "</tr>"); });
+      out.push("</tbody>");
+    }
+    out.push("</table>");
+    return out.join("\n");
+  }
+
+  // An image line pointing to a 3D model, audio or video (like _plugins/galerie.rb on normal pages):
+  // .3mf/.stl → <figure class="modell-3d"> for assets/js/model3d.js, .mp3/.m4a/.ogg/.wav → audio, .mp4/.webm → video.
+  // data-format tells model3d.js the type, because a decrypted attachment is a blob: URL without a file name.
+  var MEDIA_RE = /\.(3mf|stl|mp3|m4a|ogg|wav|mp4|webm|mov|m4v)$/i;
+  function mediaBlock(alt, src, attachments) {
+    var m = src.match(MEDIA_RE);
+    if (!m) return "";
+    var ext = m[1].toLowerCase(), url = resolveAttachment(src, attachments);
+    if (!/^(https?:\/\/|blob:|\/)/.test(url)) return "";
+    var a = escapeHtml(alt), u = escapeHtml(url), cap = alt.trim() ? "<figcaption>" + a + "</figcaption>" : "";
+    if (ext === "3mf" || ext === "stl") return '<figure class="modell-3d" data-model="' + u + '" data-format="' + ext + '" data-alt="' + a + '">' + cap + "</figure>";
+    if (ext === "mp4" || ext === "webm" || ext === "mov" || ext === "m4v") return '<video class="post-video" controls preload="metadata" playsinline src="' + u + '"' + (alt.trim() ? ' aria-label="' + a + '"' : "") + "></video>";
+    return '<figure class="post-audio"><audio controls preload="metadata" src="' + u + '"' + (alt.trim() ? ' aria-label="' + a + '"' : "") + "></audio>" + cap + "</figure>";
+  }
+
+  // "📎 Dateien" at the end: every /assets/dateien/ file the text points to, as a download (like on normal pages)
+  function downloads(md, attachments) {
+    var re = /\]\((\/assets\/dateien\/[^)\s]+)\)/g, m, seen = {}, items = [];
+    while ((m = re.exec(md))) {
+      var src = m[1];
+      if (seen[src]) continue;
+      seen[src] = true;
+      var url = resolveAttachment(src, attachments), name = src.split("/").pop();
+      if (!/^(https?:\/\/|blob:|\/)/.test(url)) continue;
+      items.push('<li><a href="' + escapeHtml(url) + '" download="' + escapeHtml(name) + '">' + escapeHtml(name) + '</a> <span class="muted small">' + escapeHtml(name.split(".").pop().toUpperCase()) + "</span></li>");
+    }
+    if (!items.length) return "";
+    return '<section class="post-dateien"><h2 data-i18n="files.title">📎 Dateien</h2><ul>\n' + items.join("\n") + "\n</ul></section>";
+  }
+
   function render(md, attachments) {
     attachments = attachments || {};
     var lines = (md || "").replace(/\r\n/g, "\n").split("\n");
@@ -119,14 +201,27 @@
             if (imgs.length === 1 && classes.indexOf("gallery-small") < 0 && classes.indexOf("gallery-single") < 0) {
               classes.push("gallery-single");
             }
+            var small = classes.indexOf("gallery-small") >= 0;
             var links = imgs.map(function (imgTag) {
-              var srcMatch = imgTag.match(/\bsrc="([^"]*)"/);
-              var href = srcMatch ? srcMatch[1] : "";
-              return '  <a class="lightbox" href="' + href + '">' + imgTag + "</a>";
+              var srcMatch = imgTag.match(/\bsrc="([^"]*)"/), altMatch = imgTag.match(/\balt="([^"]*)"/);
+              var href = srcMatch ? srcMatch[1] : "", alt = altMatch ? altMatch[1] : "";
+              var link = '<a class="lightbox" href="' + href + '">' + imgTag + "</a>";
+              // alt text below the photo, like _plugins/galerie.rb (alt is already escaped)
+              return small || !alt.replace(/[.…\-–\s]/g, "") ? "  " + link : '  <figure class="gallery-item">' + link + "<figcaption>" + alt + "</figcaption></figure>";
             });
             html.push('<div class="' + classes.join(" ") + '">\n' + links.join("\n") + "\n</div>");
           }
         }
+        continue;
+      }
+
+      // Tables: consecutive lines starting with "|"
+      if (/^\|/.test(trimmed)) {
+        closeList();
+        var rows = [];
+        while (i < lines.length && /^\|/.test(lines[i].trim())) rows.push(lines[i++]);
+        i--;
+        html.push(renderTable(rows, attachments));
         continue;
       }
 
@@ -177,6 +272,13 @@
         continue;
       }
 
+      // 3D model, audio or video on its own line
+      var media = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      if (media) {
+        var block = mediaBlock(media[1], media[2], attachments);
+        if (block) { closeList(); html.push(block); continue; }
+      }
+
       // Paragraph
       closeList();
       html.push("<p>" + renderInline(line, attachments) + "</p>");
@@ -187,6 +289,8 @@
       html.push("<pre><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>");
     }
 
+    var files = downloads(md, attachments);
+    if (files) html.push(files);
     return html.join("\n");
   }
 

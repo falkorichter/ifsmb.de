@@ -5,6 +5,7 @@ author: falko-richter
 original_url: https://35services.de/2026/falko-erkundet-die-all-about-automation/
 original_site: 35services.de
 tags: [Messe]
+social_media_preview_image: /assets/images/news/falko-erkundet-die-all-about-automation/01-social.jpg
 uuid: 82a2b4c6-1471-44b9-b0cc-155e167807d9
 ---
 
