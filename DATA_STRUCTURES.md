@@ -319,6 +319,17 @@ footer:
 
 Links auf Seiten, die eine Instanz nicht hat (`/spenden/`, `/angebot/`, `/todos/` …), stehen in den Layouts in `{% ifpage … %}` und fallen dann weg (`_plugins/instanz.rb`).
 
+## Kurzlinks
+
+Eine Seite mit `short_link` im Front Matter ist zusätzlich unter `/s/<code>/` erreichbar (`_plugins/short_links.rb`, Weiterleitung). Ohne `short_link` gibt es keinen Kurzlink.
+
+```
+ _projects/3d-druck-ag-ktg.md
+   short_link: ktg   ──► /s/ktg/  ──► /projects/3d-druck-ag-ktg/
+```
+
+Jeder Code nur einmal (sonst Build-Fehler).
+
 ## Sichtbarkeit
 
 ```

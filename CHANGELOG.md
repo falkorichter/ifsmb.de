@@ -6,6 +6,11 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **Kurzlinks `/s/<code>/`:** Mit `short_link: ktg` im Front Matter ist eine Seite zusätzlich unter `/s/ktg/` erreichbar (Weiterleitung). Automatische Codes gibt es nicht – nur Seiten mit `short_link` bekommen einen Kurzlink. Ein Code darf nur einmal vorkommen, sonst bricht der Build mit beiden Dateinamen ab. Der Kurzlink steht in der Box „🤖 Maschinenlesbar“; das Feld gibt es in den ➕/✏️-Formularen (unter „Mehr Optionen“), in den Vorlagen und in Pages CMS. Plugin: `_plugins/short_links.rb`.
+- **Social-Media-Vorschau in „🤖 Maschinenlesbar“:** Eigener Abschnitt in der Box unten auf jeder Ressourcen-Seite – die Karte, wie WhatsApp, Signal, Mastodon & Co. einen Link zeigen, und die Werte dahinter (`og:title`, `og:description`, `og:image`, `twitter:card`) samt Herkunft des Bildes (eigens gewählt / automatisch / Standardbild). Erklärt auf `/maschinenlesbar/#social-media`. Weil das Vorschaubild jetzt verlinkt ist, findet der Link-Check auch fehlende `social_media_preview_image`-Dateien (#332).
+
 ### Geändert
 
 - **Fix: Partner und Presseberichte im ➕-Formular** – nach dem Anlegen des Pull Requests stand „Cannot read properties of undefined (reading 'w0')“, und weitere Änderungen ließen sich nicht in den PR speichern (#293). Das Formular liest jetzt auch reine YAML-Dateien (`_data/partner/*.yml`, `_data/press_report/*.yml`) wieder ein; Test in `_tests/e2e/data-forms.test.js`.
