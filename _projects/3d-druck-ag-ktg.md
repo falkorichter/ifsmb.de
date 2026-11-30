@@ -14,16 +14,6 @@ team:
 partners:
   - Kurt-Tucholsky-Grundschule
   - 35 services e. V.
-updates:
-  - date: 2026-09-29
-    text: |-
-      **Dracheneier aus dem 3D-Drucker:** Ein schwarzes Ei mit Schuppen lässt sich öffnen – darin liegt zusammengerollt ein beweglicher Drache aus schimmerndem Filament.
-
-      ![Ein schwarzes 3D-gedrucktes Ei mit Drachenschuppen steht auf einem Tisch](/assets/images/news/dracheneier-drucken/01.jpg)
-      ![Das Ei ist geöffnet: Darin liegt ein zusammengerollter, beweglicher Drache in Rosa und Blau](/assets/images/news/dracheneier-drucken/02.jpg)
-      {: .gallery}
-
-      ![Video: Das Drachenei wird geöffnet, darin der zusammengerollte Drache](/assets/video/news/dracheneier-drucken/01.mp4)
 linked: [https://35services.ifsmb.de/equipment/snapmaker-u1/]
 uuid: 25935665-0ecf-425f-b139-831203fb98a9
 ---

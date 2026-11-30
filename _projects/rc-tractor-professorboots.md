@@ -14,14 +14,6 @@ linked:
 team:
   - falko-richter
   - opa-andi
-updates:
-  - date: 2026-11-15
-    text: |-
-      **Die ersten Teile sind fertig gedruckt:** Karosserie, Führerhaus, die modifizierte Motorhaube und eine Felge sind aus dem Drucker gekommen – einmal noch mit den Baum-Stützstrukturen direkt vom Druckbett und einmal schon zusammengesteckt. Um weitere Teile kümmert sich jetzt [Opa Andi](/team/opa-andi/).
-
-      ![Die ersten rotbraunen PLA-Teile des RC Tractor (modifizierte Motorhaube, Führerhaus mit strukturiertem Dach, Karosserie mit Kotflügeln und Hinterradfelge) probeweise zusammengesteckt](/assets/images/projekte/rc-tractor-professorboots/04.jpg)
-      ![Die frisch gedruckten Teile des RC Tractor noch mit den Baum-Stützstrukturen: Motorhaube, Führerhaus, Felge und Karosserie](/assets/images/projekte/rc-tractor-professorboots/05.jpg)
-      {: .gallery}
 uuid: ad801b9d-159d-4685-b77d-80b2bea331fa
 ---
 

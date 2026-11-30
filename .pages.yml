@@ -319,20 +319,6 @@ content:
         label: Termine-Kategorie (z. B. ktg)
         description: Alle Termine mit dieser Kategorie werden auf der Projektseite aufgelistet.
         type: string
-      - name: updates
-        label: Stand / Updates
-        description: Kurze Notizen zum Fortschritt – neuestes zuerst wird automatisch sortiert. Längere Updates mit Fotos lieber als Beitrag mit dem Stichwort aus „Termine-Kategorie“ schreiben, die erscheinen hier automatisch. Links bitte als normale Markdown-Links.
-        type: object
-        list: true
-        fields:
-          - name: date
-            label: Datum
-            type: date
-            options:
-              format: "yyyy-MM-dd"
-          - name: text
-            label: Text
-            type: text
       - name: image
         label: Bild
         type: image
@@ -612,20 +598,6 @@ content:
         description: Alles mit denselben Stichworten wird automatisch verknüpft.
         type: string
         list: true
-      - name: updates
-        label: Stand / Updates
-        description: "Kurze Notizen, was sich am Gerät getan hat – neuestes zuerst wird automatisch sortiert. Text in Markdown; Fotos (ohne GPS-Metadaten) als Markdown-Galerie mit {: .gallery} darunter."
-        type: object
-        list: true
-        fields:
-          - name: date
-            label: Datum
-            type: date
-            options:
-              format: "yyyy-MM-dd"
-          - name: text
-            label: Text
-            type: text
       - name: body
         label: Beschreibung
         type: rich-text
