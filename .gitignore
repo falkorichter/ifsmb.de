@@ -15,3 +15,7 @@ _pr-vorschau/
 # review notes before pushing (see CLAUDE.md)
 _review.md
 _feedback.md
+
+# Python (apps/)
+__pycache__/
+*.egg-info/

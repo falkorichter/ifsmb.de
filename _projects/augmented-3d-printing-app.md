@@ -207,6 +207,13 @@ placements:
 - **Microdata:** schema.org `3DModel` bzw. `ImageObject` mit `GeoCoordinates`.
 - **➕-Formular** „AR-Objekt“ und Pages CMS (`.pages.yml`), wie bei den anderen Sammlungen.
 
+## Code {#code}
+
+Der Code liegt im Repository dieser Website im Ordner [`apps/augmented-printing/`](https://github.com/falkorichter/ifsmb.de/tree/main/apps/augmented-printing):
+
+- **`print-server/`** – der Druck-Server (Python, ohne Zusatzpakete). Er kann schon den [Klötzchen-Modus](#kloetzchen): G-Code rein, Klötzchen-Modell (GLB) und Klötzchen-Liste mit Byte-Positionen raus. Moonraker, Live-Druck und Pull Requests kommen als Nächstes.
+- **`android/`** – die App, bisher nur der geplante Aufbau.
+
 ## Datenschutz und Regeln {#datenschutz}
 
 - **Nur öffentliche Orte:** keine Objekte an Wohnhäusern oder Wohnadressen. Bilder an Hauswänden nur an öffentlichen Gebäuden oder mit Erlaubnis der Eigentümer*innen.
@@ -219,7 +226,7 @@ placements:
 1. Datenmodell festlegen (offene Fragen unten).
 2. Sammlung `_ar/` mit Layout, `/ar/index.json` und Prüfskript anlegen, dazu zwei Testobjekte (ein Druck, ein Bild).
 3. Druck-Server, erste Stufe: Moonraker beobachten, fertige Drucke mit G-Code und Vorschaubild archivieren.
-4. Klötzchen-Modus: G-Code → Würfel → GLB, erst als Kommandozeilen-Werkzeug mit ein paar alten G-Code-Dateien testen.
+4. Klötzchen-Modus: G-Code → Würfel → GLB als Kommandozeilen-Werkzeug ✅ – jetzt mit ein paar echten G-Code-Dateien vom U1 ausprobieren.
 5. Prototyp der App: Liste von ifsmb.de laden, ein Objekt per Geländeanker zeigen.
 6. „Pull Request mit einem Klick“ aus dem Druck-Server.
 7. Bilder an Wänden mit Streetscape Geometry ausprobieren, dann der Platzieren-Modus.

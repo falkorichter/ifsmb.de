@@ -1,0 +1,16 @@
+[project]
+name = "print-server"
+version = "0.1.0"
+description = "G-code to voxel models and live print streaming for the augmented 3D printing app"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+print-server = "print_server.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

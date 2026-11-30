@@ -1,0 +1,33 @@
+; generated test file: two layers of a 10 mm square, one per tool
+; filament_colour = #FF0000;#0000FF
+G90
+M83
+G28
+G1 Z5 F3000
+G1 X100 Y100 F6000 ; travel
+;LAYER_CHANGE
+;Z:0.2
+T0
+G1 Z0.2
+G1 X100 Y100
+G1 X110 Y100 E0.5
+G1 X110 Y110 E0.5
+G1 X100 Y110 E0.5
+G1 X100 Y100 E0.5
+G1 E-0.8 ; retract
+G1 X120 Y120 ; travel
+G1 E0.8
+;LAYER_CHANGE
+;Z:0.4
+T1
+G1 Z0.4
+G1 X100 Y100
+G1 X110 Y100 E0.5
+G1 X110 Y110 E0.5
+G1 X100 Y110 E0.5
+G1 X100 Y100 E0.5
+G1 E-0.8 ; retract
+G1 X120 Y120 ; travel
+G1 E0.8
+G1 Z20
+M84

@@ -37,6 +37,9 @@ jobs:
         run: node _scripts/test_merge.js
       - name: Verschlüsselte Seiten (Markdown-Renderer, Krypto) testen
         run: node --test _scripts/test_crypto.js
+      - name: Druck-Server (Klötzchen aus G-Code) testen
+        working-directory: apps/augmented-printing/print-server
+        run: PYTHONPATH=src python3 -m unittest discover -s tests
       - name: Seite bauen
         run: bundle exec jekyll build
       - name: Links und erreichbare Seiten prüfen

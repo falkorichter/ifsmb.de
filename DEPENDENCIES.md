@@ -2,7 +2,7 @@
 
 Alles, worauf ifsmb.de angewiesen ist – im Browser, beim Bauen, in den Tests und in lokalen Skripten. Regeln in `CLAUDE.md` unter „Abhängigkeiten“: **Was hier nicht steht, wird nicht benutzt.** Neue, aktualisierte und entfernte Einträge kommen mit genauer Version auch ins `CHANGELOG.md` und in die PR-Beschreibung.
 
-Stand: 27.11.2026
+Stand: 30.11.2026
 
 ## 1. Im Browser (wird an Besucher*innen ausgeliefert)
 
@@ -174,6 +174,7 @@ Stand: 27.11.2026
 | OpenSCAD | 2021.01 getestet | `_logo/badge/` (Badge zum Drucken) | – |
 | SF Mono Heavy (Schrift von macOS) | mit macOS | `_logo/badge/ifsmb-badge.scad` (nur für Namen auf Badges) | liegt nicht im Repo; andere Systeme: `name_font` |
 | Python 3 (ohne Zusatzpakete) | – | `_logo/badge/wordmark_from_svg.py`, `export_colored.py` | – |
+| Python 3 (ohne Zusatzpakete) | ≥ 3.10 (3.13 getestet) | `apps/augmented-printing/print-server/` (Klötzchen aus G-Code); Tests auch im Workflow „Prüfen“ mit dem vorinstallierten `python3` von `ubuntu-latest` (⚠️ Version nicht festgelegt, steht im Log) | nur Standardbibliothek, `pyproject.toml` ohne `dependencies` |
 
 ## Offene Punkte
 
