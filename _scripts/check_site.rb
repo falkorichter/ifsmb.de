@@ -29,7 +29,7 @@ ORPHAN_OK = %w[/404.html].freeze
 # Pfade, die erst im CI entstehen (Pagefind-Index)
 GENERATED_PREFIXES = %w[/pagefind/].freeze
 # Pages whose #fragment is a JS route, not an HTML id (e.g. /todos/#<person>/<todo>)
-HASH_ROUTES = %w[/todos/].freeze
+HASH_ROUTES = %w[/todos/ /network/].freeze # /network/: #<node address> and #zeit:… (assets/js/netzwerk.js)
 
 abort "#{SITE} fehlt – erst `bundle exec jekyll build` ausführen." unless Dir.exist?(SITE)
 
