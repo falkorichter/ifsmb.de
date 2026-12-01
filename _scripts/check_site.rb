@@ -4,6 +4,7 @@
 # Prüft die fertig gebaute Seite in _site/:
 #   1. Tote interne Links (href, src, poster, srcset) und fehlende #Anker
 #   2. Verwaiste Seiten: HTML-Seiten, die von der Startseite aus über Links nicht erreichbar sind
+#      (außer Teamprofilen /team/<name>/ – die brauchen keine eingehenden Links)
 #   3. Keine Geokoordinaten (EXIF-GPS/XMP) in Bildern unter assets/ (_scripts/check_geodaten.rb)
 #   4. `theme:` im Front Matter und `default_theme:` in _config.yml nennen ein Theme aus _data/themes.yml
 #   5. Optional (--extern): externe Links per HTTP prüfen
@@ -26,6 +27,10 @@ CHECK_EXTERNAL = ARGV.include?("--extern")
 
 # Seiten, die absichtlich nicht verlinkt sein müssen
 ORPHAN_OK = %w[/404.html].freeze
+# Team profiles (/team/<name>/) need no incoming links: a person cannot link out to
+# their own profile, and profiles are reached via /team/ or the people they work with.
+# Profiles with not_in_team are missing from /team/ and may stay unlinked until a page mentions them.
+ORPHAN_OK_PATTERN = %r{\A/team/[^/]+/\z}
 # Pfade, die erst im CI entstehen (Pagefind-Index)
 GENERATED_PREFIXES = %w[/pagefind/].freeze
 # Pages whose #fragment is a JS route, not an HTML id (e.g. /todos/#<person>/<todo>)
@@ -124,7 +129,7 @@ end
 linked_anywhere = links_from.values.reduce(Set.new, :|)
 # redirect pages for old addresses (layout weiterleitung) are meant to be unlinked
 redirect = ->(f) { File.read(f, 2000).include?('http-equiv="refresh"') }
-orphans = pages.reject { |f| reachable.include?(f) || ORPHAN_OK.include?(url_path_for(f)) || redirect.call(f) }
+orphans = pages.reject { |f| reachable.include?(f) || ORPHAN_OK.include?(url_path_for(f)) || url_path_for(f).match?(ORPHAN_OK_PATTERN) || redirect.call(f) }
 
 # --- Ausgabe ---
 ok = true
