@@ -2,9 +2,20 @@
 title: Tilman von der Radelbande
 role: YouTuber mit 3D-Drucker aus Lübeck
 order: 50
-linked: [/partners/35services/]
+linked: [/partners/35services/, /news/2026/04/06/tilman-von-der-radelbande-besucht-35services/]
 photo: /assets/images/team/tilman-von-der-radelbande/01.jpg
 social_media_preview_image: /assets/images/team/tilman-von-der-radelbande/02-social.jpg
+links:
+  - title: radelbande.de
+    url: https://radelbande.de/
+    category: link
+  - title: "@radelbande auf Insta"
+    url: https://www.instagram.com/radelbande
+    category: link
+  - title: "@TilmanvonderRadelbande auf Youtube"
+    url: https://www.youtube.com/@TilmanvonderRadelbande
+    category: link
+photo_credit: von youtube ❤️
 uuid: 7dfa7327-269b-497b-a104-05c6fb0fc298
 ---
 
