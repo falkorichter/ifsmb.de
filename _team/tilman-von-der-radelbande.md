@@ -10,6 +10,8 @@ uuid: 7dfa7327-269b-497b-a104-05c6fb0fc298
 
 Falko ist youtuber-Praktikant bei der Radelbande und Tilman ist sein Chef :)
 
+Er hat seit neustem einen Qidi Q2 Combo und ist damit Fahrrad-3D-Druck begeistert.
+
 Die Radelbande Falko timeline:
 - https://youtu.be/2BYtNH3VnVM?si=2BclhEyBYPBg0FP5 Wir besuchen die bespoked und sind das erste mal zusammen vor der Kamera
 - https://youtu.be/PP7veMhs3FU?si=0RJ9OAb2dhWzT2kA Ich fahre mit dem Fahrrad (fast) nach Lübeck und besuche Familie Radelbande
