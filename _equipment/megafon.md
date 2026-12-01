@@ -2,7 +2,6 @@
 title: Megafon
 category: Audio
 owner_team: [falko-richter]
-location: Unterwegs
 image: /assets/images/ausstattung/megafon/01.jpg
 image_alt: Megafon
 location_partner: Zazza Moabit / Pajas Kaffee
