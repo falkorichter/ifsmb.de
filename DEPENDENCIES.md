@@ -195,7 +195,7 @@ Stand: 01.12.2026
 | `actions/deploy-pages` | `@v4` | `pages.yml` | ⚠️ Major-Tag |
 | `actions/setup-node` | `@v4`, Node **22.12.0** | `e2e.yml` | ⚠️ Major-Tag; Node-Version genau festgelegt (E2E-Tests brauchen ≥ 22) |
 | Pagefind | 1.5.2 | `pages.yml` | siehe oben |
-| Python 3 + Pillow (`python3-pil`) | wie Ubuntu auf dem Runner mitbringt | `pages.yml`, `pruefen.yml` (`apt-get install python3-pil`) | ⚠️ keine genaue Version; nur für `_scripts/og_bilder.py` (Logo in die Social-Media-Vorschaubilder, #345). Ohne den Schritt bleiben die Vorschaubilder ohne Logo, die Seite funktioniert sonst gleich. Entfernen: die beiden Schritte „Logo in Vorschaubilder einbrennen“ löschen |
+| Python 3 + Pillow (`python3-pil`) | wie Ubuntu auf dem Runner mitbringt | `pages.yml`, `pruefen.yml` (`apt-get install python3-pil`) | ⚠️ keine genaue Version; nur für `_scripts/og_bilder.py` (Logo in die Social-Media-Vorschaubilder, #345). Die meisten Logo-Bilder sind eingecheckt (`assets/images/og/`); der Schritt ergänzt nur fehlende (neue Seiten aus den Web-Formularen). Ohne ihn bleiben nur diese ohne Logo. Entfernen: die beiden Schritte „Logo in Vorschaubilder einbrennen“ löschen |
 
 ## 3. Tests und Prüfskripte (laufen auch in CI)
 

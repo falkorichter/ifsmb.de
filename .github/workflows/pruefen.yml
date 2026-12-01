@@ -39,6 +39,7 @@ jobs:
         run: node --test _scripts/test_crypto.js
       - name: Seite bauen
         run: bundle exec jekyll build
+      # Most previews are committed (assets/images/og/, _data/og_bilder.yml); this only bakes missing ones into _site
       - name: Logo in Vorschaubilder einbrennen
         run: |
           sudo apt-get install -y -qq python3-pil >/dev/null

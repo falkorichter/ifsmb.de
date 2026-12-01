@@ -51,7 +51,8 @@ jobs:
       - run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
-      # Logo into every social media preview image (issue #345) – Pillow from Ubuntu, no pip
+      # Logo into every social media preview image (issue #345) – Pillow from Ubuntu, no pip.
+      # Most previews are committed (assets/images/og/, _data/og_bilder.yml); this only bakes missing ones into _site
       - name: Logo in Vorschaubilder einbrennen
         run: |
           sudo apt-get install -y -qq python3-pil >/dev/null
