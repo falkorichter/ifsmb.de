@@ -63,6 +63,9 @@
   {%- endif -%}
   {%- if og_img == nil or og_img == "" -%}{%- assign og_img = "/assets/images/og-preview.jpg" -%}{%- endif -%}
   {%- comment -%} og_src/og_abs: for <img> and meta tags; og_source: where the image came from (shown in _includes/microdata-info.html) {%- endcomment -%}
+  {%- comment -%} Preview with the logo baked in (#345): _data/og_bilder.yml + assets/images/og/, made by _scripts/og_bilder.py --einchecken {%- endcomment -%}
+  {%- assign og_baked = site.data.og_bilder[og_img] -%}
+  {%- if og_baked -%}{%- assign og_img = "/assets/images/og/" | append: og_baked -%}{%- endif -%}
   {%- if og_img contains '://' -%}{%- assign og_src = og_img -%}{%- assign og_abs = og_img -%}{%- else -%}{%- assign og_src = og_img | relative_url -%}{%- assign og_abs = site.url | append: og_src -%}{%- endif -%}
   {%- if page.social_media_preview_image and page.social_media_preview_image != "" -%}{%- assign og_source = "chosen" -%}{%- elsif og_img == "/assets/images/og-preview.jpg" -%}{%- assign og_source = "default" -%}{%- else -%}{%- assign og_source = "auto" -%}{%- endif -%}
   <!-- Open Graph -->
