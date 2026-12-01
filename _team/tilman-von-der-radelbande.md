@@ -14,4 +14,4 @@ Die Radelbande Falko timeline:
 - https://youtu.be/2BYtNH3VnVM?si=2BclhEyBYPBg0FP5 Wir besuchen die bespoked und sind das erste mal zusammen vor der Kamera
 - https://youtu.be/PP7veMhs3FU?si=0RJ9OAb2dhWzT2kA Ich fahre mit dem Fahrrad (fast) nach Lübeck und besuche Familie Radelbande
 - https://youtu.be/GYViDK3GNEM?si=o6WQDNF5OBs27nr2 cycling world 2026
-- https://youtu.be/zgCzzUjPvBU?si=OW7SY1tMoOaZrGHo Tilman besucht 35services (partner)
+- https://youtu.be/zgCzzUjPvBU?si=OW7SY1tMoOaZrGHo Tilman besucht 35services (partner) - bitte auch als news anlegen und falko und tilman und 35services anlegen (zurückdatieren)
