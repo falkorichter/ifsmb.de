@@ -1,0 +1,87 @@
+---
+edit_form: false   # page is mostly a tool – ✏️ stays with the GitHub editor
+layout: page
+title: Ornament-Macher
+lead: Aus einer SVG-Grafik wird ein zweifarbiger Anhänger für den 3D-Drucker – lose Teile verbindet der Editor mit Stegen in einer zweiten Farbe.
+linked: [/equipment/snapmaker-u1-falko/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/]
+uuid: 7283f8e4-4994-46f3-92ec-ad0b97b6ae15
+---
+{%- comment -%}
+  Ornament editor (assets/js/ornament-editor.js, port of editor.html from the private repo falkorichter/2d).
+  Libraries: assets/js/third-party/{polygon-clipping,earcut,jszip}/ – only loaded on this page (DEPENDENCIES.md).
+  All visible text lives here: labels in the markup, messages in the data-msg-* attributes (placeholders in {…}).
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/ornament-editor.css' | relative_url }}">
+
+<div class="note">
+  <p>Ein Logo oder eine Zeichnung als Anhänger drucken? Meist zerfällt das Bild in viele <strong>lose Inseln</strong> – Buchstaben, Punkte, Sterne –, die nach dem Druck einzeln herumliegen. Der Ornament-Macher findet die Inseln, schlägt die kürzesten <strong>Verbinder</strong> vor und speichert eine 3MF-Datei mit zwei Teilen: <strong>Körper</strong> (Filament 1) und <strong>Verbinder</strong> (Filament 2).</p>
+  <p><strong>Alles passiert in deinem Browser</strong> – die SVG wird nirgendwohin hochgeladen. Deine Änderungen merkt sich der Browser pro Datei.</p>
+</div>
+
+<div class="ornament-editor" id="ornament-editor"
+     data-demo="{{ '/assets/ornament/weihnachtsbaum.svg' | relative_url }}"
+     data-msg-status="{name}: {islands} Inseln, {conns} Verbinder, Überlappung mit dem Körper {overlap} mm²"
+     data-msg-loose-one="1 Insel ist noch nicht verbunden (orange)"
+     data-msg-loose-many="{n} Inseln sind noch nicht verbunden (orange)"
+     data-msg-all-connected="Alle Inseln sind verbunden"
+     data-msg-selected="Verbinder {n} (ausgewählt)"
+     data-msg-new-connectors="Neue Verbinder"
+     data-msg-suggest="Vorschlagen"
+     data-msg-replace-all="Alle ersetzen?"
+     data-msg-saved="{name} gespeichert: Körper {t} mm, Verbinder {h} mm hoch."
+     data-msg-watertight="Beide Netze sind geschlossen."
+     data-msg-mesh-warning="Achtung: {n} offene Kanten im Netz (der Slicer repariert das meist)."
+     data-msg-export-failed="Speichern hat nicht geklappt: {error}"
+     data-msg-load-failed="{name} ließ sich nicht lesen: {error}"
+     data-msg-not-svg="Das ist keine SVG-Datei."
+     data-msg-no-shapes="Keine gefüllten Flächen gefunden."
+     data-msg-pick="Wähle eine SVG-Datei aus.">
+  <div class="oe-panel">
+    <h2>Datei</h2>
+    <p class="oe-buttons">
+      <button type="button" class="btn btn-small" data-oe="pick">SVG öffnen …</button>
+      <button type="button" class="btn btn-small btn-ghost" data-oe="demo">Beispiel: Tannenbaum</button>
+    </p>
+    <input type="file" data-oe="file" accept=".svg,image/svg+xml" hidden>
+    <p class="oe-status" data-oe="status" aria-live="polite">Lädt …</p>
+
+    <h2>Verbinder</h2>
+    <p class="oe-buttons">
+      <button type="button" class="oe-button" data-oe="suggest">Vorschlagen</button>
+      <button type="button" class="oe-button" data-oe="add" aria-pressed="false">Hinzufügen</button>
+      <button type="button" class="oe-button" data-oe="del" disabled>Löschen</button>
+    </p>
+    <p class="oe-hint">Die weißen Griffe ziehen: Sie rasten am Rand ein (mit <kbd>Alt</kbd> frei setzen). <strong>Hinzufügen</strong>: von einer Insel zur anderen ziehen. Mausrad zoomt, Hintergrund ziehen verschiebt.</p>
+
+    <h2 data-oe="sel-title">Neue Verbinder</h2>
+    <label class="oe-row">Breite <input type="range" data-oe="w" min="0.6" max="4" step="0.1"><output data-oe="wo"></output></label>
+    <label class="oe-row">In den Körper <input type="range" data-oe="l" min="0" max="8" step="0.5"><output data-oe="lo"></output></label>
+    <p class="oe-buttons"><button type="button" class="oe-button" data-oe="apply-all">Für alle übernehmen</button></p>
+
+    <h2>Höhen</h2>
+    <label class="oe-row">Körper <input type="range" data-oe="t" min="1" max="6" step="0.1"><output data-oe="to"></output></label>
+    <label class="oe-row">Verbinder <input type="range" data-oe="h" min="0.4" max="6" step="0.1"><output data-oe="ho"></output></label>
+
+    <h2>Speichern</h2>
+    <p class="oe-buttons"><button type="button" class="btn btn-small" data-oe="export">3MF herunterladen</button></p>
+    <p class="oe-hint" data-oe="export-status">Zwei Teile: Körper → Filament 1, Verbinder → Filament 2.</p>
+  </div>
+  <svg class="oe-stage" data-oe="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vorschau: Körper grün, Verbinder rot, lose Inseln orange umrandet"></svg>
+  <div class="oe-drop" aria-hidden="true">SVG hier ablegen</div>
+  <noscript><p class="note">Der Ornament-Macher braucht JavaScript.</p></noscript>
+</div>
+
+<h2 id="so-gehts">So geht's</h2>
+<ol>
+  <li><strong>SVG öffnen</strong> (oder hineinziehen). Gebraucht werden gefüllte Flächen als <code>&lt;path&gt;</code>, Maße in Millimetern. Jeder getrennte Umriss wird eine Insel.</li>
+  <li><strong>Verbinder prüfen.</strong> Der Vorschlag verbindet alle Inseln mit möglichst kurzen Stegen (ein minimaler Spannbaum). Orange umrandete Inseln hängen noch lose.</li>
+  <li>Griffe verschieben, Verbinder hinzufügen oder löschen, Breite und Höhe anpassen. Die Verbinder sind halb so hoch wie der Körper und reichen an beiden Enden 1,5 mm hinein – so halten die Farben besser aneinander.</li>
+  <li><strong>3MF herunterladen</strong> und im Slicer öffnen (Snapmaker Orca, Bambu Studio, Orca Slicer, PrusaSlicer …): ein Objekt mit zwei Teilen, schon auf Filament 1 und 2 verteilt. Flach drucken, ohne Stützen.</li>
+</ol>
+<p>Einfarbig geht auch: im Slicer beide Teile auf dasselbe Filament legen. Am meisten Spaß macht es aber auf Druckern mit mehreren Farben, zum Beispiel <a href="{{ '/equipment/snapmaker-u1-falko/' | relative_url }}">Falkos Snapmaker U1</a> oder den Bambu-Druckern mit AMS in der <a href="{{ '/projects/3d-druck-ag-rosalind-franklin-gymnasium/' | relative_url }}">3D-Druck AG am Rosalind-Franklin-Gymnasium</a>.</p>
+<p>Nicht unterstützt: Transformationen (<code>transform</code>) an den Pfaden – vorher im Grafikprogramm auflösen. Der Editor stammt aus dem Repository <a href="https://github.com/falkorichter/2d">falkorichter/2d</a> – das ist noch privat.</p>
+
+<script src="{{ '/assets/js/third-party/polygon-clipping/polygon-clipping.umd.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/third-party/earcut/earcut.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/third-party/jszip/jszip.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/ornament-editor.js' | relative_url }}"></script>
