@@ -57,6 +57,8 @@ Wir selbst setzen keine Cookies, verwenden keine Tracking- oder Analysewerkzeuge
 **Aussehen (Themes):** Unten auf jeder Seite kannst du unter „Aussehen“ wählen, wie die Seite aussieht – im gewohnten Stil des Instituts oder im Stil befreundeter Netzwerke ([Verbund Offener Werkstätten](https://offene-werkstaetten.org/de), [Réseau Français des FabLabs](https://www.rfflabs.fr/); beide haben zugestimmt) – oder, mit einem Augenzwinkern, im „Slop“-Look nach [Slopstrap](https://slopstrap.mikelacher.com/). Manche Seiten bringen ihr eigenes Aussehen mit, ein Link mit `?theme=…` am Ende wählt eines für dich. Deine Wahl merkt sich dein Browser lokal in seinem Speicher (kein Cookie); sie verlässt dein Gerät nie. Alle Schriften dafür liegen auf dieser Website – es wird nichts von den Seiten der Netzwerke oder anderen Servern geladen. Mit „Wie die Seite“ oder über die Browser-Einstellungen („Websitedaten löschen“) ist die Wahl wieder weg.
 {: #theme-wahl}
 
+**Werkzeuge im Browser:** Der [Laser-BMP-Konverter]({{ '/laser-bmp-konverter/' | relative_url }}) und der [Ornament-Macher]({{ '/ornament-macher/' | relative_url }}) arbeiten nur in deinem Browser – Bilder und SVG-Dateien werden nicht hochgeladen. Alle Programmteile dafür liegen auf dieser Website. Der Ornament-Macher merkt sich deine Verbinder und Einstellungen pro Datei lokal im Speicher deines Browsers (kein Cookie); das verlässt dein Gerät nie und ist über die Browser-Einstellungen („Websitedaten löschen“) wieder weg.
+
 Wenn du uns per E-Mail kontaktierst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten.
 
 ## Quelltext
