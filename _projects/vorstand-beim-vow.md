@@ -40,21 +40,34 @@ abgegeben
 
 ## Heinz
 * IT-Team seit Mai
-* nextcloud Experte
+* `nextcloud` Experte
   * Erfahrungen selber aufgesetzt
   * 
 * "kein Informatiker"
 * "autodidaktisch reingerutscht"
 * Webseiten, Datenbanken
 * RepairCafe/Offene Werstatt Hilbrochstein
-* sieht sich "VOW nextcloud Admin"
+* sieht sich "VOW `nextcloud` Admin"
 * admin backend - kein SSH Zugang
 * Ordnerstruktur + Berechtigungen
 
-## storage cloud -> für alle Werkstätten
+## `storage cloud` -> für alle Werkstätten
 * Keycloak Problem
 * immer noch Probleme
 * fehlendes Datenschutzkonzept
+* wohl kein Bedarf
+* [ ] `storage cloud` soll abgewickelt werden
+  * Axel hat noch Daten in der Cloud
+* EIO Dienst für markdown
+ * https://help.nextcloud.com/t/nextcloud-all-in-one-aio-schlank-fur-file-server-synchronisation-linux-windows-ipados/252872
+
+| warum überhaupt office? Lisa und Anjusch.
+
+## Idee Beirat
+* Laura, Sven, 
+
+## collabora
+* https://nextcloud.com/de/blog/how-to-install-collabora-online-in-nextcloud-hub/ 
 * 
 
 ##
