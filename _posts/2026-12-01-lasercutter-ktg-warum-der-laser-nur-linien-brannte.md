@@ -3,7 +3,7 @@ title: "Lasercutter KTG: Warum der Laser nur Linien brannte"
 date: 2026-12-01 12:00:00 +0100
 author: falko-richter
 personal: true
-tags: [lasercutter]
+tags: [lasercutter, ifsmb-tools]
 linked: [/equipment/lasercutter-ktg/, /laser-bmp-konverter/, /news/2026/11/30/lasercutter-ktg-der-erste-gravurtest/, /challenges/laser-am-anycubic-installieren/]
 links:
   - title: "falkorichter/anycubic (noch privat)"
