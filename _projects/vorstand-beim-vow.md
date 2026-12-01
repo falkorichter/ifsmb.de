@@ -50,6 +50,7 @@ abgegeben
 * sieht sich "VOW `nextcloud` Admin"
 * admin backend - kein SSH Zugang
 * Ordnerstruktur + Berechtigungen
+* **nicht auf Matrix** _eMail_
 
 ## `storage cloud` -> für alle Werkstätten
 * Keycloak Problem
@@ -68,6 +69,9 @@ abgegeben
 
 ## collabora
 * https://nextcloud.com/de/blog/how-to-install-collabora-online-in-nextcloud-hub/ 
+
+## github
+* gitlab hosten
 
 ## Vison
 * Entscheidungsvorlagen
