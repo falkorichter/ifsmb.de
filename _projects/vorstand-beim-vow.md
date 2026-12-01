@@ -64,12 +64,14 @@ abgegeben
 | warum überhaupt office? Lisa und Anjusch.
 
 ## Idee Beirat
-* Laura, Sven, 
+* Laura, Sven (`Sven Open Desk JHV VOW`), Stephan, 
 
 ## collabora
 * https://nextcloud.com/de/blog/how-to-install-collabora-online-in-nextcloud-hub/ 
-* 
 
-##
-
-## in-berlin.de
+## Vison
+* Entscheidungsvorlagen
+* Langfristigkeit des Setup
+* Honorarkraft?
+* IT-Beirat
+* Partizipation vs. Studie
