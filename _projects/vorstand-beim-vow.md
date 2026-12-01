@@ -48,6 +48,14 @@ abgegeben
 * Webseiten, Datenbanken
 * RepairCafe/Offene Werstatt Hilbrochstein
 * sieht sich "VOW nextcloud Admin"
+* admin backend - kein SSH Zugang
+* Ordnerstruktur + Berechtigungen
+
+## storage cloud -> für alle Werkstätten
+* Keycloak Problem
+* immer noch Probleme
+* fehlendes Datenschutzkonzept
+* 
 
 ##
 
