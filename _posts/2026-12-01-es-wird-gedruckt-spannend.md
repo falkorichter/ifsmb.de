@@ -16,4 +16,6 @@ Ich komme gerade in den Makerspace und freue mich, dass fast alle Drucker drucke
 ![Fidget](/assets/images/news/es-wird-gedruckt-spannend/04.jpg)
 ![So darf das Filament nicht eingebaut werden.](/assets/images/news/es-wird-gedruckt-spannend/05.jpg)
 ![Sehr spannend](/assets/images/news/es-wird-gedruckt-spannend/07.jpg)
+![Filament knoten](/assets/images/news/es-wird-gedruckt-spannend/09.jpg)
+![Weihnachten](/assets/images/news/es-wird-gedruckt-spannend/08.jpg)
 {: .gallery}
