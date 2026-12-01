@@ -1,0 +1,79 @@
+---
+edit_form: false   # page is mostly a tool – ✏️ stays with the GitHub editor
+layout: page
+title: Laser-BMP-Konverter
+lead: Macht aus jedem Bild eine BMP-Datei, die das Lasermodul des Anycubic Mega Pro lesen kann – zum Gravieren oder zum Schneiden.
+linked: [/equipment/lasercutter-ktg/]
+uuid: 7a69a808-1b78-4937-9634-b29bfcbd8746
+---
+{%- comment -%}
+  Client-side converter for the Anycubic Mega Pro laser (assets/js/laser-bmp.js = conversion, byte-identical to
+  to_laser_bmp.py in the anycubic repo; assets/js/laser-bmp-tool.js = page glue). Images never leave the browser.
+  All visible text lives here (templates + data attributes), the scripts contain none.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/laser-bmp.css' | relative_url }}">
+
+<div class="note">
+  <p>Die Firmware des Lasers liest nur das <strong>alte BMP-Format</strong> (24 Bit, ohne Kompression, Zeilen von unten nach oben). Bilder aus Pixelmator, Photoshop oder GIMP sind meist modernere 32-Bit-BMPs – daraus brennt der Laser nur zufällige Linien. Warum, steht im <a href="{{ '/news/2026/12/01/lasercutter-ktg-warum-der-laser-nur-linien-brannte/' | relative_url }}">Beitrag zum Gravurtest</a>.</p>
+  <p><strong>Alles passiert in deinem Browser</strong> – die Bilder werden nirgendwohin hochgeladen.</p>
+</div>
+
+<div class="laser-bmp" id="laser-bmp"
+     data-error-load="Dein Browser kann dieses Bild nicht öffnen."
+     data-warn-large="Großes Bild: Passt es auf die Arbeitsfläche? Die Gravur dauert entsprechend lange.">
+  <section class="laser-bmp-controls" aria-label="Einstellungen">
+    <fieldset>
+      <legend>Modus</legend>
+      <div class="laser-bmp-seg">
+        <label><input type="radio" name="laser-bmp-mode" value="engrave" checked> Gravieren</label>
+        <label><input type="radio" name="laser-bmp-mode" value="cut"> Schneiden</label>
+      </div>
+      <p class="laser-bmp-hint" data-hint-engrave>Behält die Graustufen für schattierte Gravuren.</p>
+      <p class="laser-bmp-hint" data-hint-cut hidden>Nur Schwarz und Weiß: Alles, was nicht weiß ist, brennt der Laser mit voller Leistung – zum Schneiden dünner Materialien.</p>
+    </fieldset>
+    <div data-threshold-box hidden>
+      <label class="laser-bmp-label" for="laser-bmp-threshold">Schwelle: <span data-threshold-value>255</span></label>
+      <input type="range" id="laser-bmp-threshold" min="1" max="255" value="255">
+      <p class="laser-bmp-hint">Was dunkler ist, wird schwarz. 255 = alles, was nicht reinweiß ist. Niedriger stellen, wenn blasse Flecken zu Schnittlinien werden.</p>
+    </div>
+    <div>
+      <label class="laser-bmp-label" for="laser-bmp-pixel">Pixelgröße (mm)</label>
+      <input type="number" id="laser-bmp-pixel" min="0.01" step="0.01" value="0.10">
+      <p class="laser-bmp-hint">Derselbe Wert wie am Drucker (empfohlen: 0,10). Daraus wird die echte Größe berechnet.</p>
+    </div>
+  </section>
+
+  <div class="laser-bmp-drop" data-drop tabindex="0" role="button" aria-label="Bilder auswählen">
+    <strong>Bilder hierher ziehen</strong> oder klicken zum Auswählen<br>
+    <span class="laser-bmp-hint">BMP, PNG, JPG, GIF oder WebP – auch mehrere auf einmal.</span>
+  </div>
+  <input type="file" data-file accept="image/*,.bmp" multiple hidden>
+  <noscript><p class="note">Der Konverter braucht JavaScript.</p></noscript>
+
+  <div class="laser-bmp-results" data-results aria-live="polite"></div>
+
+  <template data-result-template>
+    <article class="laser-bmp-card">
+      <img class="laser-bmp-preview" alt="Vorschau der umgewandelten Datei">
+      <div>
+        <h3 data-name></h3>
+        <p class="laser-bmp-meta"><strong data-px></strong> px → <strong data-mm></strong> mm bei <span data-pixel></span> mm pro Pixel · <span data-kb></span> KB · 24-Bit-BMP</p>
+        <p class="laser-bmp-warn" data-warn hidden></p>
+        <a class="btn btn-small" data-download download>Herunterladen</a>
+      </div>
+    </article>
+  </template>
+</div>
+
+<h2 id="so-gehts">So geht's</h2>
+<ol>
+  <li>Bild auswählen, <strong>Gravieren</strong> oder <strong>Schneiden</strong> wählen, umgewandelte Datei herunterladen.</li>
+  <li>Die Datei auf die SD-Karte kopieren und am Drucker im Laser-Modus („Bitmap“) öffnen.</li>
+  <li><strong>Schwarz = Laser an, weiß = Laser aus.</strong> Durchsichtige Bereiche werden weiß.</li>
+  <li>Echte Größe = Pixel × Pixelgröße: 600 Pixel × 0,10 mm = 60 mm.</li>
+</ol>
+<p><strong>Tipps:</strong> Linien für die Gravur 3–5 Pixel breit zeichnen – eine 1-Pixel-Linie ist bei 0,10 mm kaum zu sehen. Zum Schneiden entscheidet die Laserleistung (und mehrere Durchgänge) über die Tiefe, nicht die Datei: erst an einem Rest testen. Immer mit Schutzbrille und nie unbeaufsichtigt – Papier kann Feuer fangen.</p>
+<p>Dasselbe gibt es als Python-Skript (<code>to_laser_bmp.py</code>, mit <code>--cut</code> und <code>--threshold</code>) im Repository <a href="https://github.com/falkorichter/anycubic">falkorichter/anycubic</a> – das ist noch privat.</p>
+
+<script src="{{ '/assets/js/laser-bmp.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/laser-bmp-tool.js' | relative_url }}"></script>
