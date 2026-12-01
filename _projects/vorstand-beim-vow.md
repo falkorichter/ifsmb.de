@@ -65,7 +65,7 @@ abgegeben
 | warum überhaupt office? Lisa und Anjusch.
 
 ## Idee Beirat
-* Laura, Sven (`Sven Open Desk JHV VOW`), Stephan, 
+* Laura, Sven (`Sven Open Desk JHV VOW`), Georg Seibt, Mario Vogt
 
 ## collabora
 * https://nextcloud.com/de/blog/how-to-install-collabora-online-in-nextcloud-hub/ 
