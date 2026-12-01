@@ -2,7 +2,7 @@
 
 Alles, worauf ifsmb.de angewiesen ist – im Browser, beim Bauen, in den Tests und in lokalen Skripten. Regeln in `CLAUDE.md` unter „Abhängigkeiten“: **Was hier nicht steht, wird nicht benutzt.** Neue, aktualisierte und entfernte Einträge kommen mit genauer Version auch ins `CHANGELOG.md` und in die PR-Beschreibung.
 
-Stand: 27.11.2026
+Stand: 01.12.2026
 
 ## 1. Im Browser (wird an Besucher*innen ausgeliefert)
 
@@ -23,6 +23,60 @@ Stand: 27.11.2026
 | Änderungen | keine – unveränderte Kopie. Anpassungen nur von außen: Optionen und eigene Knöpfe in `neu.js`, CSS in `style.css` (`.form-md…`, inkl. `!important` gegen OverTypes Werkzeugleisten-Stil) |
 | Aktualisieren | neue Version wie oben holen, beide Dateien ersetzen, Version/SHA-256 hier und in der README daneben eintragen, Bundle wieder auf externe Adressen prüfen, Formulare im Browser testen (Editor da, Werkzeugleiste und 🛠️-Schalter, Kürzel aus dem Beitrag `_posts/2026-11-17-mitschreiben-leicht-gemacht.md`, ✏️ markiert nur geänderte Zeilen), `CHANGELOG.md` |
 | Entfernen | Ordner löschen und `markdown: true` bzw. `createMarkdownEditors()` in `neu.js` entfernen – die Formulare fallen dann auf das normale Textfeld zurück |
+
+### polygon-clipping – Flächen-Boolesche Operationen (Ornament-Macher)
+
+| | |
+|---|---|
+| Zweck | Schneidet die Verbinder mit dem Körper und vereinigt sie (`intersection`, `union`) – ohne sie gibt es keine Verbinder-Geometrie |
+| Version | **0.15.7** – npm `polygon-clipping@0.15.7` |
+| Herkunft | https://github.com/mfogel/polygon-clipping · geholt mit `npm pack polygon-clipping@0.15.7` in einen leeren Ordner, daraus `dist/polygon-clipping.umd.min.js` und `LICENSE.md` (01.12.2026). Bytegleich mit https://cdn.jsdelivr.net/npm/polygon-clipping@0.15.7/dist/polygon-clipping.umd.min.js, das `editor.html` im Repo `falkorichter/2d` lädt |
+| Liegt in | `assets/js/third-party/polygon-clipping/` (`polygon-clipping.umd.min.js`, `LICENSE`, `README.md`) |
+| SHA-256 | `7f8619e84a86ce8dd400c9b50430e9c8cf8f26027b19eeb479f109f5c1a9d688` (`polygon-clipping.umd.min.js`) |
+| Lizenz | MIT (© 2018 Mike Fogel, Teile © 2016 Alexander Milevski); das Bundle enthält `splaytree` mit Apache-2.0-Hinweis im Code |
+| Größe | 28 KB minifiziert |
+| Benutzt von | `assets/js/ornament-editor.js` auf `/ornament-macher/` (`ornament-macher/index.html` bindet die Datei ein) |
+| Wann geladen | nur auf `/ornament-macher/` – keine andere Seite lädt sie |
+| Geprüft | keine externen Adressen außer dem Apache-Lizenz-Link als Text, kein `fetch`/XHR/Beacon |
+| Änderungen | keine – unveränderte Kopie |
+| Aktualisieren | gleiche Version des Pakets mit `npm pack` in einen leeren Ordner holen, Datei ersetzen, wieder auf externe Adressen prüfen. Danach auf `/ornament-macher/` das Beispiel laden, einen Verbinder verschieben, 3MF herunterladen und mit `python3 check_3mf.py` (Repo `falkorichter/2d`) prüfen: 0 offene Kanten. Version und SHA-256 hier und in der README daneben, `CHANGELOG.md` |
+| Entfernen | Ordner löschen – dann funktioniert der Ornament-Macher nicht mehr (Seite und `ornament-editor.js` müssten mit weg oder eine andere Bibliothek bekommen) |
+
+### earcut – Dreiecke für die 3MF-Netze (Ornament-Macher)
+
+| | |
+|---|---|
+| Zweck | Zerlegt die Flächen (mit Löchern) in Dreiecke für Ober- und Unterseite der Netze im 3MF-Export |
+| Version | **2.2.4** – npm `earcut@2.2.4` |
+| Herkunft | https://github.com/mapbox/earcut · geholt mit `npm pack earcut@2.2.4` in einen leeren Ordner, daraus `dist/earcut.min.js` und `LICENSE` (01.12.2026). Bytegleich mit https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js |
+| Liegt in | `assets/js/third-party/earcut/` (`earcut.min.js`, `LICENSE`, `README.md`) |
+| SHA-256 | `1444195270d4358ef8dd1a448074f555d7ac3c83c850f5648b611ea1d2090ff3` (`earcut.min.js`) |
+| Lizenz | ISC (© Mapbox) |
+| Größe | 7 KB minifiziert |
+| Benutzt von | `assets/js/ornament-editor.js` auf `/ornament-macher/` (`ornament-macher/index.html` bindet die Datei ein) |
+| Wann geladen | nur auf `/ornament-macher/` – keine andere Seite lädt sie |
+| Geprüft | keine Adressen im Code, kein `fetch`/XHR/Beacon |
+| Änderungen | keine – unveränderte Kopie |
+| Aktualisieren | gleiche Version des Pakets mit `npm pack` in einen leeren Ordner holen, Datei ersetzen, wieder auf externe Adressen prüfen. Danach auf `/ornament-macher/` das Beispiel laden, einen Verbinder verschieben, 3MF herunterladen und mit `python3 check_3mf.py` (Repo `falkorichter/2d`) prüfen: 0 offene Kanten. Version und SHA-256 hier und in der README daneben, `CHANGELOG.md` |
+| Entfernen | Ordner löschen – dann kann der Ornament-Macher keine 3MF-Datei mehr speichern |
+
+### JSZip – 3MF-Datei packen (Ornament-Macher)
+
+| | |
+|---|---|
+| Zweck | Packt die 3MF-Datei (ein ZIP-Archiv) im Browser |
+| Version | **3.10.1** – npm `jszip@3.10.1`; Kopfzeile der Datei: `JSZip v3.10.1` |
+| Herkunft | https://github.com/Stuk/jszip · geholt mit `npm pack jszip@3.10.1` in einen leeren Ordner, daraus `dist/jszip.min.js` und `LICENSE.markdown` (als `LICENSE`, 01.12.2026). Bytegleich mit https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js |
+| Liegt in | `assets/js/third-party/jszip/` (`jszip.min.js`, `LICENSE`, `README.md`) |
+| SHA-256 | `acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e` (`jszip.min.js`) |
+| Lizenz | MIT oder GPL-3.0-or-later (wir nutzen sie unter MIT); enthält pako (MIT) |
+| Größe | 95 KB minifiziert |
+| Benutzt von | `assets/js/ornament-editor.js` auf `/ornament-macher/` (`ornament-macher/index.html` bindet die Datei ein) |
+| Wann geladen | nur auf `/ornament-macher/` – keine andere Seite lädt sie |
+| Geprüft | nur Links als Text im Lizenzkopf; ein Treffer für `importScripts` ist eine Weiche für `setImmediate` (prüft nur, ob es die Funktion gibt), kein Laden von außen; kein `fetch`/XHR/Beacon |
+| Änderungen | keine – unveränderte Kopie |
+| Aktualisieren | gleiche Version des Pakets mit `npm pack` in einen leeren Ordner holen, Datei ersetzen, wieder auf externe Adressen prüfen. Danach auf `/ornament-macher/` das Beispiel laden, einen Verbinder verschieben, 3MF herunterladen und mit `python3 check_3mf.py` (Repo `falkorichter/2d`) prüfen: 0 offene Kanten. Version und SHA-256 hier und in der README daneben, `CHANGELOG.md` |
+| Entfernen | Ordner löschen – dann kann der Ornament-Macher keine 3MF-Datei mehr speichern |
 
 ### Pagefind – Volltextsuche (`/search/`)
 
