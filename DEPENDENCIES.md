@@ -141,6 +141,7 @@ Stand: 27.11.2026
 | `actions/deploy-pages` | `@v4` | `pages.yml` | ⚠️ Major-Tag |
 | `actions/setup-node` | `@v4`, Node **22.12.0** | `e2e.yml` | ⚠️ Major-Tag; Node-Version genau festgelegt (E2E-Tests brauchen ≥ 22) |
 | Pagefind | 1.5.2 | `pages.yml` | siehe oben |
+| Python 3 + Pillow (`python3-pil`) | wie Ubuntu auf dem Runner mitbringt | `pages.yml`, `pruefen.yml` (`apt-get install python3-pil`) | ⚠️ keine genaue Version; nur für `_scripts/og_bilder.py` (Logo in die Social-Media-Vorschaubilder, #345). Ohne den Schritt bleiben die Vorschaubilder ohne Logo, die Seite funktioniert sonst gleich. Entfernen: die beiden Schritte „Logo in Vorschaubilder einbrennen“ löschen |
 
 ## 3. Tests und Prüfskripte (laufen auch in CI)
 
@@ -168,7 +169,7 @@ Stand: 27.11.2026
 
 | Was | Version | Benutzt von | Hinweis |
 |---|---|---|---|
-| Python 3 + Pillow | aktuell installierte | `_scripts/pr_vorschau.py` (Screenshots), Bildbearbeitung für Beiträge (Metadaten entfernen, verkleinern) | mit `python3 -I` aufrufen |
+| Python 3 + Pillow | aktuell installierte | `_scripts/pr_vorschau.py` (Screenshots), `_scripts/og_logo.py` (zeichnet `assets/images/og-logo.png` mit Chrome), Bildbearbeitung für Beiträge (Metadaten entfernen, verkleinern) | mit `python3 -I` aufrufen |
 | Google Chrome (headless) | aktuell installierte | `_scripts/pr_vorschau.py`, E2E-Tests (siehe 3.) | Pfad über `$CHROME` änderbar |
 | ffmpeg + ffprobe | 7.1 getestet (`brew install ffmpeg`) | E2E-Test „📎 4K-Video → 1080p“ (`_tests/e2e/attachments.test.js`: erzeugt ein 4K-Testvideo und prüft das Ergebnis); Videos für Beiträge von Hand verkleinern | optional: ohne ffmpeg (oder wenn Chrome kein MP4 aufnimmt) wird der eine Test übersprungen. **In CI** installiert `.github/workflows/e2e.yml` das Ubuntu-Paket (`apt-get install ffmpeg`, ⚠️ Version nicht festgelegt – steht im Log des Schritts „ffmpeg installieren“). Die Formulare selbst brauchen kein ffmpeg – sie verkleinern Videos mit Bordmitteln des Browsers (`MediaRecorder`, `assets/js/video-verkleinern.js`) |
 | OpenSCAD | 2021.01 getestet | `_logo/badge/` (Badge zum Drucken) | – |
