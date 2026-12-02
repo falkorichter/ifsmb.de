@@ -145,15 +145,18 @@ verlinkt: [/kalender/2026-11-11-besuch-gustav-falke-grundschule/]
 ### Recherche zur hotRC {#neues-todo}
 
 ```yaml
-status: offen
+status: in-arbeit
 tags: [rc-tractor-professorboots]
 kurz: Recherche zur hotRC
 art: aufgabe
 seit: 2026-11-15
 projekte: [rc-tractor-professorboots]
+verlinkt: [/news/2026/12/02/elektronik-fuer-den-rc-tractor-bestellt/]
 ```
 
 https://youtu.be/Oes2u12HYyE?is=-JExxT82gyQGuLhL
+
+Teil des Projekts: Die HOTRC DS-800 ist bestellt – sobald sie da ist, testen wir sie praktisch am RC Tractor.
 
 ## 🤝 Abgeben
 
