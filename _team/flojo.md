@@ -1,7 +1,7 @@
 ---
-title: Flojo
+title: Luc (flojo)
 order: 50
-linked: [/equipment/axidraw-v3/, /partners/offene-werkstaetten/]
+linked: [/equipment/axidraw-v3/, /projects/lastenanhaenger-vom-theater/]
 not_in_team: true
 theme: offene-werkstaetten
 photo: /assets/images/team/flojo/01.jpg
