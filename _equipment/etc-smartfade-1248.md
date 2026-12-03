@@ -6,6 +6,10 @@ owner_team: falko-richter
 image: /assets/images/ausstattung/etc-smartfade-1248/01.jpg
 thumb: /assets/images/ausstattung/etc-smartfade-1248/01-600w.jpg
 image_alt: "Das Lichtpult ETC SmartFade 1248 mit zwei Reihen Schiebereglern und Display in einem offenen Alu-Koffer"
+gallery:
+  - image: /assets/images/ausstattung/etc-smartfade-1248/02.jpg
+    thumb: /assets/images/ausstattung/etc-smartfade-1248/02-600w.jpg
+    alt: "Das Lichtpult im offenen Koffer auf dem Fliesenboden der Kufa"
 uuid: e60db864-7515-4612-8c49-4c290ffb45c9
 ---
 
