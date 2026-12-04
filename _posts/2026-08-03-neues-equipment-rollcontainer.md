@@ -7,6 +7,6 @@ linked: [/equipment/rollcontainer/]
 uuid: 77e01a29-237d-41d5-a5d7-3567a5c938af
 ---
 
-Neu bei mir: drei blaue [Rollcontainer]({{ '/equipment/rollcontainer/' | relative_url }}) mit Gitterwänden. Darin lässt sich viel Material lagern und mit Spanngurten sicher transportieren.
+Neu bei mir: drei blaue [Rollcontainer]({{ '/equipment/rollcontainer/' | relative_url }}) mit Gitterwänden. Sie sind für den **Makespace-Aufbau** gedacht: Material lagern und mit Spanngurten sicher transportieren.
 
 ![Drei blaue Rollcontainer mit Gitterwänden in der Tiefgarage](/assets/images/ausstattung/rollcontainer/01.jpg)
