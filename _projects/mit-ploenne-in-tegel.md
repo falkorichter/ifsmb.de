@@ -6,6 +6,7 @@ period: seit 2026
 event_tag: mit-ploenne-in-tegel
 team: [falko-richter]
 encrypted: true
+personal: true
 uuid: 56e929f5-2264-475e-bb09-525c16228fe0
 ---
 
