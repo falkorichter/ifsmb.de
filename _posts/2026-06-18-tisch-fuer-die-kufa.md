@@ -15,4 +15,5 @@ Eine Aktion von Falko und der Kufa: ein **höhenverstellbarer Tisch** für die K
 ![Ein Fuß des Gestells auf dem Fliesenboden](/assets/images/news/tisch-fuer-die-kufa/04.jpg)
 ![Der Fuß aus der Nähe](/assets/images/news/tisch-fuer-die-kufa/05.jpg)
 ![Der fertige Stehtisch, daneben steht jemand aus der Kufa](/assets/images/news/tisch-fuer-die-kufa/06.jpg)
+![Das Lastenrad mit der Tischplatte im Durchgang, Blick zum Hof](/assets/images/news/tisch-fuer-die-kufa/07.jpg)
 {: .gallery}
