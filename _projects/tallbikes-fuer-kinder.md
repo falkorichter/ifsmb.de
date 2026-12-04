@@ -18,4 +18,4 @@ uuid: a42a45c5-dae1-470a-88a5-8e8bde3d79d6
 
 Ein Projekt von [Justus]({{ '/team/justus-von-35services-und-freilauf/' | relative_url }}) bei [35services]({{ '/partners/35services/' | relative_url }}): **Tallbikes für Kinder**. Zwei alte Kinderrad-Rahmen werden übereinander geschweißt, der Sattel sitzt ganz oben, die Kette läuft lang nach unten. Das Ergebnis: ein Rad, auf dem man über alle hinwegschaut.
 
-<span class="todo">[Wie viele Räder sollen es werden, und wo kann man sie ausprobieren?]</span>
+Wir dokumentieren das Projekt hier – vielleicht greifen wir es später als ifsmb.de auf.

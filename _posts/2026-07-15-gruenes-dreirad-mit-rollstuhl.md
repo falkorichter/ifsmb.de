@@ -8,7 +8,7 @@ linked: [/projects/gruenes-dreirad/]
 uuid: 2aeac6f8-a414-4526-8398-27058f8082fc
 ---
 
-Ein Test mit dem [grüne Dreirad]({{ '/projects/gruenes-dreirad/' | relative_url }}): Passt ein **Rollstuhl** zusammen mit dem Dreirad? Wir haben beide nebeneinander gestellt und ausprobiert.
+Ich habe mir das **Schienbein gebrochen** und war eine Zeit lang auf einen **Rollstuhl** angewiesen. Also ein Test mit dem [grüne Dreirad]({{ '/projects/gruenes-dreirad/' | relative_url }}): Passt mein Rollstuhl zusammen mit dem Dreirad? Wir haben beide nebeneinander gestellt und ausprobiert.
 
 ![Das grüne Dreirad und ein Rollstuhl nebeneinander auf einem sandigen Platz unter Bäumen](/assets/images/news/gruenes-dreirad-mit-rollstuhl/01.jpg)
 ![Das Dreirad von hinten, der Rollstuhl steht dicht dahinter](/assets/images/news/gruenes-dreirad-mit-rollstuhl/02.jpg)
@@ -18,4 +18,3 @@ Ein Test mit dem [grüne Dreirad]({{ '/projects/gruenes-dreirad/' | relative_url
 ![Das Dreirad vor einem Hauseingang im Schatten](/assets/images/news/gruenes-dreirad-mit-rollstuhl/06.jpg)
 {: .gallery}
 
-<span class="todo">[Was war der Test – Rollstuhl transportieren oder ziehen? Für wen?]</span>

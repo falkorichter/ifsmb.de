@@ -8,7 +8,7 @@ linked: [/projects/urban-arrow-pimpmycargobike/]
 uuid: 555f4e56-8716-4b0e-a803-4a19ffa6575c
 ---
 
-[#pimpmycargobike]({{ '/projects/urban-arrow-pimpmycargobike/' | relative_url }}): Das Regenverdeck des Urban Arrow bekommt **Druckknöpfe**. Mit einem Set von Prym und einer Zange lassen sie sich direkt in den Stoff setzen.
+[#pimpmycargobike]({{ '/projects/urban-arrow-pimpmycargobike/' | relative_url }}): Das Regenverdeck meines Urban Arrow bekommt **Druckknöpfe**. Mit einem Set von Prym und einer Zange lassen sie sich direkt in den Stoff setzen.
 
 ![Ein neuer Druckknopf an der Kante des Regenverdecks](/assets/images/news/urban-arrow-druckknoepfe/01.jpg)
 ![Die Zange mit dem Setzwerkzeug für die Druckknöpfe](/assets/images/news/urban-arrow-druckknoepfe/02.jpg)
