@@ -29,6 +29,9 @@ Auch [Anton]({{ '/team/anton/' | relative_url }}) aus dem Team baut sich einen M
 
 Alle Teile kommen aus dem 3D-Drucker. Dazu kommen Schrauben, Lager, Motor und Elektronik, die man separat kauft – die Bauanleitung verlinkt, was man braucht.
 
+## TODO
+* [ ] Falko muss noch ein Video schneiden. [Material aus dem Sommer](https://photos.google.com/album/AF1QipP9MgysxqjRfOt5lcG3Vjx2x9LoczqpxkWsKfOj) (privat) ist steht bereit.
+
 ## Antons Mogster {#antons-mogster}
 
 [Anton]({{ '/team/anton/' | relative_url }}) aus dem Team baut sich ebenfalls einen Mogster. Im November 2026 laufen dafür [drei Drucker gleichzeitig]({{ '/news/2026/11/16/antons-mogster-drucker-im-einsatz/' | relative_url }}): Chassisteile auf dem MK4, Zahnräder auf dem MK3S. <span class="todo">[Farbe]</span>
