@@ -12,4 +12,5 @@ Sommerfest im Garten von [35services]({{ '/partners/35services/' | relative_url 
 
 ![Der Garten von 35services: Leute sitzen auf Paletten und Bänken um eine Feuerschale, dahinter Altbauten](/assets/images/news/35services-sommerfest-2026/01.jpg)
 ![Am Abend: ein Baum, lila angestrahlt](/assets/images/news/35services-sommerfest-2026/02.jpg)
+![Jemand sitzt auf einem Stuhl auf einer Holzplattform im Garten, darüber blauer Himmel](/assets/images/news/35services-sommerfest-2026/03.jpg)
 {: .gallery}

@@ -21,4 +21,5 @@ Ein paar Tage später kamen auf dem gleichen Drucker auch die Medaillen für die
 ![Eine Rolle Geeetech-Filament am Halter des U1](/assets/images/news/medaillen-drucken-im-flur/08.jpg)
 ![Filament wird geladen: eine Rolle mit Kabelbinder am Halter](/assets/images/news/medaillen-drucken-im-flur/09.jpg)
 ![Die Medaillen für die Kiez-WM auf der Druckplatte: 1. bis 4. Platz 2026 mit einem Lastenrad](/assets/images/news/medaillen-drucken-im-flur/10.jpg)
+![Eine Filamentrolle mit Kabelbinder am Halter des U1](/assets/images/news/medaillen-drucken-im-flur/11.jpg)
 {: .gallery}

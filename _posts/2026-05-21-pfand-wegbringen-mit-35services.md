@@ -12,4 +12,5 @@ Zwei volle Kisten mit Pfandflaschen von [35services]({{ '/partners/35services/' 
 
 ![Zwei Getränkekisten voller leerer Flaschen auf dem Lastenrad](/assets/images/news/pfand-wegbringen-mit-35services/01.jpg)
 ![Die Kisten von oben: Glasflaschen, Plastikflaschen und Dosen](/assets/images/news/pfand-wegbringen-mit-35services/02.jpg)
+![Die Kisten mit Pfandflaschen auf dem Frontträger](/assets/images/news/pfand-wegbringen-mit-35services/03.jpg)
 {: .gallery}

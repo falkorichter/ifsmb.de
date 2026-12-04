@@ -13,4 +13,6 @@ Neues Filament für die [3D-Druck AG]({{ '/projects/3d-druck-ag-ktg/' | relative
 ![Zwei schwarze Filamentringe in Tüten](/assets/images/news/recycling-filament-fuer-die-ktg/02.jpg)
 ![Das Etikett der Recycling Fabrik an einem schwarzen Ring](/assets/images/news/recycling-filament-fuer-die-ktg/03.jpg)
 ![Ein schwarzer Filamentring mit Etikett: rPLA, 1,75 mm](/assets/images/news/recycling-filament-fuer-die-ktg/04.jpg)
+![Kinder packen die Filamentringe am Tisch aus](/assets/images/news/recycling-filament-fuer-die-ktg/05.jpg)
+![Noch mehr Ringe in Folie auf dem Tisch, Kinder helfen beim Auspacken](/assets/images/news/recycling-filament-fuer-die-ktg/06.jpg)
 {: .gallery}
