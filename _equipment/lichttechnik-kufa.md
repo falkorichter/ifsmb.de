@@ -26,6 +26,9 @@ gallery:
   - image: /assets/images/ausstattung/lichttechnik-kufa/07.jpg
     thumb: /assets/images/ausstattung/lichttechnik-kufa/07-600w.jpg
     alt: "Der Karton der Discokugel: Varytec Mirror Ball 30 cm"
+  - image: /assets/images/ausstattung/lichttechnik-kufa/08.jpg
+    thumb: /assets/images/ausstattung/lichttechnik-kufa/08-600w.jpg
+    alt: "Eine Euro-Box voller kleiner Discokugeln, LED-Effektlichter und eines LED-Pars"
 tags: [kufa]
 linked: [/equipment/etc-smartfade-1248/]
 uuid: ab5426c5-6aa9-4b3a-9b45-8aa458cdbf5e
@@ -37,6 +40,7 @@ Ein Satz **Partylicht** für die Kufa:
 - ein **LED-Pinspot**, der genau auf die Kugel leuchtet
 - **LED-Flat-Pars** mit DMX
 - eine kleine **Nebelmaschine**
+- seit Juli 2026 dazu eine Kiste mit **kleinen Discokugeln** und **LED-Effektlichtern**
 
 Gesteuert wird alles über DMX, zum Beispiel mit dem Lichtpult [ETC SmartFade 1248]({{ '/equipment/etc-smartfade-1248/' | relative_url }}).
 
