@@ -11,6 +11,7 @@ image_alt: "Eine Greifzange aus Aluminium über einem sandigen Parkweg"
 team:
   - gregor-dill
   - falko-richter
+personal: true
 uuid: 524bae24-b8e4-4ed5-94da-8e7575aa8d86
 ---
 
