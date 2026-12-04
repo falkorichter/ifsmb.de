@@ -105,7 +105,7 @@ var NeuFormular = (function () {
   var leute = function (name, label, x) { return chips(name, label, "personen", Object.assign({ platzhalter: "Name aus dem Team …" }, x)); };
   var partner = function (name, label, x) { return chips(name, label, "partner", Object.assign({ platzhalter: "Partner suchen …" }, x)); };
   var projekte = function (name, label, x) { return chips(name, label, "projekte", Object.assign({ platzhalter: "Projekt suchen …" }, x)); };
-  var persoenlich = function (hilfe) { return haken("personal", "Persönlich", { hilfe: hilfe }); };
+  var persoenlich = function (hilfe, x) { return haken("personal", "Persönlich", Object.assign({ hilfe: hilfe }, x)); };
   var verschluesselt = function () { return haken("encrypted", "🔒 Inhalt mit Passwort verschlüsseln (Ende-zu-Ende im Browser)"); };
   // Site-specific values (title, url, host, contact_name) from _includes/formular-config.html – none are hard-coded here.
   // Without a page (Node tests) there is no config: empty object, callers fall back.
@@ -173,7 +173,8 @@ var NeuFormular = (function () {
       projekte("related", "↔️ Verwandte Projekte", { mehr: true }),
       verlinkt(),
         externeLinks(),
-      persoenlich("Privates Projekt aus dem Team: nur im Teamprofil, nicht in den Listen des Instituts"),
+      // New projects default to private (personal: true); institute projects untick it.
+      persoenlich("Privates Projekt aus dem Team: nur im Teamprofil, nicht in den Listen des Instituts – neue Projekte sind standardmäßig privat", { standard: true }),
       verschluesselt(),
       inhalt("Ziel, Stand, was gebraucht wird …"),
       text("image", "Titelbild", { mehr: true, platzhalter: "/assets/images/projekte/<name>/01.jpg – ohne Metadaten" }),
