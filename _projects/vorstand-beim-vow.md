@@ -21,7 +21,7 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 - [ ] Groupware für Adressen `@offene-werkstaetten.org`
 - [ ] IT-Treffen: Onboarding mit Anjusch
 - [ ] runbooks
-- [ ] 
+  - [ ] https://share.gemini.google/L3WhDsNMqNdf hat Vorschläge
 
 - [ ] Kostenerstattung Claude (20 € im Monat)?
 - [ ] Kostenerstattung Technik JHV?
