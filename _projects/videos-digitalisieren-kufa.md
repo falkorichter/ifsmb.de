@@ -11,6 +11,7 @@ image: /assets/images/news/videos-digitalisieren-mit-der-kufa/02.jpg
 image_alt: "Ein Panasonic-Camcorder mit Akku-Ladegerät und Kabel neben einer Tastatur"
 team:
   - falko-richter
+personal: true
 uuid: efdd3d26-4659-4413-a29e-9fc8eedc0f5e
 ---
 
