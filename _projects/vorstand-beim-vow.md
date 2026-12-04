@@ -20,6 +20,8 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 - [ ] Übergabe von Axel – was machen Frankreich, Spanien und Vulca?
 - [ ] Groupware für Adressen `@offene-werkstaetten.org`
 - [ ] IT-Treffen: Onboarding mit Anjusch
+- [ ] runbooks
+- [ ] 
 
 - [ ] Kostenerstattung Claude (20 € im Monat)?
 - [ ] Kostenerstattung Technik JHV?
