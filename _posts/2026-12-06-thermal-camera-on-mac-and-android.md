@@ -8,6 +8,9 @@ links:
   - title: "falkorichter/hik-e02-open-apps"
     url: https://github.com/falkorichter/hik-e02-open-apps
     category: link
+  - title: "F-Droid submission for HIK-Android"
+    url: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919
+    category: link
 uuid: f89d651b-b645-48c7-8a6a-d0c7638a3334
 ---
 
@@ -42,6 +45,10 @@ The camera sends a picture of its own screen: the temperatures (center, maximum,
 
 ## Try it yourself
 
-Everything is **open source** (Apache-2.0) and available with instructions in the repository [falkorichter/hik-e02-open-apps](https://github.com/falkorichter/hik-e02-open-apps). The Android app is meant to appear on F-Droid soon. On the Mac, `hikstream` is started from the terminal; a proper Mac camera for QuickTime and video calls has been started but isn't finished yet.
+Everything is **open source** (Apache-2.0) and available with instructions in the repository [falkorichter/hik-e02-open-apps](https://github.com/falkorichter/hik-e02-open-apps). The Android app can already be downloaded as an APK from [Releases](https://github.com/falkorichter/hik-e02-open-apps/releases/latest).
+
+**Coming soon to F-Droid:** we have submitted HIK-Android to [F-Droid](https://f-droid.org/), a free app store for open-source apps only. You can follow its progress in the [F-Droid submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919). Once F-Droid's volunteers have reviewed the app, it can be installed from there with one tap and gets updates automatically.
+
+On the Mac, `hikstream` is started from the terminal; a proper Mac camera for QuickTime and video calls has been started but isn't finished yet.
 
 **[Go to the repository →](https://github.com/falkorichter/hik-e02-open-apps)**
