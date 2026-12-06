@@ -4,6 +4,7 @@ date: 2026-11-07 11:00:00 +0100
 author: falko-richter
 personal: true
 tags: [3d-scanner-evaluieren, 3d-scanner, creality-ferret-se, u1]
+linked: [/projects/druckauftrage/, /news/2026/11/07/3d-scanner-evaluieren-update/]
 uuid: 39a9965b-8544-4bef-b34d-1b13fa0f6432
 ---
 
