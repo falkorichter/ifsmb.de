@@ -15,6 +15,10 @@ Mein [gelber Mogster]({{ '/projects/3dsets-mogster-bauen/' | relative_url }}) ha
   <span class="video-play">▶ Video auf YouTube ansehen</span>
 </a>
 
+Ein kurzer Ausschnitt aus der FPV-Aufnahme: Mit dem Schild vorne schiebt sich der Mogster durch den Sand und an den Büschen entlang.
+
+![Video: FPV-Blick über das gelbe Schild, der Mogster fährt durch Sand und an Büschen vorbei](/assets/video/news/mogster-erste-fahrt-mit-schild/01.mp4)
+
 Die Idee für einen Anbau: eine Skizze des Mogster mit abnehmbarem Radlader-Anbaugerät und Kippschaufel. Dazu zwei Standbilder aus der FPV-Kamera.
 
 ![Skizze im Maßstab 1:8: ein gelber Unimog mit abnehmbarem Radlader-Anbaugerät, Kippschaufel, Hubzylindern und Schnellwechselsystem](/assets/images/news/mogster-erste-fahrt-mit-schild/01.jpg)

@@ -17,4 +17,5 @@ Ein neues Projekt mit [Ferhat]({{ '/team/ferhat-von-35services/' | relative_url 
 ![Nahaufnahme: Tretlager, Kettenblatt und Kabel am Rahmen](/assets/images/news/neues-projekt-minibikes-von-super-bicycles/05.jpg)
 ![Kabel am Gabelrohr, dahinter das Vorderrad](/assets/images/news/neues-projekt-minibikes-von-super-bicycles/06.jpg)
 ![Ein offenes Rohr am Rahmen, daneben ein Gehäuse mit Elektronik](/assets/images/news/neues-projekt-minibikes-von-super-bicycles/07.jpg)
+![Ein Schlüssel mit Etikett auf einer Holzplatte neben dem Rad (Aufschrift unkenntlich gemacht)](/assets/images/news/neues-projekt-minibikes-von-super-bicycles/08.jpg)
 {: .gallery}

@@ -14,3 +14,7 @@ Mein [gelber Mogster]({{ '/projects/3dsets-mogster-bauen/' | relative_url }}) f�
   <img src="/assets/images/news/mogster-fpv-auf-dem-spielplatz/youtube-CZ1P0wszYp4.jpg" alt="Vorschaubild „@3dsets Mogster FPV ride at the local playground“: verrauschtes analoges FPV-Bild, vorne die gelbe Motorhaube des Mogster, dahinter Sand und Bäume" loading="lazy">
   <span class="video-play">▶ Video auf YouTube ansehen</span>
 </a>
+
+Ein kurzer Ausschnitt aus der FPV-Aufnahme, direkt aus der Brille aufgezeichnet:
+
+![Video: FPV-Blick über die gelbe Motorhaube des Mogster, der über den Sandplatz am Spielplatz fährt](/assets/video/news/mogster-fpv-auf-dem-spielplatz/01.mp4)
