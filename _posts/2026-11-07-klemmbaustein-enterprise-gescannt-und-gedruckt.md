@@ -23,3 +23,6 @@ Das Ergebnis habe ich anschließend **einfarbig wieder ausgedruckt** – in oran
 
 Vereinfachter Kürbis
 ![Mesh_pumpkin2](/assets/dateien/projekte/druckauftrage/mesh-pumpkin2.3mf)
+
+Kürbis in voller Auflösung (50MB)
+- [https://drive.google.com/drive/u/0/folders/16IuEBAoofpJlLWIuj4L9VqK3YI2uq9Dq](https://drive.google.com/drive/u/0/folders/16IuEBAoofpJlLWIuj4L9VqK3YI2uq9Dq)
