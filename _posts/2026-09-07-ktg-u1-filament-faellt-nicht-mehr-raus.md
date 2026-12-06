@@ -13,4 +13,4 @@ uuid: 68f34a96-fe3e-45da-8d80-8387880df7b1
 ![Grüne und rosa Filamentrolle an der Seite des U1, jede mit einem rosa Stern festgehalten](/assets/images/news/ktg-u1-filament-faellt-nicht-mehr-raus/02.jpg)
 {: .gallery}
 
-Falko hat eine [Frage](https://www.facebook.com/groups/snapmakerowners/posts/1147913581141530/) auf Facebook gestellt.
+Falko hat eine [Frage](https://www.facebook.com/groups/snapmakerowners/posts/1147913581141530/) auf Facebook gestellt. `Snapmaker spool adapter` hat mittlerweile einige Resultate.
