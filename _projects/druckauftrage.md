@@ -27,3 +27,9 @@ Vereinfachter Kürbis
 ![elas Katastropen Kitzsteinhorn bitte drucken](/assets/dateien/projekte/druckauftrage/elas-katastropen-kitzsteinhorn-bitte-drucken.stl)
 
 ![elas Katastropen Kitzsteinhorn bitte drucken](/assets/dateien/projekte/druckauftrage/elas-katastropen-kitzsteinhorn-bitte-drucken.3mf)
+
+![2 ofNight Spirit_v1_2_og_](/assets/dateien/projekte/druckauftrage/2-ofnight-spirit-v1-2-og.3mf)
+
+![cat-bookmark](/assets/dateien/projekte/druckauftrage/cat-bookmark.3mf)
+
+![Night Spirit_v1_2_og_colorful](/assets/dateien/projekte/druckauftrage/night-spirit-v1-2-og-colorful.3mf)
