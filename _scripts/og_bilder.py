@@ -14,6 +14,9 @@ After `jekyll build`, for each page in _site/:
   - saves it as _site/assets/images/og/<hash>.jpg (hash of image + logo: same image → one file),
   - points og:image, twitter:image and the preview card in "🤖 Maschinenlesbar" to it.
 
+Previews that already carry the logo stay as they are: the ➕ form draws it into NN-social.jpg when the photo is
+uploaded (photo-editor.js, overlay option). has_logo() compares the image with the logo where the logo is opaque.
+
     python3 -I _scripts/og_bilder.py [_site]
 
 Locally (`jekyll serve`) the previews stay without logo unless this script is run on the built _site.
@@ -46,6 +49,29 @@ def local_path(url):
     return re.sub(r"^https?://[^/]+", "", html.unescape(url)).split("?")[0].split("#")[0]
 
 
+def has_logo(src, logo):
+    """True if src is already a 1200 × 630 preview with the logo (e.g. NN-social.jpg from the ➕ form, #345):
+    where the logo is opaque, the image must look like the logo (allowing for JPEG noise)."""
+    try:
+        im = Image.open(src)
+    except OSError:
+        return False
+    if im.size != (W, H):
+        return False
+    box = logo.getbbox()
+    if not box:
+        return False
+    im = im.convert("RGB").crop(box)
+    lg = logo.crop(box)
+    px, lpx = im.tobytes(), lg.tobytes()  # RGB and RGBA, row by row
+    diff, n = 0, 0
+    for i in range(len(px) // 3):
+        if lpx[4 * i + 3] > 230:
+            diff += sum(abs(px[3 * i + c] - lpx[4 * i + c]) for c in range(3))
+            n += 3
+    return n > 0 and diff / n < 20
+
+
 def bake(src, logo, logo_hash):
     """File name of the preview for src; creates it in _site if missing."""
     with open(src, "rb") as fh:
@@ -72,7 +98,7 @@ def main():
         sys.exit(f"{LOGO}: muss {W}×{H} groß sein (python3 -I _scripts/og_logo.py)")
     with open(LOGO, "rb") as fh:
         logo_hash = fh.read()
-    used, pages, missing = {}, 0, set()
+    used, pages, missing, with_logo = {}, 0, set(), set()
     for dirpath, _, files in os.walk(SITE):
         for fn in files:
             if not fn.endswith(".html"):
@@ -91,6 +117,9 @@ def main():
             if not os.path.isfile(src):
                 missing.add(old_path)
                 continue
+            if has_logo(src, logo):
+                with_logo.add(old_path)  # uploaded with logo already – use as is
+                continue
             used[old_path] = name = bake(src, logo, logo_hash)
             pages += 1
             new_path = OUT_URL + name
@@ -103,7 +132,8 @@ def main():
             text = CARD_LINK_RE.sub(lambda mm: mm.group(1) + new_path + mm.group(3) + new_abs + mm.group(5) if mm.group(4) == old_abs else mm.group(0), text)
             with open(p, "w", encoding="utf-8") as fh:
                 fh.write(text)
-    print(f"✓ Logo in Vorschaubildern: {pages} Seiten, {len(set(used.values()))} Bilder")
+    print(f"✓ Logo in Vorschaubildern: {pages} Seiten, {len(set(used.values()))} Bilder"
+          f" ({len(with_logo)} Vorschaubilder hatten das Logo schon)")
     for s in sorted(missing):
         print(f"  ! nicht gefunden, ohne Logo: {s}")
 

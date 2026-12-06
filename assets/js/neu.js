@@ -1638,7 +1638,7 @@ var NeuFormular = (function () {
         return Promise.resolve();
       }
       var ready = slot.social && !p.social ? window.ladeSkripte(["photo-editor.js"]).then(function () {
-        return window.PhotoEditor.open(new File([p.full], p.name, { type: "image/jpeg" }), { size: [1200, 630], title: "📣 Ausschnitt für die Social-Media-Vorschau (1200×630)" });
+        return window.PhotoEditor.open(new File([p.full], p.name, { type: "image/jpeg" }), { size: [1200, 630], overlay: "/assets/images/og-logo.png", title: "📣 Ausschnitt für die Social-Media-Vorschau (1200×630)" });
       }).then(function (r) { if (r) p.social = r; return r; }) : Promise.resolve(true);
       return ready.then(function (ok) {
         if (!ok) return;
