@@ -26,7 +26,7 @@ Ein Wochenende bei [Jugend hackt]({{ '/partners/jugend-hackt/' | relative_url }}
 ![Makro: pinke und grüne Kanten einer Druckschicht](/assets/images/news/jugend-hackt-berlin-2026-mit-dem-snapmaker/14.jpg)
 ![Makro: grüne Spitzen am Rand eines gelben Drucks](/assets/images/news/jugend-hackt-berlin-2026-mit-dem-snapmaker/15.jpg)
 ![Der Spulenhalter eines Prusa-Druckers mit blauem Filament](/assets/images/news/jugend-hackt-berlin-2026-mit-dem-snapmaker/16.jpg)
-![Falko mit Katzenohren-Mütze und Namensschild vor dem Gebäude](/assets/images/news/jugend-hackt-berlin-2026-mit-dem-snapmaker/17.jpg)
+![Falko mit Katzenohren-Mütze und Namensschild vor dem Gebäude (QR-Code unkenntlich gemacht)](/assets/images/news/jugend-hackt-berlin-2026-mit-dem-snapmaker/17.jpg)
 ![Ein Laptop zeigt die Startseite von heise online](/assets/images/news/jugend-hackt-berlin-2026-mit-dem-snapmaker/18.jpg)
 {: .gallery}
 
