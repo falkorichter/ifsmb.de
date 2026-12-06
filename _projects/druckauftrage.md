@@ -9,9 +9,13 @@ part_of: [3d-druck-ag-ktg]
 uuid: ceb7b989-aa7f-418c-8d3d-1c61fbfb7625
 ---
 
-- [ ] [Ein print-in-place Bagger](https://makerworld.com/en/models/13070-trenchy-print-in-place-excavator) 
-- [ ] [Noppenstein Drachen](https://makerworld.com/en/models/1519980-dragon-rider-for-brick-mini-figure)
+- [x] [Ein print-in-place Bagger](https://makerworld.com/en/models/13070-trenchy-print-in-place-excavator) 
+- [x] [Noppenstein Drachen](https://makerworld.com/en/models/1519980-dragon-rider-for-brick-mini-figure)
+- [x] [Drachen Ei](https://makerworld.com/en/models/824320-dragon-egg-hidden-seam)
 - [ ]`elas Katastropen Kitzsteinhorn bitte drucken.stl` oben soll hellblau (Spitze), unten schwarz
+
+## 3D
+![muetzen](/assets/dateien/projekte/druckauftrage/muetzen.3mf)
 
 ![elas Katastropen Kitzsteinhorn bitte drucken](/assets/dateien/projekte/druckauftrage/elas-katastropen-kitzsteinhorn-bitte-drucken.stl)
 
