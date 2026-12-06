@@ -17,4 +17,6 @@ Weiter am [UPSI-Lastenrad]({{ '/projects/upsi-lastenrad/' | relative_url }}): De
 ![Der geöffnete Nabenmotor: der Stator mit Kupferwicklungen und Kabel auf einem Holzklotz](/assets/images/news/upsi-nabenmotor-offen/01.jpg)
 ![Der Motor von oben, daneben Werkzeug auf der Werkbank](/assets/images/news/upsi-nabenmotor-offen/02.jpg)
 ![Die Felge mit Speichen in der hydraulischen Presse](/assets/images/news/upsi-nabenmotor-offen/03.jpg)
+![Die Felge mit Speichen, daran ein Zettel „Projekt-Material“](/assets/images/news/upsi-nabenmotor-offen/04.jpg)
+![Die Felge in der Presse mit dem Zettel „Projekt-Material“](/assets/images/news/upsi-nabenmotor-offen/05.jpg)
 {: .gallery}

@@ -29,6 +29,15 @@ gallery:
   - image: /assets/images/ausstattung/lichttechnik-kufa/08.jpg
     thumb: /assets/images/ausstattung/lichttechnik-kufa/08-600w.jpg
     alt: "Eine Euro-Box voller kleiner Discokugeln, LED-Effektlichter und eines LED-Pars"
+  - image: /assets/images/ausstattung/lichttechnik-kufa/09.jpg
+    thumb: /assets/images/ausstattung/lichttechnik-kufa/09-600w.jpg
+    alt: "Die Nebelmaschine im Karton von oben"
+  - image: /assets/images/ausstattung/lichttechnik-kufa/10.jpg
+    thumb: /assets/images/ausstattung/lichttechnik-kufa/10-600w.jpg
+    alt: "Der Karton der Nebelmaschine mit Energielabel und Warnhinweis"
+  - image: /assets/images/ausstattung/lichttechnik-kufa/11.jpg
+    thumb: /assets/images/ausstattung/lichttechnik-kufa/11-600w.jpg
+    alt: "Ein LED-Par von hinten mit DMX-Anschlüssen"
 tags: [kufa]
 linked: [/equipment/etc-smartfade-1248/]
 uuid: ab5426c5-6aa9-4b3a-9b45-8aa458cdbf5e
