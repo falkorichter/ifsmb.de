@@ -14,3 +14,9 @@ Ein schwarzes Ei mit Schuppen lässt sich öffnen – darin liegt zusammengeroll
 {: .gallery}
 
 ![Video: Das Drachenei wird geöffnet, darin der zusammengerollte Drache](/assets/video/news/dracheneier-drucken/01.mp4)
+
+Gedruckt hat die Eier der [Snapmaker U1](https://35services.ifsmb.de/equipment/snapmaker-u1/) – die Kamera im Drucker hat zugeschaut:
+
+![Zeitraffer aus der Druckerkamera: Zwei schuppige Dracheneier wachsen auf dem Druckbett des U1](/assets/video/news/dracheneier-drucken/02.mp4)
+
+Noch mehr aus dem U1: [Drache und Lambo]({{ '/news/2026/09/29/ktg-drache-und-lambo-aus-dem-u1/' | relative_url }}).
