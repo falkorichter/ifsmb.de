@@ -7,11 +7,9 @@ linked: [/projects/3d-druck-ag-ktg/]
 uuid: bce7cec0-be1c-41c2-accd-c540afc3e513
 ---
 
-Am Samstag war **Einschulung** an der Kurt-Tucholsky-Grundschule. Der [Förderverein der KTG](https://kurt-tucholsky-foerderverein.de/) hat für die Familien ein **Kuchenbuffet** aufgebaut: Blechkuchen, Gugelhupf, Muffins, Obst und Gemüse, dazu Kaffee aus dem großen Kocher und Getränke für die Kinder. Falko hat mitgeholfen.
+Am Samstag war **Einschulung** an der Kurt-Tucholsky-Grundschule. Der [Förderverein der KTG](https://kurt-tucholsky-foerderverein.de/) hat für die Familien ein **Kuchenbuffet** aufgebaut: Blechkuchen, Gugelhupf, Muffins, Obst und Gemüse, dazu Kaffee aus dem großen Kocher und Getränke für die Kinder. Falko war dabei und hat den **Förderverein** und die [3D-Druck AG an der KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) vertreten.
 
 Mit dabei war auch etwas aus dem 3D-Drucker: eine lila gedruckte **Spitze für eine Schultüte**.
-
-<span class="todo">[Was genau hat Falko gemacht – Stand betreut, aufgebaut? Gab es einen Stand der 3D-Druck AG?]</span>
 
 ![Kuchenbuffet: Rührkuchen, Gugelhupf, Obst- und Gemüseteller auf Servietten mit „Mein 1. Schultag“](/assets/images/news/einschulung-an-der-ktg-mit-dem-foerderverein/01.jpg)
 ![Apfelkuchen vom Blech, Muffins, ein Obstteller und ein Marmorkuchen](/assets/images/news/einschulung-an-der-ktg-mit-dem-foerderverein/02.jpg)
