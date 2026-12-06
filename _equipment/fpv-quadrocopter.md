@@ -11,7 +11,7 @@ gallery:
     thumb: /assets/images/ausstattung/fpv-quadrocopter/02-600w.jpg
     alt: "Die Kiste mit dem Quadrocopter, Ersatzteilen, Kabeln, Propellern und einem zweiten Flugcontroller"
 tags: [rc-modellbau]
-linked: [/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/]
+linked: [/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/, /projects/fpv-reparatur/]
 uuid: 11afdecf-2fe1-46c4-9719-c9cb4bfd26db
 ---
 
