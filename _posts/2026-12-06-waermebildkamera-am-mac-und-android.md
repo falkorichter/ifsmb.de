@@ -8,8 +8,8 @@ links:
   - title: "falkorichter/hik-e02-open-apps"
     url: https://github.com/falkorichter/hik-e02-open-apps
     category: link
-  - title: "F-Droid-Antrag für HIK-Android"
-    url: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919
+  - title: "F-Droid: Wartezeit bis März 2027"
+    url: https://github.com/falkorichter/hik-e02-open-apps/issues/1
     category: link
 uuid: 7b27e070-b68c-4276-9551-7f444a5a2bc2
 ---
@@ -47,7 +47,19 @@ Die Kamera schickt dabei ein Bild ihres eigenen Bildschirms: Die Temperaturen (M
 
 Alles ist **Open Source** (Apache-2.0) und liegt mit Anleitung im Repository [falkorichter/hik-e02-open-apps](https://github.com/falkorichter/hik-e02-open-apps). Die Android-App gibt es schon jetzt zum Herunterladen als APK unter [Releases](https://github.com/falkorichter/hik-e02-open-apps/releases/latest).
 
-**Bald auch bei F-Droid:** Wir haben HIK-Android bei [F-Droid](https://f-droid.org/) eingereicht, einem freien App-Store nur für Open-Source-Apps. Den Stand kann man im [Antrag bei F-Droid](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919) verfolgen. Sobald die Freiwilligen von F-Droid die App geprüft haben, lässt sie sich dort mit einem Fingertipp installieren und bekommt Updates automatisch.
+**F-Droid frühestens ab März 2027:** Wir haben HIK-Android bei [F-Droid](https://f-droid.org/) eingereicht, einem freien App-Store nur für Open-Source-Apps. F-Droid nimmt aber nur Apps auf, die schon länger als drei Monate gepflegt werden ([Antrag](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919)). Das Projekt ist vom 6. Dezember 2026 – also können wir die App frühestens am **7. März 2027** erneut einreichen ([Issue #1](https://github.com/falkorichter/hik-e02-open-apps/issues/1)). <strong class="fdroid-countdown-de" hidden></strong> Nach der Prüfung lässt sie sich dort mit einem Fingertipp installieren und bekommt Updates automatisch. Bis dahin gibt es die APK wie oben beschrieben bei GitHub.
+
+<script>
+(function () {
+  var el = document.querySelector(".fdroid-countdown-de");
+  if (!el) return;
+  var ziel = new Date(2027, 2, 7);  // 7. März 2027, Ortszeit
+  var heute = new Date(); heute.setHours(0, 0, 0, 0);
+  var tage = Math.round((ziel - heute) / 86400000);
+  el.textContent = tage > 1 ? "Noch " + tage + " Tage." : tage === 1 ? 'Noch 1 Tag.' : 'Die Wartezeit ist vorbei – die App kann jetzt erneut eingereicht werden.';
+  el.hidden = false;
+})();
+</script>
 
 Am Mac wird `hikstream` im Terminal gestartet; eine richtige Mac-Kamera für QuickTime und Videokonferenzen ist angefangen, aber noch nicht fertig.
 
