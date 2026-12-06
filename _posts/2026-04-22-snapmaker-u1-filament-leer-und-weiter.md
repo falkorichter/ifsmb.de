@@ -18,4 +18,5 @@ Mitten im Druck meldet der [Snapmaker U1](https://35services.ifsmb.de/equipment/
 ![Die Teile aus der Nähe](/assets/images/news/snapmaker-u1-filament-leer-und-weiter/05.jpg)
 ![Das Zahnrad und die gelben Teile noch näher](/assets/images/news/snapmaker-u1-filament-leer-und-weiter/06.jpg)
 ![Eine neue Snapmaker-PLA-Rolle an der Seite des Druckers](/assets/images/news/snapmaker-u1-filament-leer-und-weiter/07.jpg)
+![Zwei Snapmaker-Rollen an der Seite des Druckers, Filament wird eingefädelt](/assets/images/news/snapmaker-u1-filament-leer-und-weiter/08.jpg)
 {: .gallery}
