@@ -1,6 +1,6 @@
 ---
 title: "Lustige Objektive für Sony"
-category: Foto
+category: Kamera
 summary: Ein Lensbaby mit Herzblende, ein Body-Cap-Objektiv mit 32 mm und ein gedrucktes Mikroskop-Objektiv für Sony-Kameras.
 owner_team: [falko-richter]
 image: /assets/images/ausstattung/lustige-objektive-sony/02.jpg
