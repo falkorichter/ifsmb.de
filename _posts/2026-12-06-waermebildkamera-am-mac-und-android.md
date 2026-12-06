@@ -1,0 +1,47 @@
+---
+title: "Wärmebildkamera jetzt auch am Mac und am Android-Handy"
+date: 2026-12-06 16:00:00 +0100
+author: falko-richter
+tags: [waermebildkamera, ifsmb-tools]
+linked: [/equipment/waermebildkamera/, /news/2026/12/06/thermal-camera-on-mac-and-android/]
+links:
+  - title: "falkorichter/hik-e02-open-apps"
+    url: https://github.com/falkorichter/hik-e02-open-apps
+    category: link
+uuid: 7b27e070-b68c-4276-9551-7f444a5a2bc2
+---
+
+*English version: [Thermal camera now on the Mac and on Android phones]({{ '/news/2026/12/06/thermal-camera-on-mac-and-android/' | relative_url }})*
+
+Mit unserer [Wärmebildkamera]({{ '/equipment/waermebildkamera/' | relative_url }}) sehen Kinder, wie heiß Düse und Druckbett eines 3D-Druckers werden. Damit alle gleichzeitig zuschauen können, hängt die Kamera per USB an einem Laptop – bisher ging das nur mit Windows. Jetzt gibt es **freie Programme für den Mac und für Android-Handys**.
+
+![Die Wärmebildkamera auf einem kleinen Stativ, per USB an einem Windows-Laptop, der das Wärmebild eines 3D-Druckers zeigt](/assets/images/ausstattung/waermebildkamera/01.jpg)
+{: .gallery}
+
+## Warum es am Mac nicht ging
+
+Die Kamera (eine HIKMICRO E02) meldet sich am USB-Kabel wie eine ganz normale Webcam. Der Mac erkennt sie auch – zeigt aber nur ein schwarzes Bild. Der Grund: Die Kamera schickt ihre Bilder in einer anderen Größe, als sie vorher ankündigt. Windows sieht darüber hinweg, macOS verwirft jedes Bild.
+
+## Die Lösung: selbst mit der Kamera sprechen
+
+Unsere Programme holen die Bilder direkt über USB ab und zeigen sie so, wie sie ankommen:
+
+- **Mac:** Das Programm `hikstream` zeigt das Live-Bild im Browser – zum Beispiel über den Beamer für die ganze Gruppe.
+- **Android:** Die App **HIK-Android** zeigt das Live-Bild auf dem Handy, macht Fotos und nimmt Videos auf. Beides landet direkt in der Galerie. Kamera per USB-C-Kabel anstecken, fertig – ohne Root und ohne Internet.
+
+![Die Wärmebildkamera vor einem Mac-Laptop: Im Browser auf dem Mac erscheint dasselbe Wärmebild wie auf dem Display der Kamera](/assets/images/news/waermebildkamera-am-mac-und-android/03.jpg)
+![Das Live-Wärmebild der Kamera im Browser auf dem Mac, mit den Knöpfen „Toggle smoothing“, „Snapshot“ und „Raw stream“](/assets/images/news/waermebildkamera-am-mac-und-android/01.jpg)
+![Die App HIK-Android mit dem Live-Wärmebild auf einem Android-Handy, darunter die Knöpfe Connect, Snapshot und Record](/assets/images/news/waermebildkamera-am-mac-und-android/02.jpg)
+{: .gallery}
+
+## Für die Arbeit mit Kindern
+
+Mit dem Handy wird die Wärmebildkamera mobil: Die Kinder können selbst auf die Suche nach warmen und kalten Stellen gehen, Fotos und Videos machen und sie danach gemeinsam anschauen – das Druckbett, die eigenen Hände, die Heizung, das Fenster. Am Mac reicht ein Browserfenster am Beamer, damit alle zusehen.
+
+Die Kamera schickt dabei ein Bild ihres eigenen Bildschirms: Die Temperaturen (Mitte, Maximum, Minimum) stehen als Zahlen im Bild.
+
+## Selbst ausprobieren
+
+Alles ist **Open Source** (Apache-2.0) und liegt mit Anleitung im Repository [falkorichter/hik-e02-open-apps](https://github.com/falkorichter/hik-e02-open-apps). Die Android-App soll bald bei F-Droid erscheinen. Am Mac wird `hikstream` im Terminal gestartet; eine richtige Mac-Kamera für QuickTime und Videokonferenzen ist angefangen, aber noch nicht fertig.
+
+**[Zum Repository →](https://github.com/falkorichter/hik-e02-open-apps)**
