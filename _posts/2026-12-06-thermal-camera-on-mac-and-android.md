@@ -8,15 +8,15 @@ links:
   - title: "falkorichter/hik-e02-open-apps"
     url: https://github.com/falkorichter/hik-e02-open-apps
     category: link
-  - title: "F-Droid submission for HIK-Android"
-    url: https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919
+  - title: "F-Droid: waiting until March 2027"
+    url: https://github.com/falkorichter/hik-e02-open-apps/issues/1
     category: link
 uuid: f89d651b-b645-48c7-8a6a-d0c7638a3334
 ---
 
 *Deutsche Fassung: [Wärmebildkamera jetzt auch am Mac und am Android-Handy]({{ '/news/2026/12/06/waermebildkamera-am-mac-und-android/' | relative_url }})*
 
-With our [thermal camera]({{ '/equipment/waermebildkamera/' | relative_url }}), kids can see how hot the nozzle and the bed of a 3D printer get. So that everyone can watch at the same time, the camera is plugged into a laptop over USB – until now that only worked on Windows. Now there are **free apps for the Mac and for Android phones**.
+With our [thermal camera]({{ '/equipment/waermebildkamera/' | relative_url }}), kids can see how hot the nozzle and the bed of a 3D printer get. So that everyone can watch at the same time, the camera is plugged into a laptop over USB – until now that only worked on Windows. Now there are **free apps for the Mac, for Android phones and for the iPad**.
 
 ![The thermal camera on a small tripod, connected over USB to a Windows laptop that shows the thermal image of a 3D printer](/assets/images/ausstattung/waermebildkamera/01.jpg)
 {: .gallery}
@@ -31,10 +31,12 @@ Our apps fetch the images directly over USB and show them exactly as they arrive
 
 - **Mac:** the program `hikstream` shows the live image in the browser – for example on a projector for the whole group.
 - **Android:** the app **HIK-Android** shows the live image on the phone, takes photos and records videos. Both go straight to the gallery. Plug in the camera with a USB-C cable and you're done – no root, no internet.
+- **iPad:** the app **HIK-iPad** shows the live image on an iPad with USB-C. The iPad does decode the camera's images, but stores their small blocks in the wrong order – the app sorts them back. The app isn't in the App Store yet; with a Mac you can install it yourself using Xcode ([instructions](https://github.com/falkorichter/hik-e02-open-apps/tree/main/ipad)).
 
 ![The thermal camera in front of a Mac laptop: the browser on the Mac shows the same thermal image as the camera's display](/assets/images/news/waermebildkamera-am-mac-und-android/03.jpg)
 ![The camera's live thermal image in the browser on the Mac, with the buttons “Toggle smoothing”, “Snapshot” and “Raw stream”](/assets/images/news/waermebildkamera-am-mac-und-android/01.jpg)
 ![The HIK-Android app with the live thermal image on an Android phone, with the buttons Connect, Snapshot and Record below](/assets/images/news/waermebildkamera-am-mac-und-android/02.jpg)
+![The HIK-iPad app with the camera's live thermal image on an iPad, the app's buttons at the top and a status line showing 27 frames per second at the bottom](/assets/images/news/waermebildkamera-am-mac-und-android/04.jpg)
 {: .gallery}
 
 ## Working with kids
@@ -47,7 +49,19 @@ The camera sends a picture of its own screen: the temperatures (center, maximum,
 
 Everything is **open source** (Apache-2.0) and available with instructions in the repository [falkorichter/hik-e02-open-apps](https://github.com/falkorichter/hik-e02-open-apps). The Android app can already be downloaded as an APK from [Releases](https://github.com/falkorichter/hik-e02-open-apps/releases/latest).
 
-**Coming soon to F-Droid:** we have submitted HIK-Android to [F-Droid](https://f-droid.org/), a free app store for open-source apps only. You can follow its progress in the [F-Droid submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919). Once F-Droid's volunteers have reviewed the app, it can be installed from there with one tap and gets updates automatically.
+**F-Droid: March 2027 at the earliest.** We submitted HIK-Android to [F-Droid](https://f-droid.org/), a free app store for open-source apps only. However, F-Droid only accepts apps that have been maintained for more than three months ([submission](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/60919)). The project started on 6 December 2026, so we can resubmit the app on **7 March 2027** at the earliest ([issue #1](https://github.com/falkorichter/hik-e02-open-apps/issues/1)). <strong class="fdroid-countdown-en" hidden></strong> After review, it can be installed from there with one tap and gets updates automatically. Until then, the APK is available on GitHub as described above.
+
+<script>
+(function () {
+  var el = document.querySelector(".fdroid-countdown-en");
+  if (!el) return;
+  var ziel = new Date(2027, 2, 7);  // 7. März 2027, Ortszeit
+  var heute = new Date(); heute.setHours(0, 0, 0, 0);
+  var tage = Math.round((ziel - heute) / 86400000);
+  el.textContent = tage > 1 ? tage + " days to go." : tage === 1 ? '1 day to go.' : 'The waiting period is over – the app can now be resubmitted.';
+  el.hidden = false;
+})();
+</script>
 
 On the Mac, `hikstream` is started from the terminal; a proper Mac camera for QuickTime and video calls has been started but isn't finished yet.
 
