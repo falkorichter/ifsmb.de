@@ -16,3 +16,7 @@ Der erste Versuch in Orange hat nicht geklappt: Nur die unteren Kanten sind steh
 ![Der orangefarbene Fehldruck von oben auf dem Druckbett](/assets/images/news/infinite-cube-referenz/03.jpg)
 ![Der gelungene Infinite Cube in Blau steht auf einer Ecke auf dem Druckbett](/assets/images/news/infinite-cube-referenz/04.jpg)
 {: .gallery}
+
+So ist der blaue Würfel entstanden – mit **minimalem Support**, im Zeitraffer aus der Kamera im Drucker:
+
+![Zeitraffer aus der Druckerkamera: Der blaue Infinite Cube wächst auf einer Ecke stehend, mit nur einer kleinen Stütze darunter](/assets/video/news/infinite-cube-referenz/01.mp4)
