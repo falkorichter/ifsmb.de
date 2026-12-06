@@ -5,6 +5,10 @@ author: falko-richter
 personal: true
 tags: [upsi, lastenrad]
 linked: [/projects/upsi-lastenrad/]
+links:
+  - title: Paulimot PM3800 Drehmachine
+    url: https://35services.ifsmb.de/equipment/paulimot-pm3800-drehmachine/
+    category: equipment
 uuid: a3f7f2f3-f3e8-406e-8cb1-6ca69aa8484e
 ---
 

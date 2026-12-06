@@ -19,3 +19,10 @@ uuid: 4017ab31-02c6-4b4a-9ec8-20589fa20681
 
 - rotwein einkochen und nochmal 
 - Gemüse anbraten 3x mit rotwein
+
+```
+[05/12, 09:19] : https://youtu.be/agspCuRbs2c?is=UctuxvNF7UK2IRL6
+[05/12, 09:19] : Das ist die perfekte Soße. Ein oder 2 Tage vorher👌🏼
+[05/12, 09:20] : Kein Tomatenmark!
+[05/12, 09:21] : Ich habe es übrigens mit Entenfond aufgefüllt und nicht mit Wasser 💪🏼
+```
