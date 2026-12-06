@@ -11,7 +11,7 @@ Nach den Herbstferien ist unser [Snapmaker U1](https://35services.ifsmb.de/equip
 ![Der Snapmaker U1 mit seiner durchsichtigen Haube in der lila Kiste eines Lastenrads, daneben Filamentrollen und eine Tasche](/assets/images/news/ktg-u1-zurueck-hamster/01.jpg)
 {: .gallery}
 
-Vorher wurden noch einmal **Hamster** gedruckt – eine ganze Druckplatte voll, weiß mit schwarzen Augen und Ohren.
+Vorher wurden noch einmal **Hamster** gedruckt – eine ganze Druckplatte voll, weiß mit schwarzen Augen und Ohren. [makerworld.com/en/models/2892437-cute-mini-hamster-pack](https://makerworld.com/en/models/2892437-cute-mini-hamster-pack#profileId-3232012)
 
 ![Zeitraffer aus der Druckerkamera: Reihe um Reihe wachsen die Hamster auf der Druckplatte](/assets/video/news/ktg-u1-zurueck-hamster/01.mp4)
 

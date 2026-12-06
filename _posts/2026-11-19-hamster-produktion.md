@@ -12,6 +12,9 @@ Die Produktion für den Weihnachtsmarkt lauft. weißes Filament ist alle, wir dr
 
 Wir sind gespannt welche Weihnachtshüte und Mützen von den Kindern konstruiert werden.
 
+[makerworld.com/en/models/2892437-cute-mini-hamster-pack](https://makerworld.com/en/models/2892437-cute-mini-hamster-pack#profileId-3232012)
+
+
 ![Hamster im Drucker](/assets/images/news/hamster-produktion/01.jpg)
 ![Noch mehr fertige Hamster im Drucker!](/assets/images/news/hamster-produktion/02.jpg)
 ![Firmware Update gab es auch. Vielleicht kann der Drucker irgendwann Deutsch sprechen.](/assets/images/news/hamster-produktion/03.jpg)
