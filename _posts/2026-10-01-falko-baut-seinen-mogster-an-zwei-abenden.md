@@ -16,6 +16,14 @@ Nach [Papas]({{ '/team/opa-andi/' | relative_url }}) Mogster wollte Falko auch e
 ![Eine kleine Kamera schaut aus dem Fenster des gelben Führerhauses](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/04.jpg)
 ![Gelbes Führerhaus und Fahrgestell, bereit zum Zusammensetzen](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/05.jpg)
 ![Erste Ausfahrt: Der gelbe Mogster fährt einen Trampelpfad entlang, ein Kind läuft hinterher (unkenntlich gemacht)](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/06.jpg)
+![Erster Abend: der graue Leiterrahmen mit zwei Rädern über einer Kiste voller Teile](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/07.jpg)
+![Der Leiterrahmen mit Rädern, davor eine Sortierbox mit beschrifteten Schrauben](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/08.jpg)
+![Zweiter Abend: das Getriebe mit pinken Zahnrädern und Motor, daneben die Bauanleitung auf dem Tablet](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/09.jpg)
+![Das Getriebe mit Motor und Kabeln an der Tischkante](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/10.jpg)
+![Der Werkstatttisch von oben: pinke Zahnräder, Schrauben, Tablet, Reifen und Werkzeug](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/11.jpg)
+![Noch ein Blick auf den vollen Werkstatttisch](/assets/images/news/falko-baut-seinen-mogster-an-zwei-abenden/12.jpg)
 {: .gallery}
+
+Die Bauanleitung von 3DSets empfiehlt für die Zahnräder im Portalachsen-Getriebe PC-Blend – dazu läuft das Teilprojekt [PC-Blend drucken]({{ '/projects/mogster-pc-blend-drucken/' | relative_url }}). In der Nacht danach ging es zur [ersten Nachtfahrt auf den Spielplatz]({{ '/news/2026/10/02/mogster-erste-nachtfahrt-auf-dem-spielplatz/' | relative_url }}).
 
 <video class="post-video" controls preload="none" playsinline poster="/assets/video/news/falko-baut-seinen-mogster-an-zwei-abenden/01.jpg" src="/assets/video/news/falko-baut-seinen-mogster-an-zwei-abenden/01.mp4"></video>

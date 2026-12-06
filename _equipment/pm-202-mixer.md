@@ -10,3 +10,5 @@ uuid: bba5547e-f73e-4954-8d53-dec5d031e2b7
 ---
 
 Ein **Omnitronic PM-202FX** – ein 2-Kanal-DJ-Mixer mit Filter, Effekten und Bluetooth.
+
+Gekauft haben wir den Mixer im **Februar 2026** für **176 €**.

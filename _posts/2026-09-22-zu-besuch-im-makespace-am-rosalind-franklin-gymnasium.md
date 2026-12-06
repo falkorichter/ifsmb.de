@@ -14,3 +14,5 @@ Ein erster Blick in den neuen Makespace am [Rosalind-Franklin-Gymnasium]({{ '/pr
 {: .gallery}
 
 <video class="post-video" controls preload="none" playsinline poster="/assets/video/news/makespace-rosalind-franklin-gymnasium/01.jpg" src="/assets/video/news/makespace-rosalind-franklin-gymnasium/01.mp4"></video>
+
+![Video: Ein Bambu Lab A1 im Makespace beim Drucken](/assets/video/news/makespace-rosalind-franklin-gymnasium/02.mp4)
