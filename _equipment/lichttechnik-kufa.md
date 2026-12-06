@@ -1,7 +1,7 @@
 ---
-title: "Lichttechnik in der Kufa"
+title: "Party Equipment"
 category: Licht
-summary: Discokugel, Pinspot, LED-Scheinwerfer und Nebelmaschine – ein Satz Partylicht, der in der Kufa steht.
+summary: Discokugel, Pinspot, LED-Scheinwerfer und Nebelmaschine – ein Satz Partylicht
 owner_team: falko-richter
 location: Kufa
 image: /assets/images/ausstattung/lichttechnik-kufa/01.jpg
@@ -43,7 +43,7 @@ linked: [/equipment/etc-smartfade-1248/]
 uuid: ab5426c5-6aa9-4b3a-9b45-8aa458cdbf5e
 ---
 
-Ein Satz **Partylicht** für die Kufa:
+Diverses **Party Equipment** ausgeliehen an die Kufa:
 
 - eine **Discokugel** (Varytec, 30 cm) mit Drehmotor
 - ein **LED-Pinspot**, der genau auf die Kugel leuchtet
@@ -52,5 +52,3 @@ Ein Satz **Partylicht** für die Kufa:
 - seit Juli 2026 dazu eine Kiste mit **kleinen Discokugeln** und **LED-Effektlichtern**
 
 Gesteuert wird alles über DMX, zum Beispiel mit dem Lichtpult [ETC SmartFade 1248]({{ '/equipment/etc-smartfade-1248/' | relative_url }}).
-
-<span class="todo">[Wie viele Pars sind es? Woher kommt das Licht?]</span>
