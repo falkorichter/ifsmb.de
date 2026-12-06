@@ -15,6 +15,13 @@ uuid: ceb7b989-aa7f-418c-8d3d-1c61fbfb7625
 - [ ]`elas Katastropen Kitzsteinhorn bitte drucken.stl` oben soll hellblau (Spitze), unten schwarz
 
 ## 3D
+
+16MB Enterprise
+![Mesh_enterprise2](/assets/dateien/projekte/druckauftrage/mesh-enterprise2.3mf)
+
+Vereinfachter Kürbis
+![Mesh_pumpkin2](/assets/dateien/projekte/druckauftrage/mesh-pumpkin2.3mf)
+
 ![muetzen](/assets/dateien/projekte/druckauftrage/muetzen.3mf)
 
 ![elas Katastropen Kitzsteinhorn bitte drucken](/assets/dateien/projekte/druckauftrage/elas-katastropen-kitzsteinhorn-bitte-drucken.stl)
