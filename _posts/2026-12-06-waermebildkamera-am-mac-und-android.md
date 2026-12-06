@@ -16,7 +16,7 @@ uuid: 7b27e070-b68c-4276-9551-7f444a5a2bc2
 
 *English version: [Thermal camera now on the Mac and on Android phones]({{ '/news/2026/12/06/thermal-camera-on-mac-and-android/' | relative_url }})*
 
-Mit unserer [Wärmebildkamera]({{ '/equipment/waermebildkamera/' | relative_url }}) sehen Kinder, wie heiß Düse und Druckbett eines 3D-Druckers werden. Damit alle gleichzeitig zuschauen können, hängt die Kamera per USB an einem Laptop – bisher ging das nur mit Windows. Jetzt gibt es **freie Programme für den Mac und für Android-Handys**.
+Mit unserer [Wärmebildkamera]({{ '/equipment/waermebildkamera/' | relative_url }}) sehen Kinder, wie heiß Düse und Druckbett eines 3D-Druckers werden. Damit alle gleichzeitig zuschauen können, hängt die Kamera per USB an einem Laptop – bisher ging das nur mit Windows. Jetzt gibt es **freie Programme für den Mac, für Android-Handys und fürs iPad**.
 
 ![Die Wärmebildkamera auf einem kleinen Stativ, per USB an einem Windows-Laptop, der das Wärmebild eines 3D-Druckers zeigt](/assets/images/ausstattung/waermebildkamera/01.jpg)
 {: .gallery}
@@ -31,10 +31,12 @@ Unsere Programme holen die Bilder direkt über USB ab und zeigen sie so, wie sie
 
 - **Mac:** Das Programm `hikstream` zeigt das Live-Bild im Browser – zum Beispiel über den Beamer für die ganze Gruppe.
 - **Android:** Die App **HIK-Android** zeigt das Live-Bild auf dem Handy, macht Fotos und nimmt Videos auf. Beides landet direkt in der Galerie. Kamera per USB-C-Kabel anstecken, fertig – ohne Root und ohne Internet.
+- **iPad:** Die App **HIK-iPad** zeigt das Live-Bild auf einem iPad mit USB-C. Das iPad kann die Bilder der Kamera zwar lesen, legt aber die kleinen Bildblöcke in der falschen Reihenfolge ab – die App sortiert sie zurück. Die App gibt es noch nicht im App Store; wer einen Mac hat, kann sie mit Xcode selbst aufs iPad bringen ([Anleitung](https://github.com/falkorichter/hik-e02-open-apps/tree/main/ipad)).
 
 ![Die Wärmebildkamera vor einem Mac-Laptop: Im Browser auf dem Mac erscheint dasselbe Wärmebild wie auf dem Display der Kamera](/assets/images/news/waermebildkamera-am-mac-und-android/03.jpg)
 ![Das Live-Wärmebild der Kamera im Browser auf dem Mac, mit den Knöpfen „Toggle smoothing“, „Snapshot“ und „Raw stream“](/assets/images/news/waermebildkamera-am-mac-und-android/01.jpg)
 ![Die App HIK-Android mit dem Live-Wärmebild auf einem Android-Handy, darunter die Knöpfe Connect, Snapshot und Record](/assets/images/news/waermebildkamera-am-mac-und-android/02.jpg)
+![Die App HIK-iPad mit dem Live-Wärmebild der Kamera auf einem iPad, oben die Knöpfe der App, unten eine Statuszeile mit 27 Bildern pro Sekunde](/assets/images/news/waermebildkamera-am-mac-und-android/04.jpg)
 {: .gallery}
 
 ## Für die Arbeit mit Kindern
