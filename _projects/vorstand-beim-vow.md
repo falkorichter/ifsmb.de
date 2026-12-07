@@ -14,6 +14,7 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 
 - [ ] Webseiten-Zugänge von [Anjusch]({{ '/team/anjusch/' | relative_url }}) holen
    - [x] Bitwarden
+- [ ] [in-berlin-admin definieren](https://cloud.offene-werkstaetten.org/apps/deck/board/17/card/948)
 - [ ] Verträge der Dienstleister
 - [ ] Evaluation/Konzept für eine statische VOW-Website
 - [ ] statische Jekyll-Variante der .de-Website des Verbunds Offener Werkstätten mit Claudia oder nullnullsieben
