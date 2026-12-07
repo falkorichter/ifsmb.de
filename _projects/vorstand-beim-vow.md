@@ -24,11 +24,14 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 - [ ] runbooks
   - [ ] https://share.gemini.google/L3WhDsNMqNdf hat Vorschläge
 
-- [ ] Kostenerstattung Claude (20 € im Monat)?
-- [ ] Kostenerstattung Technik JHV?
+- [ ] Kostenerstattung Claude (20 € im Monat)
+- [ ] Kostenerstattung Technik JHV
 
 > Es wird vielleicht so etwas wie einen "Beirat" geben. Da waren 2 Experten vor Ort. Die werden dann mir und dem Vorstand beistehen und bei technischen Fragen beraten (können). Wir hatten jemanden der professionell Dev-Ops macht und jemand der seit über 10 Jahren eine große Werkstatt IT-technisch betreut.
 
+* Wissenhirarchie
+* Wer ist in Charge of IT?
+* Awareness für Fehlverhalten
 
 ## Stephan in Dresden - kolle.dev
 * CoWiki 1
