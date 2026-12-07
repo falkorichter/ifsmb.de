@@ -10,6 +10,7 @@ team:
   - falko-richter
 partners:
   - Platanus Schule
+social_media_preview_image: /assets/images/projekte/3d-druck-ag-platanus-schule/01-social.jpg
 uuid: a7f143a5-5085-4259-9ba0-4bbe1594d5f1
 ---
 
