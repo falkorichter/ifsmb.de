@@ -23,6 +23,7 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 - [ ] IT-Treffen: Onboarding mit Anjusch
 - [ ] runbooks
   - [ ] https://share.gemini.google/L3WhDsNMqNdf hat Vorschläge
+  - [ ] Ansprechpartner auf https://offene-werkstaetten.org/de/seite/team mit Weiterleitung
 
 - [ ] Kostenerstattung Claude (20 € im Monat)
 - [ ] Kostenerstattung Technik JHV
