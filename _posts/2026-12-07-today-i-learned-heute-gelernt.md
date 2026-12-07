@@ -19,4 +19,5 @@ uuid: 3f4ebc44-a49e-4513-869f-a3e0b680eff5
 - [Entscheidungsstrukturen](https://offene-werkstaetten.org/de/seite/team#:~:text=ENTSCHEIDUNGSSTRUKTUREN) beim VOW
 
 ![Ich bewerbe mich als Influencer](/assets/images/news/today-i-learned-heute-gelernt/01.jpg)
+![Ich Influencer?](/assets/images/news/today-i-learned-heute-gelernt/02.jpg)
 {: .gallery}
