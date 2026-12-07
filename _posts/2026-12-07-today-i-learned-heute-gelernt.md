@@ -16,6 +16,7 @@ uuid: 3f4ebc44-a49e-4513-869f-a3e0b680eff5
 - "Reparatur-Initiativen" - von der Anstiftung
 - Der Runde Tisch Reparatur - die kämpfen für das Recht auf Reparatur
 - Ich versuche als Influencer zur [embedded-world.de](https://www.embedded-world.de) zu fahren.
+- [Entscheidungsstrukturen](https://offene-werkstaetten.org/de/seite/team#:~:text=ENTSCHEIDUNGSSTRUKTUREN) beim VOW
 
 ![Ich bewerbe mich als Influencer](/assets/images/news/today-i-learned-heute-gelernt/01.jpg)
 {: .gallery}
