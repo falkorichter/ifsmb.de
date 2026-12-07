@@ -8,6 +8,7 @@ team: [falko-richter]
 projects: [3d-druck-ag-platanus-schule]
 tags: [ams, mmu]
 linked: [/partners/super-bicycles/]
+social_media_preview_image: /assets/images/herausforderungen/ams-organsisieren/01-social.jpg
 uuid: b9341dd7-88fb-46ae-b879-616599dad6b1
 ---
 
