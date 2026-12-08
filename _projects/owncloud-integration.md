@@ -10,13 +10,15 @@ personal: true
 uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 ---
 
-- [x] owncloud calendar app
+- [x] nextcloud calendar app
   - [ ] Kalender abonnieren?
   - [ ] android
   - [ ] ios
-  -  link zum opentalk nicht in die Location
+  -  link zum opentalk nicht in die Location! dann kann man nicht klicken
 - [ ] markdown statt Open Document (wenn möglich)
   -  Protokolle md
 
 # iOS
-https://apps.apple.com/de/app/owncloud-file-sync-and-share/id1359583808
+- ~~https://apps.apple.com/de/app/owncloud-file-sync-and-share/id1359583808~~
+- [nextcloud/id1125420102?l=en-GB](https://apps.apple.com/de/app/nextcloud/id1125420102?l=en-GB) 🫶
+- [nextcloud-calendar/id6766678698?l=en-GB](https://apps.apple.com/de/app/nextcloud-calendar/id6766678698?l=en-GB)
