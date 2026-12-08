@@ -22,3 +22,9 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 - ~~https://apps.apple.com/de/app/owncloud-file-sync-and-share/id1359583808~~
 - [nextcloud/id1125420102?l=en-GB](https://apps.apple.com/de/app/nextcloud/id1125420102?l=en-GB) 🫶
 - [nextcloud-calendar/id6766678698?l=en-GB](https://apps.apple.com/de/app/nextcloud-calendar/id6766678698?l=en-GB)
+
+
+
+# owncloud?
+Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und Nextcloud ist. owncloud bietet zum Beispiel einen online Dienst an, der auch interessant sein könnte.
+- https://apps.apple.com/de/app/owncloud-online/id1436996124?l=en-GB
