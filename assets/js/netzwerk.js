@@ -196,9 +196,12 @@
     visibleEdges.forEach(function (e) {     // springs
       a = e.source; b = e.target; dx = b.x - a.x; dy = b.y - a.y; d = Math.sqrt(dx * dx + dy * dy) || 1;
       var len = e.kind === 'teil' ? 80 : 130;
-      f = (d - len) * 0.03 * alpha;
+      // weighted by degree (as in d3-force): a hub with hundreds of edges moves little per edge, otherwise the
+      // summed spring forces overshoot every step and the layout explodes
+      f = (d - len) * 0.06 * alpha;
+      var wa = b.links.length / (a.links.length + b.links.length);
       dx = dx / d * f; dy = dy / d * f;
-      a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy;
+      a.vx += dx * wa; a.vy += dy * wa; b.vx -= dx * (1 - wa); b.vy -= dy * (1 - wa);
     });
     vs.forEach(function (p) {               // gravity + integrate
       p.vx -= p.x * 0.002 * alpha; p.vy -= p.y * 0.002 * alpha;
