@@ -8,3 +8,5 @@ uuid: e07020a1-3a95-43bc-9a07-3ac6f855535e
 ---
 
 Anfrage über das Kontaktformular von junior1stein geschickt. Wir warten auf Antwort.
+
+Falko hat bei den Jungen Tüftlern gelernt, dass man im Newsletter landet und evtl. Weiterbildungen bekommen, wenn man das anfordert.
