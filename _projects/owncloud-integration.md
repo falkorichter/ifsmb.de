@@ -16,7 +16,10 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
   - [ ] ios
   -  link zum opentalk nicht in die Location! dann kann man nicht klicken
 - [ ] markdown statt Open Document (wenn möglich)
-  -  Protokolle md
+  -  Protokolle `md`! wie bei den team Treffen
+  -  wegen Bilder oder Tabellen rein müssen, dann Open Document
+  - [ ] kann man in den `md` Dateien auch Kommentare angeben?
+
 
 # iOS
 - ~~https://apps.apple.com/de/app/owncloud-file-sync-and-share/id1359583808~~
