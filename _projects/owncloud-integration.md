@@ -1,5 +1,5 @@
 ---
-title: "Owncloud Integration "
+title: "Nextcloud Integration "
 status: aktuell
 start: 2026-12-08
 period: seit 2026
