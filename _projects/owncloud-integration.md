@@ -40,4 +40,5 @@ Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und N
 ![Login (Passwort Manager nicht sichtbar)](/assets/images/projekte/owncloud-integration/03.jpg)
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/05.jpg)
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/06.jpg)
+![Kalender funktioniert](/assets/images/projekte/owncloud-integration/07.jpg)
 {: .gallery}
