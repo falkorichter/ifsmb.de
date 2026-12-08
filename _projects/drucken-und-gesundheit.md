@@ -5,6 +5,9 @@ start: 2026-11-26
 period: seit 2026
 event_tag: drucken-und-gesundheit
 personal: true
+team: [falko-richter]
+partners: [Rosalind-Franklin-Gymnasium, Kurt-Tucholsky-Grundschule]
+linked: [/projects/3d-druck-ag-platanus-schule/]
 uuid: d03594cb-ca07-4b65-8454-0c5b1caca174
 ---
 
