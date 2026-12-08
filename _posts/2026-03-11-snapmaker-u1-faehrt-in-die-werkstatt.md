@@ -3,7 +3,12 @@ title: "Der Snapmaker U1 fährt Lastenrad"
 date: 2026-03-11 12:12:00 +0100
 author: falko-richter
 tags: [u1]
-linked: [https://35services.ifsmb.de/equipment/snapmaker-u1/]
+linked: [https://35services.ifsmb.de/equipment/snapmaker-u1/, /projects/3d-druck-ag-ktg/]
+personal: true
+links:
+  - title: Snapmaker U1 mit Einhausung von 35services
+    url: https://35services.ifsmb.de/equipment/snapmaker-u1/
+    category: equipment
 uuid: 338420aa-e30c-4d9b-b6bd-2eb21f7fd020
 ---
 
