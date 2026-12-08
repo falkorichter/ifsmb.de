@@ -108,6 +108,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ### Behoben
 
+- **Code-Blöcke als ein Kasten:** Blöcke mit ```` ``` ```` in Seiten und Beiträgen (z. B. die Diagramme auf `/vorschaubilder/`) bekamen den Stil von Inline-Code – der Hintergrund lief Zeile für Zeile, mit Lücken, und ASCII-Diagramme zerfielen. Jetzt ein durchgehender Kasten mit engem Zeilenabstand; zu breite Blöcke scrollen auf dem Handy für sich, statt die Seite zu verbreitern (`.prose pre` in `style.css`).
 - **Partnerseiten zeigen Beiträge mit diesem Partner in `partners`** unter „Verbindungen“ – bisher nur Termine; Beiträge erschienen dort nur über `linked` (oder über die entfernte Liste „Verknüpft“). Die Beiträge und der Termin zum Jugend Hackt Congress 2026 tragen jetzt `partners: [Jugend hackt]`.
 - **Weiterleitungen auf andere Instanzen:** `layout: weiterleitung` nimmt jetzt auch ein absolutes `target` (z. B. `https://35services.ifsmb.de/…`) – der Canonical-Link wurde vorher als `https://ifsmb.dehttps://…` zusammengesetzt. Erster Fall: Der Snapmaker U1 gehört 35services und hat seine Seite jetzt dort; `/equipment/snapmaker-u1/` leitet hin.
 - **Netzwerk:** Knoten einer verbundenen Instanz zeigen im Panel oben „🌐 <host>“ (vorher nur in den Listen).
