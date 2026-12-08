@@ -27,6 +27,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
   - Teile: TPU 95A für die Ketten ([Beispiel](https://www.amazon.com/gp/product/B00TI3JUTM)), Getriebemotoren „100rpm 6V N20“ ([Suche bei AliExpress](https://de.aliexpress.com/w/wholesale-100rpm-6v-N20.html)), Motortreiber DRV8833 ([Doku](https://spacehal.github.io/docs/motor/drv8833))
 - ✅ **RC Dump Truck** – der passende Kipplaster dazu ([Video](https://youtu.be/DEg1vcA16jw)) – ebenfalls in der KTG-AG Jahr 1
 - **RC Skid Steer** auf youmagine – ein richtig erwachsenes Projekt ([Modell](https://youmagine.com/designs/f33b782a-935b-499d-b0d5-0b94b3e6fa24#overview))
+- **RC Mini-Radlader CT36** im Maßstab 1:14 ([Modell auf Cults](https://cults3d.com/de/modell-3d/spiel/rc-mini-radlader-ct36-1-14))
 
 ### Autos, Buggys und Trucks
 
