@@ -7,6 +7,8 @@ event_tag: owncloud-integration
 team: [falko-richter, jenny-vom-vow, anjusch]
 part_of: [vorstand-beim-vow]
 personal: true
+image: /assets/images/projekte/owncloud-integration/02.jpg
+social_media_preview_image: /assets/images/projekte/owncloud-integration/02-social.jpg
 uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 ---
 
@@ -32,3 +34,10 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 # owncloud?
 Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und Nextcloud ist. owncloud bietet zum Beispiel einen online Dienst an, der auch interessant sein könnte.
 - https://apps.apple.com/de/app/owncloud-online/id1436996124?l=en-GB
+
+![Login next cloud](/assets/images/projekte/owncloud-integration/01.jpg)
+![Nextcloud Login scare sheet](/assets/images/projekte/owncloud-integration/02.jpg)
+![Login (Passwort Manager nicht sichtbar)](/assets/images/projekte/owncloud-integration/03.jpg)
+![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/05.jpg)
+![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/06.jpg)
+{: .gallery}
