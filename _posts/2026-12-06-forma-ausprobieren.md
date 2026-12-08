@@ -11,4 +11,4 @@ links:
 uuid: 067a9808-c462-4b03-acef-1d98a1887216
 ---
 
-checke [https://youtu.be/mOeodI_ptQI?t=4044&is=AIduW7FueQ2qBGB6] (https://youtu.be/mOeodI_ptQI?t=4044&is=AIduW7FueQ2qBGB6) (timestamped)
+checke [https://youtu.be/mOeodI_ptQI?t=4044&is=AIduW7FueQ2qBGB6](https://youtu.be/mOeodI_ptQI?t=4044&is=AIduW7FueQ2qBGB6) (timestamped)
