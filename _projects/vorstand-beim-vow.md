@@ -14,6 +14,7 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 
 - [ ] Webseiten-Zugänge von [Anjusch]({{ '/team/anjusch/' | relative_url }}) holen
    - [x] Bitwarden
+- [ ] [in-berlin-admin definieren](https://cloud.offene-werkstaetten.org/apps/deck/board/17/card/948)
 - [ ] Verträge der Dienstleister
 - [ ] Evaluation/Konzept für eine statische VOW-Website
 - [ ] statische Jekyll-Variante der .de-Website des Verbunds Offener Werkstätten mit Claudia oder nullnullsieben
@@ -22,12 +23,16 @@ uuid: 57697294-112c-4215-93fb-01815b55d5c8
 - [ ] IT-Treffen: Onboarding mit Anjusch
 - [ ] runbooks
   - [ ] https://share.gemini.google/L3WhDsNMqNdf hat Vorschläge
+  - [ ] Ansprechpartner auf https://offene-werkstaetten.org/de/seite/team mit Weiterleitung
 
-- [ ] Kostenerstattung Claude (20 € im Monat)?
-- [ ] Kostenerstattung Technik JHV?
+- [ ] Kostenerstattung Claude (20 € im Monat)
+- [ ] Kostenerstattung Technik JHV
 
 > Es wird vielleicht so etwas wie einen "Beirat" geben. Da waren 2 Experten vor Ort. Die werden dann mir und dem Vorstand beistehen und bei technischen Fragen beraten (können). Wir hatten jemanden der professionell Dev-Ops macht und jemand der seit über 10 Jahren eine große Werkstatt IT-technisch betreut.
 
+* Wissenhirarchie
+* Wer ist in Charge of IT?
+* Awareness für Fehlverhalten
 
 ## Stephan in Dresden - kolle.dev
 * CoWiki 1

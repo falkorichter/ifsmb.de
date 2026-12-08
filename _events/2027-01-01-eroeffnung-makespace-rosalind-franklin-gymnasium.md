@@ -21,6 +21,6 @@ Die 6 Drucker kommen aus der Förderung über [junior1stein](https://junior1stei
 
 * ~~Den Termin suchen wir gerade. Der 19. Januar, 16:00 bis 18:00 steht im Raum.~~
 * Der Termin steht fest: 19. Januar
-* Frau Wolf aus der Bruno Lösche Bibliothek ist auch eingeladen 
-* Presse vom BA Mitte hat den Termjn bestätigt bekommen 
-* Herr Stadtrat Fritz ist persönlich eingeladen worde
+- [x] [Frau Wolf](https://www.linkedin.com/in/serendipityness/) aus der Bruno Lösche Bibliothek ist auch eingeladen 
+- [x] Presse vom BA Mitte hat den Termjn bestätigt bekommen 
+- [x] Herr Stadtrat Fritz ist persönlich eingeladen worde
