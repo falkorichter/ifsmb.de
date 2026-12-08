@@ -26,4 +26,4 @@ owner_team: [philipp-schalldach]
 uuid: 23037946-7f23-46b4-a4c5-419f881a6abf   # zufällige Kennung für die Gelesen-Markierung – wird beim Klick erzeugt, nicht ändern
 ---
 
-Siehe https://openflexure.org/projects/deltastage/
+Siehe [https://openflexure.org/projects/deltastage/](https://openflexure.org/projects/deltastage/)
