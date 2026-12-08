@@ -22,6 +22,8 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
   -  wegen Bilder oder Tabellen rein müssen, dann Open Document
   - [ ] kann man in den `md` Dateien auch Kommentare angeben?
 
+# Android
+- [DAVx⁵](https://f-droid.org/packages/at.bitfire.davdroid) hat Falko getestet und es funktioniert 
 
 # iOS
 - ~~https://apps.apple.com/de/app/owncloud-file-sync-and-share/id1359583808~~
@@ -41,6 +43,9 @@ Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und N
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/05.jpg)
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/06.jpg)
 ![Kalender funktioniert](/assets/images/projekte/owncloud-integration/07.jpg)
+{: .gallery}
+
+## Android Integration 
 ![Android Integration](/assets/images/projekte/owncloud-integration/08.jpg)
 ![Android Integration](/assets/images/projekte/owncloud-integration/09.jpg)
 ![Android Integration](/assets/images/projekte/owncloud-integration/10.jpg)
