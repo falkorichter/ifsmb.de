@@ -30,6 +30,7 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 - [nextcloud/id1125420102?l=en-GB](https://apps.apple.com/de/app/nextcloud/id1125420102?l=en-GB) 🫶
 - [nextcloud-calendar/id6766678698?l=en-GB](https://apps.apple.com/de/app/nextcloud-calendar/id6766678698?l=en-GB)
 - [https://apps.apple.com/de/app/nextcloud-notes/id813973264?l=en-GB](https://apps.apple.com/de/app/nextcloud-notes/id813973264?l=en-GB)
+- [ ] [sollte nativ funktionieren](https://share.gemini.google/BnC7PUWz3Ivk)
 
 
 
@@ -37,6 +38,7 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und Nextcloud ist. owncloud bietet zum Beispiel einen online Dienst an, der auch interessant sein könnte.
 - https://apps.apple.com/de/app/owncloud-online/id1436996124?l=en-GB
 
+## iOS integration 
 ![Login next cloud](/assets/images/projekte/owncloud-integration/01.jpg)
 ![Nextcloud Login scare sheet](/assets/images/projekte/owncloud-integration/02.jpg)
 ![Login (Passwort Manager nicht sichtbar)](/assets/images/projekte/owncloud-integration/03.jpg)
