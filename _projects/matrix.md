@@ -13,3 +13,4 @@ uuid: cd13679e-4541-4b9d-973e-401bf5b2fdef
 - [ ] SSO fixen
 - [ ] resilience
 - [ ] 40c3 chat?!?
+  - [ ] post mortem

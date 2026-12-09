@@ -151,11 +151,15 @@
   lonely.querySelector('input').addEventListener('change', function (ev) { showLonely = ev.target.checked; refilter(); });
   filterBox.appendChild(lonely);
   document.getElementById('netz-persoenlich').addEventListener('change', function (ev) { showPersonal = ev.target.checked; refilter(); });
-  document.getElementById('netz-suche').addEventListener('input', function (ev) { query = ev.target.value.trim().toLowerCase(); draw(); });
+  var searchField = document.getElementById('netz-suche');
+  searchField.addEventListener('input', function (ev) { query = ev.target.value.trim().toLowerCase(); draw(); });
+  // a selection (node or timeline period) ends the search: otherwise its hits stay bright and labelled although
+  // they are not connected – and the field is often scrolled out of view
+  function clearSearch() { searchField.value = ''; query = ''; }
   document.getElementById('netz-suche').addEventListener('keydown', function (ev) {
     if (ev.key !== 'Enter') return;
     var hit = visible.filter(matches)[0];
-    if (hit) select(hit, true);
+    if (hit) select(hit, true, true);   // keepSearch: this selection comes from the search
   });
   document.getElementById('netz-reset').addEventListener('click', function () { select(null); fit(); });
 
@@ -318,7 +322,8 @@
     });
     return html;
   }
-  function select(n, center) {
+  function select(n, center, keepSearch) {
+    if (n && !keepSearch) clearSearch();
     selected = n;
     if (period && (!n || visible.indexOf(n) === -1)) leavePeriod();
     renderTimeline();
@@ -737,6 +742,7 @@
     if (period && period.key === key && period.to === to) { select(null); return; }
     var items = dated.filter(function (n) { var k = monthKey(n); return k >= key && k <= to && isVisible(n); });
     if (!items.length) return;
+    clearSearch();
     selected = null;
     saveLayout();
     period = { key: key, to: to, nodes: items };

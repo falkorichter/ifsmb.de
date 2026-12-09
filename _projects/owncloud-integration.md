@@ -22,12 +22,15 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
   -  wegen Bilder oder Tabellen rein müssen, dann Open Document
   - [ ] kann man in den `md` Dateien auch Kommentare angeben?
 
+# Android
+- [DAVx⁵](https://f-droid.org/packages/at.bitfire.davdroid) hat Falko getestet und es funktioniert 
 
 # iOS
 - ~~https://apps.apple.com/de/app/owncloud-file-sync-and-share/id1359583808~~
 - [nextcloud/id1125420102?l=en-GB](https://apps.apple.com/de/app/nextcloud/id1125420102?l=en-GB) 🫶
 - [nextcloud-calendar/id6766678698?l=en-GB](https://apps.apple.com/de/app/nextcloud-calendar/id6766678698?l=en-GB)
 - [https://apps.apple.com/de/app/nextcloud-notes/id813973264?l=en-GB](https://apps.apple.com/de/app/nextcloud-notes/id813973264?l=en-GB)
+- [ ] [sollte nativ funktionieren](https://share.gemini.google/BnC7PUWz3Ivk)
 
 
 
@@ -35,12 +38,16 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und Nextcloud ist. owncloud bietet zum Beispiel einen online Dienst an, der auch interessant sein könnte.
 - https://apps.apple.com/de/app/owncloud-online/id1436996124?l=en-GB
 
+## iOS integration 
 ![Login next cloud](/assets/images/projekte/owncloud-integration/01.jpg)
 ![Nextcloud Login scare sheet](/assets/images/projekte/owncloud-integration/02.jpg)
 ![Login (Passwort Manager nicht sichtbar)](/assets/images/projekte/owncloud-integration/03.jpg)
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/05.jpg)
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/06.jpg)
 ![Kalender funktioniert](/assets/images/projekte/owncloud-integration/07.jpg)
+{: .gallery}
+
+## Android Integration 
 ![Android Integration](/assets/images/projekte/owncloud-integration/08.jpg)
 ![Android Integration](/assets/images/projekte/owncloud-integration/09.jpg)
 ![Android Integration](/assets/images/projekte/owncloud-integration/10.jpg)
