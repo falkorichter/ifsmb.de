@@ -28,3 +28,8 @@ uuid: cd13679e-4541-4b9d-973e-401bf5b2fdef
 > Ich stelle mir noch die Frage Aufwand-Nutzen … Lohnt sich der (scheinbar aufwändige & teure?) Betrieb einer eigenen Chatplattform überhaupt 🤔🤷‍♂️ (oder könnte man
 > a) was anderes nutzen, Stichwort zuviele parallele Kanäle oder
 > b) einen schon existierenden Server unterstützen und dann mitnutzen? … nur so als Gedanke 🫣)
+
+"M V" sagt:
+
+> joa das macht Spaß. Hab vor 2 Jahren auch mal eine 150GB Matrix DB auf nun ca. 7 GB runtergedampft. War gutes Stückchen Arbeit und viel hartnäckiger Datenplaque :D Also vielen Dank für's Cleanup!
+>
