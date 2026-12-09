@@ -71,3 +71,4 @@ uuid: cd13679e-4541-4b9d-973e-401bf5b2fdef
 > - beim VOW ist irgendso eine externe Abhängigkeit noch drin, soweit ich weiß
 > - https://github.com/spantaleev/matrix-docker-ansible-deploy das hier nimmt der VOW. Das war zumindest bis vor wenigen Monaten immer noch viel zu oft outdated
 > - https://github.com/element-hq/synapse/releases?page=6
+> - unser VOW Server hat mehrere CVE-Schwächen, die immer noch aktiv sind
