@@ -10,3 +10,5 @@ uuid: 18d21f9d-15b4-4918-936d-916513859ff2
 **Treffpunkt:** Mensa
 
 **Zeit:** 14:30
+
+![platanus_winterfest](/assets/dateien/news/winterfest/platanus-winterfest.3mf)
