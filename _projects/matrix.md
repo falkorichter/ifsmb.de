@@ -52,4 +52,23 @@ uuid: cd13679e-4541-4b9d-973e-401bf5b2fdef
 
 ### Antwort von M.V.
 > joa das macht Spaß. Hab vor 2 Jahren auch mal eine 150GB Matrix DB auf nun ca. 7 GB runtergedampft. War gutes Stückchen Arbeit und viel hartnäckiger Datenplaque :D Also vielen Dank für's Cleanup!
->
+
+
+> https://federationtester.matrix.org/api/report?server_name=vow.chat
+> schau mal, Version 1.146.0
+> das ist wirklich heftig alt
+
+
+> - bei uns aufgeschlüsselt aktuell:
+> - https://matrix.fablabchemnitz.de/ (der Matrix Server )
+> - https://matrixmas.fablabchemnitz.de/ (Authentication Service Provider mit OIDC/LDAP/QR Code Login)
+> - https://element.fablabchemnitz.de/ (Element Web)
+> - https://matrixadmin.fablabchemnitz.de/login (element Server Suite zur Administration/allgemeine Übersicht) - Zugang nur im VPN/internen Netz
+> - 
+> - Installation ist seit jeher klassisch ohne sämtliche Container oder Verteilung auf x verschiedene Server. Das erlaubt eine gute Übersicht über Configs und lässt sich seit vielen Jahren super updaten ohne großen Aufwand. Ich konnte bis auf wenige Ausnahmen jedes Release sofort installieren.
+> - 
+> - Im Hintergrund hab ich diverse Cronjobs laufen, um PSQL-Scripts bzw. API-Requests laufen zu lassen - für Monitoring, Cleanup, etc.
+> - beim VOW ist irgendso eine externe Abhängigkeit noch drin, soweit ich weiß
+> - https://github.com/spantaleev/matrix-docker-ansible-deploy das hier nimmt der VOW. Das war zumindest bis vor wenigen Monaten immer noch viel zu oft outdated
+> - https://github.com/element-hq/synapse/releases?page=6
+> - unser VOW Server hat mehrere CVE-Schwächen, die immer noch aktiv sind
