@@ -6,6 +6,7 @@ status: offen
 since: 2026-12-09
 team: [falko-richter]
 projects: [3d-druck-ag-rosalind-franklin-gymnasium]
+social_media_preview_image: /assets/images/herausforderungen/feuerschutz/02-social.jpg
 uuid: c201eb64-9b5c-445b-b877-4192967ae835
 ---
 
@@ -28,3 +29,7 @@ Geschlossener Raum: Das System ist für ein weitgehend geschlossenes Volumen ged
 Einmalige Nutzung: Nach einer Auslösung ist der Schlauch verbraucht und muss komplett ersetzt werden.
 
 Montage: Die Befestigung erfolgt einfach oberhalb der potenziellen Brandquelle, meist mit einem Kabelbinder oder einer Halterung.
+
+![Screenshot](/assets/images/herausforderungen/feuerschutz/02.jpg)
+![Screenshot](/assets/images/herausforderungen/feuerschutz/01.jpg)
+{: .gallery}
