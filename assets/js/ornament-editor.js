@@ -32,7 +32,7 @@
   let conns = [];          // [{a:[x,y], b:[x,y], ia, ib, w, l, ds, de}]  ds/de: dovetail at a/b
   const COLORS = { cb: '#1d3b2f', cc: '#a52345', ch: '#c9a227' };
   // global settings (kept when another file is loaded)
-  const params = { w: 1.4, l: 1.5, ds: 0, de: 0, t: 3, h: 1.5, hod: 8, hid: 4.4, hf: '1', embed: false, embedSvg: false, ...COLORS };
+  const params = { w: 1.4, l: 1.5, ds: 0, de: 0, t: 3, h: 1.5, hod: 8, hid: 4.4, hf: '1', hlow: false, embed: false, embedSvg: false, ...COLORS };
   // per-file settings: k = scale (mm per SVG mm), colors = fill colours that form the body, speck = min island mm², hk = hook on
   const FILE_KEYS = ['k', 'colors', 'speck', 'hk', 'keep'];   // keep = one part + filament per original colour
   const MAX_KEEP = 9;      // most colours kept as separate filaments
@@ -659,6 +659,7 @@
     }
     $('speck').value = params.speck; $('specko').value = offOr(params.speck, '< ' + num(params.speck) + ' mm²');
     $('embed').checked = !!params.embed; $('embed-svg').checked = !!params.embedSvg; $('embed-svg').disabled = !params.embed;
+    $('hlow').checked = !!params.hlow; $('hlow').disabled = !params.hk;
     $('hk').checked = !!params.hk;
     $('hod').value = params.hod; $('hodo').value = mmText(params.hod);
     $('hid').value = params.hid; $('hido').value = mmText(params.hid);
@@ -786,6 +787,7 @@
 
   // hook
   $('hk').onchange = (ev) => { params.hk = ev.target.checked; if (S) refresh(-1); };
+  $('hlow').onchange = (ev) => { params.hlow = ev.target.checked; updatePanel(); save(); };
   for (const k of ['hod', 'hid']) $(k).oninput = (ev) => { params[k] = +ev.target.value; if (S) refresh(-1); else updatePanel(); };
   $('hf').onchange = (ev) => { params.hf = ev.target.value; if (S) refresh(-1); else updatePanel(); };
   $('hook-auto').onclick = () => { hookPos = null; if (S) refresh(-1); };
@@ -974,7 +976,7 @@
     // one part per island (and per original colour if kept): filaments 1…n, connectors n + 1, hook its own choice
     const parts = bodyParts(), nf = bodyFil();
     if (exact.length) parts.push({ name: 'connectors', polys: pc.union(...exact.map(e => e.poly)), z: params.h, ext: nf + 1, color: params.cc });
-    if (hookG && hookG.poly.length) parts.push({ name: 'hook', polys: hookG.poly, z: params.t, ext: hookFil(), color: hookColor() });
+    if (hookG && hookG.poly.length) parts.push({ name: 'hook', polys: hookG.poly, z: params.hlow ? params.h : params.t, ext: hookFil(), color: hookColor() });
     const bb = bboxOf(parts.flatMap(p => p.polys.flatMap(poly => poly[0])));
     const toM = ([x, y]) => [x - bb[0], bb[3] - y];  // origin bottom-left, y up
     // base materials = one per filament slot (as in make_ornament.py), each part points at its slot
