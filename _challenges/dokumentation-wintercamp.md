@@ -28,3 +28,12 @@ Flojo: [ifsmb.de/team/flojo/](/team/flojo/)
   <img src="/assets/images/herausforderungen/dokumentation-wintercamp/youtube-SVa_dmHG-D4.jpg" alt="Vorschaubild: VOW JHV 2026" loading="lazy">
   <span class="video-play">▶ Video auf YouTube ansehen</span>
 </a>
+
+![Husky](/assets/images/herausforderungen/dokumentation-wintercamp/02.jpg)
+![Schlitten](/assets/images/herausforderungen/dokumentation-wintercamp/03.jpg)
+![Husky](/assets/images/herausforderungen/dokumentation-wintercamp/04.jpg)
+![Merry Xmas](/assets/images/herausforderungen/dokumentation-wintercamp/05.jpg)
+![Ausgedruckt!](/assets/images/herausforderungen/dokumentation-wintercamp/06.jpg)
+![Gingerbread house](/assets/images/herausforderungen/dokumentation-wintercamp/07.jpg)
+![Husky Detail](/assets/images/herausforderungen/dokumentation-wintercamp/08.jpg)
+{: .gallery}
