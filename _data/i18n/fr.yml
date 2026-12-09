@@ -63,6 +63,9 @@ home:
   more_partners: En savoir plus sur nos partenaires →
 
 pages:
+  follow_up:
+    title: Relances
+    lead: Ce qui revient sur la table, et quand – tout ce qui a une date de relance.
   news:
     title: Actualités
     lead: Ce qui se passe en ce moment à l’institut.
@@ -410,6 +413,24 @@ open_work:
   button_title: Pull requests et tâches ouvertes sur GitHub
   all_open_prs: Toutes les pull requests ouvertes
 
+# follow-up list (/wiedervorlage/, assets/js/follow-up.js; button in the edit row only with a GitHub connection)
+follow_up:
+  button: 📅 Relances
+  button_title: Tout ce qui a une date de relance
+  filter_period: "Quand :"
+  filter_type: "Type :"
+  all: Tout
+  due: À traiter
+  week: 7 prochains jours
+  month: 30 prochains jours
+  later: Plus tard
+  search: Rechercher …
+  count: "{shown} sur {total}"
+  none: Rien dans cette sélection.
+  empty: Aucune relance en attente pour le moment.
+  type_page: Page
+  edit: Modifier – demande la prochaine relance
+
 theme:
   label: "Apparence :"
   like_page: Comme la page ({name})
@@ -591,6 +612,22 @@ form:
   steps_pr_new: « Pull request » crée une nouvelle branche avec le nouveau fichier et toutes les photos utilisées, puis ouvre une pull request.
   steps_pr_edit: « Pull request » crée une nouvelle branche avec le fichier modifié et toutes les photos utilisées, puis ouvre une pull request.
   steps_pr_review: Quelqu’un de l’équipe la relit et la fusionne – quelques minutes plus tard, tout est en ligne.
+  follow_up:
+    title: "📅 Relance : {date}"
+    question: "Faut-il une nouvelle relance – ou est-ce réglé ?"
+    done: ✅ Réglé
+    plus_week: +1 semaine
+    plus_month: +1 mois
+    plus_quarter: +3 mois
+    new_date: Nouvelle date
+    chosen_date: "Prochaine relance : {date}"
+    chosen_done: Réglé – la relance sera supprimée à l’enregistrement.
+    answer_first: Cette relance est arrivée à échéance – choisis une nouvelle date ou « Réglé ».
+    overdue: en retard depuis {n} jours
+    overdue_one: en retard depuis hier
+    today: à traiter aujourd’hui
+    tomorrow: à traiter demain
+    in_days: à traiter dans {n} jours
   types:
     post: Article
     event: Rendez-vous

@@ -62,6 +62,9 @@ home:
   more_partners: More about our partners →
 
 pages:
+  follow_up:
+    title: Follow-ups
+    lead: What comes back on the table and when – everything with a follow-up date.
   news:
     title: News
     lead: What’s happening at the institute right now.
@@ -409,6 +412,24 @@ open_work:
   button_title: Open pull requests and tasks on GitHub
   all_open_prs: All open pull requests
 
+# follow-up list (/wiedervorlage/, assets/js/follow-up.js; button in the edit row only with a GitHub connection)
+follow_up:
+  button: 📅 Follow-ups
+  button_title: Everything with a follow-up date
+  filter_period: "When:"
+  filter_type: "Type:"
+  all: All
+  due: Due
+  week: Next 7 days
+  month: Next 30 days
+  later: Later
+  search: Search …
+  count: "{shown} of {total}"
+  none: Nothing matches this selection.
+  empty: Nothing is waiting for a follow-up right now.
+  type_page: Page
+  edit: Edit – asks for the next follow-up
+
 theme:
   label: "Look:"
   like_page: As the page sets it ({name})
@@ -590,6 +611,22 @@ form:
   steps_pr_new: “As pull request” creates a new branch with the new file and all photos used, and opens a pull request.
   steps_pr_edit: “As pull request” creates a new branch with the changed file and all photos used, and opens a pull request.
   steps_pr_review: Someone from the team reviews and merges it – a few minutes later everything is on the website.
+  follow_up:
+    title: "📅 Follow-up: {date}"
+    question: Set another follow-up – or is it done?
+    done: ✅ Done
+    plus_week: +1 week
+    plus_month: +1 month
+    plus_quarter: +3 months
+    new_date: New date
+    chosen_date: "Next follow-up: {date}"
+    chosen_done: Done – the follow-up is removed when you save.
+    answer_first: This follow-up is due – please pick a new date or “Done”.
+    overdue: overdue for {n} days
+    overdue_one: overdue since yesterday
+    today: due today
+    tomorrow: due tomorrow
+    in_days: due in {n} days
   types:
     post: Post
     event: Event

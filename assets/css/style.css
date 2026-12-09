@@ -1042,6 +1042,13 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .form-check { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .45rem; font-size: .85rem; font-weight: 700; align-self: end; padding-bottom: .45rem; }
 .form-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); margin: 0; }
 .form-check .form-hilfe { grid-column: 2; }
+/* follow-up question on top of the ✏️ form (assets/js/neu.js, #425) */
+.form-follow-up { border: 2px solid var(--ink); border-radius: var(--radius, 12px); padding: .6rem .8rem; background: var(--paper); display: flex; flex-direction: column; gap: .4rem; font-size: .9rem; }
+.form-follow-up p { margin: 0; }
+.form-follow-up-due { border-color: var(--accent-2); box-shadow: 4px 4px 0 var(--accent-2); }
+.form-follow-up-choices { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; }
+.form-follow-up-choices .form-feld { flex: 0 1 11rem; }
+.form-follow-up [aria-pressed="true"] { background: var(--accent); }
 .form-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; }
 .form-chips { display: flex; flex-direction: column; gap: .35rem; }
 .form-chip-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
@@ -1349,3 +1356,18 @@ kbd { display: inline-block; font-family: var(--mono); font-size: .8em; line-hei
 #netz-zeit-svg { user-select: none; -webkit-user-select: none; }
 .tl-hit.tl-drag { fill: rgba(47, 91, 234, .16); }
 .netz-diashow { margin: .3rem 0 .6rem; }
+
+/* follow-up list /wiedervorlage/ (wiedervorlage/index.html, assets/js/follow-up.js, #425) */
+.follow-up-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .4rem 0; }
+.follow-up-filter-label { font-weight: 700; margin-right: .2rem; }
+.follow-up-search input { font: inherit; padding: .35rem .55rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); min-width: min(18rem, 100%); }
+.follow-up-items { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .4rem; }
+.follow-up-item { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .5rem .7rem; border: 2px solid var(--ink); border-radius: 10px; background: var(--paper); }
+.follow-up-item[hidden] { display: none; }
+.follow-up-date { font-variant-numeric: tabular-nums; min-width: 11rem; }
+.follow-up-when { color: var(--muted); font-size: .85em; }
+.follow-up-title { font-weight: 700; flex: 1 1 12rem; }
+.follow-up-edit { margin-left: auto; }
+.follow-up-overdue { border-color: var(--accent-2); }
+.follow-up-overdue .follow-up-when, .follow-up-today .follow-up-when { color: var(--accent-2); font-weight: 700; }
+.follow-up-today { box-shadow: 3px 3px 0 var(--accent); }

@@ -65,6 +65,9 @@ home:
   more_partners: Mehr über unsere Partner →
 
 pages:
+  follow_up:
+    title: Wiedervorlage
+    lead: Was wann wieder auf den Tisch kommt – alles mit einem Datum zur Wiedervorlage.
   news:
     title: Neuigkeiten
     lead: Was gerade im Institut passiert.
@@ -413,6 +416,24 @@ open_work:
   button_title: Offene Pull Requests und Aufgaben auf GitHub
   all_open_prs: Alle offenen Pull Requests
 
+# follow-up list (/wiedervorlage/, assets/js/follow-up.js; button in the edit row only with a GitHub connection)
+follow_up:
+  button: 📅 Wiedervorlage
+  button_title: Alles mit einem Datum zur Wiedervorlage
+  filter_period: "Zeitraum:"
+  filter_type: "Art:"
+  all: Alle
+  due: Fällig
+  week: Nächste 7 Tage
+  month: Nächste 30 Tage
+  later: Später
+  search: Suchen …
+  count: "{shown} von {total}"
+  none: Nichts in dieser Auswahl.
+  empty: Gerade liegt nichts auf Wiedervorlage.
+  type_page: Seite
+  edit: Bearbeiten – fragt nach der nächsten Wiedervorlage
+
 # theme picker in the footer (assets/js/theme.js)
 theme:
   label: "Aussehen:"
@@ -598,6 +619,22 @@ form:
   steps_pr_new: „Als Pull Request“ legt einen neuen Branch mit der neuen Datei und allen verwendeten Fotos an und öffnet einen Pull Request.
   steps_pr_edit: „Als Pull Request“ legt einen neuen Branch mit der geänderten Datei und allen verwendeten Fotos an und öffnet einen Pull Request.
   steps_pr_review: Jemand aus dem Team sieht ihn durch und mergt ihn – dann ist alles nach ein paar Minuten auf der Website.
+  follow_up:
+    title: "📅 Wiedervorlage: {date}"
+    question: Soll es eine weitere Wiedervorlage geben – oder hat es sich erledigt?
+    done: ✅ Erledigt
+    plus_week: +1 Woche
+    plus_month: +1 Monat
+    plus_quarter: +3 Monate
+    new_date: Neues Datum
+    chosen_date: "Nächste Wiedervorlage: {date}"
+    chosen_done: Erledigt – die Wiedervorlage wird beim Speichern entfernt.
+    answer_first: Die Wiedervorlage ist fällig – bitte ein neues Datum wählen oder „Erledigt“.
+    overdue: seit {n} Tagen überfällig
+    overdue_one: seit gestern überfällig
+    today: heute fällig
+    tomorrow: morgen fällig
+    in_days: in {n} Tagen fällig
   types:
     post: Beitrag
     event: Termin

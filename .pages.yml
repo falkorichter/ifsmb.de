@@ -135,6 +135,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: body
         label: Beschreibung
         type: rich-text
@@ -253,6 +257,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: body
         label: Text
         type: rich-text
@@ -341,6 +349,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: team
         label: Team (Kürzel, z. B. falko-richter)
         type: string
@@ -448,6 +460,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: links
         label: Links
         type: object
@@ -566,6 +582,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: linked
         label: Verlinkt mit (Adressen, z. B. /projects/openpress-bauen/ oder /team/anton/)
         description: Beliebige Seiten verlinken – Projekte, Termine, Beiträge, Personen, Ausstattung, Partnerseiten. Die Verbindung erscheint unten auf beiden Seiten; ein Eintrag auf einer Seite reicht.
@@ -713,6 +733,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: body
         label: Beschreibung
         type: rich-text
@@ -805,6 +829,10 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date
       - name: body
         label: Text
         type: rich-text
@@ -898,3 +926,7 @@ content:
       - name: description
         label: Beschreibung
         type: string
+      - name: follow_up
+        label: Wiedervorlage (optional)
+        description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
+        type: date

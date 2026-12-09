@@ -129,6 +129,11 @@ var NeuFormular = (function () {
   var themeField = function () { return auswahl("theme", "🎨 Theme (Aussehen)", THEMES, { mehr: true, hilfe: "Besucher*innen können unten auf der Seite trotzdem selbst wählen" }); };
   // short link /s/<code>/ (_plugins/short_links.rb); empty = no short link
   var kurzlink = function () { return text("short_link", "🔗 Kurzlink /s/…", { mehr: true, platzhalter: "z. B. ktg – leer = kein Kurzlink", hilfe: "Die Seite ist zusätzlich unter /s/<code>/ erreichbar. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal." }); };
+  // follow-up ("Wiedervorlage", #425): one date to look at the entry again – listed on /wiedervorlage/; when editing an
+  // entry that has one, the form asks first: another follow-up or done? (baueWiedervorlageFrage)
+  var wiedervorlage = function () {
+    return datum("follow_up", "📅 Wiedervorlage", { mehr: true, hilfe: "Ein Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Leer = keine Wiedervorlage." });
+  };
   var socialBild = function () { return text("social_media_preview_image", "Social-Media-Vorschaubild (1200×630 px)", { mehr: true, platzhalter: "/assets/images/og-….jpg – leer = erstes Bild oder Standard" }); };
 
   // ---------- values ----------
@@ -180,6 +185,7 @@ var NeuFormular = (function () {
       text("image", "Titelbild", { mehr: true, platzhalter: "/assets/images/projekte/<name>/01.jpg – ohne Metadaten" }),
       socialBild(),
       kurzlink(),
+      wiedervorlage(),
       themeField()
     ];
   }
@@ -201,6 +207,7 @@ var NeuFormular = (function () {
         text("original_site", "Original-Website", { mehr: true, platzhalter: "z. B. 35services.de" }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -227,6 +234,7 @@ var NeuFormular = (function () {
         text("date_label", "Text statt Datum", { mehr: true, platzhalter: "z. B. „Januar 2027 – genauer Termin folgt“" }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -267,6 +275,7 @@ var NeuFormular = (function () {
         haken("image_is_illustration", "Foto ist eine eigene SVG-Illustration", { mehr: true }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ],
       pruefe: function (w) {
@@ -296,6 +305,7 @@ var NeuFormular = (function () {
         feld("langtext", "solution", "Lösung (Markdown)", { mehr: true, markdown: true, zeilen: 4 }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -314,6 +324,7 @@ var NeuFormular = (function () {
         text("photo_credit", "Bildnachweis", { mehr: true, hilfe: "Pflicht bei Fremdfotos (Presse, Agentur)" }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -331,6 +342,7 @@ var NeuFormular = (function () {
         text("contact_name", "Pressekontakt", { mehr: true, hilfe: "leer = Pressekontakt aus _data/press.yml" }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -344,7 +356,8 @@ var NeuFormular = (function () {
         adresse("instagram", "Instagram", { mehr: true }),
         text("logo", "Logo", { mehr: true, platzhalter: "/assets/images/partner/<name>.png" }),
         haken("logo_dark", "Logo hat helle Elemente (dunkler Hintergrund)", { mehr: true }),
-        text("page", "Eigene Partnerseite", { mehr: true, platzhalter: "/partners/<name>/", hilfe: "Nur unsere eigene Unterseite (partners/<name>/index.md) – die Website des Partners gehört oben in „Website“." })
+        text("page", "Eigene Partnerseite", { mehr: true, platzhalter: "/partners/<name>/", hilfe: "Nur unsere eigene Unterseite (partners/<name>/index.md) – die Website des Partners gehört oben in „Website“." }),
+        wiedervorlage()
       ]
     },
     // Pages outside the collections, edit only (_plugins/source_files.rb sets page.edit_form, #154).
@@ -361,6 +374,7 @@ var NeuFormular = (function () {
         inhalt("Text der Seite in Markdown"),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -376,6 +390,7 @@ var NeuFormular = (function () {
           hilfe: "Für Mutige: Listen und Karten entstehen aus Liquid ({% for %} …). Vor dem Speichern wird geprüft, ob alle HTML-Tags und Liquid-Blöcke geschlossen sind." }),
         socialBild(),
         kurzlink(),
+        wiedervorlage(),
         themeField()
       ],
       // only check the HTML when it was changed – a title change must never be blocked by the checker
@@ -389,7 +404,8 @@ var NeuFormular = (function () {
         [text("medium", "Medium", { pflicht: true, platzhalter: "Zeitung, Website oder Kanal" }), datum("date", "Erschienen am", { standard: F.heute })],
         adresse("url", "Link zum Bericht", { pflicht: true, hilfe: "ohne Tracking-Parameter (?si=, utm_ …)" }),
         chips("occasion", "🔗 Anlass (eigene Seite)", "seiten", { einzeln: true, ausgabe: einerOderListe, platzhalter: "Termin oder Beitrag suchen …" }),
-        text("note", "Hinweis", { platzhalter: "erscheint in Klammern hinter dem Eintrag" })
+        text("note", "Hinweis", { platzhalter: "erscheint in Klammern hinter dem Eintrag" }),
+        wiedervorlage()
       ]
     }
   };
@@ -910,6 +926,7 @@ var NeuFormular = (function () {
       if (aktiv.edit) {
         aktiv.w = JSON.parse(JSON.stringify(aktiv.edit.w0));
         aktiv.beruehrt = allTouched();
+        aktiv.followUpAnswered = false;
         if (aktiv.crypto) {
           if (aktiv.crypto.wasEncrypted && aktiv.crypto.unlocked) {
             aktiv.w.text = aktiv.crypto.initialPlaintext;
@@ -1116,20 +1133,97 @@ var NeuFormular = (function () {
     return box;
   }
 
+  // ---------- follow-up ("Wiedervorlage", #425) ----------
+  // Editing an entry with follow_up: a box on top asks "another follow-up or done?". Done empties the field (the line
+  // leaves the file), the buttons set a date counted from today. A follow-up that is due (today or earlier) must be
+  // answered before saving (fehlt), one in the future may stay as it is.
+  function followUpQuestion() {
+    return !!(aktiv && aktiv.edit && aktiv.edit.w0.follow_up && !aktiv.edit.rawFields.follow_up &&
+      aktiv.felder.some(function (f) { return f.name === "follow_up"; }));
+  }
+  function isoDay(d) { return d.getFullYear() + "-" + F.zwei(d.getMonth() + 1) + "-" + F.zwei(d.getDate()); }
+  function daysUntil(iso) { return Math.round((new Date(iso + "T12:00:00") - new Date(F.heute() + "T12:00:00")) / 864e5); }
+  // w = one week, m = one month, q = three months – counted from today, not from the old date
+  function followUpFrom(step) {
+    var d = new Date(F.heute() + "T12:00:00");
+    if (step === "w") d.setDate(d.getDate() + 7); else d.setMonth(d.getMonth() + (step === "q" ? 3 : 1));
+    return isoDay(d);
+  }
+  function followUpDate(iso) {
+    var lang = (typeof document !== "undefined" && document.documentElement.lang) || "de";
+    var d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+  }
+  function followUpWhen(n) {
+    if (n < -1) return t("form.follow_up.overdue", { n: -n }, "seit " + -n + " Tagen überfällig");
+    if (n === -1) return t("form.follow_up.overdue_one", null, "seit gestern überfällig");
+    if (n === 0) return t("form.follow_up.today", null, "heute fällig");
+    if (n === 1) return t("form.follow_up.tomorrow", null, "morgen fällig");
+    return t("form.follow_up.in_days", { n: n }, "in " + n + " Tagen fällig");
+  }
+  function followUpDue() {
+    return followUpQuestion() && daysUntil(aktiv.edit.w0.follow_up) <= 0 && !aktiv.followUpAnswered && aktiv.w.follow_up === aktiv.edit.w0.follow_up;
+  }
+  function baueWiedervorlageFrage() {
+    var old = aktiv.edit.w0.follow_up, n = daysUntil(old);
+    var knopf = function (k, key, de, extra) {
+      return '<button type="button" class="btn btn-small' + (extra || "") + '" data-follow-up-choice="' + k + '">' + esc(t(key, null, de)) + "</button>";
+    };
+    var box = F.el('<div class="form-follow-up' + (n <= 0 ? " form-follow-up-due" : "") + '" data-follow-up>'
+      + '<p class="form-follow-up-head"><strong>' + esc(t("form.follow_up.title", { date: followUpDate(old) }, "📅 Wiedervorlage: " + followUpDate(old))) + "</strong> · "
+      + "<span>" + esc(followUpWhen(n)) + "</span></p>"
+      + "<p>" + esc(t("form.follow_up.question", null, "Soll es eine weitere Wiedervorlage geben – oder hat es sich erledigt?")) + "</p>"
+      + '<div class="form-follow-up-choices">'
+      + knopf("done", "form.follow_up.done", "✅ Erledigt")
+      + knopf("w", "form.follow_up.plus_week", "+1 Woche", " btn-ghost") + knopf("m", "form.follow_up.plus_month", "+1 Monat", " btn-ghost")
+      + knopf("q", "form.follow_up.plus_quarter", "+3 Monate", " btn-ghost")
+      + '<label class="form-feld"><span>' + esc(t("form.follow_up.new_date", null, "Neues Datum")) + '</span><input type="date" name="follow_up"></label>'
+      + '</div><small class="form-hilfe" data-follow-up-status role="status"></small></div>');
+    var input = box.querySelector("input"), statusEl = box.querySelector("[data-follow-up-status]");
+    input.value = aktiv.w.follow_up || "";
+    function zeige() {
+      var v = aktiv.w.follow_up, changed = aktiv.followUpAnswered || v !== old;
+      statusEl.textContent = !changed ? "" : v
+        ? t("form.follow_up.chosen_date", { date: followUpDate(v) }, "Nächste Wiedervorlage: " + followUpDate(v))
+        : t("form.follow_up.chosen_done", null, "Erledigt – die Wiedervorlage wird beim Speichern entfernt.");
+      Array.prototype.forEach.call(box.querySelectorAll("[data-follow-up-choice]"), function (b) {
+        var k = b.getAttribute("data-follow-up-choice");
+        b.setAttribute("aria-pressed", String(changed && (k === "done" ? !v : v === followUpFrom(k))));
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-follow-up-choice]");
+      if (!b) return;
+      var k = b.getAttribute("data-follow-up-choice");
+      input.value = k === "done" ? "" : followUpFrom(k);
+      aktiv.followUpAnswered = true;
+      input.dispatchEvent(new Event("input", { bubbles: true })); // → aenderung() writes aktiv.w.follow_up
+      zeige();
+    });
+    // the form's own input handler (aenderung) runs after this one – show the state once it has written the value
+    input.addEventListener("input", function () { aktiv.followUpAnswered = true; setTimeout(zeige, 0); });
+    zeige();
+    return box;
+  }
+
   function baueFelder() {
     destroyEditors();
     var mehrFelder = mehrBox.querySelector(".neu-felder");
     links.innerHTML = ""; mehrFelder.innerHTML = "";
+    var frage = followUpQuestion();
     aktiv.schema.felder.forEach(function (zeile) {
-      var liste = [].concat(zeile), ziel = liste[0].mehr ? mehrFelder : links;
+      var liste = [].concat(zeile).filter(function (f) { return !(frage && f.name === "follow_up"); });
+      if (!liste.length) return;
+      var ziel = liste[0].mehr ? mehrFelder : links;
       var els = liste.map(baueFeld);
       if (els.length === 1) { ziel.appendChild(els[0]); return; }
       var reihe = F.el('<div class="form-reihe"></div>');
       els.forEach(function (x) { reihe.appendChild(x); });
       ziel.appendChild(reihe);
     });
+    if (frage) links.insertBefore(baueWiedervorlageFrage(), links.firstChild);
     mehrBox.hidden = !mehrFelder.children.length;
-    mehrBox.open = aktiv.felder.some(function (f) { return f.mehr && !F.leer(aktiv.w[f.name]); });
+    mehrBox.open = aktiv.felder.some(function (f) { return f.mehr && !(frage && f.name === "follow_up") && !F.leer(aktiv.w[f.name]); });
     dateiInput.value = aktiv.w.datei;
     aktiv.felder.forEach(function (f) { if (f.liste) fuelleListe(f.liste); });
     createMarkdownEditors();
@@ -1342,6 +1436,11 @@ var NeuFormular = (function () {
     }
     if (!aktiv.w.encrypted && aktiv.crypto && aktiv.crypto.wasEncrypted && !aktiv.crypto.unlocked) {
       return "Bitte zuerst den verschlüsselten Inhalt mit dem Passwort entsperren.";
+    }
+    if (followUpDue()) {
+      var fu = form && form.querySelector("[data-follow-up]");
+      if (fu && fu.scrollIntoView) fu.scrollIntoView({ block: "nearest" });
+      return t("form.follow_up.answer_first", null, "Die Wiedervorlage ist fällig: bitte ein neues Datum wählen oder „Erledigt“.");
     }
     return aktiv.schema.pruefe && aktiv.schema.pruefe(aktiv.w);
   }
