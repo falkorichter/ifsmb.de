@@ -15,6 +15,12 @@ Sven [maker-faire-schwedt-uckermark.de/start.html#willkommen](https://maker-fair
 
 Flojo: [ifsmb.de/team/flojo/](/team/flojo/)
 
+3D Druck gesehen:
+- [Gingerbread Santa's Sleigh Kit Cards](https://www.printables.com/model/338712-gingerbread-santas-sleigh-kit-cards)
+- [Gingerbread House Kit Card](https://www.printables.com/model/143185-gingerbread-house-kit-card)
+- [Contest theme:
+2022 Holiday Decorations](https://www.printables.com/contest/261-2022-holiday-decorations) sollte man sich in dem Zusammenhang mal anschauen.
+
 ![iMovie](/assets/images/herausforderungen/dokumentation-wintercamp/01.jpg)
 {: .gallery}
 
