@@ -319,6 +319,17 @@ footer:
 
 Links auf Seiten, die eine Instanz nicht hat (`/spenden/`, `/angebot/`, `/todos/` …), stehen in den Layouts in `{% ifpage … %}` und fallen dann weg (`_plugins/instanz.rb`).
 
+## Wiedervorlage
+
+Jede Ressource (Beitrag, Termin, Projekt, Gerät, Herausforderung, Teamprofil, Presse, Seite) und jeder Partner bzw. Pressebericht in `_data/` kann **ein** Datum zur Wiedervorlage tragen. Es verbindet nichts – es ist nur ein Merker zum Planen.
+
+```
+   follow_up: 2027-01-15  ──► /wiedervorlage/  (nach Datum, Filter: Zeitraum, Art, Text)
+                          ──► ✏️-Formular: „weitere Wiedervorlage oder erledigt?“
+                                 ✅ Erledigt  → Zeile verschwindet aus der Datei
+                                 +1 Woche …   → neues Datum (ab heute)
+```
+
 ## Kurzlinks
 
 Eine Seite mit `short_link` im Front Matter ist zusätzlich unter `/s/<code>/` erreichbar (`_plugins/short_links.rb`, Weiterleitung). Ohne `short_link` gibt es keinen Kurzlink.
