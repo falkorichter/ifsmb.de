@@ -120,7 +120,16 @@
   });
   // challenges are small steps inside projects: little nodes
   var KLEIN = { herausforderung: 1 };
-  nodes.forEach(function (n) { n.r = KLEIN[n.type] ? 3 + Math.min(3, Math.sqrt(n.links.length)) : 5 + Math.min(14, Math.sqrt(n.links.length) * 2.6); });
+  // dot size from the connections in the graph as shown (filters, timeline period): the area grows with their number,
+  // so a hub with hundreds of connections stands out from one with thirty
+  function sizeNodes() {
+    var deg = {};
+    visibleEdges.forEach(function (e) { deg[e.source.id] = (deg[e.source.id] || 0) + 1; deg[e.target.id] = (deg[e.target.id] || 0) + 1; });
+    nodes.forEach(function (n) {
+      var d = deg[n.id] || 0;
+      n.r = KLEIN[n.type] ? 3 + Math.min(3, Math.sqrt(d)) : Math.min(40, 4 + Math.sqrt(d) * 1.9);
+    });
+  }
 
   // ---------- filters ----------
   var shownTypes = {}; Object.keys(TYPES).forEach(function (t) { shownTypes[t] = true; });
@@ -168,10 +177,24 @@
       visibleEdges.forEach(function (e) { deg[e.source.id] = 1; deg[e.target.id] = 1; });
       visible = visible.filter(function (n) { return deg[n.id] || n === selected; });
     }
+    if (period) applyPeriod();
+    sizeNodes();
+    canvas.setAttribute('data-nodes', visible.length);   // for tests: how many nodes the graph shows
     if (selected && visible.indexOf(selected) === -1) select(null);
-    if (period) period.nodes.forEach(function (n) { if (isVisible(n) && visible.indexOf(n) === -1) visible.push(n); });
     reheat(0.5);
     renderTimeline();
+  }
+  // A selected period (timeline) shows only its entries and what they are connected to, with only the edges that
+  // touch an entry of the period – a graph of its own, laid out anew (relayout), not the whole graph with dimmed nodes
+  function applyPeriod() {
+    var inPeriod = {}, keep = {};
+    period.nodes.forEach(function (n) { if (isVisible(n)) inPeriod[n.id] = keep[n.id] = 1; });
+    visibleEdges = visibleEdges.filter(function (e) {
+      if (!inPeriod[e.source.id] && !inPeriod[e.target.id]) return false;
+      keep[e.source.id] = keep[e.target.id] = 1;
+      return true;
+    });
+    visible = nodes.filter(function (n) { return keep[n.id]; });
   }
   function matches(n) { return query && n.title.toLowerCase().indexOf(query) !== -1; }
 
@@ -215,7 +238,7 @@
     alpha *= 0.985;
   }
   function tick() {
-    step(); step();
+    if (!(anim && anim.morph)) { step(); step(); }
     if (anim) animate();
     draw();
     if (alpha > 0.02 || dragNode || anim) requestAnimationFrame(tick); else running = false;
@@ -236,7 +259,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
     ctx.setTransform(dpr * view.k, 0, 0, dpr * view.k, dpr * (W / 2 - view.x * view.k), dpr * (H / 2 - view.y * view.k));
-    var focus = selected ? [selected].concat(selected.links) : (period ? period.nodes : null);
+    // a period is a filter (applyPeriod), not a highlight: its graph is drawn like the whole one
+    var focus = selected ? [selected].concat(selected.links) : null;
     var lw = 1 / view.k;
     visibleEdges.forEach(function (e) {
       var on = selected && (e.source === selected || e.target === selected), K = KIND[e.kind];
@@ -301,7 +325,7 @@
   function select(n, center, keepSearch) {
     if (n && !keepSearch) clearSearch();
     selected = n;
-    period = null;
+    if (period && (!n || visible.indexOf(n) === -1)) leavePeriod();
     renderTimeline();
     if (!n) {
       panel.innerHTML = '<p class="muted">Klicke auf einen Punkt, um seine Verbindungen zu sehen. Mit dem Mausrad zoomen, den Hintergrund ziehen zum Verschieben.</p>';
@@ -322,6 +346,11 @@
     if (center) flyTo(n);
     draw();
   }
+  function leavePeriod() {
+    period = null;
+    refilter();
+    if (fullLayout) { relayout(fullLayout); fullLayout = null; }
+  }
   panel.addEventListener('click', function (ev) {
     var a = ev.target.closest('a[data-node]');
     if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;   // modifier keys: open the page
@@ -339,18 +368,45 @@
     view.x = anim.from.x + (anim.to.x - anim.from.x) * e;
     view.y = anim.from.y + (anim.to.y - anim.from.y) * e;
     view.k = anim.from.k + (anim.to.k - anim.from.k) * e;
+    if (anim.morph) anim.morph.forEach(function (m) { m.n.x = m.x0 + (m.x1 - m.x0) * e; m.n.y = m.y0 + (m.y1 - m.y0) * e; m.n.vx = m.n.vy = 0; });
     if (anim.t >= 1) anim = null;
   }
   function fit() {
-    if (!visible.length) return;
+    var v = fitView();
+    if (!v) return;
+    view.x = v.x; view.y = v.y; view.k = v.k;
+    draw();
+  }
+  // positions of the whole graph while a period shows its own; restored when the period is left
+  var fullLayout = null;
+  function saveLayout() {
+    if (fullLayout) return;
+    fullLayout = {};
+    nodes.forEach(function (n) { fullLayout[n.id] = [n.x, n.y]; });
+  }
+  // lay out the visible nodes anew (synchronously, or back to saved positions), then let them glide there and zoom to fit
+  function relayout(target) {
+    var start = visible.map(function (n) { return { n: n, x0: n.x, y0: n.y }; });
+    if (target) visible.forEach(function (n) { var p = target[n.id]; if (p) { n.x = p[0]; n.y = p[1]; } });
+    else {
+      alpha = 1;
+      for (var i = 0; i < 300; i++) step();
+    }
+    start.forEach(function (m) { m.x1 = m.n.x; m.y1 = m.n.y; m.n.x = m.x0; m.n.y = m.y0; m.n.vx = m.n.vy = 0; });
+    var to = fitView(start.map(function (m) { return { x: m.x1, y: m.y1 }; }));
+    alpha = 0.02;
+    anim = { from: { x: view.x, y: view.y, k: view.k }, to: to || { x: view.x, y: view.y, k: view.k }, t: 0, morph: start };
+    reheat(0.02);
+  }
+  function fitView(pts) {
+    pts = pts || visible;
+    if (!pts.length) return null;
     // ignore the outermost 5 % so a lone far-away pair does not shrink everything
-    var xs = visible.map(function (n) { return n.x; }).sort(function (a, b) { return a - b; });
-    var ys = visible.map(function (n) { return n.y; }).sort(function (a, b) { return a - b; });
+    var xs = pts.map(function (n) { return n.x; }).sort(function (a, b) { return a - b; });
+    var ys = pts.map(function (n) { return n.y; }).sort(function (a, b) { return a - b; });
     var lo = Math.floor(xs.length * 0.05), hi = Math.max(lo, Math.ceil(xs.length * 0.95) - 1);
     var x0 = xs[lo], x1 = xs[hi], y0 = ys[lo], y1 = ys[hi];
-    view.x = (x0 + x1) / 2; view.y = (y0 + y1) / 2;
-    view.k = Math.min(2, 0.9 * Math.min(W / (x1 - x0 + 60), H / (y1 - y0 + 60)));
-    draw();
+    return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, k: Math.min(2, 0.9 * Math.min(W / (x1 - x0 + 60), H / (y1 - y0 + 60))) };
   }
 
   // ---------- pointer input ----------
@@ -395,7 +451,12 @@
     var p = pos(ev);
     delete pointers[ev.pointerId];
     if (pinch) { if (Object.keys(pointers).length < 2) pinch = null; return; }
-    if (!moved) { var n = nodeAt(p.x, p.y); select(n === selected ? null : n); }
+    if (!moved) {
+      var n = nodeAt(p.x, p.y);
+      if (n === selected) n = null;
+      if (!n && period) { if (selected) showPeriod(); }   // inside a period: back to it, the filter stays
+      else select(n);
+    }
     dragNode = null; panning = null;
   }
   canvas.addEventListener('pointerup', up);
@@ -683,19 +744,23 @@
     if (!items.length) return;
     clearSearch();
     selected = null;
+    saveLayout();
     period = { key: key, to: to, nodes: items };
-    items.forEach(function (n) { if (visible.indexOf(n) === -1) visible.push(n); });
+    refilter();
+    showPeriod();
+    relayout();
+  }
+  // panel and address of the selected period; also when a node inside it is deselected (the filter stays)
+  function showPeriod() {
+    var key = period.key, to = period.to, items = period.nodes;
+    selected = null;
     panel.innerHTML = '<p class="meta">Zeitleiste' + (key > todayKey ? ' · geplant' : '') + '</p><h2>' + esc(rangeName(key, to)) + '</h2>' +
       '<p class="netz-diashow" data-netz-diashow-box hidden></p>' +
-      '<p class="muted">' + items.length + (items.length === 1 ? ' Eintrag' : ' Einträge') + ' – im Netzwerk hervorgehoben.</p>' + groupedList(items);
+      '<p class="muted">' + items.length + (items.length === 1 ? ' Eintrag' : ' Einträge') + ' – das Netzwerk zeigt nur sie und was mit ihnen verbunden ist. „Alles zeigen“ holt das ganze Netzwerk zurück.</p>' + groupedList(items);
     history.replaceState(null, '', '#zeit:' + key + (to !== key ? '..' + to : ''));
     diashowButton(key, to);
     renderTimeline();
-    // pan the graph to the middle of the month's nodes
-    var cx = 0, cy = 0;
-    items.forEach(function (n) { cx += n.x; cy += n.y; });
-    anim = { from: { x: view.x, y: view.y, k: view.k }, to: { x: cx / items.length, y: cy / items.length, k: view.k }, t: 0 };
-    reheat(0.05);
+    draw();
   }
   // ---------- slideshow of a period: photos of the posts in it (/network/fotos.json, assets/js/diashow.js) ----------
   var fotos = null;
