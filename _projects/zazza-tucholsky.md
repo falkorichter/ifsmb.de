@@ -12,6 +12,7 @@ links:
     category: partner
 personal: true
 encrypted: true
+linked: [/equipment/trucker-belt-synthesizer-synth-from-tina/]
 uuid: 7101281c-f0a9-4fba-97bd-b9e71ce9c74f
 ---
 
