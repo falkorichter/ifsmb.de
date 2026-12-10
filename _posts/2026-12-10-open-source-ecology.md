@@ -3,6 +3,7 @@ title: Open source ecology
 date: 2026-12-10 14:51:00 +0100
 author: falko-richter
 linked: [/projects/rc-kran-linearaktuator/, /equipment/snapmaker-u1-falko/, /challenges/ktg-orca-slicer-hardware/, /news/2026/01/30/falko-erkundet-die-all-about-automation/]
+personal: true
 uuid: b927d87f-addb-4373-b567-4b8550711c48
 ---
 
