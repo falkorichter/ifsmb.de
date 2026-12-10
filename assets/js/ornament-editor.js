@@ -32,7 +32,12 @@
   let conns = [];          // [{a:[x,y], b:[x,y], ia, ib, w, l, ds, de}]  ds/de: dovetail at a/b
   const COLORS = { cb: '#1d3b2f', cc: '#a52345', ch: '#c9a227' };
   // global settings (kept when another file is loaded)
-  const params = { w: 1.4, l: 1.5, ds: 0, de: 0, t: 3, h: 1.5, hod: 8, hid: 4.4, hf: '1', hlow: false, embed: false, embedSvg: false, ...COLORS };
+  const params = { w: 1.4, l: 1.5, ds: 0, de: 0, t: 3, h: 1.5, hod: 8, hid: 4.4, fit: 60, hf: '1', hlow: false, embed: false, embedSvg: false, ...COLORS };
+  const SETTINGS_KEY = 'ifsmb-ornament-editor:settings';   // browser-wide settings: { fit }
+  try { const st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); if (st.fit >= 0) params.fit = +st.fit; } catch (e) { /* storage unavailable */ }
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fit: params.fit })); } catch (e) { /* storage unavailable */ }
+  }
   // per-file settings: k = scale (mm per SVG mm), colors = fill colours that form the body, speck = min island mm², hk = hook on
   const FILE_KEYS = ['k', 'colors', 'speck', 'hk', 'keep'];   // keep = one part + filament per original colour
   const MAX_KEEP = 9;      // most colours kept as separate filaments
@@ -652,6 +657,7 @@
           : hookG && hookG.holeHit > 0.01 ? [msg('hookHole', { area: num(hookG.holeHit) }), 'oe-bad'] : null,
       ]);
       $('size').value = +w.toFixed(1);
+      $('fit').value = params.fit; $('fit-now').disabled = !(params.fit > 0) || !S.islands.length;
       const nb = S.islands.length ? bodyParts().length : 0, nf = bodyFil();
       const parts = [[msg('partBodyParts', { part: msg('partBody'), n: nb }), nf > 1 ? '1–' + nf : 1],
         ...(conns.length ? [[msg('partConnectors'), nf + 1]] : []), ...(hookG ? [[msg('partHook'), hookFil()]] : [])];
@@ -793,16 +799,25 @@
   $('hook-auto').onclick = () => { hookPos = null; if (S) refresh(-1); };
 
   // artwork: scale, specks, colours
-  $('size').onchange = (ev) => {
-    if (!S) return;
-    const w = +ev.target.value, cur = S.bb[2] - S.bb[0];
-    if (!(w > 0) || !(cur > 0)) return updatePanel();
-    const f = w / cur;
+  function rescale(f) {                            // scale the artwork, connectors and hook position by f
+    if (!(f > 0) || !isFinite(f) || f === 1) return updatePanel();
     params.k *= f;
     for (const c of conns) { c.a = [c.a[0] * f, c.a[1] * f]; c.b = [c.b[0] * f, c.b[1] * f]; }
     if (hookPos) hookPos = { x: hookPos.x * f, y: hookPos.y == null ? null : hookPos.y * f };
     rebuild(true);
+  }
+  $('size').onchange = (ev) => { if (S) rescale(+ev.target.value / (S.bb[2] - S.bb[0])); };
+  function fitNow() {                              // longest side -> params.fit
+    if (!S || !S.islands.length || !(params.fit > 0)) return;
+    rescale(params.fit / Math.max(S.bb[2] - S.bb[0], S.bb[3] - S.bb[1]));
+  }
+  $('fit').value = params.fit;
+  $('fit').onchange = (ev) => {
+    params.fit = Math.max(0, +ev.target.value || 0);
+    saveSettings();
+    fitNow();
   };
+  $('fit-now').onclick = fitNow;
   $('speck').oninput = (ev) => { params.speck = +ev.target.value; $('specko').value = offOr(params.speck, '< ' + num(params.speck) + ' mm²'); };
   $('speck').onchange = () => S && rebuild();
   function renderColors() {
@@ -841,9 +856,14 @@
   function state() {
     return { conns, params, file: Object.fromEntries(FILE_KEYS.map(k => [k, params[k]])), hookPos, autoConns };
   }
-  function applyState(d) {
+  // params.fit is a browser setting: a project file (fromProject) that carries it sets it, the per-file
+  // autosave and projects without it leave it as it is
+  function applyState(d, fromProject = false) {
     if (!d || !Array.isArray(d.conns)) return false;
+    const fit = params.fit, pf = d.params && d.params.fit;
     conns = d.conns; Object.assign(params, d.params || {}, d.file || {}); hookPos = d.hookPos || null; autoConns = !!d.autoConns;
+    params.fit = fit;
+    if (fromProject && typeof pf === 'number' && pf >= 0) { params.fit = pf; saveSettings(); }
     return true;
   }
   function save() { if (!S) return; try { localStorage.setItem(storeKey(), JSON.stringify(state())); } catch (e) { /* storage unavailable */ } }
@@ -1032,16 +1052,16 @@
   async function loadSteps(text, name, proj) {
     const src = importSvg(text);
     S = { name, src, text, hash: hashText(text), warn: '', note: '' };
-    // per-file defaults: every colour except white; real size if it is a plausible ornament size, else 80 mm wide;
+    // per-file defaults: every colour except white; longest side = params.fit mm (0: the size in the SVG);
     // no hook for files from make_ornament.py (they already have their loop)
     const colors = [...src.colors.keys()].filter(c => !isWhite(c));
     params.colors = colors.length ? colors : [...src.colors.keys()];
-    const nb = naturalBox(params.colors), nw = nb ? nb[2] - nb[0] : 80;
-    params.k = nw >= 20 && nw <= 200 ? 1 : 80 / nw;
+    const nb = naturalBox(params.colors), ns = nb ? Math.max(nb[2] - nb[0], nb[3] - nb[1]) : 0;
+    params.k = params.fit > 0 && ns > 0 ? params.fit / ns : 1;
     params.speck = 0.3; params.hk = !src.generated; params.keep = false; hookPos = null; conns = [];
     let restored;
     if (proj) {
-      restored = applyState(proj.state); pending = null;
+      restored = applyState(proj.state, true); pending = null;
       if (proj.logo && proj.logo.hash !== S.hash) S.note = msg('projectWrongLogo', { name, logo: proj.logo.name });
     } else restored = restore();
     params.colors = (params.colors || []).filter(c => src.colors.has(c));   // colours of another SVG don't apply

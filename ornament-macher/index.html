@@ -83,6 +83,8 @@ uuid: 7283f8e4-4994-46f3-92ec-ad0b97b6ae15
 
     <h2>Grafik</h2>
     <label class="oe-row">Breite <input type="number" data-oe="size" min="5" max="500" step="0.5"><output>mm</output></label>
+    <label class="oe-row oe-row-button">Längste Seite <input type="number" data-oe="fit" min="0" max="500" step="1"><button type="button" class="oe-button" data-oe="fit-now" title="diese Datei so skalieren, dass die längste Seite so lang ist">Anpassen</button></label>
+    <p class="oe-hint">Neue Dateien starten mit der längsten Seite in dieser Größe (0 = Größe aus der SVG). <strong>Anpassen</strong> wendet sie auf diese Datei an.</p>
     <label class="oe-row">Krümel weg <input type="range" data-oe="speck" min="0" max="5" step="0.1"><output data-oe="specko"></output></label>
     <div class="oe-colors" data-oe="colors"></div>
     <label class="oe-check"><input type="checkbox" data-oe="keep" disabled> Farben behalten (je ein Filament)</label>
@@ -139,7 +141,7 @@ uuid: 7283f8e4-4994-46f3-92ec-ad0b97b6ae15
 
 <h2 id="so-gehts">So geht's</h2>
 <ol>
-  <li><strong>SVG öffnen</strong> (oder hineinziehen). Gebraucht werden Flächen – Pfade, Rechtecke, Kreise, Polygone, auch in Gruppen mit Transformationen. Linien zählen mit ihrer Strichstärke, Beschneidungspfade (<code>clip-path</code>) werden angewendet. Maße in mm, pt oder px werden umgerechnet; die <strong>Breite</strong> stellst du im Editor ein. Jeder getrennte Umriss wird eine Insel.</li>
+  <li><strong>SVG öffnen</strong> (oder hineinziehen). Gebraucht werden Flächen – Pfade, Rechtecke, Kreise, Polygone, auch in Gruppen mit Transformationen. Linien zählen mit ihrer Strichstärke, Beschneidungspfade (<code>clip-path</code>) werden angewendet. Maße in mm, pt oder px werden umgerechnet; neue Dateien starten mit der längsten Seite bei 60 mm (einstellbar unter <strong>Längste Seite</strong>), die <strong>Breite</strong> stellst du im Editor ein. Jeder getrennte Umriss wird eine Insel.</li>
   <li><strong>Farben wählen.</strong> Jede Füll- und Linienfarbe der Grafik erscheint als Kästchen: Was angehakt ist, wird Körper. Ein weißer Hintergrund ist von selbst aus; ohne eine ausgefüllte Fläche (zum Beispiel die Kontur hinter dem Logo) wird aus dem Bild ein Scherenschnitt. <strong>Krümel weg</strong> lässt winzige Inseln weg. Mit <strong>Farben behalten</strong> (bis 9 Farben) wird jede Farbe ein eigenes Teil mit eigenem Filament – für einen mehrfarbigen Druck wie im Original.</li>
   <li><strong>Verbinder prüfen.</strong> Der Vorschlag verbindet alle Inseln mit möglichst kurzen Stegen (ein minimaler Spannbaum). Orange umrandete Inseln hängen noch lose. Griffe verschieben, Verbinder hinzufügen oder löschen, Breite, Länge und Schwalbenschwanz anpassen. Die Verbinder sind halb so hoch wie der Körper und reichen an beiden Enden 1,5 mm hinein – so halten die Farben besser aneinander.</li>
   <li><strong>Öse setzen.</strong> Sie sitzt von selbst über dem Schwerpunkt auf dem oberen Rand; seitlich ziehen, wenn sie woanders hin soll.</li>
