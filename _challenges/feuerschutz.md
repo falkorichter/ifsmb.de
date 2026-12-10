@@ -32,4 +32,6 @@ Montage: Die Befestigung erfolgt einfach oberhalb der potenziellen Brandquelle, 
 
 ![Screenshot](/assets/images/herausforderungen/feuerschutz/02.jpg)
 ![Screenshot](/assets/images/herausforderungen/feuerschutz/01.jpg)
+![BlazeCut bei 35services](/assets/images/herausforderungen/feuerschutz/04.jpg)
+![BlazeCut bei 35services](/assets/images/herausforderungen/feuerschutz/03.jpg)
 {: .gallery}
