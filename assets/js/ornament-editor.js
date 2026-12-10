@@ -35,6 +35,9 @@
   const params = { w: 1.4, l: 1.5, ds: 0, de: 0, t: 3, h: 1.5, hod: 8, hid: 4.4, fit: 60, hf: '1', hlow: false, embed: false, embedSvg: false, ...COLORS };
   const SETTINGS_KEY = 'ifsmb-ornament-editor:settings';   // browser-wide settings: { fit }
   try { const st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); if (st.fit >= 0) params.fit = +st.fit; } catch (e) { /* storage unavailable */ }
+  function saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fit: params.fit })); } catch (e) { /* storage unavailable */ }
+  }
   // per-file settings: k = scale (mm per SVG mm), colors = fill colours that form the body, speck = min island mm², hk = hook on
   const FILE_KEYS = ['k', 'colors', 'speck', 'hk', 'keep'];   // keep = one part + filament per original colour
   const MAX_KEEP = 9;      // most colours kept as separate filaments
@@ -654,7 +657,7 @@
           : hookG && hookG.holeHit > 0.01 ? [msg('hookHole', { area: num(hookG.holeHit) }), 'oe-bad'] : null,
       ]);
       $('size').value = +w.toFixed(1);
-      $('fit-now').disabled = !(params.fit > 0) || !S.islands.length;
+      $('fit').value = params.fit; $('fit-now').disabled = !(params.fit > 0) || !S.islands.length;
       const nb = S.islands.length ? bodyParts().length : 0, nf = bodyFil();
       const parts = [[msg('partBodyParts', { part: msg('partBody'), n: nb }), nf > 1 ? '1–' + nf : 1],
         ...(conns.length ? [[msg('partConnectors'), nf + 1]] : []), ...(hookG ? [[msg('partHook'), hookFil()]] : [])];
@@ -811,7 +814,7 @@
   $('fit').value = params.fit;
   $('fit').onchange = (ev) => {
     params.fit = Math.max(0, +ev.target.value || 0);
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fit: params.fit })); } catch (e) { /* storage unavailable */ }
+    saveSettings();
     fitNow();
   };
   $('fit-now').onclick = fitNow;
@@ -853,11 +856,14 @@
   function state() {
     return { conns, params, file: Object.fromEntries(FILE_KEYS.map(k => [k, params[k]])), hookPos, autoConns };
   }
-  function applyState(d) {
+  // params.fit is a browser setting: a project file (fromProject) that carries it sets it, the per-file
+  // autosave and projects without it leave it as it is
+  function applyState(d, fromProject = false) {
     if (!d || !Array.isArray(d.conns)) return false;
-    const fit = params.fit;                         // a browser setting, not part of a file's state
+    const fit = params.fit, pf = d.params && d.params.fit;
     conns = d.conns; Object.assign(params, d.params || {}, d.file || {}); hookPos = d.hookPos || null; autoConns = !!d.autoConns;
     params.fit = fit;
+    if (fromProject && typeof pf === 'number' && pf >= 0) { params.fit = pf; saveSettings(); }
     return true;
   }
   function save() { if (!S) return; try { localStorage.setItem(storeKey(), JSON.stringify(state())); } catch (e) { /* storage unavailable */ } }
@@ -1055,7 +1061,7 @@
     params.speck = 0.3; params.hk = !src.generated; params.keep = false; hookPos = null; conns = [];
     let restored;
     if (proj) {
-      restored = applyState(proj.state); pending = null;
+      restored = applyState(proj.state, true); pending = null;
       if (proj.logo && proj.logo.hash !== S.hash) S.note = msg('projectWrongLogo', { name, logo: proj.logo.name });
     } else restored = restore();
     params.colors = (params.colors || []).filter(c => src.colors.has(c));   // colours of another SVG don't apply
