@@ -1,10 +1,3 @@
----
-title: Open source ecology
-date: 2026-12-10 14:51:00 +0100
-author: falko-richter
-uuid: b927d87f-addb-4373-b567-4b8550711c48
----
-
 - https://fairemaus.de/produkt/bausatz/
 - https://askotec.openculture.agency/
 - https://github.com/opencultureagency/Repair-Kit
@@ -23,3 +16,14 @@ uuid: b927d87f-addb-4373-b567-4b8550711c48
 - https://rackspeed.de/managed-nextcloud managed nextcloud
 - Snapmaker Drucker https://eu.snapmaker.com/products/snapmaker-u1-3d-printer
 - Mein SnapMaker Drucker https://ifsmb.de/equipment/snapmaker-u1-falko/
+- Drust Berlin bubble https://drustcycles.com/
+- https://openhwfoundation.org/
+- https://github.com/OpenSourceEcology/Civilization-Starter-Kit
+- https://www.opensourceecology.org/
+- https://www.ose-germany.de/
+- Uni Stick https://wiki.fsfw-dresden.de/doku.php?id=doku:uni-stick
+- https://fsfw-dresden.github.io/schulstick-page/
+- https://schulstick.org/
+- https://media.ccc.de/v/ds24-468-die-fsfw-schul-uni-und-makersticks
+- https://ifsmb.de/challenges/ktg-orca-slicer-hardware/
+- https://35services.ifsmb.de/network/?verbund=0 eine IfSMB Instanz
