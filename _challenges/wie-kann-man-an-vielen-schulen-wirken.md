@@ -7,7 +7,7 @@ since: 2025-11-01
 important: true
 team: [falko-richter]
 projects: [ifsmb-de]
-linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/, /wiedervorlage/]
+linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/, /wiedervorlage/, /projects/schild-sicherheitsbereich/]
 uuid: ea46fe73-45ee-4ad3-95b1-fdf740f627e8
 ---
 
@@ -20,7 +20,7 @@ Falko würde gerne das, was er hier bei ifsmb.de dokumentiert und ehrenamtlich m
 
 ## Dayjob
 
-*Stichworte: Servant Leadership, Wissenshierarchien, Kompetenzhierarchien, rollenbasiertes Arbeiten*
+*Stichworte: Servant Leadership, Sicherheit und Gefährdungsbeurteilung, Wissenshierarchien, Kompetenzhierarchien, rollenbasiertes Arbeiten*
 
 Besides the work at schools, I'm also open to a day job as a manager. This is how I see myself in that role.
 
@@ -29,6 +29,8 @@ Besides the work at schools, I'm also open to a day job as a manager. This is ho
 **Close to the details.** I like to go into detail, and I don't think that contradicts trust. Knowing how things work – down to how a 3MF file is built inside or why a slicer crashes – lets me ask the right questions, judge risks honestly and help when someone is stuck. I use that knowledge to support people, not to take their work out of their hands. I love data, and I might be a bit of an overthinker – the upside is that I notice early when something is off, in a system or in a team, and can raise it while it is still small and easy to fix together.
 
 **Trust in the people around me.** Good things happen when people are trusted with real responsibility. In the [3D printing club at the KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) I share the lead with [Gregor]({{ '/team/gregor-dill/' | relative_url }}), and the children themselves looked for sponsors, kept the cash book and worked out what a vehicle costs ([first year]({{ '/projects/ktg-ag-jahr-1/' | relative_url }})). Trust comes first; checking in and helping come with it.
+
+**Trust needs safety.** Real responsibility only works when people are safe. At 35services e.V. I led the first real safety initiative, [Sicherheit an der Drehmaschine](https://35services.de/2026/sicherheit-an-der-drehmachine/) (safety at the lathe). For our new lathe we wrote a risk assessment (Gefährdungsbeurteilung). It builds on the accident prevention register of the Verbund Offener Werkstätten (Unglücks-Verhinderungs-Verzeichnis), on what I learned visiting the metalworkers' guild, and on ideas from many members. One long list generates two documents: the checklist next to the machine, to look at every time, and the induction checklist that every member goes through before they may use the machine at all. Everything is kept with its history, so members who haven't used the machine for a while can see what changed. The induction is built from LaTeX on GitHub (adapted from the FabLab of FAU Erlangen-Nürnberg), and a printed [safety area sign]({{ '/projects/schild-sicherheitsbereich/' | relative_url }}) keeps the area clear during busy opening hours. We share all of it openly, so other makespaces can copy it.
 
 **Difficult conversations.** I've had many of them, and I've grown through them. As a volunteer board member – formerly at [35services e.V.](https://35services.de/), now at the [Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}) – I moderate between fellow board members when a disagreement turns into a power struggle, for example when resigning is used as a threat instead of arguing about the matter, and bring the conversation back to the issue itself. As a parent representative at school and district level, I talk with schools and parents about their children: helping parents see that their child needs special support – not being able to read yet is okay, but not accepting it puts the child under stress. In the 3D printing club I work with neurodivergent children, each with their own needs. I took coaching in non-aggressive communication, and "I" statements shape how I give feedback and handle conflict: say what I observe and how it affects me, ask instead of accuse.
 
@@ -63,6 +65,7 @@ How I see myself against the competencies typically expected of a first-line sof
 | Ship in small increments, balance risk | New features are tried in a separate repository first, risky ones stay opt-in until tested, prototypes before polish | strong |
 | Make it easy for others to contribute | Code free of site names so other instances reuse it; forms and templates so people without GitHub can write | strong |
 | Quality through automation | Checks for dead links, location data in photos, galleries, end-to-end tests, watertight meshes | good |
+| Safety and risk management | Led the first real safety initiative at 35services e.V.: risk assessment for the lathe with ideas from many members, generated machine and induction checklists, mandatory induction, everything versioned and shared openly | strong |
 | Prioritise and adapt | [Todos]({{ '/todos/' | relative_url }}) sorted by urgency and importance, [challenges]({{ '/challenges/' | relative_url }}) collected separately | good |
 | Plan and track delivery (estimates, backlog) | Follow-up dates ([Wiedervorlage]({{ '/wiedervorlage/' | relative_url }})) on every page of this site, todos and challenges; client work planned and tracked meticulously – a website move for a small business with a snapshot before every change, timestamped checks with proof and a clear next step, and a WordPress consulting project planned the same way. No sprints or estimates with a team yet | good |
 
