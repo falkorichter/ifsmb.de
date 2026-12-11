@@ -20,6 +20,8 @@ Falko würde gerne das, was er hier bei ifsmb.de dokumentiert und ehrenamtlich m
 
 ## Dayjob
 
+*Stichworte: Servant Leadership, Wissenshierarchien, Kompetenzhierarchien, rollenbasiertes Arbeiten*
+
 Besides the work at schools, I'm also open to a day job as a manager. This is how I see myself in that role.
 
 **A servant leader.** I see my job as a manager as working for my team, not the other way round: clearing the way, getting people what they need, and making sure their work is seen. The people doing the work know best what is in their way, so I listen first and then help to remove it.
@@ -29,6 +31,8 @@ Besides the work at schools, I'm also open to a day job as a manager. This is ho
 **Trust in the people around me.** Good things happen when people are trusted with real responsibility. In the [3D printing club at the KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) I share the lead with [Gregor]({{ '/team/gregor-dill/' | relative_url }}), and the children themselves looked for sponsors, kept the cash book and worked out what a vehicle costs ([first year]({{ '/projects/ktg-ag-jahr-1/' | relative_url }})). Trust comes first; checking in and helping come with it.
 
 **Difficult conversations.** I've had many of them, and I've grown through them. As a volunteer board member – formerly at [35services e.V.](https://35services.de/), now at the [Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}) – I moderate between fellow board members when a disagreement turns into a power struggle, for example when resigning is used as a threat instead of arguing about the matter, and bring the conversation back to the issue itself. As a parent representative at school and district level, I talk with schools and parents about their children: helping parents see that their child needs special support – not being able to read yet is okay, but not accepting it puts the child under stress. In the 3D printing club I work with neurodivergent children, each with their own needs. I took coaching in non-aggressive communication, and "I" statements shape how I give feedback and handle conflict: say what I observe and how it affects me, ask instead of accuse.
+
+**Knowledge and competence hierarchies, role-based work.** I know and use knowledge hierarchies, competence hierarchies and role-based working (Wissenshierarchien, Kompetenzhierarchien, rollenbasiertes Arbeiten): decisions sit with whoever knows the subject best, not with whoever has the title, and responsibilities are tied to roles rather than to persons, so they can be handed over. On the [board of the Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}) that means clarifying who is in charge of IT, defining an admin role and writing runbooks for handovers.
 
 **Empowerment and growth.** What I care about most is that people grow: children who design their first part in Tinkercad ([second year]({{ '/projects/ktg-ag-jahr-2/' | relative_url }})), teachers who discover what a printer can do for their own lessons, schools that build their own makespace ([Rosalind-Franklin-Gymnasium]({{ '/projects/3d-druck-ag-rosalind-franklin-gymnasium/' | relative_url }})). I build tools so that others can do things without me – [writing on this website without knowing GitHub]({{ '/news/2026/11/17/mitschreiben-leicht-gemacht/' | relative_url }}), turning any drawing into a multicolour print with the [Ornament-Macher]({{ '/ornament-macher/' | relative_url }}). Success for me is when a team or a school runs on its own.
 
