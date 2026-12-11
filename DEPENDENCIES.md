@@ -2,7 +2,7 @@
 
 Alles, worauf ifsmb.de angewiesen ist – im Browser, beim Bauen, in den Tests und in lokalen Skripten. Regeln in `CLAUDE.md` unter „Abhängigkeiten“: **Was hier nicht steht, wird nicht benutzt.** Neue, aktualisierte und entfernte Einträge kommen mit genauer Version auch ins `CHANGELOG.md` und in die PR-Beschreibung.
 
-Stand: 01.12.2026
+Stand: 11.12.2026
 
 ## 1. Im Browser (wird an Besucher*innen ausgeliefert)
 
@@ -229,6 +229,12 @@ Stand: 01.12.2026
 | OpenSCAD | 2021.01 getestet | `_logo/badge/` (Badge zum Drucken) | – |
 | SF Mono Heavy (Schrift von macOS) | mit macOS | `_logo/badge/ifsmb-badge.scad` (nur für Namen auf Badges) | liegt nicht im Repo; andere Systeme: `name_font` |
 | Python 3 (ohne Zusatzpakete) | – | `_logo/badge/wordmark_from_svg.py`, `export_colored.py` | – |
+
+## 5. Auf dem eigenen Server (PHP-Webspace)
+
+| Was | Version | Benutzt von | Hinweis |
+|---|---|---|---|
+| PHP mit `mail()` | ≥ 7.0 (lokal 8.5.10 getestet) | `_server/comment/comment.php` – Kommentar-Formular „💬 Frage oder Kommentar?“ | keine Pakete, keine Datenbank, nur PHP-Bordmittel (`hash_hmac`, `random_bytes`, `mail`). Läuft auf einem eigenen Webspace, nicht auf GitHub Pages; Adresse in `_config.yml` → `comments.endpoint`. Einrichten, Testen, Entfernen: `_server/comment/README.md`. Ohne Endpunkt bietet das Fenster nur GitHub an |
 
 ## Offene Punkte
 
