@@ -41,6 +41,7 @@ Besides the work at schools, I'm also open to a day job as a manager. This is ho
 - Hand over responsibility early and stay available as a sparring partner.
 - Address conflicts early and keep them about the matter, with "I" statements instead of accusations.
 - Look at the data before judging, and raise concerns early, in a supportive way.
+- Stick to facts, talk in person where possible, follow up with a written summary – and give a heads-up before anything becomes a surprise.
 - Lower the barrier for others to contribute, instead of being the bottleneck myself.
 - Improve the process itself continuously: write down what we learned, automate the checks, and make the next time easier.
 - Take on the unglamorous work that keeps a group running, as on the [board of the Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}): onboarding, handovers, runbooks.
@@ -84,5 +85,5 @@ How I see myself against the competencies typically expected of a first-line sof
 | Set goals and roadmaps | Club goals (every child builds an RC vehicle), the goal of 3D printing at many schools | good |
 | Own my development | This page, the board role, coaching | good |
 | Propose improvements with success metrics | I love data; few documented examples with a success metric defined up front yet | growing |
-| Seek feedback upward and sideways | Not documented yet | growing |
+| Give and seek feedback upward and sideways | A long history of giving feedback to the board of directors as a member: sticking to facts, in personal conversations wherever possible, followed by a written summary, and a heads-up before anything comes as a surprise. Asking for feedback on my own work is less documented yet | good |
 
