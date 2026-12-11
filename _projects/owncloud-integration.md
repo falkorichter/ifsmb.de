@@ -32,8 +32,6 @@ uuid: a4838665-2f30-414f-83fc-fcda003ac7f0
 - [https://apps.apple.com/de/app/nextcloud-notes/id813973264?l=en-GB](https://apps.apple.com/de/app/nextcloud-notes/id813973264?l=en-GB)
 - [ ] [sollte nativ funktionieren](https://share.gemini.google/BnC7PUWz3Ivk)
 
-
-
 # owncloud?
 Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und Nextcloud ist. owncloud bietet zum Beispiel einen online Dienst an, der auch interessant sein könnte.
 - https://apps.apple.com/de/app/owncloud-online/id1436996124?l=en-GB
@@ -46,6 +44,17 @@ Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und N
 ![Nextcloud Kalender](/assets/images/projekte/owncloud-integration/06.jpg)
 ![Kalender funktioniert](/assets/images/projekte/owncloud-integration/07.jpg)
 {: .gallery}
+
+### Direkt in den Kalender
+
+![Account hinzufügen](/assets/images/projekte/owncloud-integration/23.jpg)
+![Unten CalDav auswählen](/assets/images/projekte/owncloud-integration/24.jpg)
+![Daten eingeben](/assets/images/projekte/owncloud-integration/25.jpg)
+![Funktioniert](/assets/images/projekte/owncloud-integration/26.jpg)
+![Beispiel](/assets/images/projekte/owncloud-integration/27.jpg)
+![Funktioniert](/assets/images/projekte/owncloud-integration/28.jpg)
+{: .gallery}
+
 
 ## Android Integration 
 ![Android Integration](/assets/images/projekte/owncloud-integration/08.jpg)
@@ -63,4 +72,3 @@ Falko will gerne noch mal verstehen, was der Unterschied zwischen owncloud und N
 ![Android Integration](/assets/images/projekte/owncloud-integration/20.jpg)
 ![Android Integration](/assets/images/projekte/owncloud-integration/21.jpg)
 ![Android Integration](/assets/images/projekte/owncloud-integration/22.jpg)
-{: .gallery}
