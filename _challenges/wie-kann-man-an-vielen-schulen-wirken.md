@@ -24,7 +24,7 @@ Besides the work at schools, I'm also open to a day job as a manager. This is ho
 
 **A servant leader.** I see my job as a manager as working for my team, not the other way round: clearing the way, getting people what they need, and making sure their work is seen. The people doing the work know best what is in their way, so I listen first and then help to remove it.
 
-**Close to the details.** I like to go into detail, and I don't think that contradicts trust. Knowing how things work – down to how a 3MF file is built inside or why a slicer crashes – lets me ask the right questions, judge risks honestly and help when someone is stuck. I use that knowledge to support people, not to take their work out of their hands.
+**Close to the details.** I like to go into detail, and I don't think that contradicts trust. Knowing how things work – down to how a 3MF file is built inside or why a slicer crashes – lets me ask the right questions, judge risks honestly and help when someone is stuck. I use that knowledge to support people, not to take their work out of their hands. I love data, and I might be a bit of an overthinker – the upside is that I notice early when something is off, in a system or in a team, and can raise it while it is still small and easy to fix together.
 
 **Trust in the people around me.** Good things happen when people are trusted with real responsibility. In the [3D printing club at the KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) I share the lead with [Gregor]({{ '/team/gregor-dill/' | relative_url }}), and the children themselves looked for sponsors, kept the cash book and worked out what a vehicle costs ([first year]({{ '/projects/ktg-ag-jahr-1/' | relative_url }})). Trust comes first; checking in and helping come with it.
 
@@ -40,6 +40,7 @@ Besides the work at schools, I'm also open to a day job as a manager. This is ho
 - Make work and decisions visible: everything here is documented openly, including open questions and what didn't work.
 - Hand over responsibility early and stay available as a sparring partner.
 - Address conflicts early and keep them about the matter, with "I" statements instead of accusations.
+- Look at the data before judging, and raise concerns early, in a supportive way.
 - Lower the barrier for others to contribute, instead of being the bottleneck myself.
 - Improve the process itself continuously: write down what we learned, automate the checks, and make the next time easier.
 - Take on the unglamorous work that keeps a group running, as on the [board of the Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}): onboarding, handovers, runbooks.
