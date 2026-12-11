@@ -234,7 +234,7 @@ Stand: 11.12.2026
 
 | Was | Version | Benutzt von | Hinweis |
 |---|---|---|---|
-| PHP mit `mail()` | ≥ 8.1 (lokal 8.5.10 getestet) | `_server/comment/comment.php` – Kommentar-Formular „💬 Frage oder Kommentar?“ | keine Pakete, keine Datenbank, nur PHP-Bordmittel (`hash_hmac`, `random_bytes`, `mail`). Läuft auf einem eigenen Webspace, nicht auf GitHub Pages; Adresse in `_config.yml` → `comments.endpoint`. Einrichten, Testen, Entfernen: `_server/comment/README.md`. Ohne Endpunkt bietet das Fenster nur GitHub an |
+| PHP mit `mail()` | ≥ 7.0 (lokal 8.5.10 getestet) | `_server/comment/comment.php` – Kommentar-Formular „💬 Frage oder Kommentar?“ | keine Pakete, keine Datenbank, nur PHP-Bordmittel (`hash_hmac`, `random_bytes`, `mail`). Läuft auf einem eigenen Webspace, nicht auf GitHub Pages; Adresse in `_config.yml` → `comments.endpoint`. Einrichten, Testen, Entfernen: `_server/comment/README.md`. Ohne Endpunkt bietet das Fenster nur GitHub an |
 
 ## Offene Punkte
 

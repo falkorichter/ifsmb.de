@@ -1,7 +1,7 @@
 <?php
 /*
  * Comment endpoint for „💬 Frage oder Kommentar?“ (_includes/comment-button.html, assets/js/comment.js).
- * Runs on any PHP webspace (PHP >= 8.1, mail() or a log file for testing); no database, no third-party service.
+ * Runs on any PHP webspace (PHP >= 7.0, mail() or a log file for testing); no database, no third-party service.
  * Setup and testing: README.md next to this file. Settings (recipient, allowed origins, secret): config.php
  * (copy of config.example.php, never committed).
  *
@@ -34,7 +34,7 @@ $config += [
     'transport' => 'mail', // "mail" (PHP mail()) or "log" (append to data_dir/mail.log – for local tests)
 ];
 
-function respond(int $status, array $body): never
+function respond(int $status, array $body)
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
@@ -43,7 +43,7 @@ function respond(int $status, array $body): never
     exit;
 }
 
-function fail(string $code, int $status = 400): never
+function fail(string $code, int $status = 400)
 {
     respond($status, ['ok' => false, 'error' => $code]);
 }
@@ -53,7 +53,7 @@ function b64url(string $s): string
     return rtrim(strtr(base64_encode($s), '+/', '-_'), '=');
 }
 
-function b64url_decode(string $s): string|false
+function b64url_decode(string $s)
 {
     return base64_decode(strtr($s, '-_', '+/'), true);
 }
@@ -138,7 +138,7 @@ $challenge = field('challenge', 500);
 $nonce = field('nonce', 40);
 $parts = explode('.', $challenge);
 if (count($parts) !== 2 || !preg_match('/^\d{1,12}$/', $nonce)) { fail('invalid'); }
-[$payload, $sig] = $parts;
+list($payload, $sig) = $parts;
 if (!hash_equals(b64url(hash_hmac('sha256', $payload, $config['secret'], true)), $sig)) { fail('invalid'); }
 $data = json_decode((string) b64url_decode($payload), true);
 if (!is_array($data) || !isset($data['t'], $data['d'])) { fail('invalid'); }
@@ -161,7 +161,7 @@ if (text_length($message) < 3) { fail('invalid'); }
 if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL) === false) { fail('email'); }
 $page_ok = false;
 foreach ($config['allowed_origins'] as $o) {
-    if (str_starts_with($page, $o . '/')) { $page_ok = true; }
+    if (strpos($page, $o . '/') === 0) { $page_ok = true; }
 }
 if (!$page_ok) { fail('invalid'); }
 if (preg_match_all('~https?://|www\.~i', $message) > $config['max_links']) { fail('spam'); }
@@ -170,7 +170,7 @@ if (preg_match_all('~https?://|www\.~i', $message) > $config['max_links']) { fai
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $rate_file = $config['data_dir'] . '/rate/' . hash_hmac('sha256', $ip, $config['secret']);
 $times = is_file($rate_file) ? (json_decode((string) file_get_contents($rate_file), true) ?: []) : [];
-$times = array_values(array_filter($times, fn ($t) => is_int($t) && $t > $now - 3600));
+$times = array_values(array_filter($times, function ($t) use ($now) { return is_int($t) && $t > $now - 3600; }));
 if (count($times) >= $config['rate_limit']) { fail('rate_limited', 429); }
 
 // --- mail ---
