@@ -41,3 +41,9 @@ Wichtig: Das Motiv muss euch gehören, oder ihr habt die Erlaubnis, es drucken z
 Wer selbst einen Mehrfarbdrucker hat, braucht uns natürlich nicht: Der [Ornament-Macher]({{ '/ornament-macher/' | relative_url }}) ist kostenlos und läuft komplett im Browser. Wie er funktioniert, steht im [Beitrag zum Start]({{ '/news/2026/12/01/ornament-macher/' | relative_url }}).
 
 **Anfragen und Bestellungen an Falko:** <a href="#" class="obf-mail" data-em="ZmFsa29AMzVzZXJ2aWNlcy5kZQ==">falko [at] 35services.de</a>
+
+![Spreewölfe](/assets/images/news/weihnachtsornamente-kaufen/02.jpg)
+![Die Augen sind aber (fast) alle abgebrochen](/assets/images/news/weihnachtsornamente-kaufen/03.jpg)
+![Spreewölfe brauchen Zwinkeraugen](/assets/images/news/weihnachtsornamente-kaufen/04.jpg)
+![An der Adventskerze kurz angeschmolzen und wieder dran](/assets/images/news/weihnachtsornamente-kaufen/05.jpg)
+{: .gallery}
