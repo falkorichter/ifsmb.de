@@ -20,10 +20,10 @@ repository: falkorichter/ifsmb.de
 branch: main
 
 # „💬 Frage oder Kommentar?“ under every content page (_includes/comment-button.html): a GitHub issue (needs `repository`)
-# and, with `formsubmit`, a form sent by e-mail through formsubmit.co (with captcha). `formsubmit` is the random token
-# formsubmit.co sends after the first activation – never the e-mail address itself. Empty: only GitHub.
+# and, with `endpoint`, a form sent to our own PHP script (_server/comment/comment.php, see its README), which mails it
+# on. The recipient's address lives only in that script's config on the server. Empty: only GitHub.
 comments:
-  formsubmit: ""
+  endpoint: "https://deadfalkon.de/formsubmit/"
 
 # Connected instances (federation): other sites built from this code base. /network/ and /search/ include their
 # data only after a click ("?verbund=1"); listed in /meta_graph.json. Base URLs without a trailing slash.

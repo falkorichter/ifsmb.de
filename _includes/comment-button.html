@@ -2,18 +2,18 @@
   „💬 Frage oder Kommentar?“ under every content page (pages with a uuid; not on redirects, encrypted pages or with
   `comments: false` in the front matter). The button opens a dialog (assets/js/abo.js; <page>#comment opens it directly)
   with two ways to answer:
+  - Form (only with site.comments.endpoint): sent by assets/js/comment.js to our own PHP endpoint
+    (_server/comment/comment.php), which mails it on – no third-party service. Hidden fields carry the page address,
+    title, type and uuid; comment.js adds the page's Microdata (_includes/microdata.html) as JSON and solves the
+    proof-of-work challenge against spam. The form needs JavaScript and stays hidden without it.
   - GitHub: a new issue in site.repository, prefilled with the page address, type and uuid (public, needs an account).
-  - Form (only with site.comments.formsubmit): posted to formsubmit.co/<token>, which asks for a captcha and sends it
-    by e-mail. The token hides the e-mail address. Hidden fields carry the page address, title, type and uuid; on submit
-    assets/js/comment.js adds the page's Microdata (_includes/microdata.html) as JSON. formsubmit.co redirects back to
-    <page>#comment-thanks.
   Without JS the button links to the GitHub issue. Described in the Impressum under Datenschutz (#kommentare).
   Params: page, narrow (true/false).
 {%- endcomment -%}
 {%- assign cm_p = include.page -%}
-{%- assign cm_token = site.comments.formsubmit | default: "" | strip -%}
+{%- assign cm_endpoint = site.comments.endpoint | default: "" | strip -%}
 {%- if cm_p.uuid and cm_p.layout != "weiterleitung" and cm_p.encrypted != true and cm_p.comments != false -%}
-{%- if site.repository or cm_token != "" -%}
+{%- if site.repository or cm_endpoint != "" -%}
 {%- include microdata-type.html page=cm_p -%}
 {%- assign cm_type = md_type | default: "WebPage" -%}
 {%- assign cm_url = cm_p.url | absolute_url -%}
@@ -30,29 +30,28 @@
     <h2 id="comment-title" data-i18n="comment.title" data-i18n-params="{{ "name" | i18n_params: cm_title }}">{{ "comment.title" | t: "name", cm_title }}</h2>
     <p class="comment-thanks note" role="status" hidden data-i18n="comment.thanks">{{ "comment.thanks" | t }}</p>
     <p data-i18n="comment.intro">{{ "comment.intro" | t }}</p>
-    {%- if cm_token != "" %}
+    {%- if cm_endpoint != "" %}
+    <div class="comment-form-part" hidden>
     <h3 data-i18n="comment.form_heading">{{ "comment.form_heading" | t }}</h3>
     <p class="small" data-i18n="comment.form_text">{{ "comment.form_text" | t }}</p>
-    <form class="comment-form" action="https://formsubmit.co/{{ cm_token | url_encode }}" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_subject" value="{{ 'comment.subject' | t: 'name', cm_title | escape }}">
-      <input type="hidden" name="_next" value="{{ cm_url }}#comment-thanks">
-      <input type="hidden" name="_template" value="table">
+    <form class="comment-form" action="{{ cm_endpoint }}" method="POST" accept-charset="UTF-8">
       <input type="hidden" name="page" value="{{ cm_url }}">
       <input type="hidden" name="title" value="{{ cm_title | escape }}">
       <input type="hidden" name="type" value="{{ cm_type }}">
       <input type="hidden" name="uuid" value="{{ cm_p.uuid }}">
-      <input type="hidden" name="microdata" value="" data-comment-microdata>
-      <input type="text" name="_honey" class="comment-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="website" class="comment-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label><span data-i18n="comment.name">{{ "comment.name" | t }}</span>
         <input type="text" name="name" autocomplete="name" maxlength="200"></label>
       <label><span data-i18n="comment.email">{{ "comment.email" | t }}</span>
         <input type="email" name="email" autocomplete="email" maxlength="200"></label>
       <label><span data-i18n="comment.message">{{ "comment.message" | t }}</span>
-        <textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+        <textarea name="message" rows="6" required minlength="3" maxlength="5000"></textarea></label>
       <p class="muted small">{%- capture cm_privacy_link -%}{% ifpage /impressum/ %}<a href="{{ '/impressum/#kommentare' | relative_url }}" data-i18n="comment.privacy_link">{{ "comment.privacy_link" | t }}</a>{% endifpage %}{%- endcapture -%}
         <span data-i18n="comment.privacy">{{ "comment.privacy" | t_html: cm_privacy_link }}</span></p>
+      <p class="comment-error note small" role="alert" hidden></p>
       <button type="submit" class="btn" data-i18n="comment.send">{{ "comment.send" | t }}</button>
     </form>
+    </div>
     {%- endif %}
     {%- if cm_issue %}
     <h3 data-i18n="comment.github_heading">{{ "comment.github_heading" | t }}</h3>

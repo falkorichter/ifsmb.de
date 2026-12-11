@@ -760,11 +760,14 @@ comment:
   email: E-Mail (freiwillig, für eine Antwort)
   message: Nachricht
   send: Absenden
-  privacy: "Verschickt wird über formsubmit.co; dort fragt vor dem Absenden ein Captcha, ob du ein Mensch bist. Mitgeschickt werden die Adresse dieser Seite und ihre maschinenlesbare Beschreibung. {0}"
+  privacy: "Die Nachricht geht an unseren eigenen Server und von dort per E-Mail an uns – ohne fremde Dienste, ohne Captcha. Gegen Spam rechnet dein Browser vorher kurz eine kleine Aufgabe. Mitgeschickt werden die Adresse dieser Seite und ihre maschinenlesbare Beschreibung. {0}"
   privacy_link: Mehr dazu im Datenschutz
   github_heading: Öffentlich auf GitHub
   github_text: Mit einem GitHub-Konto legst du ein Issue an – Adresse und Kennung dieser Seite sind schon eingetragen. Alle können es lesen und mitdiskutieren.
   github_button: Issue auf GitHub anlegen ↗
+  sending: Wird gesendet …
+  error: Das hat leider nicht geklappt. Bitte später noch einmal versuchen – oder über GitHub schreiben.
+  rate_limited: Gerade kamen zu viele Nachrichten von hier – bitte in einer Stunde noch einmal versuchen.
   thanks: Danke! Deine Nachricht ist bei uns angekommen.
   subject: "Kommentar: {name}"
   issue_title: "Frage/Kommentar: {name}"

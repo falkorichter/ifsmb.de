@@ -752,11 +752,14 @@ comment:
   email: E-mail (facultatif, pour une réponse)
   message: Message
   send: Envoyer
-  privacy: "L’envoi passe par formsubmit.co, qui affiche d’abord un captcha pour vérifier que tu es humain. L’adresse de cette page et sa description lisible par machine sont jointes. {0}"
+  privacy: "Ton message part vers notre propre serveur, puis nous arrive par e-mail – sans service tiers ni captcha. Contre le spam, ton navigateur résout d’abord un petit calcul. L’adresse de cette page et sa description lisible par machine sont jointes. {0}"
   privacy_link: Plus d’infos dans la politique de confidentialité
   github_heading: En public sur GitHub
   github_text: Avec un compte GitHub, tu ouvres un ticket (issue) – l’adresse et l’identifiant de cette page sont déjà remplis. Tout le monde peut le lire et en discuter.
   github_button: Ouvrir un ticket sur GitHub ↗
+  sending: Envoi en cours…
+  error: Désolé, ça n’a pas marché. Réessaie plus tard – ou écris-nous sur GitHub.
+  rate_limited: Trop de messages depuis cette connexion – réessaie dans une heure.
   thanks: Merci ! Ton message nous est bien parvenu.
   subject: "Kommentar: {name}"
   issue_title: "Frage/Kommentar: {name}"
