@@ -32,7 +32,7 @@ sitemap: false
 <script>
   // address only base64-encoded in the source (like .obf-mail); "+" must be sent as %2B,
   // a raw "+" in the path makes formsubmit.co answer 500
-  document.getElementById('activate').action = 'https://formsubmit.co/' + encodeURIComponent(atob('ZGVhZGZhbGtvbitpZnNtYmNvbW1lbnRAZ21haWwuY29t'));
+  document.getElementById('activate').action = 'https://formsubmit.co/' + atob('ZGVhZGZhbGtvbitpZnNtYmNvbW1lbnRAZ21haWwuY29t').replace('+', '%2B');
 </script>
 </body>
 </html>
