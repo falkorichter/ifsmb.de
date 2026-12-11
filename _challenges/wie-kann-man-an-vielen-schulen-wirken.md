@@ -20,6 +20,8 @@ Falko würde gerne das, was er hier bei ifsmb.de dokumentiert und ehrenamtlich m
 
 ## Dayjob
 
+> **Vorsicht: viel Text 🙂** Enthält Spuren von Selbstbeweihräucherung.
+
 *Stichworte: Servant Leadership, Sicherheit und Gefährdungsbeurteilung, Wissenshierarchien, Kompetenzhierarchien, rollenbasiertes Arbeiten*
 
 Besides the work at schools, I'm also open to a day job as a manager. This is how I see myself in that role.
