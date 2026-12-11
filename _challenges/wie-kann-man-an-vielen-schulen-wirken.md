@@ -44,3 +44,45 @@ Besides the work at schools, I'm also open to a day job as a manager. This is ho
 - Lower the barrier for others to contribute, instead of being the bottleneck myself.
 - Improve the process itself continuously: write down what we learned, automate the checks, and make the next time easier.
 - Take on the unglamorous work that keeps a group running, as on the [board of the Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}): onboarding, handovers, runbooks.
+
+### Self-assessment: first-line engineering manager
+
+How I see myself against the competencies typically expected of a first-line software engineering manager (paraphrased, grouped in three pillars). "Growing" marks where I don't have strong examples yet and want to develop.
+
+**Driving results**
+
+| Competency | Evidence | Where I stand |
+|---|---|---|
+| Fix root causes, not symptoms | A slicer crash traced to an incomplete settings file and turned into a written rule; tiny overlaps between parts fixed at their source; a page freeze fixed with an own path parser | strong |
+| Architecture and design | Several websites from one code base (federation), editing through pull requests with three-way merge, one 3MF format shared by a Python generator and the browser editor | strong |
+| Ship in small increments, balance risk | New features are tried in a separate repository first, risky ones stay opt-in until tested, prototypes before polish | strong |
+| Make it easy for others to contribute | Code free of site names so other instances reuse it; forms and templates so people without GitHub can write | strong |
+| Quality through automation | Checks for dead links, location data in photos, galleries, end-to-end tests, watertight meshes | good |
+| Prioritise and adapt | [Todos]({{ '/todos/' | relative_url }}) sorted by urgency and importance, [challenges]({{ '/challenges/' | relative_url }}) collected separately | good |
+| Plan and track delivery (estimates, backlog) | Todos and challenges, but no sprints or estimates in volunteer work | growing |
+
+**Winning together**
+
+| Competency | Evidence | Where I stand |
+|---|---|---|
+| Document systems and decisions | Rules, data structures, changelog and user stories in the repositories; 200+ posts on this site | very strong |
+| Align with stakeholders | Schools, parents' association, funding programmes, partners, volunteer boards | strong |
+| Inclusive communication | "Makespace" instead of "Makerspace", interface in three languages, children's privacy protected | strong |
+| Trust and transparency | Everything documented in the open, including what didn't work | strong |
+| Psychological safety | Open calls for ideas, children design their own projects, neurodivergent children in the club | strong |
+| Difficult conversations | Moderating between board members, talks with schools and parents, coaching in "I" statements | strong |
+| Coach and develop people | Clubs, co-leading with Gregor, onboarding in a volunteer board; no formal development plans yet | good / growing |
+| Spot and address performance issues | Love of data helps to see issues early; no formal performance plans yet | good / growing |
+
+**Always improving**
+
+| Competency | Evidence | Where I stand |
+|---|---|---|
+| Improve processes and culture continuously | This website as a self-optimisation tool: pull requests, automated checks, written rules | very strong |
+| Share progress and wins | Blog, feeds, press, talks at events | very strong |
+| Mentor others | School clubs, programming workshop, youth hackathons | strong |
+| Set goals and roadmaps | Club goals (every child builds an RC vehicle), the goal of 3D printing at many schools | good |
+| Own my development | This page, the board role, coaching | good |
+| Propose improvements with success metrics | I love data; few documented examples with a success metric defined up front yet | growing |
+| Seek feedback upward and sideways | Not documented yet | growing |
+
