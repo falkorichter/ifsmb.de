@@ -7,7 +7,7 @@ since: 2025-11-01
 important: true
 team: [falko-richter]
 projects: [ifsmb-de]
-linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/]
+linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/, /wiedervorlage/]
 uuid: ea46fe73-45ee-4ad3-95b1-fdf740f627e8
 ---
 
@@ -59,7 +59,7 @@ How I see myself against the competencies typically expected of a first-line sof
 | Make it easy for others to contribute | Code free of site names so other instances reuse it; forms and templates so people without GitHub can write | strong |
 | Quality through automation | Checks for dead links, location data in photos, galleries, end-to-end tests, watertight meshes | good |
 | Prioritise and adapt | [Todos]({{ '/todos/' | relative_url }}) sorted by urgency and importance, [challenges]({{ '/challenges/' | relative_url }}) collected separately | good |
-| Plan and track delivery (estimates, backlog) | Todos and challenges, but no sprints or estimates in volunteer work | growing |
+| Plan and track delivery (estimates, backlog) | Follow-up dates ([Wiedervorlage]({{ '/wiedervorlage/' | relative_url }})) on every page of this site, todos and challenges; client work planned and tracked meticulously – a website move for a small business with a snapshot before every change, timestamped checks with proof and a clear next step, and a WordPress consulting project planned the same way. No sprints or estimates with a team yet | good |
 
 **Winning together**
 
