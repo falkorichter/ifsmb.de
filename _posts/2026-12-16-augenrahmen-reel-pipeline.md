@@ -10,6 +10,7 @@ links:
     url: https://augenrahmen.de/
     category: link
 social_media_preview_image: /assets/images/news/augenrahmen-reel-pipeline/00-social.jpg
+theme: alex
 uuid: d2b55124-a929-4180-bc09-e8ff59aa1576
 ---
 

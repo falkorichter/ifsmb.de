@@ -10,6 +10,7 @@ tags: [monocell, retro, linux, altrechner]
 team:
   - alexander-riedel
 image: /assets/images/projekte/monocell/01.png
+theme: alex
 uuid: 91c61984-bc6e-4bdd-b3b4-4994a3f5b2ca
 ---
 

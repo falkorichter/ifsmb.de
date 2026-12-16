@@ -5,6 +5,7 @@ author: alexander-riedel
 personal: true
 tags: [proprinter]
 linked: [/projects/drucker-kleinanzeigen-alexander/]
+theme: alex
 uuid: ef6a5560-f740-4cb9-8643-34ed3c72fa88
 ---
 

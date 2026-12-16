@@ -17,6 +17,7 @@ linked:
   - /calendar/2026-10-06-augenrahmen-rosalind/
   - /projects/nonplanarer-druck/#impasto
 image: /assets/images/projekte/augenrahmen/01.jpg
+theme: alex
 uuid: 52931a75-f8b0-44ae-8fc8-e1542f29e662
 ---
 

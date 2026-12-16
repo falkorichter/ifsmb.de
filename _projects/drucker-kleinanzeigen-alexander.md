@@ -14,6 +14,7 @@ related:
 linked:
   - /projects/monocell/
 image: /assets/images/projekte/drucker-kleinanzeigen-alexander/01.jpg
+theme: alex
 uuid: 7e2e4f16-4f66-42a2-96d5-3504be25357e
 ---
 

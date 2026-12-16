@@ -7,6 +7,7 @@ location_url: https://kurt-tucholsky-grundschule.de/
 summary: Alexander Riedel erzählt der 3D-Druck AG von seinen 3D-gedruckten Brillen.
 tags: [ktg]
 team: [falko-richter, alexander-riedel]
+theme: alex
 uuid: 85712a4d-beba-4a28-9b1e-e2cab98d0060
 ---
 

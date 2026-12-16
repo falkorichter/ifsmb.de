@@ -7,6 +7,7 @@ location_url: https://rosalind-franklin-gymnasium.de/
 summary: Alexander Riedel erzählt der 3D-Druck AG von seinen 3D-gedruckten Brillen.
 tags: [rosalind-franklin-gym]
 team: [falko-richter, alexander-riedel]
+theme: alex
 uuid: 46a2f0be-f7bc-4f6e-8799-b3be87010ab4
 ---
 

@@ -5,6 +5,7 @@ author: alexander-riedel
 personal: true
 tags: [monocell]
 linked: [/projects/monocell/]
+theme: alex
 uuid: 5ffd9751-c8d1-4a67-8303-f877f161afd5
 ---
 

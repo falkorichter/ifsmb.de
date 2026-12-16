@@ -15,6 +15,7 @@ partners:
   - 35 services e. V.
 linked: ["/todos/#falko-richter/non-planar-slicing", "/press/#badge", https://35services.ifsmb.de/equipment/35services-bambu-lab-a1-mini/]
 image: /assets/video/projekte/nonplanarer-druck/01.jpg
+theme: alex
 uuid: 8ec30934-7816-47da-ac7e-7e7407465672
 ---
 

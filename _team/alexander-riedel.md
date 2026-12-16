@@ -13,6 +13,7 @@ links:
 linked:
   - /projects/3d-druck-ag-ktg/
   - /projects/3d-druck-ag-rosalind-franklin-gymnasium/
+theme: alex
 uuid: 4bc4f850-4053-4273-8327-79d380388892
 ---
 

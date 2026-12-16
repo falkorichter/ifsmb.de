@@ -8,6 +8,7 @@ location_url: https://rosalind-franklin-gymnasium.de/
 summary: Die 6 Drucker sind seit Beginn des Schuljahres im Einsatz, die 3D-Druck-AG läuft (an) – im Januar feiern wir das mit Gästen.
 team: [falko-richter, frieder-euteneuer, alexander-riedel, gregor-dill]
 partners: [Siebdruck Sebastian]
+theme: alex
 uuid: 9c813306-de63-4f75-81f0-0e2e76baf476
 ---
 
