@@ -8,6 +8,11 @@ social_media_preview_image: /assets/images/ausstattung/trucker-belt-synthesizer-
 uuid: dc08a21c-4cd2-4746-b7a5-46d411e5cc47
 ---
 
-https://www.softegg.com/people.php
+Tina is at [softegg.com/people.php](https://www.softegg.com/people.php)
 
-https://github.com/softegg/Stylish-Trucker-Belt-Synthesizer
+Source code at [github.com/softegg/Stylish-Trucker-Belt-Synthesizer
+](https://github.com/softegg/Stylish-Trucker-Belt-Synthesizer
+).
+Pull requests:
+- [manual](https://github.com/softegg/Stylish-Trucker-Belt-Synthesizer/pull/6)
+- [usb midi](https://github.com/softegg/Stylish-Trucker-Belt-Synthesizer/pull/5)
