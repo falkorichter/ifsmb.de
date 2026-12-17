@@ -22,7 +22,8 @@ file_put_contents($dir . '/config.php', '<?php return ' . var_export([
     'allowed_origins' => [$origin],
     'secret' => $secret,
     'difficulty' => 12,      // faster than in production (16), same code path
-    'min_seconds' => 1,
+    'min_seconds' => 2,      // 2, not 1: the server counts whole seconds, so with 1 a challenge issued at x.99 s is
+                             // already "1 second old" at x+1.01 s and the "too_fast" case fails at random
     'rate_limit' => 5,
     'max_links' => 3,
     'transport' => 'log',
@@ -87,7 +88,7 @@ function zero_bits(string $b): int
 }
 
 // a fresh challenge with its solution, like assets/js/comment.js does it. $aged: the challenge's time is moved back
-// by 2 seconds (> min_seconds) and signed again with the test secret, so it is accepted at once – instead of
+// by 3 seconds (> min_seconds) and signed again with the test secret, so it is accepted at once – instead of
 // sleeping before every POST (that made this test take ~20 s). The "too_fast" case uses a real one (false).
 function solved(bool $aged = true): array
 {
@@ -96,7 +97,7 @@ function solved(bool $aged = true): array
     $challenge = $j['challenge'];
     if ($aged) {
         $data = json_decode((string) base64_decode(strtr(explode('.', $challenge)[0], '-_', '+/')), true);
-        $data['t'] -= 2;
+        $data['t'] -= 3;
         $b64url = function (string $s): string { return rtrim(strtr(base64_encode($s), '+/', '-_'), '='); };
         $payload = $b64url(json_encode($data));
         $challenge = $payload . '.' . $b64url(hash_hmac('sha256', $payload, $secret, true));
@@ -120,7 +121,7 @@ function check(string $what, bool $ok, $detail = null)
     echo ($ok ? '✓ ' : '✗ ') . $what . ($ok ? '' : '  → ' . json_encode($detail, JSON_UNESCAPED_UNICODE)) . "\n";
     if (!$ok) { $failed++; }
 }
-$wait = function () { usleep(1200000); }; // > min_seconds; only for the real (not aged) challenge of the first cases
+$wait = function () { usleep(2200000); }; // > min_seconds (whole seconds: 2.2 s real time is always age ≥ 2); only for the real (not aged) challenge of the first cases
 $mails = function () use ($dir) { return substr_count((string) @file_get_contents($dir . '/data/mail.log'), "\n=== ") + (strpos((string) @file_get_contents($dir . '/data/mail.log'), '=== ') === 0 ? 1 : 0); };
 
 list($s, $j) = request('GET', ['action' => 'challenge']);
