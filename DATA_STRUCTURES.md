@@ -24,6 +24,8 @@ beide Richtungen (ein Eintrag auf einer der beiden Seiten reicht).
 Frühere deutsche Adressen (`/projekte/…`, `/kalender/…`, `/herausforderungen/…`, `/ausstattung/…`,
 `/partner/…`, `/presse/…`, `/news/persoenlich/`, `/suche/`, `/netzwerk/`, `/karte/`, `/stichworte/`) leitet `_plugins/alte_adressen.rb` automatisch weiter.
 
+**Werkzeuge** sind normale Seiten (z. B. `/ornament-macher/`) mit `tool: true` und optional `tool_icon: "🎄"` im Front Matter – `/news/` listet sie unter „🧰 Werkzeuge zum Ausprobieren“ (Text aus `lead`, Zahl der Beiträge mit der Seite in `linked`).
+
 ## Wie sie zusammenhängen
 
 Jede Ressource zeigt mit ihren Feldern auf andere. Die Pfeile gelten immer auch rückwärts:
@@ -280,6 +282,7 @@ Jede Seite kann ein eigenes Aussehen haben. Welches gilt, entscheidet (das erste
 | `offene-werkstaetten` | Offene Werkstätten | [offene-werkstaetten.org](https://offene-werkstaetten.org/de) |
 | `rfflabs` | RFFLabs | [rfflabs.fr](https://www.rfflabs.fr/) |
 | `slop` | Slop ✨ | [Slopstrap](https://slopstrap.mikelacher.com/) (Parodie auf den „vibecoded“-Look; nur nachgebaut, kein Code übernommen) |
+| `augenrahmen` | augenrahmen | [augenrahmen.de](https://augenrahmen.de/) (Alexander Riedel; dunkel mit Gold und Petrol, nur der Look nachgebaut, keine Dateien übernommen) – auf seinem Teamprofil und seinen eigenen Projekten und Beiträgen |
 
 - Liste: `_data/themes.yml`; das Layout schreibt `data-theme` und `data-page-theme` auf `<html>`, Stile in
   `assets/css/themes.css`, Auswahl im Footer `assets/js/theme.js`.
