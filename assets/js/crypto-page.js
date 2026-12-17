@@ -323,7 +323,8 @@
           attachments: []
         };
 
-        var attPromises = (attachmentsToEncrypt || []).map(function (att) {
+        // Each attachment goes to its own index: they are encrypted in parallel and finish in any order
+        var attPromises = (attachmentsToEncrypt || []).map(function (att, index) {
           var attIv = randomBytes(12);
           var attBytes = new Uint8Array(att.data);
           return encryptData(attBytes, attIv, key).then(function (attCipher) {
@@ -332,11 +333,11 @@
             blobBytes.set(new Uint8Array(attCipher), 12);
 
             var blobFilename = att.name + ".blob";
-            payload.attachments.push({
+            payload.attachments[index] = {
               name: att.name,
               blob: blobFilename,
               mime: att.mime || "application/octet-stream"
-            });
+            };
 
             return {
               filename: blobFilename,

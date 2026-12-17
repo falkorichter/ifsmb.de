@@ -30,6 +30,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 - „💬 Frage oder Kommentar?“ steht jetzt direkt unter dem Inhalt, über den „Verbindungen“, und ist so breit wie der Text (`_includes/verbindungen.html` bindet ihn ein; Seiten ohne „Verbindungen“ zeigen ihn wie bisher unter dem Inhalt).
 
 ### Behoben
+- Verschlüsselte Seiten: Anhänge stehen im verschlüsselten Inhalt immer in der Reihenfolge, in der sie hinzugefügt wurden. Vorher kamen sie in der Reihenfolge, in der ihre Verschlüsselung fertig wurde – zufällig; dadurch schlug auch `test_crypto.js` gelegentlich fehl.
 - PHP-Test des Kommentar-Endpunkts schlug zufällig fehl („sofort gesendet: too_fast“ → ok): Das Skript zählt ganze Sekunden, mit `min_seconds: 1` war eine Aufgabe von x,99 s um x+1,01 s schon „1 Sekunde alt“. Der Test nutzt jetzt `min_seconds: 2`.
 - Link-Check: Links auf `<seite>#bearbeiten` bzw. `#edit` (z. B. aus der Wiedervorlage) gelten als gültig, wenn die Zielseite den ✏️-Button hat – das Formular öffnet per JavaScript, einen echten Anker gibt es nicht.
 - Kommentar-Endpunkt hochladen: Schickt der FTP-Server keine Zwischenzertifikate („The certificate issuer is unknown“), holt `_scripts/deploy_comment_endpoint.sh` sie über die Adresse im Zertifikat nach, prüft sie mit `openssl` und gibt sie lftp mit; gilt das Zertifikat nicht für `FTP_HOST`, nennt es die richtigen Namen. Die Zertifikatsprüfung bleibt an.
