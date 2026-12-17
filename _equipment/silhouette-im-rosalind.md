@@ -16,4 +16,7 @@ uuid: 1fc01dd4-2404-4724-bce9-56ddf9fdc56f
 ![USB-connection silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/05.jpg)
 ![firmware update silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/06.jpg)
 ![firmware update silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/07.jpg)
+![silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/10.jpg)
+![silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/09.jpg)
+![silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/08.jpg)
 {: .gallery}
