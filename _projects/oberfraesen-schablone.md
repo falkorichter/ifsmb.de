@@ -16,6 +16,7 @@ partners:
   - "35 services e. V."
 linked:
   - /equipment/creality-cr-6-max/
+  - /news/2024/08/04/erste-drucke-mit-dem-creality-cr-6-max/
 links:
   - title: "Modular Corner Radius Guide (ALCH)"
     url: https://www.alch.shop/shop/p/modular-corner-radius-guide
