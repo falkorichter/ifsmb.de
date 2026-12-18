@@ -77,6 +77,8 @@ Besides the work at schools, I'm looking for a full-time job as an engineering m
 
 **Team building.** I'm a strong believer in team building, and I like to organise it myself. Some of it is simply fun: a barbecue in the park, or a do-it-yourself Thanksgiving dinner at a local restaurant. Some of it builds the bond while practising the craft: at Wayfair I organised coding katas, where small teams solved a realistic problem against the clock – a bank account under the rules of Object Calisthenics (one level of indentation, no `else`, small classes) in 90 minutes, or a point-of-sale machine for a store opening in Berlin, with vouchers like "buy 3 for 2", in 60 minutes – and pushed their solutions as branches. People get to know each other through how they think and work, not only over dinner.
 
+**Fun and creative retros.** Retrospectives only work when people enjoy them and feel safe to speak up, so I keep changing the format. Back in 2021 I collected my toolbox for remote workshops and retros in a blog post, [remote / workshop](https://falkorichter.github.io/volkersfreunde-jekyll/remote-workshop/): formats like Lean Coffee, ROTI (return on time invested), silent workshops, a timeline of the year, an "elephant in the room" retro, and Positive Gossip and Impromptu Networking from [Liberating Structures](http://www.liberatingstructures.com/positive-gossip/); tools like Parabol, MetroRetro and RetroTool for the retro itself and gather.town for a virtual get-together; and quick games like skribbl.io, Gartic Phone, Codenames or GeoGuessr as warm-ups or for a remote Christmas party. I'm always looking for new ideas to keep retros fresh, playful and honest.
+
 **How that shows in practice:**
 
 - Listen first, then decide – and explain why.
@@ -88,7 +90,7 @@ Besides the work at schools, I'm looking for a full-time job as an engineering m
 - Measure before judging: monitor what customers feel, make every alert actionable, and act on warnings before they become incidents.
 - Stick to facts, talk in person where possible, follow up with a written summary – and give a heads-up before anything becomes a surprise.
 - Lower the barrier for others to contribute, instead of being the bottleneck myself.
-- Invest in the team as a team: regular fun events, and katas where we learn together.
+- Invest in the team as a team: regular fun events, katas where we learn together, and retros in ever-changing, playful formats.
 - Improve the process itself continuously: write down what we learned, automate the checks, and make the next time easier.
 - Take on the unglamorous work that keeps a group running, as on the [board of the Verbund Offener Werkstätten]({{ '/projects/vorstand-beim-vow/' | relative_url }}): onboarding, handovers, runbooks.
 
@@ -121,7 +123,7 @@ How I see myself against the competencies typically expected of a first-line sof
 | Trust and transparency | Everything documented in the open, including what didn't work | strong |
 | Psychological safety | Open calls for ideas, children design their own projects, neurodivergent children in the club | strong |
 | Difficult conversations | Moderating between board members, talks with schools and parents, coaching in "I" statements | strong |
-| Team building | Organised fun events (barbecue in the park, a DIY Thanksgiving dinner at a local restaurant) and coding katas at Wayfair (bank account with Object Calisthenics, point of sale with vouchers) that build bonds while practising real skills | strong |
+| Team building | Organised fun events (barbecue in the park, a DIY Thanksgiving dinner at a local restaurant) and coding katas at Wayfair (bank account with Object Calisthenics, point of sale with vouchers) that build bonds while practising real skills; a [toolbox of retro and remote-workshop formats](https://falkorichter.github.io/volkersfreunde-jekyll/remote-workshop/) (Lean Coffee, ROTI, silent workshops, Liberating Structures, games as warm-ups) | strong |
 | Coach and develop people | Clubs, co-leading with Gregor, onboarding in a volunteer board; no formal development plans yet | good / growing |
 | Spot and address performance issues | Love of data helps to see issues early; no formal performance plans yet | good / growing |
 
