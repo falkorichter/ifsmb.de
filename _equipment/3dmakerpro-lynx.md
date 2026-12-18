@@ -3,10 +3,11 @@ title: Jimumeta / 3DMakerpro Lynx
 category: 3D-Scanner
 summary: Ein Handscanner für große Objekte – von Autoteilen bis zu Möbeln. Mit Mobil-Adapter, den wir testen wollen, und ausführlichem Vergleich zum Creality Ferret SE.
 owner_team: falko-richter
-image: /assets/images/ausstattung/3d-scanner/illustration.svg
-image_alt: "Illustration eines 3D-Handscanners, der ein Objekt mit Lichtmustern abtastet (kein Foto des Geräts)"
+image: /assets/images/ausstattung/3dmakerpro-lynx/04.jpg
+image_alt: Vorne
 image_is_illustration: true
 tags: [3d-scanner, 3dmakerpro-lynx, creality-ferret-se]
+social_media_preview_image: /assets/images/ausstattung/3dmakerpro-lynx/04-social.jpg
 uuid: 37a48ddf-fd7a-421f-8cc2-2585f9b3f680
 ---
 
@@ -218,3 +219,9 @@ Gesammelt aus den Bewertungen der offiziellen Shops (Lynx: store.3dmakerpro.com,
 - [r/3DScanning – Ferret](https://www.reddit.com/r/3DScanning/comments/152vent/)
 
 *Erstellt am 6. November 2026. Preise sind Momentaufnahmen und ändern sich – besonders beim Lynx (abhängig von Angeboten und Lagerbestand) und beim Ferret SE (der Black-Friday-Zeitraum endet am 30. November 2026).*
+
+![Vorne](/assets/images/ausstattung/3dmakerpro-lynx/04.jpg)
+![Scanner](/assets/images/ausstattung/3dmakerpro-lynx/03.jpg)
+![Box](/assets/images/ausstattung/3dmakerpro-lynx/02.jpg)
+![Inhalt](/assets/images/ausstattung/3dmakerpro-lynx/01.jpg)
+{: .gallery}
