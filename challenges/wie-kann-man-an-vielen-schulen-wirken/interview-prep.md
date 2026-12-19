@@ -62,112 +62,358 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 ## "Tell me about a challenge in the past where you had to step in as a manager"
 {: #step-in}
 
-**What they're testing:** that I notice problems early, take ownership instead of waiting, act in proportion (not as a hero who takes over everything), bring people along, and leave the team stronger afterwards. A good answer shows judgement about *when* to step in, and that I stepped back again.
+**🎯 What they're testing:** that I notice problems early, take ownership instead of waiting, act in proportion (not as a hero who takes over everything), bring people along, and leave the team stronger afterwards. A good answer shows judgement about *when* to step in – and that I stepped back again.
 
-**Structure:**
+<details class="collapsible" markdown="1">
+<summary>🧭 How to structure the answer</summary>
 
-1. What was going wrong, and how did I notice? (signals, data, someone told me)
-2. Why did I have to step in – why not let the team handle it?
-3. What I did, in order: listen first, then decide, then explain why.
-4. What changed, with a number.
-5. How I handed it back, and what the team can now do without me.
-6. What I learned, or would do differently.
+1. **The problem:** what was going wrong, and how did I notice? (signals, data, someone told me)
+2. **Why me:** why did I have to step in – why not let the team handle it?
+3. **What I did, in order:** listen first, then decide, then explain why.
+4. **What changed:** the result, with a number.
+5. **Stepping back:** how I handed it back, and what the team can now do without me.
+6. **Learning:** what I'd do the same, or differently.
 
-**My strongest candidates:**
+If I wasn't the formal manager, I say so clearly: *"I wasn't the line manager, but nobody owned this, so I did."*
 
-- **The noisy alert and on-call (story 1).** The best fit: data-driven, about the team's health, and with a lasting process change.
-  - *Situation:* one low-urgency alert fired 58 times in a week; on-call people were woken up for warnings.
-  - *Action:* looked at the real customer and business impact before deciding; discovered the same data fed business KPIs and brought business intelligence in; wrote an RFC instead of a quick fix, so the decision was shared and documented.
-  - *Result:* the RFC was approved; warnings no longer page anyone at night, they go to the team's representative during working hours, at most one notification per SLO per day.
-  - *Learning:* a noisy alert is a bug and a people problem. Measuring the impact first turned an emotional topic ("on-call is annoying") into a decision people could agree on.
-  - *Be ready for:* "You weren't the manager – how did you get people to follow?" → by data, a written proposal and an open review, not by title.
-- **The power struggle on the board (story 5).** Best for questions about conflict between people.
-  - *Action:* talked to each person first; separated the threat from the matter; brought the discussion back to the issue itself, in "I" statements; followed up with a written summary.
-  - *Result:* <span class="todo">how it ended – the decision taken, who stayed</span>
-  - *Learning:* a threat like resigning is often a sign that someone doesn't feel heard; listening first takes the pressure out.
-- **A story from my last management role (story 10).** If I have one, this is the most direct answer to "as a manager". <span class="todo">Situation, action, result, learning</span>
+</details>
 
-Whatever story I pick, I should say clearly when I was not the formal manager: "I wasn't the line manager, but nobody owned this, so I did."
+<details class="collapsible" open markdown="1">
+<summary>⭐ Story 1: the noisy alert that woke up on-call (Wayfair, 2023) – my first choice</summary>
+
+**Why this one:** data-driven, about the team's health, and it left a lasting process change behind.
+
+| Step | What happened |
+|---|---|
+| **Situation** | One low-urgency alert fired 58 times in a single week. People on call were woken up at night for warnings, not for incidents. |
+| **Task** | Nobody owned the question whether these warnings should page anyone at all – so I took it on. |
+| **Action** | Looked at the real customer and business impact before deciding · found out that the same data fed important business KPIs and brought business intelligence in · wrote the RFC "Avoid and act on potential future incidents" instead of a quick fix, so the decision was shared and documented. |
+| **Result** | The RFC was approved. Warnings no longer page anyone at night: they go to the team's representative during working hours, are acknowledged the next business day and resolved within three – as stories on the team's board, at most one notification per SLO per day. |
+| **Learning** | A noisy alert is a bug *and* a people problem. Measuring the impact first turned an emotional topic ("on-call is annoying") into a decision everybody could agree on. |
+
+**🗣️ Ready to say (about two minutes):**
+
+> "In 2023, in payments at Wayfair, one low-urgency alert fired 58 times in a single week – and every time, someone on call was woken up. Nobody owned the question whether warnings like this should page people at all, so I took it on. Before changing anything, I looked at the real customer and business impact of that alert. That's when I found out the same data fed important business KPIs, so I brought business intelligence into the conversation. Instead of quietly muting the alert, I wrote an RFC, 'Avoid and act on potential future incidents', so the whole organisation could review it. It was approved: warnings now go to the team's representative during working hours, are acknowledged the next business day and fixed within three, as normal work on the board. Nobody gets paged at night for a warning anymore. What I learned: a noisy alert is a people problem as much as a technical one – and looking at the data first turned a frustrating topic into a decision everybody could support."
+
+**❓ Be ready for:**
+
+- *"You weren't the manager – how did you get people to follow?"* → by data, a written proposal and an open review, not by title.
+- *"What would you do differently?"* <span class="todo">e.g. involve on-call engineers earlier, define a success metric up front</span>
+- *"How did you know it worked?"* <span class="todo">pages per week before and after, if I remember them</span>
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>🤝 Story 5: the power struggle on the board (35services e.V., Verbund Offener Werkstätten)</summary>
+
+**Why this one:** best for questions about conflict between people and difficult conversations.
+
+| Step | What happened |
+|---|---|
+| **Situation** | A disagreement between fellow board members turned into a power struggle – resigning was used as a threat instead of arguing about the matter. |
+| **Action** | Talked to each person on their own first · separated the threat from the matter · brought the discussion back to the issue itself, in "I" statements · followed up with a written summary. |
+| **Result** | <span class="todo">how it ended – the decision taken, who stayed</span> |
+| **Learning** | A threat like resigning is often a sign that someone doesn't feel heard. Listening first takes the pressure out. |
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>👥 Story 10: from my last management role</summary>
+
+If I have a good one, this is the most direct answer to "as a manager".
+
+<span class="todo">Situation, task, action, result, learning</span>
+
+</details>
 
 ## Question bank
 {: #questions}
 
-The questions that come up most often in EM interviews, grouped by topic. After each: what the interviewer is really looking for, and where my answer comes from.
+The questions that come up most often in EM interviews, grouped by topic. Click a question to open my answer: what the interviewer is really looking for, where my answer comes from, and for some a version that's ready to say.
 
 ### Getting to know me
 {: #questions-intro}
 
-- **"Tell me about yourself."** A 90-second story, not the CV: payments engineer at Wayfair who kept ending up in leadership work (monitoring as code, on-call standards, knowledge sharing, handover) → volunteer leadership on two NGO boards and in school clubs → now back into engineering management. End with why this role.
-- **"Why engineering management (again)?"** Because what motivates me is the team's success, not my own code: clearing the way, making work visible, people growing. [Servant leadership]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob).
-- **"Why this company?"** <span class="todo">Product, mission, team, tech stack – researched before Tuesday</span>
-- **"Why did you leave Wayfair, and what have you been doing since?"** Short, factual, no bitterness – and turn it into a story about ownership:
-  > "Wayfair laid off everyone in Berlin: we got the letters at the end of January 2025, and our work was handed over until the end of October. I could have left earlier, but I stayed until the end, because I wanted everything to be handed over properly – I didn't want anyone to be left behind, neither my colleagues nor the team taking over. I also enjoyed the challenge: I went deep into knowledge sharing and built knowledge tools on Google's NotebookLM, so the new team could ask questions about our systems and documentation instead of depending on us. That made my documentation a lot better, too. Since then I've led the 3D printing clubs at schools, joined the board of the Verbund Offener Werkstätten and worked on client projects – leadership without a title – and now I want to bring that back into an engineering team."
-  
-  *Why it works:* the whole Berlin site was laid off, so it is not about my performance, staying nine months shows loyalty and ownership, and the knowledge tools show I make myself replaceable on purpose. *Be ready for:* "What exactly did you hand over, and how did you know it worked?" <span class="todo">a concrete example: a system, a question the new team answered on its own</span>
-- **"Describe your management style."** Servant leader: work for the team, listen first, trust plus safety, close to the details without taking work away, celebrate success.
-- **"What would your team say about you?"** Use real quotes from the [reviews]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}): knowledge sharing and bringing people together in every review – and honestly the growth areas.
+<details class="collapsible" markdown="1">
+<summary>"Tell me about yourself."</summary>
+
+A 90-second story, not the CV: payments engineer at Wayfair who kept ending up in leadership work (monitoring as code, on-call standards, knowledge sharing, handover) → volunteer leadership on two NGO boards and in school clubs → now back into engineering management. End with why this role.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Why engineering management (again)?"</summary>
+
+Because what motivates me is the team's success, not my own code: clearing the way, making work visible, people growing. [Servant leadership]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Why this company?"</summary>
+
+<span class="todo">Product, mission, team, tech stack – researched before Tuesday</span>
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Why did you leave Wayfair, and what have you been doing since?"</summary>
+
+Short, factual, no bitterness – and turn it into a story about ownership:
+> "Wayfair laid off everyone in Berlin: we got the letters at the end of January 2025, and our work was handed over until the end of October. I could have left earlier, but I stayed until the end, because I wanted everything to be handed over properly – I didn't want anyone to be left behind, neither my colleagues nor the team taking over. I also enjoyed the challenge: I went deep into knowledge sharing and built knowledge tools on Google's NotebookLM, so the new team could ask questions about our systems and documentation instead of depending on us. That made my documentation a lot better, too. Since then I've led the 3D printing clubs at schools, joined the board of the Verbund Offener Werkstätten and worked on client projects – leadership without a title – and now I want to bring that back into an engineering team."
+
+**💡 Why it works:** the whole Berlin site was laid off, so it is not about my performance, staying nine months shows loyalty and ownership, and the knowledge tools show I make myself replaceable on purpose.
+
+**❓ Be ready for:** "What exactly did you hand over, and how did you know it worked?" <span class="todo">a concrete example: a system, a question the new team answered on its own</span>
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Describe your management style."</summary>
+
+Servant leader: work for the team, listen first, trust plus safety, close to the details without taking work away, celebrate success.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"What would your team say about you?"</summary>
+
+Use real quotes from the [reviews]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}): knowledge sharing and bringing people together in every review – and honestly the growth areas.
+
+</details>
 
 ### People and team
 {: #questions-people}
 
-- **"How do you run 1:1s?"** Weekly or every two weeks, 30 minutes, the engineer's agenda first; a mix of what's in the way, how they feel, career and feedback in both directions; notes that both can see; never cancel, move instead. See [1:1s](#topics-people).
-- **"Tell me about a time you dealt with an underperformer."** They want: early, private, specific feedback; finding the cause first (skills, motivation, private situation, unclear expectations); a clear plan with dates; documentation; and fairness to the rest of the team. My self-assessment says I have no formal performance plans yet – be honest, describe how I'd do it and the closest real example. <span class="todo">closest example</span>
-- **"How do you grow a high performer / help someone get promoted?"** Find out what they want, give them stretch work with visibility, sponsor them where they're not in the room, write down the evidence against the career ladder.
-- **"Two engineers disagree strongly. What do you do?"** Talk to each first, then together; bring it back to the matter and the data; decide who decides (knowledge hierarchy); disagree and commit; follow up. Story 5.
-- **"How do you build psychological safety?"** Admit my own mistakes first, blameless post-mortems, thank people for bad news, retros in changing formats, ask quiet people directly but privately.
-- **"How do you hire?"** Clear role and scorecard first, structured interviews with the same questions for everyone, diverse panel, decide on evidence, a good candidate experience, onboarding plan before day one.
-- **"How do you onboard new engineers?"** Start with my own habit, then the structure:
-  > "I always document my own onboarding – every question I had, every step that wasn't written down – so the path is easier for the next person. At 35services I do the same: I write down what happened, after every onboarding. It's simple, but effective: the process grows with every person who goes through it, instead of being designed once at a desk. At Wayfair I onboarded colleagues around the world so they were productive in the payments SDK from day one. As a manager I add the structure around it: a buddy, a first small change shipped in the first week, a 30/60/90-day plan we agree on together – and every newcomer improves the onboarding documentation for the next one, because they see the gaps best."
-  
-  *Why it works:* it shows a habit, not a theory, and the same idea as the rest of my work – write it down, make the next time easier. *Be ready for:* "How do you know an onboarding went well?" → time to the first change in production, the newcomer's own feedback after 30 days, and how many questions the docs answered without me.
-- **"How do you keep a remote or distributed team together?"** Clear agreements first, overlap hours, written decisions, good audio, regular in-person time, fun events. My [in-person / online setup]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob) and the retro toolbox.
-- **"How do you notice and prevent burnout?"** Watch on-call load, after-hours messages, sick days, mood in 1:1s; protect focus time; fix the cause (story 1).
-- **"Have you ever had to let someone go?"** <span class="todo">yes/no – if no, describe how I'd do it: documented, fair, respectful, with HR</span>
+<details class="collapsible" markdown="1">
+<summary>"How do you run 1:1s?"</summary>
+
+Weekly or every two weeks, 30 minutes, the engineer's agenda first; a mix of what's in the way, how they feel, career and feedback in both directions; notes that both can see; never cancel, move instead. See [1:1s](#topics-people).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Tell me about a time you dealt with an underperformer."</summary>
+
+They want: early, private, specific feedback; finding the cause first (skills, motivation, private situation, unclear expectations); a clear plan with dates; documentation; and fairness to the rest of the team. My self-assessment says I have no formal performance plans yet – be honest, describe how I'd do it and the closest real example. <span class="todo">closest example</span>
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you grow a high performer / help someone get promoted?"</summary>
+
+Find out what they want, give them stretch work with visibility, sponsor them where they're not in the room, write down the evidence against the career ladder.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Two engineers disagree strongly. What do you do?"</summary>
+
+Talk to each first, then together; bring it back to the matter and the data; decide who decides (knowledge hierarchy); disagree and commit; follow up. Story 5.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you build psychological safety?"</summary>
+
+Admit my own mistakes first, blameless post-mortems, thank people for bad news, retros in changing formats, ask quiet people directly but privately.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you hire?"</summary>
+
+Clear role and scorecard first, structured interviews with the same questions for everyone, diverse panel, decide on evidence, a good candidate experience, onboarding plan before day one.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you onboard new engineers?"</summary>
+
+Start with my own habit, then the structure:
+> "I always document my own onboarding – every question I had, every step that wasn't written down – so the path is easier for the next person. At 35services I do the same: I write down what happened, after every onboarding. It's simple, but effective: the process grows with every person who goes through it, instead of being designed once at a desk. At Wayfair I onboarded colleagues around the world so they were productive in the payments SDK from day one. As a manager I add the structure around it: a buddy, a first small change shipped in the first week, a 30/60/90-day plan we agree on together – and every newcomer improves the onboarding documentation for the next one, because they see the gaps best."
+
+**💡 Why it works:** it shows a habit, not a theory, and the same idea as the rest of my work – write it down, make the next time easier.
+
+**❓ Be ready for:** "How do you know an onboarding went well?" → time to the first change in production, the newcomer's own feedback after 30 days, and how many questions the docs answered without me.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you keep a remote or distributed team together?"</summary>
+
+Clear agreements first, overlap hours, written decisions, good audio, regular in-person time, fun events. My [in-person / online setup]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob) and the retro toolbox.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you notice and prevent burnout?"</summary>
+
+Watch on-call load, after-hours messages, sick days, mood in 1:1s; protect focus time; fix the cause (story 1).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Have you ever had to let someone go?"</summary>
+
+<span class="todo">yes/no – if no, describe how I'd do it: documented, fair, respectful, with HR</span>
+
+</details>
 
 ### Feedback and self-reflection
 {: #questions-feedback}
 
-- **"Give an example of difficult feedback you gave."** SBI: situation, behaviour, impact – my "I" statements. Private, soon, specific, then listen.
-- **"What's the most useful feedback you've received?"** "Too direct" and "as much Falko as I can get in a day" → coaching, "I" statements, leaving room for others (story 9).
-- **"What's your biggest weakness?"** A real one with what I do about it: I can get into details and threads that aren't the most critical ones → todos sorted by urgency and importance, and asking "is this the most important thing right now?". Or: being too direct → see above.
-- **"Tell me about a failure."** <span class="todo">a real failure with a learning – e.g. a pull request that did too many things at once, or a project I should have broken into smaller deliverables (both from the reviews)</span>
+<details class="collapsible" markdown="1">
+<summary>"Give an example of difficult feedback you gave."</summary>
+
+SBI: situation, behaviour, impact – my "I" statements. Private, soon, specific, then listen.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"What's the most useful feedback you've received?"</summary>
+
+"Too direct" and "as much Falko as I can get in a day" → coaching, "I" statements, leaving room for others (story 9).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"What's your biggest weakness?"</summary>
+
+A real one with what I do about it: I can get into details and threads that aren't the most critical ones → todos sorted by urgency and importance, and asking "is this the most important thing right now?". Or: being too direct → see above.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Tell me about a failure."</summary>
+
+<span class="todo">a real failure with a learning – e.g. a pull request that did too many things at once, or a project I should have broken into smaller deliverables (both from the reviews)</span>
+
+</details>
 
 ### Execution and delivery
 {: #questions-delivery}
 
-- **"How do you prioritise when everything is urgent?"** Impact and urgency (Eisenhower), the cost of delay, agree on it with product, make it visible, say clearly what won't happen.
-- **"Tell me about a project that was late. What did you do?"** Tell stakeholders early, cut scope rather than quality, find the root cause, adjust planning next time. Feedback from my reviews: break big initiatives into independent end-to-end deliverables.
-- **"How do you balance technical debt and features?"** A fixed share of capacity (e.g. 20 %), debt tied to business impact (incidents, slower delivery), the boy scout rule, track it visibly.
-- **"How do you measure your team's performance?"** Team-level outcomes, not individual output: DORA metrics, SLOs, customer impact, team health. Never lines of code or story points per person. See [metrics](#topics-delivery).
-- **"How do you estimate and plan?"** Rough sizes, ranges instead of single dates, re-plan with data, small increments. My self-assessment says: no sprints or estimates with a team yet – mention the client projects I planned and tracked.
-- **"Walk me through how you handle a production incident."** Clear incident commander, communicate early, mitigate first and understand later, blameless post-mortem with owners and dates. Strong ground for me (stories 2 and 3).
-- **"How do you say no to a stakeholder?"** "Not now" with a reason and an alternative; show the trade-off; escalate together if needed.
+<details class="collapsible" markdown="1">
+<summary>"How do you prioritise when everything is urgent?"</summary>
+
+Impact and urgency (Eisenhower), the cost of delay, agree on it with product, make it visible, say clearly what won't happen.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Tell me about a project that was late. What did you do?"</summary>
+
+Tell stakeholders early, cut scope rather than quality, find the root cause, adjust planning next time. Feedback from my reviews: break big initiatives into independent end-to-end deliverables.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you balance technical debt and features?"</summary>
+
+A fixed share of capacity (e.g. 20 %), debt tied to business impact (incidents, slower delivery), the boy scout rule, track it visibly.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you measure your team's performance?"</summary>
+
+Team-level outcomes, not individual output: DORA metrics, SLOs, customer impact, team health. Never lines of code or story points per person. See [metrics](#topics-delivery).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you estimate and plan?"</summary>
+
+Rough sizes, ranges instead of single dates, re-plan with data, small increments. My self-assessment says: no sprints or estimates with a team yet – mention the client projects I planned and tracked.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Walk me through how you handle a production incident."</summary>
+
+Clear incident commander, communicate early, mitigate first and understand later, blameless post-mortem with owners and dates. Strong ground for me (stories 2 and 3).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you say no to a stakeholder?"</summary>
+
+"Not now" with a reason and an alternative; show the trade-off; escalate together if needed.
+
+</details>
 
 ### Technical leadership
 {: #questions-technical}
 
-- **"How technical should an EM be?"** Technical enough to ask the right questions, judge risks and unblock people – not the person who writes the critical code. My "close to the details" without taking work away.
-- **"Tell me about an architecture decision you were part of."** Payments SDK and the sample app (story 7); the shared modules for monitors (story 2).
-- **"Design a system for …"** Possible in a design round: clarify requirements and scale first, then API, data, components, failure modes, monitoring, security. Talk out loud, name trade-offs. Refresh: [system design](#topics-technical).
-- **"How do you introduce AI coding tools into a team?"** I led the agentic AI coding initiative at Wayfair: try, share what works, clear rules for review, security and transparency about AI-generated code, measure the effect.
-- **"How do you make sure security isn't forgotten?"** Part of the definition of done, OWASP, threat modelling in design, least logging, follow sensitive data end to end (story 3).
+<details class="collapsible" markdown="1">
+<summary>"How technical should an EM be?"</summary>
+
+Technical enough to ask the right questions, judge risks and unblock people – not the person who writes the critical code. My "close to the details" without taking work away.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Tell me about an architecture decision you were part of."</summary>
+
+Payments SDK and the sample app (story 7); the shared modules for monitors (story 2).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Design a system for …"</summary>
+
+Possible in a design round: clarify requirements and scale first, then API, data, components, failure modes, monitoring, security. Talk out loud, name trade-offs. Refresh: [system design](#topics-technical).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you introduce AI coding tools into a team?"</summary>
+
+I led the agentic AI coding initiative at Wayfair: try, share what works, clear rules for review, security and transparency about AI-generated code, measure the effect.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you make sure security isn't forgotten?"</summary>
+
+Part of the definition of done, OWASP, threat modelling in design, least logging, follow sensitive data end to end (story 3).
+
+</details>
 
 ### Stakeholders and organisation
 {: #questions-stakeholders}
 
-- **"How do you work with product managers?"** Partners, not customers: product owns the *what* and *why*, engineering the *how* and *when*; shared goals, regular sync, disagree in private.
-- **"Tell me about a disagreement with your own manager."** Facts, in person, written summary, then disagree and commit – my long history of giving feedback to boards.
-- **"How do you influence without authority?"** Data, written proposals, open review (RFC in story 1, monitoring standards across teams in story 2, 23 talks at the app technical review).
-- **"How do you communicate upwards?"** No surprises: early heads-up on risks, regular short updates, decisions with the options I considered.
+<details class="collapsible" markdown="1">
+<summary>"How do you work with product managers?"</summary>
+
+Partners, not customers: product owns the *what* and *why*, engineering the *how* and *when*; shared goals, regular sync, disagree in private.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Tell me about a disagreement with your own manager."</summary>
+
+Facts, in person, written summary, then disagree and commit – my long history of giving feedback to boards.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you influence without authority?"</summary>
+
+Data, written proposals, open review (RFC in story 1, monitoring standards across teams in story 2, 23 talks at the app technical review).
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"How do you communicate upwards?"</summary>
+
+No surprises: early heads-up on risks, regular short updates, decisions with the options I considered.
+
+</details>
 
 ### Hypothetical scenarios
 {: #questions-scenarios}
 
-- **"What do you do in your first 90 days?"** First 30: listen – 1:1s with everyone, stakeholders, the code, incidents, metrics; change nothing big. Days 30–60: pick one or two quick wins the team asks for. Days 60–90: share what I learned and a plan, agreed with the team and my manager.
-- **"Your team has missed its sprint goals three times in a row."** Look at the data before judging: scope creep, interruptions, unclear stories, dependencies, estimates? Ask the team in a retro. Fix the system, not the people.
-- **"A senior engineer wants to rewrite a large system."** Take it seriously, ask for the problem behind it, an RFC with options, incremental migration instead of a big bang, a success metric.
-- **"An engineer asks you for a raise."** Listen, be honest about the process and timing, collect evidence against the ladder, follow up with a date – never promise what I can't decide.
-- **"Your best engineer wants to leave."** Find out why, stay a sponsor whatever they decide, make sure knowledge isn't in one head.
+<details class="collapsible" markdown="1">
+<summary>"What do you do in your first 90 days?"</summary>
+
+First 30: listen – 1:1s with everyone, stakeholders, the code, incidents, metrics; change nothing big. Days 30–60: pick one or two quick wins the team asks for. Days 60–90: share what I learned and a plan, agreed with the team and my manager.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Your team has missed its sprint goals three times in a row."</summary>
+
+Look at the data before judging: scope creep, interruptions, unclear stories, dependencies, estimates? Ask the team in a retro. Fix the system, not the people.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"A senior engineer wants to rewrite a large system."</summary>
+
+Take it seriously, ask for the problem behind it, an RFC with options, incremental migration instead of a big bang, a success metric.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"An engineer asks you for a raise."</summary>
+
+Listen, be honest about the process and timing, collect evidence against the ladder, follow up with a date – never promise what I can't decide.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"Your best engineer wants to leave."</summary>
+
+Find out why, stay a sponsor whatever they decide, make sure knowledge isn't in one head.
+
+</details>
 
 ## Topics to refresh
 {: #topics}
