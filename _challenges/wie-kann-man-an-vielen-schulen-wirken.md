@@ -7,7 +7,7 @@ since: 2025-11-01
 important: true
 team: [falko-richter]
 projects: [ifsmb-de]
-linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/, /wiedervorlage/, /projects/schild-sicherheitsbereich/, /impressum/, /challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/, /challenges/wie-kann-man-an-vielen-schulen-wirken/reference-letter/, /challenges/wie-kann-man-an-vielen-schulen-wirken/certificates/, /team/alexander-riedel/, /projects/flash-radio/, /news/2026/12/16/augenrahmen-reel-pipeline/]
+linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/, /wiedervorlage/, /projects/schild-sicherheitsbereich/, /impressum/, /challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/, /challenges/wie-kann-man-an-vielen-schulen-wirken/reference-letter/, /challenges/wie-kann-man-an-vielen-schulen-wirken/certificates/, /challenges/wie-kann-man-an-vielen-schulen-wirken/interview-prep/, /team/alexander-riedel/, /projects/flash-radio/, /news/2026/12/16/augenrahmen-reel-pipeline/]
 urgent: true
 uuid: ea46fe73-45ee-4ad3-95b1-fdf740f627e8
 ---
@@ -18,9 +18,11 @@ uuid: ea46fe73-45ee-4ad3-95b1-fdf740f627e8
 
 *Stichworte: Servant Leadership, Teambuilding, Sicherheit und Gefährdungsbeurteilung, IT-Sicherheit und Datenschutz, Wissen teilen, Monitoring as Code, Wissenshierarchien, Kompetenzhierarchien, rollenbasiertes Arbeiten*
 
-Besides the work at schools, I'm looking for a full-time job as an engineering manager. This is how I see myself in that role.
+Besides the work at schools, I'm looking for a full-time job as an engineering manager. This is how I see myself in that role. How I prepare for the interviews: [🎤 questions, stories and topics]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/interview-prep/' | relative_url }}).
 
 **A servant leader.** I see my job as a manager as working for my team, not the other way round: clearing the way, getting people what they need, and making sure their work is seen. The people doing the work know best what is in their way, so I listen first and then help to remove it.
+
+**Celebrating success.** Making work seen also means celebrating it, and I count that among my strengths. I make sure team successes get noticed beyond the team, and I bring people together, for example with a Thanksgiving dinner when colleagues visit from other offices (more under team building below). Celebrating is also what keeps me going as a mentor for the kids at schools: we celebrate successes and failures alike, because both are part of learning.
 
 **In-person person** I like to to to offices and value the real interactions with my colleagues. At the same time I am a great person to have online meetings with because I have a great audio setup, multi monitor... because a great setup mostly benefits the others. I can attend meetings and take notes at the same time. I've learned that bad audio from peers destroys a remote atmosphere. I worked amazingly with my UK based iOS colleage while going to the office at Wayfair for 4 days a week.
 
