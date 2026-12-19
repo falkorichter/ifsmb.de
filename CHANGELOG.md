@@ -32,6 +32,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 - „💬 Frage oder Kommentar?“ steht jetzt direkt unter dem Inhalt, über den „Verbindungen“, und ist so breit wie der Text (`_includes/verbindungen.html` bindet ihn ein; Seiten ohne „Verbindungen“ zeigen ihn wie bisher unter dem Inhalt).
 
 ### Behoben
+- Tabellen auf einfachen Seiten (`layout: page`, z. B. die Unterseiten einer Herausforderung oder `/maschinenlesbar/`) haben jetzt Rahmen, Kopfzeile und Zebrastreifen wie in Beiträgen – vorher standen sie ohne Linien da.
 - Verschlüsselte Seiten: Anhänge stehen im verschlüsselten Inhalt immer in der Reihenfolge, in der sie hinzugefügt wurden. Vorher kamen sie in der Reihenfolge, in der ihre Verschlüsselung fertig wurde – zufällig; dadurch schlug auch `test_crypto.js` gelegentlich fehl.
 - Ornament-Macher: Das Beispiel „Tannenbaum“ hatte schon eine eigene Öse – zusammen mit der Öse des Editors hing der Anhänger an zwei Ösen. Die Öse ist aus der Beispiel-SVG (`assets/ornament/weihnachtsbaum.svg`) entfernt; die setzt jetzt nur noch der Editor. Die Zeichenfläche des Beispiels ist dabei enger um die Grafik gezogen.
 - PHP-Test des Kommentar-Endpunkts schlug zufällig fehl („sofort gesendet: too_fast“ → ok): Das Skript zählt ganze Sekunden, mit `min_seconds: 1` war eine Aufgabe von x,99 s um x+1,01 s schon „1 Sekunde alt“. Der Test nutzt jetzt `min_seconds: 2`.
