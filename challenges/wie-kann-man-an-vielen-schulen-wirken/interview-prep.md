@@ -52,7 +52,7 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 | 2 | **Monitoring as code in payments (Wayfair):** led the initiative to move monitors and dashboards into Terraform, built shared modules, grew to 40+ projects and 300+ monitors, trained the whole Fintech & Loyalty organisation on on-call standards. | leading an initiative, driving standards across teams, measurable results, operational excellence |
 | 3 | **Security incidents (Wayfair):** handled several personally, from detection and mitigation to the post-mortem; security talk for engineers; AI-assisted security analyses of sensitive-data flows. | pressure, incidents, ownership, blameless post-mortems, risk |
 | 4 | **Handover to the team in India (Wayfair, 2025):** after the layoff letters at the end of January, I stayed until the end of October so everything was handed over properly and nobody was left behind; played a key role in the handover, onboarded new colleagues, built knowledge tools on NotebookLM so the knowledge stays and the new team can find answers on its own. Training "Leading Through Change". | leading through change and reorganisations, knowledge transfer, distributed teams, uncertainty |
-| 5 | **Moderating on the board (35services e.V., Verbund Offener Werkstätten):** brought a disagreement that turned into a power struggle – resigning used as a threat – back to the matter itself. | conflict between people, difficult conversations, stepping in, staying neutral |
+| 5 | **A resignation threat on the board (Verbund Offener Werkstätten, 2026):** newly elected, I stayed calm when a fellow board member threatened to step down to avoid responsibility; I gave the question back to him, named the impact on trust, cleared the facts first – and we brought in external mediation. | conflict between people, difficult conversations, pressure and threats, stepping in as a new leader, getting external help |
 | 6 | **Safety initiative at the lathe (35services e.V.):** risk assessment built with ideas from many members, generated checklists, mandatory induction, shared openly. | leading volunteers without authority, safety culture, turning many opinions into one result |
 | 7 | **Payments SDK and sample app (Wayfair):** technical owner of the first multi-month initiative (PayPal on Android, later Klarna and Afterpay); a sample app with a stubbed backend so others could work without the full app. | technical leadership, architecture decisions, delivery, enabling others |
 | 8 | **The 3D printing club at the KTG:** co-leading with Gregor, the children keep the cash book and look for sponsors, neurodivergent children with their own needs. | delegation, trust, coaching and growing people, inclusion, psychological safety |
@@ -104,16 +104,30 @@ If I wasn't the formal manager, I say so clearly: *"I wasn't the line manager, b
 </details>
 
 <details class="collapsible" markdown="1">
-<summary>🤝 Story 5: the power struggle on the board (35services e.V., Verbund Offener Werkstätten)</summary>
+<summary>🤝 Story 5: a resignation threat on the board (Verbund Offener Werkstätten, 2026)</summary>
 
-**Why this one:** best for questions about conflict between people and difficult conversations.
+**Why this one:** conflict between people, pressure, a difficult conversation – and I had just been elected, so I had to step in without a track record in the group. It's also a good answer to "Tell me about a time someone tried to pressure you".
 
 | Step | What happened |
 |---|---|
-| **Situation** | A disagreement between fellow board members turned into a power struggle – resigning was used as a threat instead of arguing about the matter. |
-| **Action** | Talked to each person on their own first · separated the threat from the matter · brought the discussion back to the issue itself, in "I" statements · followed up with a written summary. |
-| **Result** | <span class="todo">how it ended – the decision taken, who stayed</span> |
-| **Learning** | A threat like resigning is often a sign that someone doesn't feel heard. Listening first takes the pressure out. |
+| **Situation** | I had just been elected to the board of the Verbund Offener Werkstätten, the German network of open workshops. In a conflict, a fellow board member threatened to step down – so as not to be responsible for the decision. The threat put pressure on the rest of us. |
+| **Task** | Keep the board able to act, without giving in to the pressure and without letting the conflict get personal. |
+| **Action** | Stayed out of the emotions on purpose · remembered that there is a proper, lawful way to step down from a board, so the threat had a clear answer · decided we should face the question instead of avoiding it, and gave it back to him: *does he really want to step down?* If yes, we wouldn't stand in his way · told him openly that using this card to put pressure on us had an impact on trust and didn't leave a good mark · focused first on clearing the facts of the actual conflict · proposed external mediation · sought advice for myself on how to handle the relationship. |
+| **Result** | He didn't step down. The threat no longer works as a way to pressure the board, and we are following up with external mediation. <span class="todo">how the mediation went, once it has happened</span> |
+| **Learning** | A threat loses its power when you calmly take it seriously and hand the decision back. Know the rules before you need them. And: **get external help** – a mediator for the group, advice for myself. That's not weakness, it's what keeps a team working. |
+
+**💡 Why it works:** I didn't get pulled into the emotions, I knew the rules, I named the impact on trust without attacking him, and I brought in help from outside instead of trying to solve everything myself.
+
+**🗣️ Ready to say (about two minutes):**
+
+> "Shortly after I was elected to the board of the Verbund Offener Werkstätten, the German network of open workshops, we had a conflict, and a fellow board member threatened to step down – so he wouldn't be responsible for the decision. That put a lot of pressure on the rest of us. I tried hard not to get pulled into the emotions. I knew there is a proper, lawful way to step down from a board, so I suggested we face the question instead of avoiding it, and give it back to him: did he really want to step down? If yes, we wouldn't stand in his way. At the same time we told him honestly that using resignation as a way to pressure us had an impact on trust. Then we went back to clearing the facts of the actual conflict. He stayed – and we are now working with an external mediator, which I value a lot. I also sought advice for myself on how to handle the relationship. What I learned: a threat loses its power when you calmly take it seriously and hand the decision back – and getting external help is a strength, not a weakness."
+
+**❓ Be ready for:**
+
+- *"Wasn't it risky? What if he had stepped down?"* → it would have been hard, but it would also have cleared the path forward. A board that can be pressured by threats can't work either.
+- *"How do you work with someone after that?"* → keep it about facts and roles, give trust a chance to grow back, and let the mediation do its work.
+- *"How did the other board members react?"* → differently: one colleague was much more direct about the emotional side. Part of my role was to keep the conversation on the facts, so everybody could stay in it. Mediation gives room for both.
+- *"How does this translate to a company?"* → an engineer who threatens to quit to win an argument: stay calm, take it seriously ("is that what you want?"), don't let it decide the matter, talk about the impact on trust in a 1:1, and bring in HR or a mediator if it keeps happening.
 
 </details>
 
