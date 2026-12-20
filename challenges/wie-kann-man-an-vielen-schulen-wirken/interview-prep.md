@@ -9,7 +9,112 @@ uuid: 2bcde966-aede-46cc-97b8-8f828a95e2fa
 
 It's been a while since I last worked as a manager, so this is my preparation sheet: how engineering manager (EM) interviews usually work, the questions that come up again and again, which of my own stories answers them, and the topics worth refreshing. The stories come from the [Dayjob section]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob), [what my reviews say]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}) and my [🎓 certificates]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/certificates/' | relative_url }}). Places marked <span class="todo">like this</span> still need details only I know.
 
-**Contents:** [How the interviews work](#rounds) · [How to answer](#star) · [My story bank](#stories) · ["Tell me about a challenge where you had to step in"](#step-in) · [Question bank](#questions) · [Topics to refresh](#topics) · [Questions to ask them](#ask) · [Checklist for the day](#checklist)
+**Contents:** [🗓️ Tuesday: 75 minutes with the director](#director) · [How the interviews work](#rounds) · [How to answer](#star) · [My story bank](#stories) · ["Tell me about a challenge where you had to step in"](#step-in) · [Question bank](#questions) · [Topics to refresh](#topics) · [Questions to ask them](#ask) · [Checklist for the day](#checklist)
+
+## Tuesday: 75 minutes with the director
+{: #director}
+
+The next conversation is a 75-minute get-to-know with the director – my potential future boss. That's a different conversation than a panel interview: less "prove it", more "can I trust this person with a team, and do we work well together?". It goes both ways – I'm finding out the same about them.
+
+**🎯 What a director wants to find out:**
+
+- **Trust:** can I hand this person a team and sleep well?
+- **No surprises:** will they keep me informed, raise risks early and solve problems at their level?
+- **Judgement:** do they make good calls when things are unclear – and know when to escalate?
+- **Fit:** does their way of leading fit mine and our culture? Will the team follow them?
+- **Growth:** will they grow with the role, and help me with my goals?
+
+<details class="collapsible" open markdown="1">
+<summary>⏱️ How 75 minutes usually go</summary>
+
+| Time | What happens | My focus |
+|---|---|---|
+| ~5 min | Small talk, introductions | Be relaxed, good audio and video (my strength) |
+| ~10 min | "Tell me about yourself" – and they tell me about the role | The 90-second version, then **listen** and take notes |
+| ~35 min | Their questions: leadership, situations, how I work with a boss | Two-minute stories, then stop and let them ask |
+| ~20 min | My questions | Ask about *them* and the team – this is where I learn the most |
+| ~5 min | Next steps | Ask how the process continues and when I'll hear back |
+
+Seventy-five minutes is long: there's time for real follow-ups. Better three stories told well than ten told quickly.
+
+</details>
+
+<details class="collapsible" open markdown="1">
+<summary>⭐ The three stories I want them to remember</summary>
+
+1. **Passion and professionalism – the handover at Wayfair (story 4).** Everyone in Berlin was laid off, and I stayed until the end, so everything was handed over properly and nobody was left behind.
+2. **Judgement with data – the noisy alert (story 1).** I looked at the impact before deciding and changed the process for the whole organisation, without a title.
+3. **Firm and fair – the mini-job member (story 10).** I didn't look away, based it on facts, let the process decide and stayed steady under pressure.
+
+Story 5 (the resignation threat on the board) is ready if they ask about conflict or pressure.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"Why do you want to be a manager again, after years as an individual contributor?"</summary>
+
+> "At Wayfair I was an individual contributor, but I kept ending up in leadership work: monitoring as code across the organisation, on-call standards, 23 talks for another team, and finally the handover to India. My people leadership continued in volunteering – on two association boards and in the school clubs. What motivates me most is a team that succeeds and people who grow, not my own code. So now I want to lead in my day job again."
+
+**💡 Why it works:** it turns the gap into a choice, with proof that the leadership never stopped.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"How do you want to be managed? What do you need from me?"</summary>
+
+> "Clear goals and context – why something matters – and then trust to find the way. A regular 1:1 where I can bring problems early and get honest feedback, including the uncomfortable kind. And I'd like you to tell me how you want to be informed: I'd rather give you a heads-up too early than let you be surprised."
+
+**❓ Be ready for:** *"How often do you want a 1:1 with me?"* → weekly or every two weeks at first, less once we know each other.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"How will you keep me informed? When do you escalate?"</summary>
+
+No surprises: an early heads-up on risks, short written updates, decisions with the options I considered. I escalate when it affects customers, other teams, money or people's safety, or when I need a decision above my level – always with a proposal, not just the problem. From the board: facts first, in person where possible, then a written summary.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"Tell me about a time you disagreed with your boss."</summary>
+
+Facts, in person, a written summary afterwards – then disagree and commit once the decision is made. My long history of giving feedback to boards as a member. <span class="todo">a concrete example with a manager</span>
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"What would your first 90 days look like?"</summary>
+
+First 30 days: listen – 1:1s with everyone in the team, the stakeholders, the code, recent incidents and metrics; change nothing big. Days 30–60: one or two quick wins the team itself asks for. Days 60–90: share what I learned and a plan, agreed with the team and with you. And: document my own onboarding, so the next person has it easier.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"How technical will you be? Will you still write code?"</summary>
+
+Close to the details, but not in the critical path: I read code and designs, ask the right questions and unblock people – I don't take the work away from the team. Small things like tooling, prototypes or monitoring, yes; the team's important features, no.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"Where do you see yourself in two or three years?"</summary>
+
+A team that runs well on its own, people who grew – some of them promoted – and me growing as a manager, maybe with more teams or a bigger scope. <span class="todo">my honest answer</span>
+
+</details>
+
+**🙋 Questions for the director** (pick four or five, they're on top of [the general ones](#ask)):
+
+- What would make you say, after six months, "this was a great hire"?
+- What's the biggest challenge for this team right now – and for your organisation?
+- Why is the position open? What happened to the previous manager, or is the team new?
+- How do you like to work with your managers: 1:1s, autonomy, how you want to be informed?
+- How do you support your managers' growth? How are managers evaluated here?
+- How are decisions made between engineering, product and the business?
+- What do you enjoy most about your job – and what keeps you up at night?
+- How would you describe the team's mood today?
+
+**After the conversation:** write down every question and how it went, while it's fresh, and send a short thank-you.
 
 ## How EM interviews usually work
 {: #rounds}
@@ -51,7 +156,7 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 | 1 | **Acting on warnings, letting on-call sleep (Wayfair, 2023):** a low-urgency alert fired 58 times in one week. I looked at its real customer and business impact, talked to business intelligence, and wrote the RFC "Avoid and act on potential future incidents" (approved): warnings go to the team's representative during working hours, are acknowledged the next business day and resolved within three. | stepping in, burnout and team health, using data, influencing without authority, process improvement |
 | 2 | **Monitoring as code in payments (Wayfair):** led the initiative to move monitors and dashboards into Terraform, built shared modules, grew to 40+ projects and 300+ monitors, trained the whole Fintech & Loyalty organisation on on-call standards. | leading an initiative, driving standards across teams, measurable results, operational excellence |
 | 3 | **Security incidents (Wayfair):** handled several personally, from detection and mitigation to the post-mortem; security talk for engineers; AI-assisted security analyses of sensitive-data flows. | pressure, incidents, ownership, blameless post-mortems, risk |
-| 4 | **Handover to the team in India (Wayfair, 2025):** after the layoff letters at the end of January, I stayed until the end of October so everything was handed over properly and nobody was left behind; played a key role in the handover, onboarded new colleagues, built knowledge tools on NotebookLM so the knowledge stays and the new team can find answers on its own. Training "Leading Through Change". | leading through change and reorganisations, knowledge transfer, distributed teams, uncertainty |
+| 4 | **Handover to the team in India (Wayfair, 2025):** after the layoff letters at the end of January, I stayed until the end of October so everything was handed over properly and nobody was left behind; played a key role in the handover, onboarded new colleagues, built knowledge tools on NotebookLM so the knowledge stays and the new team can find answers on its own. Training "Leading Through Change". **Passion and professionalism.** | passion and professionalism, ownership, what I'm proudest of, leading through change and reorganisations, knowledge transfer, distributed teams, uncertainty |
 | 5 | **A resignation threat on the board (Verbund Offener Werkstätten, 2026):** newly elected, I stayed calm when a fellow board member threatened to step down to avoid responsibility; I gave the question back to him, named the impact on trust, cleared the facts first – and we brought in external mediation. | conflict between people, difficult conversations, pressure and threats, stepping in as a new leader, getting external help |
 | 6 | **Safety initiative at the lathe (35services e.V.):** risk assessment built with ideas from many members, generated checklists, mandatory induction, shared openly. | leading volunteers without authority, safety culture, turning many opinions into one result |
 | 7 | **Payments SDK and sample app (Wayfair):** technical owner of the first multi-month initiative (PayPal on Android, later Klarna and Afterpay); a sample app with a stubbed backend so others could work without the full app. | technical leadership, architecture decisions, delivery, enabling others |
@@ -113,7 +218,7 @@ If I wasn't the formal manager, I say so clearly: *"I wasn't the line manager, b
 | **Situation** | I had just been elected to the board of the Verbund Offener Werkstätten, the German network of open workshops. In a conflict, a fellow board member threatened to step down – so as not to be responsible for the decision. The threat put pressure on the rest of us. |
 | **Task** | Keep the board able to act, without giving in to the pressure and without letting the conflict get personal. |
 | **Action** | Stayed out of the emotions on purpose · remembered that there is a proper, lawful way to step down from a board, so the threat had a clear answer · decided we should face the question instead of avoiding it, and gave it back to him: *does he really want to step down?* If yes, we wouldn't stand in his way · told him openly that using this card to put pressure on us had an impact on trust and didn't leave a good mark · focused first on clearing the facts of the actual conflict · proposed external mediation · sought advice for myself on how to handle the relationship. |
-| **Result** | He didn't step down. The threat no longer works as a way to pressure the board, and we are following up with external mediation. <span class="todo">how the mediation went, once it has happened</span> |
+| **Result** | He didn't step down. The threat no longer works as a way to pressure the board, and we are following up with external mediation, planned for January 2027. |
 | **Learning** | A threat loses its power when you calmly take it seriously and hand the decision back. Know the rules before you need them. And: **get external help** – a mediator for the group, advice for myself. That's not weakness, it's what keeps a team working. |
 
 **💡 Why it works:** I didn't get pulled into the emotions, I knew the rules, I named the impact on trust without attacking him, and I brought in help from outside instead of trying to solve everything myself.
@@ -140,21 +245,21 @@ If I wasn't the formal manager, I say so clearly: *"I wasn't the line manager, b
 
 | Step | What happened |
 |---|---|
-| **Situation** | A member who also had a paid mini-job with the association used the workshop and his paid hours for private work. Over time he had shaped the metal area so that it only suited him – other members couldn't really work there. <span class="todo">how we noticed, over how long</span> |
+| **Situation** | A member who also had a paid mini-job with the association used the workshop and his paid hours for private work. Over time he had shaped the metal area so that it only suited him – other members couldn't really work there. Only later did we realise how far he had bent the rules. |
 | **Task** | As the board, we were responsible for the association's money and for a workshop that is open to all members. Looking away would have been unfair to everyone else. |
-| **Action** | Documented the facts first, without judging · brought the members together and reorganised the metal area through the association's own processes, so it was a decision of the association, not of one person against another · led by example in the rework · when he asked for a conversation with the whole board, we went in prepared, kept it to the facts and to what the association needs, and stayed firm. <span class="todo">did he get a clear expectation and a chance to change first? (that's what interviewers will ask)</span> |
+| **Action** | Tried to work with him first · documented the facts, without judging · brought the members together and reorganised the metal area through the association's own processes, so it was a decision of the association, not of one person against another · led by example in the rework · when he asked for a conversation with the whole board, we went in prepared, kept it to the facts and to what the association needs, and stayed firm · when we realised how far he had bent the rules, we chose not to make it bigger than necessary, to avoid bad blood in the neighbourhood. |
 | **Result** | He eventually left, because the circumstances no longer fit him. <span class="todo">what changed afterwards: how many members use the metal area now, what the hours of the mini-job go to</span> |
-| **Learning** | Facts and a transparent process protect everybody – the association, the rest of the team and also the person concerned. Experience and seniority don't replace the rules that apply to everyone. Next time I would address it earlier, one-on-one, with a clear expectation and a date. |
+| **Learning** | Facts and a transparent process protect everybody – the association, the rest of the team and also the person concerned. Experience and seniority don't replace the rules that apply to everyone. Discretion matters too: the goal was a working association, not a public fight. Next time I would address it earlier, one-on-one, with a clear expectation and a date. |
 
 **💡 Why it works:** I didn't look away, I based it on facts, I let the association's own process make the decision, and I stayed steady under pressure. I'm proud of how I handled it.
 
 **🗣️ Ready to say (about two minutes):**
 
-> "In my last role I was an individual contributor, so this one is from volunteering. I was on the board of a neighbourhood workshop association. One member also had a paid mini-job with us, and it turned out he was using the workshop and his paid hours for private work. Over time he had also shaped the metal area so that only he could really work there. As a board we were responsible for the association's money and for a workshop that's open to everyone, so we couldn't look away. We documented the facts first, without judging. Then, instead of making it one person against another, we brought the members together and reorganised the metal area through the association's own processes – and I helped with the rework myself. He disagreed strongly and asked for a conversation with the whole board. We went in prepared, kept it to the facts and to what the association needs, and stayed firm. In the end he left, because the setup no longer fit him. What I took from it: facts and a transparent process protect everybody, including the person concerned. In a company, that's what a performance plan is for – clear expectations, real support, a fair timeline, together with HR – and if it doesn't work, a respectful separation. And next time I'd raise it earlier, one-on-one. Looking back, I'm proud of how I handled it: I didn't look away, I based it on facts, I let the association's own process make the decision, and I stayed steady under pressure."
+> "In my last role I was an individual contributor, so this one is from volunteering. I was on the board of a neighbourhood workshop association. One member also had a paid mini-job with us, and it turned out he was using the workshop and his paid hours for private work. We tried to work with him first. Over time he had also shaped the metal area so that only he could really work there. As a board we were responsible for the association's money and for a workshop that's open to everyone, so we couldn't look away. We documented the facts first, without judging. Then, instead of making it one person against another, we brought the members together and reorganised the metal area through the association's own processes – and I helped with the rework myself. He disagreed strongly and asked for a conversation with the whole board. We went in prepared, kept it to the facts and to what the association needs, and stayed firm. In the end he left, because the setup no longer fit him. Only later did we see how far he had bent the rules – and we chose not to make it bigger than necessary, to avoid bad blood in the neighbourhood. What I took from it: facts and a transparent process protect everybody, including the person concerned. In a company, that's what a performance plan is for – clear expectations, real support, a fair timeline, together with HR – and if it doesn't work, a respectful separation. And next time I'd raise it earlier, one-on-one. Looking back, I'm proud of how I handled it: I didn't look away, I based it on facts, I let the association's own process make the decision, and I stayed steady under pressure."
 
 **❓ Be ready for:**
 
-- *"Did he get a chance to change?"* <span class="todo">what we told him, and when</span>
+- *"Did he get a chance to change?"* → yes, we tried to work with him first. <span class="todo">how exactly: what we offered or asked, and when</span>
 - *"How did you keep it from becoming personal?"* → facts written down, the decision made by the association's process, not by me alone, and a conversation about what the association needs instead of about him.
 - *"How does this translate to a company?"* → early feedback, a performance improvement plan with clear and measurable goals, support and a date, documentation, HR involved from the start, and fairness to the rest of the team throughout. If it doesn't work out: a respectful, well-prepared separation.
 
@@ -177,6 +282,13 @@ A 90-second story, not the CV: payments engineer at Wayfair who kept ending up i
 
 </details>
 <details class="collapsible" markdown="1">
+<summary>"What are you most proud of in your career?"</summary>
+
+**The handover at Wayfair (story 4)** – passion and professionalism: when everyone in Berlin was laid off, I stayed until the end so that everything was handed over properly and nobody was left behind, and I built knowledge tools so the new team could find answers without us. From volunteering: **story 10** – firm and fair.
+
+</details>
+
+<details class="collapsible" markdown="1">
 <summary>"Why engineering management (again)?"</summary>
 
 Because what motivates me is the team's success, not my own code: clearing the way, making work visible, people growing. [Servant leadership]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob).
@@ -194,7 +306,7 @@ Because what motivates me is the team's success, not my own code: clearing the w
 Short, factual, no bitterness – and turn it into a story about ownership:
 > "Wayfair laid off everyone in Berlin: we got the letters at the end of January 2025, and our work was handed over until the end of October. I could have left earlier, but I stayed until the end, because I wanted everything to be handed over properly – I didn't want anyone to be left behind, neither my colleagues nor the team taking over. I also enjoyed the challenge: I went deep into knowledge sharing and built knowledge tools on Google's NotebookLM, so the new team could ask questions about our systems and documentation instead of depending on us. That made my documentation a lot better, too. Since then I've led the 3D printing clubs at schools, joined the board of the Verbund Offener Werkstätten and worked on client projects – leadership without a title – and now I want to bring that back into an engineering team."
 
-**💡 Why it works:** the whole Berlin site was laid off, so it is not about my performance, staying nine months shows loyalty and ownership, and the knowledge tools show I make myself replaceable on purpose.
+**💡 Why it works:** the whole Berlin site was laid off, so it is not about my performance; staying nine months shows passion and professionalism – loyalty and ownership – and the knowledge tools show I make myself replaceable on purpose.
 
 **❓ Be ready for:** "What exactly did you hand over, and how did you know it worked?" <span class="todo">a concrete example: a system, a question the new team answered on its own</span>
 
