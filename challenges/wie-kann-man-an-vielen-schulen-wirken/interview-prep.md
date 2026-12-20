@@ -57,7 +57,7 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 | 7 | **Payments SDK and sample app (Wayfair):** technical owner of the first multi-month initiative (PayPal on Android, later Klarna and Afterpay); a sample app with a stubbed backend so others could work without the full app. | technical leadership, architecture decisions, delivery, enabling others |
 | 8 | **The 3D printing club at the KTG:** co-leading with Gregor, the children keep the cash book and look for sponsors, neurodivergent children with their own needs. | delegation, trust, coaching and growing people, inclusion, psychological safety |
 | 9 | **Feedback I got and what I changed:** "too direct", "as much Falko as I can get in a day" → coaching in non-aggressive communication, "I" statements, leaving room for others first ([growth areas]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}#growth)). | weaknesses, receiving feedback, self-awareness, growth |
-| 10 | <span class="todo">A story from my last management role: a person I helped grow, a performance problem, a hire</span> | the people questions where volunteer work is a weaker example |
+| 10 | **Managing someone out (35services e.V., board):** a member with a paid mini-job used the association's workshop and his paid hours for private work and had shaped the metal area so that only he could work there. As a board we documented the facts, brought the members together, reorganised the area through the association's own processes and stayed firm in the conversation he asked for – he eventually left. | underperformance, letting someone go, difficult conversations, fairness to the rest of the team, stepping in |
 
 ## "Tell me about a challenge in the past where you had to step in as a manager"
 {: #step-in}
@@ -118,11 +118,31 @@ If I wasn't the formal manager, I say so clearly: *"I wasn't the line manager, b
 </details>
 
 <details class="collapsible" markdown="1">
-<summary>👥 Story 10: from my last management role</summary>
+<summary>👥 Story 10: managing someone out (35services e.V., as a board member)</summary>
 
-If I have a good one, this is the most direct answer to "as a manager".
+**Why this one:** the closest I have to "a team member whose performance didn't improve, despite a plan and support, and who had to be managed out". My people leadership of the last years comes from volunteering – I was an individual contributor in my day job – so I say that openly first:
 
-<span class="todo">Situation, task, action, result, learning</span>
+> "In my last role I was an individual contributor, so my people leadership of the last years comes from volunteering, as a board member of a neighbourhood workshop association."
+
+| Step | What happened |
+|---|---|
+| **Situation** | A member who also had a paid mini-job with the association used the workshop and his paid hours for private work. Over time he had shaped the metal area so that it only suited him – other members couldn't really work there. <span class="todo">how we noticed, over how long</span> |
+| **Task** | As the board, we were responsible for the association's money and for a workshop that is open to all members. Looking away would have been unfair to everyone else. |
+| **Action** | Documented the facts first, without judging · brought the members together and reorganised the metal area through the association's own processes, so it was a decision of the association, not of one person against another · led by example in the rework · when he asked for a conversation with the whole board, we went in prepared, kept it to the facts and to what the association needs, and stayed firm. <span class="todo">did he get a clear expectation and a chance to change first? (that's what interviewers will ask)</span> |
+| **Result** | He eventually left, because the circumstances no longer fit him. <span class="todo">what changed afterwards: how many members use the metal area now, what the hours of the mini-job go to</span> |
+| **Learning** | Facts and a transparent process protect everybody – the association, the rest of the team and also the person concerned. Experience and seniority don't replace the rules that apply to everyone. Next time I would address it earlier, one-on-one, with a clear expectation and a date. |
+
+**🗣️ Ready to say (about two minutes):**
+
+> "In my last role I was an individual contributor, so this one is from volunteering. I was on the board of a neighbourhood workshop association. One member also had a paid mini-job with us, and it turned out he was using the workshop and his paid hours for private work. Over time he had also shaped the metal area so that only he could really work there. As a board we were responsible for the association's money and for a workshop that's open to everyone, so we couldn't look away. We documented the facts first, without judging. Then, instead of making it one person against another, we brought the members together and reorganised the metal area through the association's own processes – and I helped with the rework myself. He disagreed strongly and asked for a conversation with the whole board. We went in prepared, kept it to the facts and to what the association needs, and stayed firm. In the end he left, because the setup no longer fit him. What I took from it: facts and a transparent process protect everybody, including the person concerned. In a company, that's what a performance plan is for – clear expectations, real support, a fair timeline, together with HR – and if it doesn't work, a respectful separation. And next time I'd raise it earlier, one-on-one."
+
+**❓ Be ready for:**
+
+- *"Did he get a chance to change?"* <span class="todo">what we told him, and when</span>
+- *"How did you keep it from becoming personal?"* → facts written down, the decision made by the association's process, not by me alone, and a conversation about what the association needs instead of about him.
+- *"How does this translate to a company?"* → early feedback, a performance improvement plan with clear and measurable goals, support and a date, documentation, HR involved from the start, and fairness to the rest of the team throughout. If it doesn't work out: a respectful, well-prepared separation.
+
+**⚠️ Leave out:** his age and the "he played the experience card" part. In an interview, age in a performance story can sound like bias – the facts are strong enough on their own.
 
 </details>
 
@@ -188,7 +208,7 @@ Weekly or every two weeks, 30 minutes, the engineer's agenda first; a mix of wha
 <details class="collapsible" markdown="1">
 <summary>"Tell me about a time you dealt with an underperformer."</summary>
 
-They want: early, private, specific feedback; finding the cause first (skills, motivation, private situation, unclear expectations); a clear plan with dates; documentation; and fairness to the rest of the team. My self-assessment says I have no formal performance plans yet – be honest, describe how I'd do it and the closest real example. <span class="todo">closest example</span>
+They want: early, private, specific feedback; finding the cause first (skills, motivation, private situation, unclear expectations); a clear plan with dates; documentation; and fairness to the rest of the team. My self-assessment says I have no formal performance plans yet – be honest, describe how I'd do it, and use the closest real example: **story 10**, the mini-job member at 35services (see [the step-in section](#step-in)).
 
 </details>
 <details class="collapsible" markdown="1">
@@ -241,7 +261,7 @@ Watch on-call load, after-hours messages, sick days, mood in 1:1s; protect focus
 <details class="collapsible" markdown="1">
 <summary>"Have you ever had to let someone go?"</summary>
 
-<span class="todo">yes/no – if no, describe how I'd do it: documented, fair, respectful, with HR</span>
+Not as a line manager in a company, but as a board member: **story 10**, the mini-job member who used the association for private work and eventually left (see [the step-in section](#step-in)). Then how I'd do it in a company: documented, fair, respectful, with HR from the start – and never as a surprise for the person.
 
 </details>
 
