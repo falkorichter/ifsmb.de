@@ -125,7 +125,7 @@ If I wasn't the formal manager, I say so clearly: *"I wasn't the line manager, b
 **❓ Be ready for:**
 
 - *"Wasn't it risky? What if he had stepped down?"* → it would have been hard, but it would also have cleared the path forward. A board that can be pressured by threats can't work either.
-- *"How do you work with someone after that?"* → keep it about facts and roles, give trust a chance to grow back, and let the mediation do its work.
+- *"How do you work with someone after that?"* → keep it about facts and roles, give trust a chance to grow back, and let the mediation do its work. And honestly: *"I can be emotional in the moment – I care a lot – but I'm also a good forgiver. Once something is cleared up, it's done for me, and I don't hold grudges. That's what makes it possible to keep working together."*
 - *"How did the other board members react?"* → differently: one colleague was much more direct about the emotional side. Part of my role was to keep the conversation on the facts, so everybody could stay in it. Mediation gives room for both.
 - *"How does this translate to a company?"* → an engineer who threatens to quit to win an argument: stay calm, take it seriously ("is that what you want?"), don't let it decide the matter, talk about the impact on trust in a 1:1, and bring in HR or a mediator if it keeps happening.
 
@@ -300,6 +300,10 @@ SBI: situation, behaviour, impact – my "I" statements. Private, soon, specific
 <summary>"What's your biggest weakness?"</summary>
 
 A real one with what I do about it: I can get into details and threads that aren't the most critical ones → todos sorted by urgency and importance, and asking "is this the most important thing right now?". Or: being too direct → see above.
+
+Or, with its upside: *"I can be emotional – I care a lot about the people and the work, and in a conflict I feel it. I've learned to notice that and to step back before I react: in the conflict on the board I deliberately stayed out of the emotions (story 5). The other side of it: I'm a good forgiver. Once something is cleared up, it's done for me – I don't hold grudges, and people get a fresh start."*
+
+**💡 Why it works:** it's a real trait, it shows I know myself and manage it, and it ends on something a team values: a manager who doesn't hold grudges.
 
 </details>
 <details class="collapsible" markdown="1">
