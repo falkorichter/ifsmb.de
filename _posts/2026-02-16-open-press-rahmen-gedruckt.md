@@ -4,6 +4,7 @@ date: 2026-02-16 08:18:00 +0100
 author: falko-richter
 tags: [openpress, ktg]
 linked: [/projects/openpress-bauen/]
+personal: true
 uuid: beb62fc9-929a-4a9e-8788-c8b5b449c545
 ---
 

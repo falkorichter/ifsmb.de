@@ -55,7 +55,7 @@
       <input type="hidden" name="title" value="{{ cm_title | escape }}">
       <input type="hidden" name="type" value="{{ cm_type }}">
       <input type="hidden" name="uuid" value="{{ cm_p.uuid }}">
-      <input type="text" name="website" class="comment-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="text" name="website" class="comment-honey" tabindex="-1" autocomplete="off" aria-hidden="true" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other">
       <label><span data-i18n="comment.name">{{ "comment.name" | t }}</span>
         <input type="text" name="name" autocomplete="name" maxlength="200"></label>
       <label><span data-i18n="comment.email">{{ "comment.email" | t }}</span>
@@ -69,13 +69,20 @@
       <p class="comment-error note small" role="alert" hidden></p>
       <button type="submit" class="btn" data-i18n="comment.send">{{ "comment.send" | t }}</button>
     </form>
+    {%- comment %} step-by-step log of the form (assets/js/comment.js) – for bug reports, without name, e-mail or message {% endcomment %}
+    <details class="comment-diag small">
+      <summary data-i18n="comment.diag.summary">{{ "comment.diag.summary" | t }}</summary>
+      <p class="muted" data-i18n="comment.diag.intro">{{ "comment.diag.intro" | t }}</p>
+      <pre class="comment-diag-log"></pre>
+      <button type="button" class="btn btn-small comment-diag-copy" data-i18n="comment.diag.copy">{{ "comment.diag.copy" | t }}</button>
+    </details>
     </div>
     {%- endif %}
     {%- if cm_issue %}
     <h3 data-i18n="comment.github_heading">{{ "comment.github_heading" | t }}</h3>
     <p class="small" data-i18n="comment.github_text">{{ "comment.github_text" | t }}</p>
     <div class="cal-subscribe">
-      <a class="btn" href="{{ cm_issue }}" target="_blank" rel="noopener" data-i18n="comment.github_button">{{ "comment.github_button" | t }}</a>
+      <a class="btn comment-github" href="{{ cm_issue }}" target="_blank" rel="noopener" data-i18n="comment.github_button">{{ "comment.github_button" | t }}</a>
     </div>
     {%- endif %}
   </dialog>

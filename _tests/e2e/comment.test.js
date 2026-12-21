@@ -163,6 +163,43 @@ test("💬 Formular: Endpunkt nicht erreichbar → Fehlerhinweis, Formular bleib
   assert.match(await alice.page.text(".comment-error"), /nicht geklappt/);
   assert.equal(await alice.page.evaluate(() => document.querySelector(".comment-form-part").hidden), false);
   assert.equal(await alice.page.evaluate(() => document.querySelector("form.comment-form textarea").value), "Geht nicht an.", "Text bleibt stehen");
+  assert.match(await alice.page.text(".comment-error"), /network/, "Fehlercode im Hinweis");
+
+  // ℹ️ „Was ist passiert?“: every step with result, never the message
+  await alice.page.evaluate(() => { document.querySelector(".comment-diag").open = true; });
+  const report = await alice.page.text(".comment-diag-log");
+  assert.ok(report.includes("http://127.0.0.1:9/"), "Adresse des Kommentar-Servers im Bericht");
+  assert.ok(report.includes(await alice.page.evaluate(() => document.body.dataset.uuid)), "uuid im Bericht");
+  assert.match(report, /network/, "Fehlercode im Bericht");
+  assert.match(report, /Keine Verbindung zum Kommentar-Server/, "Erklärung des Fehlers");
+  assert.ok(!report.includes("Geht nicht an."), "die Nachricht steht nicht im Bericht");
+
+  // „Issue auf GitHub anlegen“ takes over the message and, after the error, the report – never the e-mail
+  await alice.page.fill("form.comment-form input[name=name]", "Bea");
+  await alice.page.fill("form.comment-form input[name=email]", "bea@example.org");
+  const issue = new URL(await alice.page.evaluate(() => document.querySelector("a.comment-github").href));
+  const body = issue.searchParams.get("body");
+  assert.ok(body.includes("Geht nicht an."), "Nachricht im Issue");
+  assert.match(body, /zuerst über das Formular versucht.*Fehler: network/, "Hinweis auf den Formular-Versuch mit Fehlercode");
+  assert.ok(body.includes("Name: Bea"), "Name im Issue");
+  assert.ok(!body.includes("bea@example.org"), "keine E-Mail-Adresse im Issue");
+  assert.ok(body.includes(await alice.page.evaluate(() => document.body.dataset.uuid)), "uuid der Seite bleibt");
+  assert.match(body, /<details>[\s\S]*network[\s\S]*<\/details>/, "Bericht nach dem Fehler");
+});
+
+test("💬 Formular: verstecktes Feld vom Autofill ausgefüllt → wird geleert, Nachricht kommt trotzdem an", { skip: FORM_SKIP }, async () => {
+  const alice = await openDialog(pageWithComments(), endpoint);
+  const before = fs.existsSync(path.join(dir, "data/mail.log")) ? fs.readFileSync(path.join(dir, "data/mail.log"), "utf8").length : 0;
+  await alice.page.evaluate(() => { document.querySelector("form.comment-form .comment-honey").value = "https://example.org"; });
+  await alice.page.fill("form.comment-form textarea[name=message]", "Trotz Autofill angekommen.");
+  await alice.page.click("form.comment-form button[type=submit]");
+  await alice.page.waitFor(() => !document.querySelector(".comment-thanks").hidden || !document.querySelector(".comment-error").hidden, [],
+    { timeout: 30000, message: "weder Danke noch Fehler" });
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".comment-error").hidden), true, "kein Fehler");
+  const log = fs.readFileSync(path.join(dir, "data/mail.log"), "utf8").slice(before);
+  assert.ok(log.includes("Trotz Autofill angekommen."), "Mail verschickt (nicht still als Spam verworfen)");
+  await alice.page.evaluate(() => { document.querySelector(".comment-diag").open = true; });
+  assert.match(await alice.page.text(".comment-diag-log"), /Verstecktes Feld.*geleert/, "Schritt im Bericht");
 });
 
 test("💬 GitHub-Weg: Issue-Link mit Adresse und uuid; keine Box auf Übersichtsseiten", { skip: !COMMENT_PAGE && "keine Seite mit 💬" }, async () => {
