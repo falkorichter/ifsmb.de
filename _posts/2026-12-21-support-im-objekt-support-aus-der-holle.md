@@ -27,4 +27,8 @@ Leider ist bei diesem Insta-Mist nicht klar, was gedruckt wurde. Scheinbar auch 
 ![Support im Objekt (aus der Hölle)](/assets/images/news/support-im-objekt-support-aus-der-holle/06.jpg)
 ![Support wächst in das Objekt (aus der Hölle)](/assets/images/news/support-im-objekt-support-aus-der-holle/07.jpg)
 ![Support, angemalt, ordentlich](/assets/images/news/support-im-objekt-support-aus-der-holle/08.jpg)
+![Da sieht man die Stützstrukturen aus der Hölle](/assets/images/news/support-im-objekt-support-aus-der-holle/09.jpg)
+![Falko hat den Mist raus gepopelt](/assets/images/news/support-im-objekt-support-aus-der-holle/10.jpg)
+![Da war der Mist drin](/assets/images/news/support-im-objekt-support-aus-der-holle/11.jpg)
+![Da sieht man noch Reste...](/assets/images/news/support-im-objekt-support-aus-der-holle/12.jpg)
 {: .gallery}
