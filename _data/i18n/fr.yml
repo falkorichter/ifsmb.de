@@ -619,6 +619,13 @@ form:
   submit_pr_into: "🚀 Enregistrer dans #{number}"
   recycle: "♻️ Recyclage de PR"
   recycle_title: "L’enregistrement ajoute cette modification comme commit supplémentaire à ta dernière pull request ouverte #{number} au lieu d’en créer une nouvelle."
+  recycle_confirm_title: "♻️ Ajouter à une pull request ouverte ?"
+  recycle_confirm_text_html: "Cette modification de {path} sera ajoutée à {link} comme commit supplémentaire."
+  recycle_confirm_hint: "Tout ce qui est dans une pull request est relu et fusionné ensemble. Si cette modification n’a rien à y faire, ouvrez-en une autre."
+  recycle_confirm_yes: "♻️ Ajouter à #{number}"
+  recycle_confirm_new: "🚀 Nouvelle pull request"
+  recycle_confirm_cancel: "Annuler"
+  recycle_cancelled: "Non envoyé."
   recycle_choose: Choisir la pull request
   submit_pr_recycle: "♻️ Ajouter à #{number}"
   fill_in: Merci de remplir « {field} ».

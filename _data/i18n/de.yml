@@ -626,6 +626,13 @@ form:
   submit_pr_into: "🚀 In #{number} speichern"
   recycle: "♻️ PR"
   recycle_title: "Speichern hängt diese Änderung als weiteren Commit an deinen letzten offenen Pull Request #{number} an, statt einen neuen anzulegen."
+  recycle_confirm_title: "♻️ An einen offenen Pull Request anhängen?"
+  recycle_confirm_text_html: "Diese Änderung an {path} kommt als weiterer Commit in {link}."
+  recycle_confirm_hint: "Alles in einem Pull Request wird zusammen geprüft und gemergt. Passt die Änderung nicht dazu, lieber einen eigenen anlegen."
+  recycle_confirm_yes: "♻️ An #{number} anhängen"
+  recycle_confirm_new: "🚀 Eigenen neuen Pull Request"
+  recycle_confirm_cancel: "Abbrechen"
+  recycle_cancelled: "Nicht gesendet."
   recycle_choose: Pull Request auswählen
   submit_pr_recycle: "♻️ An #{number} anhängen"
   fill_in: Bitte „{field}“ ausfüllen.

@@ -1197,6 +1197,9 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .form-recycle { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; max-width: 24rem; white-space: nowrap; min-width: 0; }
 .form-fuss .form-recycle .muted { flex: 0 1 auto; }
 .form-recycle[hidden] { display: none; }
+.recycle-confirm { width: min(560px, 94vw); }
+.recycle-confirm-body { padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.recycle-confirm-body p { margin: 0; }
 .form-recycle [data-recycle-target] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .form-recycle [data-recycle-target]:has(select) { overflow: visible; display: inline-flex; align-items: center; gap: .25rem; }
 .form-recycle [data-recycle-select] { font: inherit; max-width: 14rem; min-width: 9rem; text-overflow: ellipsis; }
