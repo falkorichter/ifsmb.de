@@ -424,7 +424,11 @@ Clear agreements first, overlap hours, written decisions, good audio, regular in
 <details class="collapsible" markdown="1">
 <summary>"How do you notice and prevent burnout?"</summary>
 
-Watch on-call load, after-hours messages, sick days, mood in 1:1s; protect focus time; fix the cause (story 1).
+> "By asking, regularly – and by making it easy to answer honestly. At Wayfair our skip-level manager ran a simple exercise: everyone rated their mood with a traffic light – green, yellow or red. Very mechanical, but it felt effective: a 'yellow' is easy to say when nobody has to find the right words, and it starts the conversation. That it came from the skip-level helped, too – people were more honest with someone who didn't write their review. As a manager I'd do both: a quick mood check in team meetings or 1:1s, and ask my own manager to do skip-levels with my team. Besides asking, I watch the signals: on-call load and pages at night, messages after hours, sick days, a quiet person getting quieter. And then I fix the cause, not just the symptom – like the noisy alert that woke people up 58 times in one week."
+
+**💡 Why it works:** a real example I experienced, a simple tool, the insight *why* it worked (safety to be honest), and a link to a story where I fixed the cause (story 1).
+
+**❓ Be ready for:** *"What do you do when someone says red?"* → thank them, talk one-on-one soon, listen first, then take load off for real (priorities, on-call, scope) – and check in again.
 
 </details>
 <details class="collapsible" markdown="1">
