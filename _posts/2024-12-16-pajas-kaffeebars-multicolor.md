@@ -1,0 +1,57 @@
+---
+title: "Rollende Kaffeebars in Rot-Weiß: Mehrfarbdruck für das Zazza"
+date: 2024-12-16 07:47:00 +0100
+author: falko-richter
+tags: [zazza, mehrfarbdruck, prusa-mk4]
+partners: [Zazza Moabit / Pajas Kaffee]
+linked: [/partners/zazza/, https://35services.ifsmb.de/equipment/prusa-mk4-mmu/]
+social_media_preview_image: /assets/images/news/pajas-kaffeebars-multicolor/04-social.jpg
+uuid: 954c9428-3f49-4ba4-a183-b6abe29c290c
+---
+
+Ende 2024 lief der [Prusa MK4 mit Mehrfarb-Einheit](https://35services.ifsmb.de/equipment/prusa-mk4-mmu/) zweieinhalb Wochen lang fast nur für das [Zazza]({{ '/partners/zazza/' | relative_url }}): kleine Modelle der **Rollenden Kaffeebar** von Pajas Kaffee – rot, mit weißen Fenstern und dem Enten-Logo – und dazu die Pajas-Enten als Figuren.
+
+## Erst die Enten
+
+Am 29. November ging es mit einem vollen Druckbett Enten los: weiß, mit roten Schnäbeln – mehrere Farben in einem Druck.
+
+![Ein volles Druckbett mit kleinen weißen Enten mit roten Schnäbeln auf dem Prusa MK4](/assets/images/news/pajas-kaffeebars-multicolor/01.jpg)
+![Die zweite Runde Enten, jetzt mit schwarz-weißem Muster und roten Schnäbeln, unter dem Druckkopf des MK4](/assets/images/news/pajas-kaffeebars-multicolor/02.jpg)
+{: .gallery}
+
+![Der Prusa MK4 druckt die Enten – der Druckkopf fährt über das volle Druckbett](/assets/video/news/pajas-kaffeebars-multicolor/01.mp4)
+
+## Dann die Kaffeebars
+
+Ab dem 3. Dezember kamen die Kaffeebars dran: rote Wagen mit dem weißen PAJAS-Schriftzug und der Ente an der Seite, oben weiße Fensterstreifen. Pro Druckbett passt eine ganze Flotte – daneben steht immer ein hoher rot-weiß gestreifter Turm. Das ist der Reinigungsturm: Bei jedem Farbwechsel wird dort das alte Filament herausgedrückt, bevor es am Modell weitergeht.
+
+![Die roten Unterteile der Kaffeebars mit dem weißen PAJAS-Schriftzug und dem Enten-Logo auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/03.jpg)
+![Ein volles Druckbett mit fertigen Kaffeebars, daneben der rot-weiß gestreifte Reinigungsturm](/assets/images/news/pajas-kaffeebars-multicolor/04.jpg)
+![Nahaufnahme der fertigen Kaffeebars: rote Wagen mit weißen Fenstern und PAJAS-Schriftzug](/assets/images/news/pajas-kaffeebars-multicolor/05.jpg)
+{: .gallery}
+
+![Der MK4 druckt eine Reihe Kaffeebars, unten leuchtet das Display](/assets/video/news/pajas-kaffeebars-multicolor/02.mp4)
+
+## Nicht alles lief glatt
+
+Mehrfarbdruck heißt viele Filamentwechsel – und jeder Wechsel kann schiefgehen. Mal steckte das Filament fest, mal meldete der Drucker mehrere Ladefehler hintereinander und schlug vor, die Hauptplatte des Extruders zu prüfen. Also: Druckkopf auf, nachsehen, weiterdrucken. Und einmal hat sich ein ganzer Druck in Spaghetti aufgelöst.
+
+![Das Display des MK4 meldet „Stuck filament detected“ – das Filament steckt fest](/assets/images/news/pajas-kaffeebars-multicolor/06.jpg)
+![Das Display meldet mehrere Ladefehler hintereinander und empfiehlt, die Hauptplatte des Nextruders zu prüfen](/assets/images/news/pajas-kaffeebars-multicolor/07.jpg)
+![Der geöffnete Druckkopf des MK4 mit Lüfter, Kabeln und Extruder](/assets/images/news/pajas-kaffeebars-multicolor/08.jpg)
+![Ein misslungener Druck: rote und weiße Filament-Spaghetti und umgefallene Enten auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/09.jpg)
+![Ein abgerissener, schief gedruckter Reinigungsturm mit Fäden, in der Hand gehalten](/assets/images/news/pajas-kaffeebars-multicolor/10.jpg)
+{: .gallery}
+
+Was beim Mehrfarbdruck übrig bleibt, sieht man am Ende im Eimer: Reinigungstürme, Fehldrucke und Fäden – ein ganzer Berg in Rot und Weiß.
+
+![Ein Eimer voller roter und weißer Reste: Reinigungstürme und Fehldrucke](/assets/images/news/pajas-kaffeebars-multicolor/11.jpg)
+![Drei Filamentrollen in Gold, Rot-Weiß und Schwarz, die Schläuche führen zur Mehrfarb-Einheit](/assets/images/news/pajas-kaffeebars-multicolor/12.jpg)
+{: .gallery}
+
+## Angekommen
+
+Am 11. Dezember standen die ersten Kaffeebars auf dem Tresen im Zazza.
+
+![Sechs rote Kaffeebar-Modelle mit PAJAS-Schriftzug aufgereiht auf dem Tresen im Zazza, dahinter ein Mann mit Mütze](/assets/images/news/pajas-kaffeebars-multicolor/13.jpg)
+{: .gallery}
