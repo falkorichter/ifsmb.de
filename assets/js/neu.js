@@ -1936,8 +1936,41 @@ var NeuFormular = (function () {
           status.textContent = "♻️ #" + c.number + " ist schon " + (pr.merged ? "gemergt" : "geschlossen") + " – es wird ein neuer Pull Request.";
           return;
         }
-        state.prBase = { number: c.number, url: c.url, branch: pr.branch };
-        state.recycled = true;
+        // it is too easy to add to a pull request by accident: ask every time (popup), a new one is one click away
+        return direct.confirmRecycle(c, state).then(function (choice) {
+          if (choice === "new") return;
+          if (choice !== "recycle") throw Object.assign(new Error(t("form.recycle_cancelled", null, "Nicht gesendet.")), { kind: "info" });
+          state.prBase = { number: c.number, url: c.url, branch: pr.branch };
+          state.recycled = true;
+        });
+      });
+    },
+    // "♻️ An #N anhängen?" – which pull request, what goes in. → Promise<"recycle" | "new" | null (closed/cancelled)>
+    confirmRecycle: function (c, state) {
+      var box = document.getElementById("recycle-confirm");
+      if (!box) {
+        box = F.dialog({ id: "recycle-confirm", klasse: "recycle-confirm", titel: t("form.recycle_confirm_title", null, "♻️ An einen offenen Pull Request anhängen?") });
+        box.insertAdjacentHTML("beforeend", '<div class="recycle-confirm-body"><p data-recycle-text></p>'
+          + '<p class="muted small" data-i18n="form.recycle_confirm_hint">' + esc(t("form.recycle_confirm_hint", null, "Alles in einem Pull Request wird zusammen geprüft und gemergt. Passt die Änderung nicht dazu, lieber einen eigenen anlegen.")) + "</p>"
+          + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost" data-choice="">' + esc(t("form.recycle_confirm_cancel", null, "Abbrechen")) + "</button>"
+          + '<button type="button" class="btn btn-small" data-choice="new">' + esc(t("form.recycle_confirm_new", null, "🚀 Eigenen neuen Pull Request")) + "</button>"
+          + '<button type="button" class="btn" data-choice="recycle" data-recycle-yes></button></div></div>');
+      }
+      var path = state.edit ? state.path : state.schema.ordner + "/" + String(state.w.datei || "").trim();
+      var link = '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">#' + c.number + " „" + esc(c.title) + "“</a>";
+      box.querySelector("[data-recycle-text]").innerHTML = t("form.recycle_confirm_text_html", { link: link, path: "<code>" + esc(path) + "</code>" },
+        "Diese Änderung an <code>" + esc(path) + "</code> kommt als weiterer Commit in " + link + ".");
+      box.querySelector("[data-recycle-yes]").textContent = t("form.recycle_confirm_yes", { number: c.number }, "♻️ An #" + c.number + " anhängen");
+      return new Promise(function (ok) {
+        var choice = null;
+        function pick(e) { var b = e.target.closest("[data-choice]"); if (!b) return; choice = b.getAttribute("data-choice") || null; box.close(); }
+        box.addEventListener("click", pick);
+        box.addEventListener("close", function done() {
+          box.removeEventListener("click", pick); box.removeEventListener("close", done);
+          ok(choice);
+        });
+        box.showModal();
+        box.querySelector('[data-choice="new"]').focus(); // Enter never adds to someone's PR by accident
       });
     },
     // Media panel: one card per photo with a toggle per use; cards can also be dragged onto a use.
