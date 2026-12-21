@@ -9,23 +9,23 @@ social_media_preview_image: /assets/images/news/pajas-kaffeebars-multicolor/04-s
 uuid: 954c9428-3f49-4ba4-a183-b6abe29c290c
 ---
 
-Ende 2024 lief der [Prusa MK4 mit Mehrfarb-Einheit](https://35services.ifsmb.de/equipment/prusa-mk4-mmu/) zweieinhalb Wochen lang fast nur für das [Zazza]({{ '/partners/zazza/' | relative_url }}): kleine Modelle der **Rollenden Kaffeebar** von Pajas Kaffee – rot, mit weißen Fenstern und dem Enten-Logo – und dazu die Pajas-Enten als Figuren.
+Ende 2024 lief der [Prusa MK4 mit Mehrfarb-Einheit](https://35services.ifsmb.de/equipment/prusa-mk4-mmu/) zweieinhalb Wochen lang fast nur für das [Zazza]({{ '/partners/zazza/' | relative_url }}): kleine Modelle der **Rollenden Kaffeebar** von Pajas Kaffee – rot, mit weißen Fenstern und dem Pajas-Logo – und vorher noch eine Runde Frostys, kleine Schneemänner.
 
-## Erst die Enten
+## Erst die Frostys
 
-Am 29. November ging es mit einem vollen Druckbett Enten los: weiß, mit roten Schnäbeln – mehrere Farben in einem Druck.
+Am 29. November ging es mit einem vollen Druckbett Frostys los: weiße Schneemänner mit roten Akzenten – mehrere Farben in einem Druck.
 
-![Ein volles Druckbett mit kleinen weißen Enten mit roten Schnäbeln auf dem Prusa MK4](/assets/images/news/pajas-kaffeebars-multicolor/01.jpg)
-![Die zweite Runde Enten, jetzt mit schwarz-weißem Muster und roten Schnäbeln, unter dem Druckkopf des MK4](/assets/images/news/pajas-kaffeebars-multicolor/02.jpg)
+![Ein volles Druckbett mit kleinen weißen Frosty-Schneemännern mit roten Akzenten auf dem Prusa MK4](/assets/images/news/pajas-kaffeebars-multicolor/01.jpg)
+![Die zweite Runde Frostys, jetzt schwarz-weiß mit roten Akzenten, unter dem Druckkopf des MK4](/assets/images/news/pajas-kaffeebars-multicolor/02.jpg)
 {: .gallery}
 
-![Der Prusa MK4 druckt die Enten – der Druckkopf fährt über das volle Druckbett](/assets/video/news/pajas-kaffeebars-multicolor/01.mp4)
+![Der Prusa MK4 druckt die Frostys – der Druckkopf fährt über das volle Druckbett](/assets/video/news/pajas-kaffeebars-multicolor/01.mp4)
 
 ## Dann die Kaffeebars
 
-Ab dem 3. Dezember kamen die Kaffeebars dran: rote Wagen mit dem weißen PAJAS-Schriftzug und der Ente an der Seite, oben weiße Fensterstreifen. Pro Druckbett passt eine ganze Flotte – daneben steht immer ein hoher rot-weiß gestreifter Turm. Das ist der Reinigungsturm: Bei jedem Farbwechsel wird dort das alte Filament herausgedrückt, bevor es am Modell weitergeht.
+Ab dem 3. Dezember kamen die Kaffeebars dran: rote Wagen mit dem weißen PAJAS-Schriftzug und Logo an der Seite, oben weiße Fensterstreifen. Pro Druckbett passt eine ganze Flotte – daneben steht immer ein hoher rot-weiß gestreifter Turm. Das ist der Reinigungsturm: Bei jedem Farbwechsel wird dort das alte Filament herausgedrückt, bevor es am Modell weitergeht.
 
-![Die roten Unterteile der Kaffeebars mit dem weißen PAJAS-Schriftzug und dem Enten-Logo auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/03.jpg)
+![Die roten Unterteile der Kaffeebars mit dem weißen PAJAS-Schriftzug und Logo auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/03.jpg)
 ![Ein volles Druckbett mit fertigen Kaffeebars, daneben der rot-weiß gestreifte Reinigungsturm](/assets/images/news/pajas-kaffeebars-multicolor/04.jpg)
 ![Nahaufnahme der fertigen Kaffeebars: rote Wagen mit weißen Fenstern und PAJAS-Schriftzug](/assets/images/news/pajas-kaffeebars-multicolor/05.jpg)
 {: .gallery}
@@ -39,7 +39,7 @@ Mehrfarbdruck heißt viele Filamentwechsel – und jeder Wechsel kann schiefgehe
 ![Das Display des MK4 meldet „Stuck filament detected“ – das Filament steckt fest](/assets/images/news/pajas-kaffeebars-multicolor/06.jpg)
 ![Das Display meldet mehrere Ladefehler hintereinander und empfiehlt, die Hauptplatte des Nextruders zu prüfen](/assets/images/news/pajas-kaffeebars-multicolor/07.jpg)
 ![Der geöffnete Druckkopf des MK4 mit Lüfter, Kabeln und Extruder](/assets/images/news/pajas-kaffeebars-multicolor/08.jpg)
-![Ein misslungener Druck: rote und weiße Filament-Spaghetti und umgefallene Enten auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/09.jpg)
+![Ein misslungener Druck: rote und weiße Filament-Spaghetti und umgefallene Frostys auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/09.jpg)
 ![Ein abgerissener, schief gedruckter Reinigungsturm mit Fäden, in der Hand gehalten](/assets/images/news/pajas-kaffeebars-multicolor/10.jpg)
 {: .gallery}
 
