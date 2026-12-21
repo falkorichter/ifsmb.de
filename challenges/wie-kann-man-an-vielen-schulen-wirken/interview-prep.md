@@ -9,9 +9,9 @@ uuid: 2bcde966-aede-46cc-97b8-8f828a95e2fa
 
 It's been a while since I last worked as a manager, so this is my preparation sheet: how engineering manager (EM) interviews usually work, the questions that come up again and again, which of my own stories answers them, and the topics worth refreshing. The stories come from the [Dayjob section]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob), [what my reviews say]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}) and my [🎓 certificates]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/certificates/' | relative_url }}). Places marked <span class="todo">like this</span> still need details only I know.
 
-**Contents:** [🗓️ Tuesday: 75 minutes with the director](#director) · [How the interviews work](#rounds) · [How to answer](#star) · [My story bank](#stories) · ["Tell me about a challenge where you had to step in"](#step-in) · [Question bank](#questions) · [Topics to refresh](#topics) · [Questions to ask them](#ask) · [Checklist for the day](#checklist)
+**Contents:** [🗓️ Wednesday: 75 minutes with the director](#director) · [How the interviews work](#rounds) · [How to answer](#star) · [My story bank](#stories) · ["Tell me about a challenge where you had to step in"](#step-in) · [Question bank](#questions) · [Topics to refresh](#topics) · [Questions to ask them](#ask) · [Checklist for the day](#checklist) · [Reading list](#reading-list)
 
-## Tuesday: 75 minutes with the director
+## Wednesday: 75 minutes with the director
 {: #director}
 
 The next conversation is a 75-minute get-to-know with the director – my potential future boss. That's a different conversation than a panel interview: less "prove it", more "can I trust this person with a team, and do we work well together?". It goes both ways – I'm finding out the same about them.
@@ -324,7 +324,7 @@ Because what motivates me is the team's success, not my own code: clearing the w
 <details class="collapsible" markdown="1">
 <summary>"Why this company?"</summary>
 
-<span class="todo">Product, mission, team, tech stack – researched before Tuesday</span>
+<span class="todo">Product, mission, team, tech stack – researched before Wednesday</span>
 
 </details>
 <details class="collapsible" markdown="1">
@@ -640,7 +640,7 @@ Find out why, stay a sponsor whatever they decide, make sure knowledge isn't in 
 ## Topics to refresh
 {: #topics}
 
-The knowledge areas EM interviews often assume, with short notes. The ✅ topics are strong ground for me; the others are worth an hour of reading before Tuesday.
+The knowledge areas EM interviews often assume, with short notes. The ✅ topics are strong ground for me; the others are worth an hour of reading before Wednesday.
 
 ### People management
 {: #topics-people}
@@ -729,5 +729,37 @@ Good questions show what I care about. Pick three or four for each conversation.
 - [ ] Video setup tested: audio, camera, light, quiet room – my strength, so let it show.
 - [ ] Questions to ask them picked for each conversation.
 - [ ] Afterwards: write down every question I was asked and how it went, and send a short thank-you.
+
+## Reading list
+{: #reading-list}
+
+Articles I collected over the years that sharpen the answers above – sorted by how much they help in this interview. The books are under [recommended reading](#reading).
+
+### AI in engineering teams
+{: #reading-ai}
+
+- [When AI writes almost all code, what happens to software engineering?](https://newsletter.pragmaticengineer.com/p/when-ai-writes-almost-all-code-what) – The Pragmatic Engineer, January 2026. Less value in typing code and knowing a stack, more in what makes a good engineer: understanding the problem, design, review, tests, product sense; weak practices hurt sooner. → *"What changes for engineers?"*
+- [The hidden technical debt of agentic engineering](https://thenewstack.io/hidden-agentic-technical-debt/) – The New Stack, April 2026. The agent is the small part; around it: integrations and credentials, context, a registry of agents, measurement, human-in-the-loop, governance and cost, orchestration. → the risks a VP worries about, and *"Is it worth the money?"*
+- [Research: The Hidden Penalty of Using AI at Work](https://hbr.org/2025/08/research-the-hidden-penalty-of-using-ai-at-work) – Harvard Business Review, August 2025. A year after the rollout of a coding assistant, only 41 % of engineers had tried it – women 31 %, engineers over 40 39 %. Adoption is a people problem, not a licence problem. → *"How do you introduce AI tools into a team?"*
+
+### Delegation and ownership
+{: #reading-delegation}
+
+- [Volunteering vs Assigning](https://www.peterkappus.com/blog/volunteering-vs-assigning/) – Peter Kappus. An assigned task stays the assigner's; a task someone volunteers for is theirs. Make the work visible, explain why, then wait – and endure the silence. → *"How do you delegate?"*, and my growth area of leaving room for others first (story 9)
+- [The Holiday Test](https://www.patkua.com/blog/the-holiday-test/) – Pat Kua. A team is high-performing when I can take one or two weeks off without checking messages: shadowing, checklists, delegating, telling others whom to ask. → *"Where do you see yourself?"*, *"What does success look like?"*, story 4
+- [How do I grow ownership?](https://rakowskibartosz.medium.com/how-do-i-grow-ownership-18dc4eeeede0) – Bartosz Rakowski. Say what you expect, start with facts without interpretation, be curious about the reasons, let the person drive the change – and look at the system that rewards the old behaviour. → *"Tell me about an underperformer"*, story 10
+- ["Your promotion to engineering manager isn't one"](https://www.linkedin.com/posts/malteubl_hard-pill-to-swallow-your-promotion-to-activity-7157076123174981632-IFnH) – Malte Ubl. Management is a career reset, not a promotion, with its own skills: hiring, leverage, delegating, feedback, writing every day, team meetings, 1:1s. → *"Why management again?"* and a checklist of what to refresh
+
+### Decisions, incidents and culture
+{: #reading-culture}
+
+- [How to build a proposal culture on your team](https://hamiltonulmer.com/writing/building-a-proposal-culture) – Hamilton Ulmer. Written proposals, feedback async by default so quiet people and other time zones get a say, the writer owns the outcome. → my RFCs (stories 1 and 11), *"How do you influence without authority?"*
+- [How, Not Why: An Alternative to the Five Whys for Post-Mortems](https://engineering.salesforce.com/how-not-why-an-alternative-to-the-five-whys-for-post-mortems-4518098cca17) – Robert Blumen, Salesforce Engineering. Complex systems fail in complex ways: several contributing causes, no single root cause, "human error" is a symptom. Ask *how* the system failed. → *"Walk me through an incident"*, stories 1 and 3
+- [Amazon's Leadership Principles](https://www.amazon.jobs/content/en/our-workplace/leadership-principles) – a common vocabulary for leadership interviews: ownership, dive deep, earn trust ("vocally self-critical"), have backbone – disagree and commit. → check which story shows which principle
+
+### Context
+{: #reading-context}
+
+- [The end of 0% interest rates: what the new normal means for software engineers](https://newsletter.pragmaticengineer.com/p/zirp-software-engineers) – The Pragmatic Engineer, February 2024. More pressure on profitability, fewer open roles, slower promotions. → a question to ask: *"How is headcount planned for next year?"*
 
 [← Back to the challenge „Wie kann man an vielen Schulen wirken?“ (Dayjob)]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob){: .back-link}
