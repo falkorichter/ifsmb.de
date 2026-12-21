@@ -22,6 +22,18 @@ Falko hat [50 runde NFC-Tags vom Typ NTAG215](https://de.aliexpress.com/item/100
 
 **Wichtig:** Der Leser im U1 kann nur diese Art Tags (ISO 14443). Tags nach ISO 15693 – die nutzt das Format OpenPrintTag – liest er nicht. Für den U1 also immer **OpenSpool auf NTAG215**.
 
+## Und Snapmakers eigenes Format?
+{: #snapmaker-format}
+
+Snapmaker hat den Code des U1 [offengelegt](https://github.com/Snapmaker/u1-klipper) – auch den Teil, der die Tags liest. Ein Blick hinein (Stand 21.12.2026) zeigt:
+
+- **Lesen ist offen.** Snapmakers Tags sind Mifare Classic 1K (1024 Byte). Die Schlüssel für jeden Sektor leitet der Drucker aus der Seriennummer des Tags ab, mit einem fest im Code stehenden Wert ([`fm175xx_reader.py`](https://github.com/Snapmaker/u1-klipper/blob/HEAD/klippy/extras/fm175xx_reader.py)). Wie die Daten aufgebaut sind – Hersteller, Material, Farbe, Temperaturen –, steht ebenfalls im Code ([`filament_protocol.py`](https://github.com/Snapmaker/u1-klipper/blob/HEAD/klippy/extras/filament_protocol.py)).
+- **Schreiben geht trotzdem nicht.** Jedes Tag trägt eine **digitale Signatur** (RSA-2048) über die ersten 640 Byte – samt Seriennummer. Der Drucker prüft sie mit Snapmakers öffentlichen Schlüsseln, die im Code stehen; passt sie nicht, ignoriert er das Tag. Erstellen kann so eine Signatur nur, wer den **privaten Schlüssel** hat – und den hat nur Snapmaker. Offener Code heißt also nicht, dass man gültige Tags selbst machen kann.
+- **Kopieren bringt nichts.** Weil die Seriennummer mit signiert ist, ginge ein Tag nur 1:1 auf ein spezielles Tag mit änderbarer Seriennummer zu kopieren – und zeigte dann dieselbe Spule wie das Original.
+- **Den Prüfschritt im eigenen Drucker abschalten** ginge theoretisch, weil der Code offen ist – das wäre aber eine selbst gebaute Firmware und mehr Aufwand als OpenSpool, das die Extended Firmware und Bespok3d schon mitbringen.
+
+**Fazit:** OpenSpool auf NTAG215 bleibt der Weg für eigene Tags. Snapmakers Tags auf Snapmakers Spulen liest der U1 weiter wie gewohnt.
+
 ## Tags beschreiben
 
 - **[Filament Tag Generator](https://printtag-web.pages.dev/)** von paxx12 (dem Autor der Extended Firmware, quelloffen): im Browser eine Spule anlegen – Hersteller, Material, Farbe(n), Temperaturen, optional die Spoolman-ID – und direkt auf den Tag schreiben oder als Datei speichern. Kann auch vorhandene Tags auslesen und ändern. Direkt schreiben geht nur in Browsern mit Web NFC (Chrome auf Android); sonst die Datei mit einer NFC-App aufs Handy schreiben.
