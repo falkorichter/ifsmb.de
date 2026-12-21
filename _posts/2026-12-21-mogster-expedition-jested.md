@@ -5,6 +5,7 @@ author: falko-richter
 personal: true
 tags: [mogster, rc-modellbau]
 linked: [/projects/3dsets-mogster-bauen/]
+social_media_preview_image: /assets/images/news/mogster-expedition-jested/youtube-Mx-VmoqasuU-social.jpg
 uuid: 89016e73-4461-4256-b144-c3c0e36f1880
 ---
 Neues Futter für alle, die einen [Mogster]({{ '/projects/3dsets-mogster-bauen/' | relative_url }}) bauen: ein tolles Video aus **Tschechien**. Aus der Beschreibung des Videos, übersetzt:
