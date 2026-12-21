@@ -138,6 +138,7 @@ A team that runs well on its own, people who grew – some of them promoted – 
 - How are decisions made between engineering, product and the business?
 - What do you enjoy most about your job – and what keeps you up at night?
 - How would you describe the team's mood today?
+- **How do you make room for learning – is it part of the culture?** You're still quite startup-like, where learning often loses against the next deadline. In my team I'd like to give everyone an afternoon every two weeks for self-study, blocked in the calendar, and in return ask for an internal blog post or a short knowledge-sharing session. Would that fit here? *(Listen for: is there already something like it, does leadership protect it, or is it "nice idea, but not now"?)*
 
 **After the conversation:** write down every question and how it went, while it's fresh, and send a short thank-you.
 
@@ -521,7 +522,7 @@ Clear incident commander, communicate early, mitigate first and understand later
 
 **💡 Why it works:** honest instead of a list of blogs I don't really read – interviewers often follow up with "what did you read last?". It turns the answer to what matters for a manager: creating time and rituals for the team to learn.
 
-**❓ Be ready for:** *"What's the last thing you learned?"* <span class="todo">something concrete from building ifsmb.de, e.g. end-to-end tests with a fake GitHub, three-way merges in the browser, federation between websites</span> · *"How would you make time for learning in a busy team?"* → a fixed slot, e.g. a lunch-and-learn every two weeks or a share of each sprint, protected like any other commitment.
+**❓ Be ready for:** *"What's the last thing you learned?"* <span class="todo">something concrete from building ifsmb.de, e.g. end-to-end tests with a fake GitHub, three-way merges in the browser, federation between websites</span> · *"How would you make time for learning in a busy team?"* → one afternoon every two weeks for self-study, blocked in everyone's calendar and protected like any other commitment. In return, I ask for something the whole team gets: an internal blog post or a short knowledge-sharing session. That way learning time turns into team knowledge, not just individual knowledge.
 
 </details>
 
