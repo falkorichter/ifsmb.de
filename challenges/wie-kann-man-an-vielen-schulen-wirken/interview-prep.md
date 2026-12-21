@@ -9,14 +9,14 @@ uuid: 2bcde966-aede-46cc-97b8-8f828a95e2fa
 
 It's been a while since I last worked as a manager, so this is my preparation sheet: how engineering manager (EM) interviews usually work, the questions that come up again and again, which of my own stories answers them, and the topics worth refreshing. The stories come from the [Dayjob section]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/' | relative_url }}#dayjob), [what my reviews say]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}) and my [🎓 certificates]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/certificates/' | relative_url }}). Places marked <span class="todo">like this</span> still need details only I know.
 
-**Contents:** [🗓️ Wednesday: 75 minutes with the director](#director) · [How the interviews work](#rounds) · [How to answer](#star) · [My story bank](#stories) · ["Tell me about a challenge where you had to step in"](#step-in) · [Question bank](#questions) · [Topics to refresh](#topics) · [Questions to ask them](#ask) · [Checklist for the day](#checklist) · [Reading list](#reading-list)
+**Contents:** [🗓️ Wednesday: 75 minutes with the VP of Engineering](#vp) · [How the interviews work](#rounds) · [How to answer](#star) · [My story bank](#stories) · ["Tell me about a challenge where you had to step in"](#step-in) · [Question bank](#questions) · [Topics to refresh](#topics) · [Questions to ask them](#ask) · [Checklist for the day](#checklist) · [Reading list](#reading-list)
 
-## Wednesday: 75 minutes with the director
-{: #director}
+## Wednesday: 75 minutes with the VP of Engineering
+{: #vp}
 
-The next conversation is a 75-minute get-to-know with the director – my potential future boss. That's a different conversation than a panel interview: less "prove it", more "can I trust this person with a team, and do we work well together?". It goes both ways – I'm finding out the same about them.
+The next conversation is a 75-minute get-to-know with the VP of Engineering – my potential future boss. That's a different conversation than a panel interview: less "prove it", more "can I trust this person with a team, and do we work well together?". It goes both ways – I'm finding out the same about them.
 
-**🎯 What a director wants to find out:**
+**🎯 What a VP of Engineering wants to find out:**
 
 - **Trust:** can I hand this person a team and sleep well?
 - **No surprises:** will they keep me informed, raise risks early and solve problems at their level?
@@ -128,7 +128,7 @@ A team that runs well on its own, people who grew – some of them promoted – 
 
 </details>
 
-**🙋 Questions for the director** (pick four or five, they're on top of [the general ones](#ask)):
+**🙋 Questions for the VP of Engineering** (pick four or five, they're on top of [the general ones](#ask)):
 
 - What would make you say, after six months, "this was a great hire"?
 - What's the biggest challenge for this team right now – and for your organisation?
@@ -587,7 +587,7 @@ Partners, not customers: product owns the *what* and *why*, engineering the *how
 <details class="collapsible" markdown="1">
 <summary>"Tell me about a disagreement with your own manager."</summary>
 
-Understand the why first, then use the system: an RFC in the open, with data and outside sources – then disagree and commit. **Story 11**, the follow-the-sun RFC (see [the director section](#director)). From the boards: facts, in person, a written summary.
+Understand the why first, then use the system: an RFC in the open, with data and outside sources – then disagree and commit. **Story 11**, the follow-the-sun RFC (see [the VP section](#vp)). From the boards: facts, in person, a written summary.
 
 </details>
 <details class="collapsible" markdown="1">
