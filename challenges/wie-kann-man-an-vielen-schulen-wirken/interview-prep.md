@@ -517,7 +517,11 @@ Clear incident commander, communicate early, mitigate first and understand later
 <details class="collapsible" markdown="1">
 <summary>"How do you stay up to date?"</summary>
 
-[Increment](https://increment.com/) – I keep coming back to it, one topic per issue, from on-call to planning; books on engineering and leadership (see [my reading list](#reading)); AI tools every day, since I led the agentic AI coding initiative at Wayfair; talks and exchanges – 23 talks of my own at Wayfair, hackathons with young people, the network of open workshops. And I share what I learn, because explaining is the best test of whether I understood it.
+> "Honestly, right now most of my learning happens by building: I'm putting a lot of time into this website and into documenting all the work at the schools and workshops, and I use AI tools every day for it. When I hit a problem, I go to sources like Increment or a book on the topic, rather than following everything all the time. But as an engineer and as a manager I strongly believe in taking time to learn – and in a team I'd always build knowledge sharing into the work: lunch-and-learns, a regular technical review where people present what they built or learned, coding katas, written docs. At Wayfair I gave 23 talks in another team's technical review and organised katas, so I've seen how much a team gets out of it."
+
+**💡 Why it works:** honest instead of a list of blogs I don't really read – interviewers often follow up with "what did you read last?". It turns the answer to what matters for a manager: creating time and rituals for the team to learn.
+
+**❓ Be ready for:** *"What's the last thing you learned?"* <span class="todo">something concrete from building ifsmb.de, e.g. end-to-end tests with a fake GitHub, three-way merges in the browser, federation between websites</span> · *"How would you make time for learning in a busy team?"* → a fixed slot, e.g. a lunch-and-learn every two weeks or a share of each sprint, protected like any other commitment.
 
 </details>
 
