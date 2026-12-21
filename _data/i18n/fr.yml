@@ -580,6 +580,16 @@ form:
   add_photos: 📷 Ajouter des photos
   add_files: "📎 Fichier"
   add_files_title: "Insérer un STL, 3MF, MP4 ou MP3 à la position du curseur"
+  logo_upload: "🏷️ Téléverser le logo"
+  logo_remove: "✕ Pas de logo"
+  logo_light: "Fond clair"
+  logo_dark: "Fond sombre (logo_dark)"
+  logo_help: "PNG, JPG, WebP ou SVG. Les images sont recadrées et enregistrées en PNG avec transparence. Touchez le fond voulu pour la carte du partenaire."
+  logo_editor_title: "🏷️ Recadrer le logo"
+  logo_ready: "Logo prêt – il sera envoyé avec la pull request."
+  logo_svg_big: "Le fichier SVG dépasse 300 Ko – merci de le réduire ou d’envoyer un PNG."
+  logo_svg_invalid: "Ce n’est pas un fichier SVG."
+  logo_svg_unsafe: "Le fichier SVG contient des scripts ou charge des ressources externes – merci d’envoyer un PNG."
   new_files: Nouveaux fichiers
   files_title: Fichiers
   files_photos_title: Photos et fichiers
@@ -881,3 +891,10 @@ crypto:
 carousel:
   prev: "Précédent"
   next: "Suivant"
+
+photo:
+  accept: "✅ Utiliser la photo"
+  accept_logo: "✅ Utiliser le logo"
+  trim: "🔳 Supprimer les marges"
+  trim_empty: "Aucun contenu trouvé."
+  logo_tip: "Tracez un rectangle pour définir le cadrage. Les zones transparentes le restent – enregistré en PNG sans métadonnées."
