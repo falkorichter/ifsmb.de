@@ -2,7 +2,7 @@
 title: "Rollende Kaffeebars in Rot-Weiß: Mehrfarbdruck für das Zazza"
 date: 2024-12-16 07:47:00 +0100
 author: falko-richter
-tags: [zazza, mehrfarbdruck, prusa-mk4]
+tags: [zazza, mehrfarbdruck, prusa-mk4, 35services-3d]
 partners: [Zazza Moabit / Pajas Kaffee]
 linked: [/partners/zazza/, https://35services.ifsmb.de/equipment/prusa-mk4-mmu/]
 social_media_preview_image: /assets/images/news/pajas-kaffeebars-multicolor/04-social.jpg
@@ -13,7 +13,7 @@ Ende 2024 lief der [Prusa MK4 mit Mehrfarb-Einheit](https://35services.ifsmb.de/
 
 ## Erst die Frostys
 
-Am 29. November ging es mit einem vollen Druckbett Frostys los: weiße Schneemänner mit roten Akzenten – mehrere Farben in einem Druck.
+Am 29. November ging es mit einem vollen Druckbett Frostys los: weiße Schneemänner mit roten Akzenten – mehrere Farben in einem Druck. Mehr Frostys und andere Drucke aus der Werkstatt: [3D-Druck in der Werkstatt: 35services/3d]({{ '/projects/35services-3d/#werkstatt-helfer--ersatzteile' | relative_url }}).
 
 ![Ein volles Druckbett mit kleinen weißen Frosty-Schneemännern mit roten Akzenten auf dem Prusa MK4](/assets/images/news/pajas-kaffeebars-multicolor/01.jpg)
 ![Die zweite Runde Frostys, jetzt schwarz-weiß mit roten Akzenten, unter dem Druckkopf des MK4](/assets/images/news/pajas-kaffeebars-multicolor/02.jpg)
