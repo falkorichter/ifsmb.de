@@ -4,6 +4,7 @@ date: 2026-04-17 07:49:00 +0200
 author: falko-richter
 tags: [blockface, u1, ktg]
 linked: [/projects/blockface-klassensatz/, /equipment/thinkpad-p50/]
+personal: true
 uuid: 0aabb5f1-9732-4c8a-be37-0500c5e05600
 ---
 

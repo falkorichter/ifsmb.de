@@ -249,7 +249,14 @@ Ein ✗ bei einer Datei auf dem Webspace heißt: unvollständig oder alter Stand
 
 ## Fehlersuche
 
+**Zuerst: „ℹ️ Was ist passiert?“** unter dem Formular im Fenster. Das Formular schreibt jeden Schritt mit Zeit und Ergebnis mit (Aufgabe abholen → HTTP-Code und Dauer, Aufgabe gelöst → Schwierigkeit und Rechenzeit, Senden → HTTP-Code, Fehlercode des Servers mit Erklärung, Kommentarliste, fehlende Browser-Funktionen, online/offline). „📋 Bericht kopieren“ kopiert das für eine Fehlermeldung – ohne Name, E-Mail und Nachricht. Jeder Fehler steht außerdem sichtbar im Fenster, mit Code (z. B. `network`, `timeout`, `http_502`, `mail`). Alle Anfragen haben ein Zeitlimit (Aufgabe und Liste 15 s, Senden 30 s), danach erscheint `timeout` statt eines endlosen „Wird gesendet …“. Wer danach auf „Issue auf GitHub anlegen“ klickt, bekommt Name und Nachricht aus dem Formular, den Hinweis „Ich habe es zuerst über das Formular versucht … (Fehler: …)“ und den Bericht schon ins Issue eingetragen (nie die E-Mail-Adresse).
+
 | Symptom | Ursache | Abhilfe |
+|---|---|---|
+| „Danke“, aber keine Mail (vor dem 19.12.2026) | Das versteckte Spam-Fallen-Feld `website` war vom Browser oder Passwortmanager automatisch ausgefüllt → Server antwortet `ok` und verwirft still | `comment.js` leert das Feld jetzt vor dem Senden (Schritt „Verstecktes Feld“ im Bericht); das Feld trägt außerdem `data-1p-ignore`, `data-lpignore`, `data-bwignore` |
+| `network` | keine Verbindung zum Kommentar-Server: offline, Werbe-/Skriptblocker blockiert die Adresse, oder CORS-Fehler (Konsole zeigt mehr) | Blocker für die Seite aus; Adresse in `allowed_origins` prüfen |
+| `timeout` | Server antwortet nicht in der Zeit (überlastet, SMTP hängt) | `?action=version` aufrufen; Mailversand prüfen (`mailtest.php`) |
+| `http_<code>` | Antwort war kein JSON des Skripts (Skript fehlt, 404/500/502 des Hosters, Wartungsseite) | `?action=version` aufrufen, Hochladen prüfen |
 |---|---|---|
 | HTTP 500 **ohne Inhalt** | PHP bricht vor dem Skript ab – meist eine zu alte PHP-Version | PHP 8 im Hosting-Panel wählen; Version prüfen mit einer Datei `<?php echo PHP_VERSION;` (danach löschen) |
 | `{"ok":false,"error":"server"}` – auch ohne Origin | Startprüfung: `secret` fehlt/kürzer als 32 Zeichen, oder PHP darf `data/`, `data/used/`, `data/rate/` nicht anlegen/beschreiben | `config.php` prüfen; die drei Ordner per FTP anlegen, Rechte 777 |

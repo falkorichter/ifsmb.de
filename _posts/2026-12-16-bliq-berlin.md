@@ -3,6 +3,7 @@ title: bliq berlin
 date: 2026-12-16 10:12:00 +0100
 author: falko-richter
 linked: [/challenges/wie-kann-man-an-vielen-schulen-wirken/]
+personal: true
 uuid: 56092c49-2cc5-4576-bfbb-f9e435bae670
 ---
 

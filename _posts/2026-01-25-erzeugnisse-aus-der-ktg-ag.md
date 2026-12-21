@@ -4,6 +4,7 @@ date: 2026-01-25 16:57:00 +0100
 author: falko-richter
 tags: [ktg]
 linked: [/projects/3d-druck-ag-ktg/]
+personal: true
 uuid: 3fb3810b-b275-4f6c-8469-adb92a7da077
 ---
 
