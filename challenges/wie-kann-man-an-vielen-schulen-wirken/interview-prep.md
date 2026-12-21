@@ -347,7 +347,21 @@ Servant leader: work for the team, listen first, trust plus safety, close to the
 <details class="collapsible" markdown="1">
 <summary>"What would your team say about you?"</summary>
 
-Use real quotes from the [reviews]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}): knowledge sharing and bringing people together in every review – and honestly the growth areas.
+I didn't want to guess, so in December 2026 I asked former colleagues from Wayfair: *"If you had been my engineering manager – what would my team say about me?"* (answers lightly edited for grammar):
+
+> "Your team would say that you're very good at organising people around you and processes."
+
+> "Your team would say that you're able to say unpleasant but true things – the ones that nobody wants to say, but that need to be said – and still remain likeable."
+
+> "You treat people evenly, you're a good listener and you lead people by example. You don't hesitate to take on any challenge, and you fill gaps on the go. You try to bring everyone to the same baseline and give everyone the opportunity to speak, softly pushing them into the spotlight. Most importantly, you try to build a safe environment, encouraging people to experiment in a controlled way."
+
+**🗣️ Ready to say:**
+
+> "I actually asked some former colleagues that question last week, because I didn't want to guess. Three things came back. First, that I'm good at organising people and processes around me. Second, that I say the unpleasant things that need to be said – and stay likeable while doing it. And third, the one I'm proudest of: that I give everyone a voice, softly push people into the spotlight, and build a safe environment where people can experiment. My reviews say the same about knowledge sharing and bringing people together. The honest flip side, also from my reviews: being direct can come across as too direct, so I've worked on 'I' statements and on leaving room for others first."
+
+**💡 Why it works:** real voices instead of my own opinion, and *asking* was the right move – seeking feedback is one of my growth areas, and this shows I act on it. "Unpleasant but true, and still likeable" connects my strength and my growth area in one honest story.
+
+More quotes in [what my reviews say]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}).
 
 </details>
 
