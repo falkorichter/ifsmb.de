@@ -71,6 +71,21 @@ https://www.alt-makers.de/das-team
 
 ## 📌 Einplanen
 
+### Fotos mit dem Zazza als Beitrag dokumentieren {#zazza-fotos-dokumentieren}
+
+```yaml
+summary: Fotos aus dem Album „2024 Multicolor prusa“ als Beitrag auf ifsmb.de, mit Bezug zum Zazza
+kind: aufgabe
+status: offen
+since: 2026-12-21
+tags: [zazza]
+linked: [/partners/zazza/]
+```
+
+- Album: [2024 Multicolor prusa (Google Fotos)](https://photos.app.goo.gl/1Am6qnbCm8HLi6TeA) – 30 Fotos, 29.11.–16.12.2024
+- Fotos auswählen, ohne Metadaten speichern, Gesichter/Kennzeichen prüfen
+- Beitrag schreiben und das [Zazza](/partners/zazza/) verlinken
+
 ### Passen unsere Schrittmotoren für Mural? {#mural-schrittmotoren}
 
 ```yaml
