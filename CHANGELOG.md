@@ -8,6 +8,8 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ### Hinzugefügt
 
+- Regel für die Arbeit am Repo: Vor jedem weiteren Push prüfen, ob der Pull Request noch offen ist; nach einem Merge die fehlenden Commits auf einen neuen Branch von `main` übernehmen und einen neuen PR öffnen.
+
 - Regel für die Arbeit am Repo: Jeder Beitrag mit Bildern bekommt ein eigenes Social-Media-Vorschaubild (`NN-social.jpg` mit Logo, am besten aus einem Querformat; andere Formate schneidet `og_bilder.py --social` automatisch zu).
 - **„Issue auf GitHub anlegen“ übernimmt das Formular:** Name und Nachricht, die schon im Kommentar-Formular stehen, landen im neuen Issue (nie die E-Mail-Adresse – ein Issue ist öffentlich). Ist das Formular vorher gescheitert, beginnt das Issue mit „Ich habe es zuerst über das Formular versucht – das hat nicht geklappt (Fehler: …)“, und der Bericht aus „ℹ️ Was ist passiert?“ hängt aufklappbar an. GitHub zeigt alles vor dem Speichern.
 - **„ℹ️ Was ist passiert?“ im Kommentar-Fenster:** ein aufklappbarer Bericht mit jedem Schritt des Formulars (Kommentar-Server, uuid, Aufgabe abholen mit HTTP-Code und Dauer, Rechenzeit und Schwierigkeit, Senden mit HTTP-Code und Fehlercode samt Erklärung, Kommentarliste, fehlende Browser-Funktionen, online/offline) und „📋 Bericht kopieren“ – ohne Name, E-Mail und Nachricht. Texte in `comment.diag.*` (de/en/fr), Skript `assets/js/comment.js`.
