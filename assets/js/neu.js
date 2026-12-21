@@ -1463,7 +1463,8 @@ var NeuFormular = (function () {
       var marked = changedLines(aktiv.edit.source.replace(/\r\n/g, "\n"), text), count = marked.filter(Boolean).length;
       vorschau.innerHTML = text.split("\n").map(function (line, i) { return marked[i] ? '<mark class="changed-line">' + esc(line || " ") + "</mark>" : esc(line); }).join("\n");
       // a change that only deletes lines marks nothing in the new text – compare the whole text
-      var changed = count > 0 || text !== aktiv.edit.source.replace(/\r\n/g, "\n");
+      // a new logo file under the same name changes no line of the YAML, but is a change (#574)
+      var changed = count > 0 || text !== aktiv.edit.source.replace(/\r\n/g, "\n") || !!direct.pendingLogo();
       submitBtn.disabled = !changed;
       submitBtn.title = changed ? "" : t("form.unchanged_short", null, "Noch nichts geändert");
     } else vorschau.textContent = text;
@@ -1765,6 +1766,8 @@ var NeuFormular = (function () {
     url: function (p, variant) { return "/" + p.folder + p.name.replace(/\.jpg$/, (variant || "") + ".jpg"); },
     // ---------- 🏷️ logo (partners, #574) ----------
     logoUrl: function (l) { return "/" + l.path; },
+    // the logo file to upload with the pull request – only if it is still the chosen one
+    pendingLogo: function () { return aktiv && aktiv.logo && aktiv.w.logo === direct.logoUrl(aktiv.logo) ? aktiv.logo : null; },
     // the logo's file: assets/images/partner/<file name of the partner><.png|.svg> – a free name, unless the file is the
     // partner's own current logo (then it is replaced)
     logoPath: function (ext) {
@@ -2293,7 +2296,7 @@ var NeuFormular = (function () {
         return;
       }
       if (aktiv.edit) {
-        if (newText === aktiv.edit.source) { status.textContent = t("form.unchanged", null, "Noch nichts geändert."); return; }
+        if (newText === aktiv.edit.source && !direct.pendingLogo()) { status.textContent = t("form.unchanged", null, "Noch nichts geändert."); return; }
         path = aktiv.path;
         title = aktiv.schema.titel + " geändert: " + (aktiv.w.title || aktiv.w.name || path.split("/").pop());
       } else {
@@ -2305,7 +2308,7 @@ var NeuFormular = (function () {
       var usage = photos.map(function (p) { return { p: p, plain: slots.some(function (sl) { return !sl.social && direct.uses(p, sl); }), social: slots.some(function (sl) { return sl.social && direct.uses(p, sl); }) }; });
       var folder = direct.folder(), files = [], parent = null, body = "";
       var attachments = (aktiv.files || []).filter(direct.fileUsed);
-      var logo = aktiv.logo && aktiv.w.logo === direct.logoUrl(aktiv.logo) ? aktiv.logo : null; // only if still chosen
+      var logo = direct.pendingLogo();
       var removedFiles = direct.filesToDelete();
       function buildFilesAsync() {
         files = [{ path: path, text: newText }];

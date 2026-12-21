@@ -294,6 +294,7 @@ var PhotoEditor = (function () {
       d.querySelector(".photo-check").hidden = logo; d.querySelector(".photo-tip").hidden = logo;
       d.querySelector("[data-logo-tip]").hidden = !logo; d.querySelector("[data-trim]").hidden = !logo;
       modeBtns.forEach(function (b) { b.hidden = logo; });
+      d.querySelector("[data-ok]").textContent = logo ? t("photo.accept_logo", "✅ Logo übernehmen") : t("photo.accept", "✅ Foto übernehmen");
       d.titel(state.opts.title || "📷 " + file.name);
       state.crop = startCrop();
       setMode(state.opts.size || logo ? "crop" : "blur");

@@ -892,6 +892,8 @@ carousel:
   next: "Next"
 
 photo:
+  accept: "✅ Use photo"
+  accept_logo: "✅ Use logo"
   trim: "🔳 Trim margins"
   trim_empty: "No content found."
   logo_tip: "Drag a rectangle to set the crop. Transparent areas stay transparent – saved as a PNG without metadata."

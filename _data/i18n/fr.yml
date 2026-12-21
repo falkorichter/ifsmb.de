@@ -893,6 +893,8 @@ carousel:
   next: "Suivant"
 
 photo:
+  accept: "✅ Utiliser la photo"
+  accept_logo: "✅ Utiliser le logo"
   trim: "🔳 Supprimer les marges"
   trim_empty: "Aucun contenu trouvé."
   logo_tip: "Tracez un rectangle pour définir le cadrage. Les zones transparentes le restent – enregistré en PNG sans métadonnées."

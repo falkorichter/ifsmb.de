@@ -201,6 +201,8 @@ img { max-width: 100%; height: auto; }
 
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 
+/* [hidden] must win over .btn's display (📷/📎 in the forms, tools of the photo editor) */
+.btn[hidden] { display: none; }
 .btn {
   display: inline-block;
   text-decoration: none;

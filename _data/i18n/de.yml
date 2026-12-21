@@ -901,6 +901,8 @@ carousel:
   next: "Weiter"
 
 photo:
+  accept: "✅ Foto übernehmen"
+  accept_logo: "✅ Logo übernehmen"
   trim: "🔳 Rand entfernen"
   trim_empty: "Kein Inhalt gefunden."
   logo_tip: "Rechteck aufziehen legt den Ausschnitt fest. Durchsichtige Flächen bleiben durchsichtig – gespeichert wird ein PNG ohne Metadaten."
