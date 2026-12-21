@@ -78,7 +78,32 @@ No surprises: an early heads-up on risks, short written updates, decisions with 
 <details class="collapsible" markdown="1">
 <summary>"Tell me about a time you disagreed with your boss."</summary>
 
-Facts, in person, a written summary afterwards – then disagree and commit once the decision is made. My long history of giving feedback to boards as a member. <span class="todo">a concrete example with a manager</span>
+**My principle:**
+
+> "When I disagree with my manager, I first try to understand *why* we're doing it. If I can agree with the goal, I'll work with it – even if I'd have chosen a different way. If I still disagree, I use the system: an RFC or another shared document, where everyone can comment and the reasons are written down. A good written explanation often brings the real problem to the surface – sometimes on my side. And once a decision is made, I commit to it."
+
+**My example: follow-the-sun on-call at Wayfair (story 11)**
+
+| Step | What happened |
+|---|---|
+| **Situation** | On-call in payments spanned several time zones, and people were paged at night. My manager and I wanted a follow-the-sun model. My skip-level wasn't convinced and had a different picture of how on-call should work; another manager owned the decision. |
+| **Task** | As an individual contributor, make the case together with my manager – without going around anyone. |
+| **Action** | First tried to understand the concern <span class="todo">what it was: cost, fairness between locations, handover quality …</span> · wrote an RFC together with my manager · collected external sources, citations and best practices – [Increment's issue on on-call](https://increment.com/on-call/) was a big inspiration – plus our own incident data · put it up for open review. |
+| **Result** | <span class="todo">adopted? fully or partly, how long it took, did the nights get quieter?</span> I later set up the follow-the-sun on-call schedule. |
+| **Learning** | Disagreeing upwards works best in writing and in the open: the RFC turned a difference of opinion into a document everyone could improve. |
+
+**🗣️ Ready to say (about two minutes):**
+
+> "At Wayfair, on-call in payments spanned several time zones, and people were woken up at night. My manager and I wanted a follow-the-sun model, but my skip-level wasn't convinced – they had a different picture of how on-call should work. I was an individual contributor, and the decision belonged to another manager, so going around anyone wasn't an option. Instead, my manager and I wrote an RFC together. We collected external sources and best practices – Increment's issue on on-call was a big inspiration – and our own incident data, and put it up for open review. <span class="todo">how it ended</span> What I learned: when I disagree with someone above me, the best tool is a well-written document in the open. It either convinces people, or it shows me what I missed."
+
+**💡 Why it works:** respectful, through the proper channels, together with my manager, backed by data and outside sources – and a learning that I'd apply with my future boss, too.
+
+**❓ Be ready for:**
+
+- *"What was their concern, and did you change the proposal because of it?"* <span class="todo">answer</span> – even a small change shows I listened, not just pushed.
+- *"What if they had said no?"* → disagree and commit: support the decision, measure how it goes, and bring it up again with data if needed. <span class="todo">a real example where I committed to a decision I disagreed with</span>
+
+**⚠️ Careful with the wording:** say "my skip-level wasn't convinced" or "had a different picture" – not "had no insight". I'm talking to my future boss: they listen for how I'd talk about *them*.
 
 </details>
 
@@ -149,7 +174,7 @@ Aim for about two minutes, then stop and let them ask. A story where something w
 ## My story bank
 {: #stories}
 
-Six to eight well-prepared stories cover almost every behavioural question. These are mine, with the questions each one answers.
+Six to eight well-prepared stories cover almost every behavioural question. These are my eleven, with the questions each one answers.
 
 | # | Story | Answers questions about |
 |---|---|---|
@@ -163,6 +188,7 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 | 8 | **The 3D printing club at the KTG:** co-leading with Gregor, the children keep the cash book and look for sponsors, neurodivergent children with their own needs. | delegation, trust, coaching and growing people, inclusion, psychological safety |
 | 9 | **Feedback I got and what I changed:** "too direct", "as much Falko as I can get in a day" → coaching in non-aggressive communication, "I" statements, leaving room for others first ([growth areas]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}#growth)). | weaknesses, receiving feedback, self-awareness, growth |
 | 10 | **Managing someone out (35services e.V., board):** a member with a paid mini-job used the association's workshop and his paid hours for private work and had shaped the metal area so that only he could work there. As a board we documented the facts, brought the members together, reorganised the area through the association's own processes and stayed firm in the conversation he asked for – he eventually left. | underperformance, letting someone go, difficult conversations, fairness to the rest of the team, stepping in |
+| 11 | **Follow-the-sun on-call (Wayfair):** my skip-level wasn't convinced; together with my manager I wrote an RFC with outside sources ([Increment's issue on on-call](https://increment.com/on-call/)) and our own data, and put it up for open review. | disagreeing with my boss, influencing upwards, working with the system, on-call |
 
 ## "Tell me about a challenge in the past where you had to step in as a manager"
 {: #step-in}
@@ -517,7 +543,7 @@ Partners, not customers: product owns the *what* and *why*, engineering the *how
 <details class="collapsible" markdown="1">
 <summary>"Tell me about a disagreement with your own manager."</summary>
 
-Facts, in person, written summary, then disagree and commit – my long history of giving feedback to boards.
+Understand the why first, then use the system: an RFC in the open, with data and outside sources – then disagree and commit. **Story 11**, the follow-the-sun RFC (see [the director section](#director)). From the boards: facts, in person, a written summary.
 
 </details>
 <details class="collapsible" markdown="1">
@@ -630,6 +656,7 @@ Interviewers at German companies sometimes check that a manager knows the rules 
 - Nicole Forsgren, Jez Humble, Gene Kim: *Accelerate* – the research behind the DORA metrics.
 - Matthew Skelton, Manuel Pais: *Team Topologies* – team structures and cognitive load.
 - Lara Hogan: *Resilient Management* – 1:1s, feedback and team needs, short and practical.
+- [Increment](https://increment.com/) – Stripe's magazine about how teams build and operate software, one topic per issue; the [issue on on-call](https://increment.com/on-call/) inspired the follow-the-sun RFC. A favourite of mine.
 
 ## Questions to ask them
 {: #ask}
