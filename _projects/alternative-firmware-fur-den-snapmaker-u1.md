@@ -21,7 +21,7 @@ Das hier hat Markus recherchiert:
 
 *Stand: 20.12.2026 – Recherche zu Markus' Links.*
 
-**Kurz gesagt:** Der U1 läuft schon ab Werk auf [Klipper](https://www.klipper3d.org/) mit der Weboberfläche Fluidd, und Snapmaker hat die Quellen im März 2026 [offengelegt](https://www.snapmaker.com/blog/snapmaker-u1-firmware-now-on-github). Die **Extended Firmware** baut darauf auf und schaltet vieles frei, was Snapmaker verschlossen hält. **multiACE** hängt externe Filamentwechsler an und macht aus 4 Farben bis zu 16. Beides lässt sich per USB-Stick wieder auf die Original-Firmware zurückspielen.
+**Kurz gesagt:** Der U1 läuft schon ab Werk auf [Klipper](https://www.klipper3d.org/) mit der Weboberfläche Fluidd, und Snapmaker hat die Quellen im März 2026 [offengelegt](https://www.snapmaker.com/blog/snapmaker-u1-firmware-now-on-github). Die **Extended Firmware** baut darauf auf und schaltet vieles frei, was Snapmaker verschlossen hält. **multiACE** hängt externe Filamentwechsler an und macht aus 4 Farben bis zu 16. Beides lässt sich per USB-Stick wieder auf die Original-Firmware zurückspielen. Neu dazu: **Bespok3d** installiert einzelne Erweiterungen auf der Original-Firmware – und vieles geht ganz **ohne Software**, mit gedruckten Teilen.
 
 ### 1. SnapmakerU1-Extended-Firmware (paxx12)
 
@@ -72,6 +72,8 @@ Ein eigenes Video zur Extended Firmware gab es bei der Recherche noch nicht. Die
 - [U1 Ace Setup](https://www.youtube.com/watch?v=sk9fGzlz-C4) – DnG Crafts: eine andere ACE-Lösung zum Vergleich
 - [Snapmaker U1: Setup, Walkthrough, Print Samples, Projects, and Review!](https://www.youtube.com/watch?v=cZtKWayznrw) – Embrace Making: ausführlicher Überblick über den Drucker
 - [Is Snapmaker U1 Worth It? 250 Hours, 16 Prints, Honest Review](https://www.youtube.com/watch?v=o8n5LNnFMRg) – Initiative Design: Erfahrungen nach 250 Stunden
+- [I Didn't Know My Snapmaker U1 Could Do This!](https://www.youtube.com/watch?v=gWkLNGcMyvk) – LayerLab, 6 Minuten: RFID-Tags mit Bespok3d selbst beschreiben, Spoolman (Abschnitt 7)
+- [Ultimate Snapmaker U1 — No Firmware Mods](https://www.youtube.com/watch?v=TM5w91xh430) – Extrusion Therapy, 4 Minuten: gedruckte Verbesserungen ohne neue Software (Abschnitt 8)
 - [Snapmaker U1 Review: It Made Me Rethink Bambu Lab](https://www.youtube.com/watch?v=Bk_fQV3vtmU) – LayerLab: Vergleich mit Bambu Lab, betont die Anpassbarkeit
 
 ### 6. Im Blick behalten: Snapmaker U1 Innovation Fund
@@ -85,7 +87,27 @@ Snapmaker fördert Projekte aus der Community mit dem [U1 Innovation Fund](https
 
 Ein guter Ort, um neue Firmware-Erweiterungen und Umbauten früh zu entdecken – und vielleicht einmal etwas Eigenes einzureichen.
 
-### 7. Weiterlesen
+### 7. Neu entdeckt: Bespok3d – Apps statt eigener Firmware
+
+[Bespok3d](https://bespok3d.app) ([Quellcode](https://github.com/Bespok3d)) geht einen **dritten Weg**: keine eigene Firmware wie paxx12, sondern ein **„App Store“ für Klipper-Drucker**. Ein kleiner Dienst auf dem Drucker installiert einzelne Erweiterungen per Klick in der Desktop-App (macOS, Windows, Linux) – ohne Terminal, und die Original-Firmware bleibt drauf. Der U1 ist der erste unterstützte Drucker, andere Klipper-Drucker sollen folgen.
+
+- **Ist das in paxx12 oder multiACE enthalten?** Nein – ein eigenständiges Projekt; das Repo der Extended Firmware erwähnt es nicht. Inhaltlich überschneidet es sich aber stark: Fluidd/Mainsail, Kamera-Stream, RFID mit OpenSpool/NTAG-Tags, Spoolman, Kammerheizung Panda Breath, „Faulty Toolhead“ gibt es in beiden. **Beides zugleich** auf demselben Drucker ist vermutlich keine gute Idee.
+- **Was das Video zeigt:** Der U1 kann damit RFID-Tags **beschreiben**, nicht nur lesen. Man legt eine Spule in OrcaSlicer an, schreibt ihre Daten auf einen leeren NTAG215-Aufkleber – danach erkennt der U1 die Spule beim Einlegen selbst und meldet den Verbrauch an Spoolman oder SimplyPrint.
+- **Stand:** Beta (0.7.7), Lizenz GPL-3.0/AGPL-3.0, sehr jung (die Repos haben erst eine Handvoll Sterne). Zum Ausprobieren auf Falkos U1 interessant, für AGs noch zu früh.
+
+### 8. Ganz ohne Firmware-Mods: gedruckte Verbesserungen
+
+Vieles geht auch ohne neue Software. Das Video „Ultimate Snapmaker U1 – No Firmware Mods“ (siehe Abschnitt 5) zeigt ein paar **druckbare Umbauten**, alle auf MakerWorld:
+
+- [Filament Feed Adapter für den U1](https://makerworld.com/en/models/2373962-filament-feed-adapter-snapmaker-u1) – Filament über PTFE-Schläuche von außen zuführen, z. B. aus einer Trockenbox
+- [PTFE-Kabelclip](https://makerworld.com/en/models/1275570-ptfe-cable-clip) – Schläuche ordentlich führen
+- [Abdeckung für den Spulenhalter](https://makerworld.com/en/models/2464017-snapmaker-u1-spool-holder-cover)
+- [Griff für die Haube („Pop Cap“)](https://makerworld.com/en/models/2771825-snapmaker-pop-cap-handle)
+- [Durchführung 7/8″ mit Kappe](https://makerworld.com/en/models/2862683-7-8-grommet-with-cap) – für die Schläuche durch die Haube
+
+Dazu kommen gekaufte Teile: Haube, Filamenttrockner, PTFE-Schlauch und Steckverbinder. **Für AGs ist das der sicherste Weg:** Der Drucker bleibt bei der Original-Firmware, und die Teile druckt man selbst – ein schönes erstes Projekt mit dem U1.
+
+### 9. Weiterlesen
 
 - Snapmaker: [U1](https://www.snapmaker.com/snapmaker-u1) · [Hinweis zu Firmware von Dritten](https://forum.snapmaker.com/t/third-party-firmware-risk-and-important-notice/40526) · [Quellen auf GitHub (u1-klipper)](https://github.com/Snapmaker/u1-klipper)
 - Forum: [Paxx12 Extended Firmware](https://forum.snapmaker.com/t/paxx12-extended-firmware/41402) · [multiACE-Wiki](https://github.com/decay71/multiACE/wiki) · Hilfe im [Snapmaker-Discord](https://discord.com/invite/snapmaker-official-1086575708903571536), Kanal #u1-printer
