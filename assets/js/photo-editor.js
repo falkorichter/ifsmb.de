@@ -14,10 +14,14 @@
 //   ratio, the result is exactly that size, no alt text → Promise<null | { full: Blob, preview, width, height }>
 //   { overlay: url } draws that image (same size, transparent) on top before saving – the ➕ form passes
 //   /assets/images/og-logo.png, so NN-social.jpg already carries the logo (#345); if it does not load, no overlay
+// PhotoEditor.open(file, { logo: true, title }) → a partner logo (#574): only rotate and crop (plus "trim margins"),
+//   no alt text (the logo's alt text comes from the partner's name), saved as PNG with transparency (max. 800 px)
+//   → Promise<null | { full: Blob (image/png), preview, width, height }>
 var PhotoEditor = (function () {
   "use strict";
   var F = window.Formular, esc = F.esc;
-  var FULL = 1600, THUMB = 600, QUALITY = 0.82;
+  var FULL = 1600, THUMB = 600, QUALITY = 0.82, LOGO = 800;
+  function t(key, fallback) { return F.t(key, null, fallback); } // UI string (i18n.js), German fallback
   var d, canvas, ctx, statusEl, altEl, modeBtns, detectBtn, listEl, state, resolveFn;
 
   function build() {
@@ -29,6 +33,7 @@ var PhotoEditor = (function () {
       + '<button type="button" class="btn btn-small btn-ghost" data-mode="crop" aria-pressed="false">✂️ Zuschneiden</button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-mode="blur" aria-pressed="true">🔲 Unkenntlich machen</button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-detect>🔍 Gesichter &amp; QR-Codes suchen</button>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-trim hidden>' + esc(t("photo.trim", "🔳 Rand entfernen")) + '</button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-reset>↩️ Zurücksetzen</button></div>'
       + '<div class="photo-canvas"><canvas></canvas></div>'
       + '<p class="muted small photo-tip">Rechteck aufziehen: im Modus „Unkenntlich machen“ wird der Bereich verpixelt, ein Klick auf ein Rechteck entfernt es wieder. Im Modus „Zuschneiden“ legt das Rechteck den Ausschnitt fest.</p></div>'
@@ -36,6 +41,7 @@ var PhotoEditor = (function () {
       + '<label class="form-feld"><span>Was ist zu sehen? (Alt-Text) <span class="form-pflicht" aria-hidden="true">*</span></span>'
       + '<textarea rows="4" required placeholder="z. B. Der Drucker steht aufgebaut auf dem Werkstatttisch, daneben eine Rolle grünes Filament"></textarea>'
       + '<small class="form-hilfe">Für Menschen, die das Bild nicht sehen können – und für die Suche.</small></label>'
+      + '<p class="muted small" data-logo-tip hidden>' + esc(t("photo.logo_tip", "Rechteck aufziehen legt den Ausschnitt fest. Durchsichtige Flächen bleiben durchsichtig – gespeichert wird ein PNG ohne Metadaten.")) + '</p>'
       + '<div class="photo-check small"><strong>Vor dem Hochladen prüfen:</strong><ul>'
       + '<li>Gesichter von Kindern (auch Profile und Hinterköpfe)</li><li>Autokennzeichen</li>'
       + '<li>Namen, Zugangscodes, QR-Codes, Classroom-Links</li><li>Wohnadressen, Straßenschilder vor Wohnhäusern</li></ul>'
@@ -49,6 +55,7 @@ var PhotoEditor = (function () {
     statusEl = d.querySelector("[data-status]"); altEl = d.querySelector("textarea"); listEl = d.querySelector(".photo-areas");
     modeBtns = d.querySelectorAll("[data-mode]"); detectBtn = d.querySelector("[data-detect]");
     d.querySelector("[data-rotate]").addEventListener("click", function () { rotate(); });
+    d.querySelector("[data-trim]").addEventListener("click", trim);
     d.querySelector("[data-reset]").addEventListener("click", function () { state.crop = startCrop(); state.blurs = []; render(); });
     modeBtns.forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
     detectBtn.addEventListener("click", detect);
@@ -115,6 +122,7 @@ var PhotoEditor = (function () {
     if (!url) return Promise.resolve(null);
     return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = url; });
   }
+  function png(c) { return new Promise(function (ok) { c.toBlob(ok, "image/png"); }); }
   function jpeg(c) { return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", QUALITY); }); }
   function clip(r, c) {
     var x = Math.max(0, Math.round(r.x)), y = Math.max(0, Math.round(r.y));
@@ -130,6 +138,24 @@ var PhotoEditor = (function () {
     return { x: (b.width - w) / 2, y: (b.height - h) / 2, w: w, h: h };
   }
 
+  // logo: crop to the content – everything that is neither transparent nor (almost) the colour of the corners
+  function trim() {
+    var b = base(), x = b.getContext("2d"), data = x.getImageData(0, 0, b.width, b.height).data, w = b.width, h = b.height;
+    var bg = data.slice(0, 4), minX = w, minY = h, maxX = -1, maxY = -1;
+    function empty(i) {
+      if (data[i + 3] < 16) return true;
+      return bg[3] > 240 && Math.abs(data[i] - bg[0]) + Math.abs(data[i + 1] - bg[1]) + Math.abs(data[i + 2] - bg[2]) < 30;
+    }
+    for (var y = 0; y < h; y++) for (var xx = 0; xx < w; xx++) {
+      if (empty((y * w + xx) * 4)) continue;
+      if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    if (maxX < 0) { statusEl.textContent = t("photo.trim_empty", "Kein Inhalt gefunden."); return; }
+    var pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.02);
+    state.crop = clip({ x: minX - pad, y: minY - pad, w: maxX - minX + 1 + 2 * pad, h: maxY - minY + 1 + 2 * pad }, b);
+    render();
+  }
+
   // ---------- drawing ----------
   function render() {
     var b = base(), box = canvas.parentElement.getBoundingClientRect();
@@ -140,6 +166,7 @@ var PhotoEditor = (function () {
     var p = document.createElement("canvas"); p.width = canvas.width; p.height = canvas.height;
     p.getContext("2d").drawImage(b, 0, 0, p.width, p.height);
     state.blurs.forEach(function (r) { pixelate(p, clip(mul(r, s), p)); });
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(p, 0, 0);
     ctx.lineWidth = 2;
     state.blurs.forEach(function (r, i) { var q = mul(r, s); ctx.strokeStyle = r.auto ? "#ff9f1c" : "#ffd400"; ctx.strokeRect(q.x, q.y, q.w, q.h); label(q, String(i + 1)); });
@@ -219,6 +246,13 @@ var PhotoEditor = (function () {
   }
 
   function accept() {
+    if (state.opts.logo) {
+      var logo = scaled(result(), LOGO);
+      return png(logo).then(function (b) {
+        var r = resolveFn; resolveFn = null; URL.revokeObjectURL(state.img.src);
+        r({ full: b, preview: URL.createObjectURL(b), width: logo.width, height: logo.height }); d.close();
+      });
+    }
     if (state.opts.size) { // fixed format: exactly size[0] × size[1]
       var src = result(), out = document.createElement("canvas"); out.width = state.opts.size[0]; out.height = state.opts.size[1];
       var ox = out.getContext("2d"); ox.imageSmoothingQuality = "high"; ox.drawImage(src, 0, 0, out.width, out.height);
@@ -254,11 +288,17 @@ var PhotoEditor = (function () {
     return loadImage(file).then(function (img) {
       state = { img: img, rot: 0, crop: null, blurs: [], mode: "blur", drag: null, opts: opts || {} };
       altEl.value = ""; statusEl.textContent = "";
-      altEl.closest(".form-feld").style.display = state.opts.size ? "none" : ""; // [hidden] loses against .form-feld { display: flex }
+      var logo = !!state.opts.logo;
+      altEl.closest(".form-feld").style.display = state.opts.size || logo ? "none" : ""; // [hidden] loses against .form-feld { display: flex }
+      d.classList.toggle("photo-logo", logo);
+      d.querySelector(".photo-check").hidden = logo; d.querySelector(".photo-tip").hidden = logo;
+      d.querySelector("[data-logo-tip]").hidden = !logo; d.querySelector("[data-trim]").hidden = !logo;
+      modeBtns.forEach(function (b) { b.hidden = logo; });
+      d.querySelector("[data-ok]").textContent = logo ? t("photo.accept_logo", "✅ Logo übernehmen") : t("photo.accept", "✅ Foto übernehmen");
       d.titel(state.opts.title || "📷 " + file.name);
       state.crop = startCrop();
-      setMode(state.opts.size ? "crop" : "blur");
-      detectBtn.hidden = !("FaceDetector" in window) && !("BarcodeDetector" in window);
+      setMode(state.opts.size || logo ? "crop" : "blur");
+      detectBtn.hidden = logo || (!("FaceDetector" in window) && !("BarcodeDetector" in window));
       if (!d.open) d.showModal();
       requestAnimationFrame(render);
       return new Promise(function (ok) { resolveFn = ok; });
