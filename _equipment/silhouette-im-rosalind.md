@@ -19,4 +19,6 @@ uuid: 1fc01dd4-2404-4724-bce9-56ddf9fdc56f
 ![silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/10.jpg)
 ![silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/09.jpg)
 ![silhouette-web.com](/assets/images/ausstattung/silhouette-im-rosalind/08.jpg)
+![Natürlich "Hallo Welt"](/assets/images/ausstattung/silhouette-im-rosalind/12.jpg)
+![Erstes geplottetes Ding](/assets/images/ausstattung/silhouette-im-rosalind/11.jpg)
 {: .gallery}
