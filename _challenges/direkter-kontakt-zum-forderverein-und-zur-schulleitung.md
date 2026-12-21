@@ -2,7 +2,7 @@
 title: Direkter Kontakt zum Förderverein und zur Schulleitung
 summary: Wie geht es weiter? ❤️❤️❤️
 kind: aufgabe
-status: in-arbeit
+status: geloest
 since: 2026-12-01
 important: true
 urgent: true
