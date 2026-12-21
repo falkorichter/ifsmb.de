@@ -1,5 +1,5 @@
 ---
-title: "Rollende Kaffeebars in Rot-Weiß: Mehrfarbdruck für das Zazza"
+title: "Apes in Rot-Weiß und Frostys: Mehrfarbdruck für das Zazza"
 date: 2024-12-16 07:47:00 +0100
 author: falko-richter
 tags: [zazza, mehrfarbdruck, prusa-mk4, 35services-3d]
@@ -9,11 +9,11 @@ social_media_preview_image: /assets/images/news/pajas-kaffeebars-multicolor/04-s
 uuid: 954c9428-3f49-4ba4-a183-b6abe29c290c
 ---
 
-Ende 2024 lief der [Prusa MK4 mit Mehrfarb-Einheit](https://35services.ifsmb.de/equipment/prusa-mk4-mmu/) zweieinhalb Wochen lang fast nur für das [Zazza]({{ '/partners/zazza/' | relative_url }}): kleine Modelle der **Rollenden Kaffeebar** von Pajas Kaffee – rot, mit weißen Fenstern und dem Pajas-Logo – und vorher noch eine Runde Frostys, kleine Schneemänner.
+Ende 2024 lief der [Prusa MK4 mit Mehrfarb-Einheit](https://35services.ifsmb.de/equipment/prusa-mk4-mmu/) zweieinhalb Wochen lang fast nur in Rot und Weiß: kleine **Apes** – die dreirädrigen Lieferwagen – in Pajas-Rot, mit weißen Fenstern und dem Pajas-Logo, für das [Zazza]({{ '/partners/zazza/' | relative_url }}). Und vorher noch eine Runde **Frostys**: kleine Schneemänner als Geschenke zu Weihnachten.
 
 ## Erst die Frostys
 
-Am 29. November ging es mit einem vollen Druckbett Frostys los: weiße Schneemänner mit roten Akzenten – mehrere Farben in einem Druck. Mehr Frostys und andere Drucke aus der Werkstatt: [3D-Druck in der Werkstatt: 35services/3d]({{ '/projects/35services-3d/#werkstatt-helfer--ersatzteile' | relative_url }}).
+Am 29. November ging es mit einem vollen Druckbett Frostys los: weiße Schneemänner mit roten Akzenten, gedacht als kleine Weihnachtsgeschenke – mehrere Farben in einem Druck. Mehr Frostys und andere Drucke aus der Werkstatt: [3D-Druck in der Werkstatt: 35services/3d]({{ '/projects/35services-3d/#werkstatt-helfer--ersatzteile' | relative_url }}).
 
 ![Ein volles Druckbett mit kleinen weißen Frosty-Schneemännern mit roten Akzenten auf dem Prusa MK4](/assets/images/news/pajas-kaffeebars-multicolor/01.jpg)
 ![Die zweite Runde Frostys, jetzt schwarz-weiß mit roten Akzenten, unter dem Druckkopf des MK4](/assets/images/news/pajas-kaffeebars-multicolor/02.jpg)
@@ -25,16 +25,16 @@ Die Druckdatei aus dem PrusaSlicer – mit allen Farben, so wie sie auf dem MK4 
 
 ![Fritz Frosty the Snowman: Druckplatte für den Prusa MK4 mit Mehrfarb-Einheit (PrusaSlicer, 29.11.2024)](/assets/dateien/news/pajas-kaffeebars-multicolor/fritz-frosty-the-snowman.3mf)
 
-## Dann die Kaffeebars
+## Dann die Apes
 
-Ab dem 3. Dezember kamen die Kaffeebars dran: rote Wagen mit dem weißen PAJAS-Schriftzug und Logo an der Seite, oben weiße Fensterstreifen. Pro Druckbett passt eine ganze Flotte – daneben steht immer ein hoher rot-weiß gestreifter Turm. Das ist der Reinigungsturm: Bei jedem Farbwechsel wird dort das alte Filament herausgedrückt, bevor es am Modell weitergeht.
+Ab dem 3. Dezember kamen die Apes für das Zazza dran: rote Wagen mit dem weißen PAJAS-Schriftzug und Logo an der Seite, oben weiße Fenster. Pro Druckbett passt eine ganze Flotte – daneben steht immer ein hoher rot-weiß gestreifter Turm. Das ist der Reinigungsturm: Bei jedem Farbwechsel wird dort das alte Filament herausgedrückt, bevor es am Modell weitergeht.
 
-![Die roten Unterteile der Kaffeebars mit dem weißen PAJAS-Schriftzug und Logo auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/03.jpg)
-![Ein volles Druckbett mit fertigen Kaffeebars, daneben der rot-weiß gestreifte Reinigungsturm](/assets/images/news/pajas-kaffeebars-multicolor/04.jpg)
-![Nahaufnahme der fertigen Kaffeebars: rote Wagen mit weißen Fenstern und PAJAS-Schriftzug](/assets/images/news/pajas-kaffeebars-multicolor/05.jpg)
+![Die roten Unterteile der Apes mit dem weißen PAJAS-Schriftzug und Logo auf dem Druckbett](/assets/images/news/pajas-kaffeebars-multicolor/03.jpg)
+![Ein volles Druckbett mit fertigen Apes, daneben der rot-weiß gestreifte Reinigungsturm](/assets/images/news/pajas-kaffeebars-multicolor/04.jpg)
+![Nahaufnahme der fertigen Apes: rote Wagen mit weißen Fenstern und PAJAS-Schriftzug](/assets/images/news/pajas-kaffeebars-multicolor/05.jpg)
 {: .gallery}
 
-![Der MK4 druckt eine Reihe Kaffeebars, unten leuchtet das Display](/assets/video/news/pajas-kaffeebars-multicolor/02.mp4)
+![Der MK4 druckt eine Reihe Apes, unten leuchtet das Display](/assets/video/news/pajas-kaffeebars-multicolor/02.mp4)
 
 ## Nicht alles lief glatt
 
@@ -55,7 +55,7 @@ Was beim Mehrfarbdruck übrig bleibt, sieht man am Ende im Eimer: Reinigungstür
 
 ## Angekommen
 
-Am 11. Dezember standen die ersten Kaffeebars auf dem Tresen im Zazza.
+Am 11. Dezember standen die ersten Apes auf dem Tresen im Zazza.
 
-![Sechs rote Kaffeebar-Modelle mit PAJAS-Schriftzug aufgereiht auf dem Tresen im Zazza, dahinter ein Mann mit Mütze](/assets/images/news/pajas-kaffeebars-multicolor/13.jpg)
+![Sechs rote Ape-Modelle mit PAJAS-Schriftzug aufgereiht auf dem Tresen im Zazza, dahinter ein Mann mit Mütze](/assets/images/news/pajas-kaffeebars-multicolor/13.jpg)
 {: .gallery}
