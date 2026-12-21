@@ -8,6 +8,8 @@ social_media_preview_image: /assets/images/news/support-im-objekt-support-aus-de
 uuid: 3b7965d6-f94d-45ff-94f8-7516549dab9d
 ---
 
+Für die Zwillinge druckt Falko Spielzeug und lernt Stützstrukturen aus der Hölle kennen.
+
 - [fidget-toy-pasta-fusilli](https://makerworld.com/en/models/3260545-fidget-toy-pasta-fusilli#profileId-3696293)
 - [fidget-ketchup-fidget-toy#profileId-4157336](https://makerworld.com/en/models/3626018-fidget-ketchup-fidget-toy#profileId-4157336)
 
