@@ -501,6 +501,27 @@ Clear incident commander, communicate early, mitigate first and understand later
 {: #questions-technical}
 
 <details class="collapsible" markdown="1">
+<summary>"How do you approach a problem you haven't solved before?"</summary>
+
+> "First I make sure I've really identified the problem: what's going on, what the data says, and what 'solved' would look like. Then, before building anything, I look at how others have solved it – I don't want to reinvent the wheel. I combine AI tools, to explore quickly and get a map of the options, with sources I trust, like books and Increment, Stripe's magazine on how teams build and run software, for the experience behind those options. Most problems have been solved somewhere; my job is to find the solution that fits us, adapt it and explain why. The follow-the-sun RFC at Wayfair is an example: Increment's issue on on-call, plus our own incident data."
+
+**💡 Why it works:** confident about finding the problem, humble about the solution – and fast, because it builds on what already exists. Using AI *and* trusted sources shows judgement, not blind trust in either.
+
+**❓ Be ready for:**
+
+- *"How do you know an AI answer is right?"* → every claim backed by code or a source I can check, as in my AI-assisted security analyses at Wayfair, and cross-checked against books and primary sources.
+- *"When do you build your own solution after all?"* → when nothing out there fits our constraints, or it's our core – and then I write down why.
+
+</details>
+
+<details class="collapsible" markdown="1">
+<summary>"How do you stay up to date?"</summary>
+
+[Increment](https://increment.com/) – I keep coming back to it, one topic per issue, from on-call to planning; books on engineering and leadership (see [my reading list](#reading)); AI tools every day, since I led the agentic AI coding initiative at Wayfair; talks and exchanges – 23 talks of my own at Wayfair, hackathons with young people, the network of open workshops. And I share what I learn, because explaining is the best test of whether I understood it.
+
+</details>
+
+<details class="collapsible" markdown="1">
 <summary>"How technical should an EM be?"</summary>
 
 Technical enough to ask the right questions, judge risks and unblock people – not the person who writes the critical code. My "close to the details" without taking work away.
