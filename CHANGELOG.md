@@ -8,6 +8,8 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
 ### Hinzugefügt
 
+- **Logo-Editor für Partner (#574):** Im ➕/✏️-Partner-Formular steht „🏷️ Logo hochladen“ direkt am Feld „Logo“ (nicht mehr unter „Mehr Optionen“ und nicht mehr über 📷 Fotos). PNG, JPG und WebP öffnen den Foto-Editor im Logo-Modus (drehen, zuschneiden, „🔳 Rand entfernen“, Schachbrett zeigt Transparenz) und werden als PNG mit Transparenz und ohne Metadaten gespeichert (max. 800 px); SVG wird geprüft (keine Skripte, Event-Handler oder externen Ressourcen, max. 300 KB) und unverändert übernommen. Ablage als `assets/images/partner/<name>.png|svg`, hochgeladen mit dem Pull Request. Die Vorschau zeigt das Logo auf heller und dunkler Kachel – antippen setzt `logo_dark`.
+- **✏️-Formular für Partner mit eigener Datei:** Automatisch erzeugte Partnerseiten, deren Eintrag in `_data/partner/<name>.yml` steht, öffnen mit ✏️ das Partner-Formular (vorher GitHubs Editor); `_plugins/source_files.rb` veröffentlicht diese Dateien dafür unter `/source/`. Einträge in der großen `_data/partners.yml` bleiben beim GitHub-Editor.
 - Regel für die Arbeit am Repo: Vor jedem weiteren Push prüfen, ob der Pull Request noch offen ist; nach einem Merge die fehlenden Commits auf einen neuen Branch von `main` übernehmen und einen neuen PR öffnen.
 
 - Regel für die Arbeit am Repo: Jeder Beitrag mit Bildern bekommt ein eigenes Social-Media-Vorschaubild (`NN-social.jpg` mit Logo, am besten aus einem Querformat; andere Formate schneidet `og_bilder.py --social` automatisch zu).

@@ -579,6 +579,16 @@ form:
   add_photos: 📷 Add photos
   add_files: "📎 File"
   add_files_title: "Insert an STL, 3MF, MP4 or MP3 at the cursor"
+  logo_upload: "🏷️ Upload logo"
+  logo_remove: "✕ No logo"
+  logo_light: "Light background"
+  logo_dark: "Dark background (logo_dark)"
+  logo_help: "PNG, JPG, WebP or SVG. Images are cropped and saved as PNG with transparency. Tap the background the partner card should use."
+  logo_editor_title: "🏷️ Crop logo"
+  logo_ready: "Logo ready – it is uploaded with the pull request."
+  logo_svg_big: "The SVG file is larger than 300 KB – please shrink it or upload a PNG."
+  logo_svg_invalid: "This is not an SVG file."
+  logo_svg_unsafe: "The SVG file contains scripts or loads something from elsewhere – please upload a PNG."
   new_files: New files
   files_title: Files
   files_photos_title: Photos and files
@@ -880,3 +890,8 @@ crypto:
 carousel:
   prev: "Previous"
   next: "Next"
+
+photo:
+  trim: "🔳 Trim margins"
+  trim_empty: "No content found."
+  logo_tip: "Drag a rectangle to set the crop. Transparent areas stay transparent – saved as a PNG without metadata."

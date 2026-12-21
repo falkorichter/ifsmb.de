@@ -366,8 +366,8 @@ var NeuFormular = (function () {
         adresse("url", "Website", { pflicht: true }),
         text("description", "Beschreibung", { platzhalter: "Wer der Partner ist und wie wir zusammenarbeiten" }),
         adresse("instagram", "Instagram", { mehr: true }),
-        text("logo", "Logo", { mehr: true, platzhalter: "/assets/images/partner/<name>.png" }),
-        haken("logo_dark", "Logo hat helle Elemente (dunkler Hintergrund)", { mehr: true }),
+        text("logo", "Logo", { logo: true, platzhalter: "/assets/images/partner/<name>.png" }),
+        haken("logo_dark", "Logo hat helle Elemente (dunkler Hintergrund)"),
         text("page", "Eigene Partnerseite", { mehr: true, platzhalter: "/partners/<name>/", hilfe: "Nur unsere eigene Unterseite (partners/<name>/index.md) – die Website des Partners gehört oben in „Website“." }),
         wiedervorlage()
       ]
@@ -1060,6 +1060,7 @@ var NeuFormular = (function () {
       });
     }
     if (f.typ === "links") return baueLinksFeld(f);
+    if (f.logo) return baueLogoFeld(f);
     if (f.typ === "haken") {
       return F.el('<label class="form-check"><input type="checkbox" name="' + f.name + '"' + (w ? " checked" : "") + "><span>" + label + "</span>" + hilfe + "</label>");
     }
@@ -1074,6 +1075,43 @@ var NeuFormular = (function () {
       eingabe = '<input type="' + typ + '"' + attr + (f.liste ? ' list="neu-liste-' + f.liste + '"' : "") + ' value="' + esc(w) + '">';
     }
     return F.el('<label class="form-feld' + (f.klasse ? " " + f.klasse : "") + '"><span>' + label + "</span>" + eingabe + hilfe + "</label>");
+  }
+
+  // Logo (partners, #574): the path as text, "🏷️ Logo hochladen" (PNG/JPG/WebP through the photo editor's logo mode
+  // → transparent PNG; SVG checked and taken as it is) and a preview on a light and a dark tile – a click on a tile
+  // sets logo_dark. The file goes into assets/images/partner/ with the pull request (direct.addLogo).
+  function baueLogoFeld(f) {
+    var box = F.el('<div class="form-feld form-logo"><label><span>' + esc(f.label) + '</span>'
+      + '<input type="text" name="' + f.name + '" placeholder="' + esc(f.platzhalter || "") + '" value="' + esc(aktiv.w[f.name]) + '"></label>'
+      + '<div class="form-logo-knoepfe"><button type="button" class="btn btn-small" data-logo-upload>' + esc(t("form.logo_upload", null, "🏷️ Logo hochladen")) + "</button>"
+      + '<button type="button" class="btn btn-small btn-ghost" data-logo-remove hidden>' + esc(t("form.logo_remove", null, "✕ Kein Logo")) + "</button></div>"
+      + '<div class="form-logo-vorschau" data-logo-preview hidden>'
+      + '<button type="button" class="logo-tile" data-logo-dark="false" title="' + esc(t("form.logo_light", null, "Heller Hintergrund")) + '"><img alt=""></button>'
+      + '<button type="button" class="logo-tile logo-tile-dark" data-logo-dark="true" title="' + esc(t("form.logo_dark", null, "Dunkler Hintergrund (logo_dark)")) + '"><img alt=""></button></div>'
+      + '<small class="form-hilfe">' + esc(t("form.logo_help", null, "PNG, JPG, WebP oder SVG. Fotos werden zugeschnitten und als PNG mit Transparenz gespeichert. Hintergrund für die Partnerkarte antippen.")) + "</small></div>");
+    box.querySelector("[data-logo-upload]").addEventListener("click", function () { direct.addLogo(); });
+    box.querySelector("[data-logo-remove]").addEventListener("click", function () { direct.setLogo(null, ""); });
+    box.querySelectorAll("[data-logo-dark]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var dark = b.getAttribute("data-logo-dark") === "true";
+        aktiv.w.logo_dark = dark; aktiv.beruehrt.logo_dark = true;
+        if (form.elements.logo_dark) form.elements.logo_dark.checked = dark;
+        nachAenderung();
+      });
+    });
+    return box;
+  }
+  function zeigeLogo() {
+    var box = form && form.querySelector("[data-logo-preview]");
+    if (!box || !aktiv) return;
+    var v = aktiv.w.logo, src = v && aktiv.logo && v === direct.logoUrl(aktiv.logo) ? aktiv.logo.preview : v;
+    box.hidden = !src;
+    form.querySelector("[data-logo-remove]").hidden = !v;
+    if (!src) return;
+    box.querySelectorAll("img").forEach(function (img) { if (img.getAttribute("src") !== src) img.src = src; });
+    box.querySelectorAll("[data-logo-dark]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-logo-dark") === "true") === !!aktiv.w.logo_dark));
+    });
   }
 
   // External links: list of rows (address, title, kind) + "➕ Link". Adding a link reads title and kind from the
@@ -1240,6 +1278,7 @@ var NeuFormular = (function () {
     dateiInput.value = aktiv.w.datei;
     aktiv.felder.forEach(function (f) { if (f.liste) fuelleListe(f.liste); });
     createMarkdownEditors();
+    zeigeLogo();
   }
   function fuelleListe(key) {
     F.ladeIndex().then(function (I) {
@@ -1408,6 +1447,7 @@ var NeuFormular = (function () {
     aktiv.gesendet = false;
     status.textContent = "";
     if (filesEl) direct.showFiles(); // existing attachments: removed from the text → "wird gelöscht"
+    zeigeLogo();
   }
   function erstesMarkdownBild(md) {
     var m = String(md || "").match(/!\[[^\]]*\]\(([^)\s]+)\)/);
@@ -1702,7 +1742,6 @@ var NeuFormular = (function () {
       if (!(aktiv.w && aktiv.w.encrypted)) {
         if (has("image")) s.push({ id: "image", label: aktiv.typ === "geraet" ? "📸 Foto des Geräts" : "📸 Titelbild", feld: "image", alt: has("image_alt") && "image_alt" });
         if (has("photo")) s.push({ id: "photo", label: "🙂 Profilfoto", feld: "photo" });
-        if (has("logo")) s.push({ id: "logo", label: "🏷️ Logo / Bild auf der Partnerkarte", feld: "logo" });
       }
       if (has("social_media_preview_image")) s.push({
         id: "social",
@@ -1724,6 +1763,61 @@ var NeuFormular = (function () {
       return hit || v;
     },
     url: function (p, variant) { return "/" + p.folder + p.name.replace(/\.jpg$/, (variant || "") + ".jpg"); },
+    // ---------- 🏷️ logo (partners, #574) ----------
+    logoUrl: function (l) { return "/" + l.path; },
+    // the logo's file: assets/images/partner/<file name of the partner><.png|.svg> – a free name, unless the file is the
+    // partner's own current logo (then it is replaced)
+    logoPath: function (ext) {
+      var folder = "assets/images/partner", name = F.slugify(String(aktiv.w.datei || "").replace(/\.ya?ml$/, "") || aktiv.w.name, "logo") + ext;
+      var own = aktiv.edit && aktiv.edit.w0.logo;
+      if (own === "/" + folder + "/" + name) return Promise.resolve(folder + "/" + name);
+      return direct.freeFileName(folder, name).then(function (free) { return folder + "/" + free; });
+    },
+    setLogo: function (logo, url) {
+      if (aktiv.logo && aktiv.logo !== logo) URL.revokeObjectURL(aktiv.logo.preview);
+      aktiv.logo = logo;
+      aktiv.w.logo = url; aktiv.beruehrt.logo = url !== "";
+      if (form.elements.logo) form.elements.logo.value = url;
+      nachAenderung();
+    },
+    addLogo: function () {
+      if (!direct.active()) { direct.connectDialog(function () { direct.addLogo(); }); return; }
+      var state = aktiv, input = F.el('<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg" hidden>');
+      document.body.appendChild(input);
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        input.remove();
+        if (!file) return;
+        var svg = /\.svg$/i.test(file.name) || file.type === "image/svg+xml";
+        var ready = svg ? file.text().then(function (text) {
+          var problem = direct.svgProblem(text, file.size);
+          if (problem) throw new Error(problem);
+          var blob = new Blob([text], { type: "image/svg+xml" });
+          return { full: blob, preview: URL.createObjectURL(blob) };
+        }) : window.ladeSkripte(["photo-editor.js"]).then(function () {
+          return window.PhotoEditor.open(file, { logo: true, title: t("form.logo_editor_title", null, "🏷️ Logo zuschneiden") });
+        });
+        ready.then(function (r) {
+          if (!r || aktiv !== state) return;
+          return direct.logoPath(svg ? ".svg" : ".png").then(function (path) {
+            if (aktiv !== state) return;
+            direct.setLogo({ path: path, blob: r.full, preview: r.preview }, "/" + path);
+            status.textContent = t("form.logo_ready", null, "Logo vorbereitet – hochgeladen wird es mit dem Pull Request.");
+          });
+        }).catch(function (err) { direct.showError(err); });
+      });
+      input.click();
+    },
+    // SVG logos are published as they are: no scripts, no event handlers, nothing loaded from elsewhere (privacy
+    // promise in the Impressum) – otherwise a message why, else null
+    svgProblem: function (text, size) {
+      if (size > 300 * 1024) return t("form.logo_svg_big", null, "Die SVG-Datei ist größer als 300 KB – bitte verkleinern oder als PNG hochladen.");
+      if (!/<svg[\s>]/i.test(text)) return t("form.logo_svg_invalid", null, "Das ist keine SVG-Datei.");
+      if (/<script|<foreignObject|\son[a-z]+\s*=|javascript:|(?:href|src)\s*=\s*["']\s*(?:https?:|\/\/|data:text)|url\(\s*["']?\s*(?:https?:|\/\/)|@import|<!ENTITY/i.test(text)) {
+        return t("form.logo_svg_unsafe", null, "Die SVG-Datei enthält Skripte oder lädt etwas von außen – bitte als PNG hochladen.");
+      }
+      return null;
+    },
     uses: function (p, slot) {
       if (slot.id === "gallery") return String(aktiv.w.text || "").indexOf("](" + direct.url(p) + ")") >= 0;
       return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "");
@@ -1879,6 +1973,7 @@ var NeuFormular = (function () {
       (aktiv && aktiv.photos || []).forEach(function (p) { URL.revokeObjectURL(p.preview); if (p.social) URL.revokeObjectURL(p.social.preview); });
       if (aktiv) aktiv.photos = []; if (fotosEl) fotosEl.innerHTML = "";
       if (aktiv) aktiv.files = []; if (filesEl) filesEl.innerHTML = "";
+      if (aktiv && aktiv.logo) { URL.revokeObjectURL(aktiv.logo.preview); aktiv.logo = null; }
     },
     removePhoto: function (i) {
       var p = aktiv.photos[i];
@@ -2210,11 +2305,13 @@ var NeuFormular = (function () {
       var usage = photos.map(function (p) { return { p: p, plain: slots.some(function (sl) { return !sl.social && direct.uses(p, sl); }), social: slots.some(function (sl) { return sl.social && direct.uses(p, sl); }) }; });
       var folder = direct.folder(), files = [], parent = null, body = "";
       var attachments = (aktiv.files || []).filter(direct.fileUsed);
+      var logo = aktiv.logo && aktiv.w.logo === direct.logoUrl(aktiv.logo) ? aktiv.logo : null; // only if still chosen
       var removedFiles = direct.filesToDelete();
       function buildFilesAsync() {
         files = [{ path: path, text: newText }];
         if (!state.w.encrypted) {
           attachments.forEach(function (f) { files.push({ path: direct.fileUrl(f).slice(1), blob: f.blob }); });
+          if (logo) files.push({ path: logo.path, blob: logo.blob });
           usage.forEach(function (u) {
             var base = direct.url(u.p).slice(1);
             if (u.plain) { files.push({ path: base, blob: u.p.full }); files.push({ path: base.replace(/\.jpg$/, "-600w.jpg"), blob: u.p.thumb }); }
@@ -2483,6 +2580,7 @@ var NeuFormular = (function () {
       var before = state.edit ? state.edit.source : "", re = /\/(assets\/images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif))/gi, m, refs = {};
       while ((m = re.exec(text))) if (before.indexOf(m[1]) < 0) refs[m[1]] = true;
       (photos || []).forEach(function (p) { ["", "-600w", "-social"].forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
+      if (state.logo) delete refs[state.logo.path]; // the logo comes with this pull request
       var paths = Object.keys(refs);
       if (!paths.length) return Promise.resolve();
       var dirs = {}; paths.forEach(function (x) { var d0 = x.slice(0, x.lastIndexOf("/")); (dirs[d0] = dirs[d0] || []).push(x); });
