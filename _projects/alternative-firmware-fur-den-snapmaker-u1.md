@@ -73,6 +73,7 @@ Ein eigenes Video zur Extended Firmware gab es bei der Recherche noch nicht. Die
 - [Snapmaker U1: Setup, Walkthrough, Print Samples, Projects, and Review!](https://www.youtube.com/watch?v=cZtKWayznrw) – Embrace Making: ausführlicher Überblick über den Drucker
 - [Is Snapmaker U1 Worth It? 250 Hours, 16 Prints, Honest Review](https://www.youtube.com/watch?v=o8n5LNnFMRg) – Initiative Design: Erfahrungen nach 250 Stunden
 - [I Didn't Know My Snapmaker U1 Could Do This!](https://www.youtube.com/watch?v=gWkLNGcMyvk) – LayerLab, 6 Minuten: RFID-Tags mit Bespok3d selbst beschreiben, Spoolman (Abschnitt 7)
+- [These Upgrades Unlock The Snapmaker U1's Potential](https://www.youtube.com/watch?v=MLTifrRX9j8) – ModBot, 17 Minuten: Haube, Kammerheizung Panda Breath, Kühlung der Elektronik, gehärtete Hotends, Tests mit ABS und PETG (Abschnitt 8)
 - [Ultimate Snapmaker U1 — No Firmware Mods](https://www.youtube.com/watch?v=TM5w91xh430) – Extrusion Therapy, 4 Minuten: gedruckte Verbesserungen ohne neue Software (Abschnitt 8)
 - [Snapmaker U1 Review: It Made Me Rethink Bambu Lab](https://www.youtube.com/watch?v=Bk_fQV3vtmU) – LayerLab: Vergleich mit Bambu Lab, betont die Anpassbarkeit
 
@@ -95,7 +96,7 @@ Ein guter Ort, um neue Firmware-Erweiterungen und Umbauten früh zu entdecken �
 - **Was das Video zeigt:** Der U1 kann damit RFID-Tags **beschreiben**, nicht nur lesen. Man legt eine Spule in OrcaSlicer an, schreibt ihre Daten auf einen leeren NTAG215-Aufkleber – danach erkennt der U1 die Spule beim Einlegen selbst und meldet den Verbrauch an Spoolman oder SimplyPrint.
 - **Stand:** Beta (0.7.7), Lizenz GPL-3.0/AGPL-3.0, sehr jung (die Repos haben erst eine Handvoll Sterne). Zum Ausprobieren auf Falkos U1 interessant, für AGs noch zu früh.
 
-### 8. Ganz ohne Firmware-Mods: gedruckte Verbesserungen
+### 8. Ganz ohne Firmware-Mods: Hardware-Upgrades
 
 Vieles geht auch ohne neue Software. Das Video „Ultimate Snapmaker U1 – No Firmware Mods“ (siehe Abschnitt 5) zeigt ein paar **druckbare Umbauten**, alle auf MakerWorld:
 
@@ -105,7 +106,15 @@ Vieles geht auch ohne neue Software. Das Video „Ultimate Snapmaker U1 – No F
 - [Griff für die Haube („Pop Cap“)](https://makerworld.com/en/models/2771825-snapmaker-pop-cap-handle)
 - [Durchführung 7/8″ mit Kappe](https://makerworld.com/en/models/2862683-7-8-grommet-with-cap) – für die Schläuche durch die Haube
 
-Dazu kommen gekaufte Teile: Haube, Filamenttrockner, PTFE-Schlauch und Steckverbinder. **Für AGs ist das der sicherste Weg:** Der Drucker bleibt bei der Original-Firmware, und die Teile druckt man selbst – ein schönes erstes Projekt mit dem U1.
+Dazu kommen gekaufte Teile: Haube, Filamenttrockner, PTFE-Schlauch und Steckverbinder.
+
+Weiter geht das Video [„These Upgrades Unlock The Snapmaker U1's Potential“](https://www.youtube.com/watch?v=MLTifrRX9j8) von ModBot (17 Minuten) – mit gekauften und gedruckten Teilen, getestet mit ABS und PETG:
+
+- **Haube** von Snapmaker (Top Cover) und wie warm der Bauraum damit wird ([Snapmaker-Blog zum Test der Haube](https://www.snapmaker.com/blog/snapmaker-u1-top-cover-user-test-feedback-next-steps/))
+- **Kammerheizung BIQU Panda Breath** – heizt den Bauraum für ABS & Co. Die Extended Firmware und Bespok3d können sie direkt steuern (Abschnitte 1 und 7).
+- **Kühlung für die Elektronik:** Die Schrittmotor-Treiber werden in der warmen Kammer zu heiß; Abhilfe schaffen ein gedruckter [Lüfterhalter](https://makerworld.com/en/models/2602089-snapmaker-u1-fan-mount-rockchip-driver-cooling) und [Abstandshalter für die Seitenwand](https://www.printables.com/model/1833160-snapmaker-u1-side-panel-spacers)
+- **gehärtete Hotends** von Snapmaker – für abrasive Filamente (z. B. mit Kohlefaser)
+- **Druckplatte Eibos Krios** **Für AGs ist das der sicherste Weg:** Der Drucker bleibt bei der Original-Firmware, und die Teile druckt man selbst – ein schönes erstes Projekt mit dem U1.
 
 ### 9. Weiterlesen
 
