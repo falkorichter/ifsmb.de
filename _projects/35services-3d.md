@@ -46,6 +46,8 @@ Wenn in der offenen Werkstatt ein Anschluss nicht passt oder ein Teil an einer M
 ![23 mehrfarbige Schneemänner („Fritz Frosty the Snowman“) auf der Druckplatte des Snapmaker U1 im Slicer](/assets/images/projekte/35services-3d/05.jpg)
 {: .gallery}
 
+Die Frostys ([`weihnachten/`](https://github.com/35services/3d/tree/main/weihnachten)) liefen zuerst im November 2024 auf dem Prusa MK4 mit Mehrfarb-Einheit – zusammen mit den Modellen der Rollenden Kaffeebar für das Zazza: [Rollende Kaffeebars in Rot-Weiß: Mehrfarbdruck für das Zazza]({{ '/news/2024/12/16/pajas-kaffeebars-multicolor/' | relative_url }}).
+
 ## Ordnung in der Werkstatt: Gridfinity & openGrid
 
 Im Ordner [`grids/`](https://github.com/35services/3d/tree/main/grids) (November 2025) sammeln wir Vorlagen und Generatoren für modulare Ordnungssysteme aus dem 3D-Drucker:

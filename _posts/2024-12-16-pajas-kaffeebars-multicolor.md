@@ -21,6 +21,10 @@ Am 29. November ging es mit einem vollen Druckbett Frostys los: weiße Schneemä
 
 ![Der Prusa MK4 druckt die Frostys – der Druckkopf fährt über das volle Druckbett](/assets/video/news/pajas-kaffeebars-multicolor/01.mp4)
 
+Die Druckdatei aus dem PrusaSlicer – mit allen Farben, so wie sie auf dem MK4 lief – liegt im Werkstatt-Repo unter [`weihnachten/`](https://github.com/35services/3d/tree/main/weihnachten) (Apache-2.0); das Modell stammt von [Printables](https://www.printables.com/make/2226416). Zum Drehen und Herunterladen:
+
+![Fritz Frosty the Snowman: Druckplatte für den Prusa MK4 mit Mehrfarb-Einheit (PrusaSlicer, 29.11.2024)](/assets/dateien/news/pajas-kaffeebars-multicolor/fritz-frosty-the-snowman.3mf)
+
 ## Dann die Kaffeebars
 
 Ab dem 3. Dezember kamen die Kaffeebars dran: rote Wagen mit dem weißen PAJAS-Schriftzug und Logo an der Seite, oben weiße Fensterstreifen. Pro Druckbett passt eine ganze Flotte – daneben steht immer ein hoher rot-weiß gestreifter Turm. Das ist der Reinigungsturm: Bei jedem Farbwechsel wird dort das alte Filament herausgedrückt, bevor es am Modell weitergeht.
