@@ -10,6 +10,7 @@ links:
 image: /assets/images/ausstattung/korg-nanokontrol-2/01.jpg
 image_alt: Korg nanoKONTROL 2
 social_media_preview_image: /assets/images/ausstattung/korg-nanokontrol-2/01-social.jpg
+linked: [/equipment/akai-mpk-mini/]
 uuid: 239531e3-3372-43b9-9af9-29ac1800ff28
 ---
 
