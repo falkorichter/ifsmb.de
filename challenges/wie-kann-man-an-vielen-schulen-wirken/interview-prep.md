@@ -117,7 +117,7 @@ First 30 days: listen – 1:1s with everyone in the team, the stakeholders, the 
 <details class="collapsible" markdown="1">
 <summary>"How technical will you be? Will you still write code?"</summary>
 
-Close to the details, but not in the critical path: I read code and designs, ask the right questions and unblock people – I don't take the work away from the team. Small things like tooling, prototypes or monitoring, yes; the team's important features, no.
+Close to the details, but not in the critical path: I read code and designs, ask the right questions and unblock people – I don't take the work away from the team. Small things like tooling, prototypes or monitoring, yes; the team's important features, no. And I keep building on my own: right now a Signal bot for our workshop that answers questions with a local LLM ([story 13](#bot)) – that's how I stay credible on AI.
 
 </details>
 
@@ -175,7 +175,7 @@ Aim for about two minutes, then stop and let them ask. A story where something w
 ## My story bank
 {: #stories}
 
-Six to eight well-prepared stories cover almost every behavioural question. These are my eleven, with the questions each one answers.
+Six to eight well-prepared stories cover almost every behavioural question. These are my thirteen, with the questions each one answers.
 
 | # | Story | Answers questions about |
 |---|---|---|
@@ -190,6 +190,8 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 | 9 | **Feedback I got and what I changed:** "too direct", "as much Falko as I can get in a day" → coaching in non-aggressive communication, "I" statements, leaving room for others first ([growth areas]({{ '/challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/' | relative_url }}#growth)). | weaknesses, receiving feedback, self-awareness, growth |
 | 10 | **Managing someone out (35services e.V., board):** a member with a paid mini-job used the association's workshop and his paid hours for private work and had shaped the metal area so that only he could work there. As a board we documented the facts, brought the members together, reorganised the area through the association's own processes and stayed firm in the conversation he asked for – he eventually left. | underperformance, letting someone go, difficult conversations, fairness to the rest of the team, stepping in |
 | 11 | **Follow-the-sun on-call (Wayfair):** my skip-level wasn't convinced; together with my manager I wrote an RFC with outside sources ([Increment's issue on on-call](https://increment.com/on-call/)) and our own data, and put it up for open review. | disagreeing with my boss, influencing upwards, working with the system, on-call |
+| 12 | **Scrum done badly – and how I'd do it (Wayfair):** in my last team, Scrum frustrated me: the ceremonies were there, the purpose wasn't. <span class="todo">what exactly went wrong – e.g. dailies as status reports, blockers mentioned but never followed up, no sprint review with stakeholders – and what I did about it at the time</span> I still believe in the theory: structured dailies, every blocker followed up, sprint results presented every time. | how I run a team day to day, Scrum and agile, delivery, frustration with a process, what I'd do differently |
+| 13 | **A Signal FAQ bot with a local LLM (35services e.V., 2026):** the workshop's open Signal group gets the same questions again and again. I built a small Kotlin service ([signal-faq-bot](https://github.com/35services/openclaw/tree/main/workspace/signal-faq-bot)) that reads the group and answers newcomers by direct message, grounded in the FAQ and the live calendar. Before answering, a chain of LLM yes/no gates decides whether a message is a question at all and whether the FAQ can answer it – otherwise it stays silent or forwards. The prompts are plain text files, the model runs locally (Ollama or Apple Intelligence), and a benchmark plus a replay of the real chat history measure how often the gates are right. | staying technical, AI/LLM experience, how I judge AI quality, side projects, what I learned recently |
 
 ## "Tell me about a challenge in the past where you had to step in as a manager"
 {: #step-in}
@@ -504,6 +506,21 @@ Rough sizes, ranges instead of single dates, re-plan with data, small increments
 
 </details>
 <details class="collapsible" markdown="1">
+<summary>"How do you run Scrum? What's your view on agile?"</summary>
+{: #scrum}
+
+> "I believe in Scrum as it's meant – and in my last team I saw how frustrating it gets when only the rituals are left. <span class="todo">one or two sentences on what went wrong, without blaming anyone</span> So here's how I'd run it. The daily is structured and short: we walk the board from right to left – what's closest to done first – and the main question is 'what's blocking us?', not a status report to the manager. Every blocker gets an owner, and I follow up the same day; if it's still there tomorrow, it's my job to escalate. At the end of every sprint we present the results to stakeholders – and everything can be presented: a migration, an infrastructure change or a monitor can be shown as a dashboard, a before-and-after graph or an alert that no longer fires. That keeps work visible and the team proud of it. And the retro ends with one or two actions with an owner, which we check at the start of the next retro."
+
+**💡 Why it works:** shows that I know the theory *and* have felt the failure modes – and turns frustration into a concrete plan. Say "I saw", not "they did it wrong": no blaming the old employer.
+
+**❓ Be ready for:**
+
+- *"What did you do about it back then?"* → <span class="todo">honest answer – e.g. raised it in a retro, suggested a change, or what I'd do differently today</span>
+- *"What if the team doesn't like Scrum?"* → ask why first; the process serves the team, not the other way round. For interrupt-driven work like on-call or operations, Kanban with WIP limits often fits better – the principles stay: visible work, blockers followed up, results shown.
+- *"What's a sprint goal for you?"* → one sentence the team commits to and stakeholders understand – not the list of tickets.
+
+</details>
+<details class="collapsible" markdown="1">
 <summary>"Walk me through how you handle a production incident."</summary>
 
 Clear incident commander, communicate early, mitigate first and understand later, blameless post-mortem with owners and dates. Strong ground for me (stories 2 and 3).
@@ -544,6 +561,22 @@ Clear incident commander, communicate early, mitigate first and understand later
 
 </details>
 
+<details class="collapsible" markdown="1">
+<summary>"What have you built recently? Do you have hands-on experience with LLMs?"</summary>
+{: #bot}
+
+> "Yes – my most relevant one is a Signal bot for 35services, the open workshop where I'm on the board. Our open Signal group gets the same questions again and again: when are you open, can I solder there, is there a workshop this week. So I built a small Kotlin service that reads the group and answers newcomers by direct message, grounded in our FAQ and the live calendar. The interesting part wasn't the answering – it was deciding *when not to answer*. Before a reply, the message runs through a chain of small LLM yes/no gates: is this a question at all, or just chat? Can the FAQ answer it, or is it a repair question a human should take? If in doubt, the bot stays silent or says 'I'll forward your question' instead of guessing. The prompts are plain text files, so anyone can tune them without touching code, and the model runs locally – nobody's messages leave our machine. And to know whether it works, I built a benchmark and a replay of the real chat history through the gates, so I can measure how often they're right before I trust them."
+
+**💡 Why it works:** concrete and recent, and it shows the judgement a VP cares about with AI: privacy (local model), a safe fallback instead of hallucinations, and measuring quality before rollout – the same questions as for AI tools in a team ([AI reading](#reading-ai)).
+
+**❓ Be ready for:**
+
+- *"Why a local model?"* → members' phone numbers and messages; no costs per message; good enough for yes/no classification. Trade-off: slower and weaker than a big cloud model – fine for a queue of a few messages a day.
+- *"How good is it?"* → <span class="todo">current benchmark numbers / is it live yet?</span> – the honest answer is: still being tuned with real messages, and that's the point of the benchmark.
+- *"What would you do differently in a company?"* → the same pattern at a bigger scale: an evaluation set first, a human fallback, logging of every decision, and someone who owns the prompts.
+- *"Did you write it yourself?"* → with AI coding tools, the way I'd want a team to use them: I own the design and review every change; tests and a CLI to try each gate on its own.
+
+</details>
 <details class="collapsible" markdown="1">
 <summary>"How technical should an EM be?"</summary>
 
@@ -660,7 +693,7 @@ The knowledge areas EM interviews often assume, with short notes. The ✅ topics
 
 - **DORA metrics:** deployment frequency, lead time for changes, change failure rate, time to restore service – measure the team and the system, not individuals.
 - **SPACE framework:** satisfaction, performance, activity, communication, efficiency – productivity has more than one dimension.
-- **Scrum and Kanban:** sprints vs. flow, WIP limits, what each ceremony is for.
+- **Scrum and Kanban:** sprints vs. flow, WIP limits, what each ceremony is for. ✅ My view: [how I'd run Scrum](#scrum).
 - **Planning:** roadmaps, OKRs (objectives and key results), estimates as ranges, the cost of delay.
 - **Technical debt:** making it visible, a fixed budget, tying it to business impact.
 - **Decision records:** RFCs and architecture decision records (ADRs); RACI or DACI for who decides. ✅ RFCs, knowledge and competence hierarchies.
