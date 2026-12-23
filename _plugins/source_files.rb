@@ -46,6 +46,7 @@ module IfsmbSourceFiles
   Jekyll::Hooks.register :site, :post_write do |site|
     site.pages.each do |page|
       next unless page.data["edit_form"] && page.data["edit_source"]
+      next if page.data["generated_partner_page"] # its source is a data file, copied below
 
       target = File.join(site.dest, "source", page.data["edit_source"])
       FileUtils.mkdir_p(File.dirname(target))
@@ -63,7 +64,9 @@ module IfsmbSourceFiles
       end
     end
 
-    DATA_FILES.each do |path|
+    # one file per partner (_data/partner/<name>.yml): the ✏️ form on its generated page (_plugins/partner_pages.rb)
+    data_files = DATA_FILES + Dir.glob("_data/partner/*.yml", base: site.source).sort
+    data_files.each do |path|
       source = File.join(site.source, path)
       next unless File.exist?(source)
 

@@ -587,6 +587,16 @@ form:
   add_photos: 📷 Fotos hinzufügen
   add_files: "📎 Datei"
   add_files_title: "STL, 3MF, MP4 oder MP3 an der Cursor-Position einfügen"
+  logo_upload: "🏷️ Logo hochladen"
+  logo_remove: "✕ Kein Logo"
+  logo_light: "Heller Hintergrund"
+  logo_dark: "Dunkler Hintergrund (logo_dark)"
+  logo_help: "PNG, JPG, WebP oder SVG. Fotos werden zugeschnitten und als PNG mit Transparenz gespeichert. Hintergrund für die Partnerkarte antippen."
+  logo_editor_title: "🏷️ Logo zuschneiden"
+  logo_ready: "Logo vorbereitet – hochgeladen wird es mit dem Pull Request."
+  logo_svg_big: "Die SVG-Datei ist größer als 300 KB – bitte verkleinern oder als PNG hochladen."
+  logo_svg_invalid: "Das ist keine SVG-Datei."
+  logo_svg_unsafe: "Die SVG-Datei enthält Skripte oder lädt etwas von außen – bitte als PNG hochladen."
   new_files: Neue Dateien
   files_title: Dateien
   files_photos_title: Fotos und Dateien
@@ -616,6 +626,13 @@ form:
   submit_pr_into: "🚀 In #{number} speichern"
   recycle: "♻️ PR"
   recycle_title: "Speichern hängt diese Änderung als weiteren Commit an deinen letzten offenen Pull Request #{number} an, statt einen neuen anzulegen."
+  recycle_confirm_title: "♻️ An einen offenen Pull Request anhängen?"
+  recycle_confirm_text_html: "Diese Änderung an {path} kommt als weiterer Commit in {link}."
+  recycle_confirm_hint: "Alles in einem Pull Request wird zusammen geprüft und gemergt. Passt die Änderung nicht dazu, lieber einen eigenen anlegen."
+  recycle_confirm_yes: "♻️ An #{number} anhängen"
+  recycle_confirm_new: "🚀 Eigenen neuen Pull Request"
+  recycle_confirm_cancel: "Abbrechen"
+  recycle_cancelled: "Nicht gesendet."
   recycle_choose: Pull Request auswählen
   submit_pr_recycle: "♻️ An #{number} anhängen"
   fill_in: Bitte „{field}“ ausfüllen.
@@ -889,3 +906,10 @@ crypto:
 carousel:
   prev: "Zurück"
   next: "Weiter"
+
+photo:
+  accept: "✅ Foto übernehmen"
+  accept_logo: "✅ Logo übernehmen"
+  trim: "🔳 Rand entfernen"
+  trim_empty: "Kein Inhalt gefunden."
+  logo_tip: "Rechteck aufziehen legt den Ausschnitt fest. Durchsichtige Flächen bleiben durchsichtig – gespeichert wird ein PNG ohne Metadaten."

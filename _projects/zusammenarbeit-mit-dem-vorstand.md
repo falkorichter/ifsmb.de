@@ -7,40 +7,19 @@ event_tag: zusammenarbeit-mit-dem-vorstand
 team: [falko-richter]
 partners: [35 services e. V.]
 personal: true
+encrypted: true
 uuid: 82e8b984-0272-4778-a89b-07f607220cb9
 ---
 
-# Timeline
-
-- Vorstand 2022-2025
-   - IT quasi alleine gestemmt, Lars war bei der homepage involviert
-   - mailinglisten management
-   - nuki
-   - email adressen einrichten
-   - slack management
-   - ...
-- 2024 eigentlich angetreten obwohl meine Frau meinte ich soll mich zurücknehmen und weil ich bemerkt habe, dass ich zeitlich sehr belastet bin - mein problem - wurde gewählt und habe die wahl angenommen
-- sept 2025 kürzeste MVV organisiert und einen übergang eingeleitet
-- sept 2025 kassenprüfer
-  - kassenprüfung eigentlich unmöglich, zeiträume zu kurzfristig, trotzdem abgesegnet 
-- nach sept 2025 sehr schleppende übergabe, diverse angebote aber es gab wenig echte termine
-- vorstand hat dann viel per email eingefordert und übernommen ohne absprachen wie mein wissen übergeben werden kann - viel frust bei Falko und vorstand
-   - mailinglisten (hat sich vorher niemand interessiert, ich hatte einen passwort manager) 
-   - zugang zur webseite übergeben und entzogen ohne persönline absprache
-
-# viel ärger mit Vorstand P
-- auf signal
-- keine distanzierung vom Vorstand, vielleicht nicht nötig aber vielleicht doch
-- beleidigungen anfeindungen an Ferhat und Falko
-- P verlässt den Verein
-
-# showdown meeting mit dem vorstand
-- vorstand wollte meeting mit falko 08.03.26, 18:38 (an falko ät 35services)
-- lange email
-- lange antwort (micha als moderator sagt er hat die email nicht gelesen)
-- protokoll wurde versprochen, protokoll gab es nie
-
-# Email "Diskussionskultur"
-
-Apr 14, 2026, 10:21 PM and deadfalkon at
-- https://mail.google.com/mail/u/0/#search/Diskussionskultur/FMfcgzQgLPNclvwcZNnXZmXQgXxgXHQc
+<script type="application/json" class="encrypted-data">
+{
+  "v": 1,
+  "kdf": {
+    "salt": "vxzfFJf6XrUBgqBGWO54yA==",
+    "iterations": 600000
+  },
+  "iv": "0LgNIeVn+vEqLXt9",
+  "data": "0JvSFK/eArJmmT2FaOrI+M5C1/wORi5VsoGuM7eCVd/2bT2EmxZL9tociANxpXHqtcNGqADFCw90prSPmPe6XTEafTNUsX5JHD1q/FGGYJd5sqEVWsOMyEZZpA6x4XOj/ju+2IHRcsVdlOiwc/VP8hoRw7+2w/MxoIAv8DpZfACllNBhw91AeWHaNjdd5udkEJWx1+cF//5WYt8X/Hf7GCAJNEgvFhXFDU9/z9X4iIA49cn+CkR4/al2cX25v5jDjOOVhZosp2B9ZWROawtzewjNqZDfCzkhe/WfR4eMTTJe0TWK2sKHyNe1t0yWQOxV2Y5PPQrQKHDyxfyRqfa73vqaIQmlzzl59wNErxRtv21fcBlE0so+Cq2pdalEKkhmK14uZI9i6C5hIxFPzgt2z+QXMktKgmQf3BWq/KBqx11URhbaGKgdpwVn1ikMYZVAUO9oihVa/8MN188shkFUpoDw634ECJs2qoZaLXmlPgWDXHrh/IgMP1WX8A3Jh+t9GgMWgsmh0Dbl49PWchG+9H7LrlDDXHo8JomBeXa9rPY+2P5QtGMBIbzwyOhsZALfrAKPly+OR3pCF/M9clnSKIkcryZlIaynZCgLtY12IahK3CVxAdgkHh4IulYOyb1rW4ZT7vb1MdLPa3ot0b1c2zm/vfDkQvlZGSfVe3hHrfUvG/D3oUuKOHjgdMm1b/kVEPNdqGEVAerDxAwzig2+B7+DUs5H348kjb3xeoTZqcjHmsBVV6+Oiefcq01V4SqpyBv/edZLT9BsLq5FjbIH7DYGflJb1OR5u2Fo8fOiq4YMh34eHeYVhZLdL/uGR7NdMI8l9SYW3GFIu7dW6zIdi6IadEiTNi2VxpH5j6yULwzpSGRJ1Klf3KxnqGRLxrVqzkKIiKSHKe4dOgcOkhk4TTH6am5oOc3TqnYkLihyD6nHXpmY7yr7Cy/IKjuVRmQ9GZFY/tW9Sg+lm8MJ92OPY2nkI9r5GP/bEUAOHHpsHt1wgZ/Nl2C2cl5v2k/nZtpiavNSJGns1vPIby1wqSu2nuEWfoj/vOFaO8lKEZmzzpwxFLUvLbRTQLMtTRwwaIHelCnaffvPBUcHQZvvworTty93Hln2IUSDxlruNjbB3t/+NnoJFTm+GPCWEb80K2QDgYad+OBHGYkGwylVMFSu3lQkHgbIdq05dN/zfoF2Eq2U8WuDavHnnZOGPcIkkzsQKXVZEVuU3VX/B0QCtrZdzjsYIW8jt9qXP1H0d8D7CerHiylwfch1EBUAgQU8bPX88BNDWr5q4VmHAIZZJ9RB5Zp87ZY25qsLreCG6U5Wr7JXTSTu5tdE55sMYGp/JzQ6disBJNhGX8L+slYGo079Kumg+OQKV7b09OeQuvhALtEQXn2IdzGbcjWOuzt4RfjweqpGK6TNDzT184+I5rOZHu5IS8TSR29wqnzin/NqfMNCV0iNonLQyRKEy1j4kC6pt0tJwwXrFOmTAw+MI4SyjU/jRKmKciyqzdhWkI+CgnSglH57JfAxU8t524fUnaeLEqtEQfXt3f0/vlEasNX8iCvRcIkhTLZS1QFSQkXRRht0sgBYfJYdyid0crh3kFyXo1hSTKrpJ+h8teOa02GT4EhIQITbI03i/y+00/fByYEKFKqLwN/BazKfP7m+2tNjzfedFjxlNp45sK1V+V+C9ey2zy4g/pSG0zyO0tW3xpJySvJbJh1mBtnVyFk2J135M+t99CyPnCKFbrV+F5Rl6ULxVNmtN52QOoK3YLPLgy1XY2ZjhLN1lccYyU8vllUUpkOf4/PCY2kdq8UzW+WPBbGlDRDEaPeGPkil/232H6dWkm0JXaVrd9YAaqYr/5i6D4msR2glY6lemgNV2beayDrV247BHgO9H+bdpD97YSMixgILaEGWNLXmslpwfGHjAT+DcSm2VCze7b8GOaGDcAcb4fN4mfytkBdi9U+fmA9Zg7BC40KxN+4sZHLQi4xjc6Zq0JzjMdv+sTQV0BaU3kqIb8aGg/WXxg07bNZEDFkXv+ba4YQO/DYhvRJFUomX+/GMF9vtteq+GUWBjBhsJ47lVGau2NJ42XRyrYeuv4f3QnmezMCvOlnc+mS8ebgjm4Uy19OrUJy/OYNUwV3RdBA3oGPpIRj52Zt9T7qTzMBV7KlCzvDlWvspV3fa2P5M2I8ZB8MCy8OgfZX8dawriuw=",
+  "attachments": []
+}
+</script>

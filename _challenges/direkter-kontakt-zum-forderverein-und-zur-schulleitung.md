@@ -2,13 +2,14 @@
 title: Direkter Kontakt zum Förderverein und zur Schulleitung
 summary: Wie geht es weiter? ❤️❤️❤️
 kind: aufgabe
-status: in-arbeit
+status: geloest
 since: 2026-12-01
 important: true
 urgent: true
 team: [falko-richter]
 projects: [3d-druck-ag-platanus-schule]
 personal: true
+linked: [/partners/forderverein-platanus-friends/]
 social_media_preview_image: /assets/images/herausforderungen/direkter-kontakt-zum-forderverein-und-zur-schulleitung/01-social.jpg
 uuid: 6c41be46-efde-42b5-ab1d-ab5cb5f1b1da
 ---

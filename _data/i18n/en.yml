@@ -579,6 +579,16 @@ form:
   add_photos: 📷 Add photos
   add_files: "📎 File"
   add_files_title: "Insert an STL, 3MF, MP4 or MP3 at the cursor"
+  logo_upload: "🏷️ Upload logo"
+  logo_remove: "✕ No logo"
+  logo_light: "Light background"
+  logo_dark: "Dark background (logo_dark)"
+  logo_help: "PNG, JPG, WebP or SVG. Images are cropped and saved as PNG with transparency. Tap the background the partner card should use."
+  logo_editor_title: "🏷️ Crop logo"
+  logo_ready: "Logo ready – it is uploaded with the pull request."
+  logo_svg_big: "The SVG file is larger than 300 KB – please shrink it or upload a PNG."
+  logo_svg_invalid: "This is not an SVG file."
+  logo_svg_unsafe: "The SVG file contains scripts or loads something from elsewhere – please upload a PNG."
   new_files: New files
   files_title: Files
   files_photos_title: Photos and files
@@ -608,6 +618,13 @@ form:
   submit_pr_into: "🚀 Save into #{number}"
   recycle: "♻️ PR recycling"
   recycle_title: "Saving adds this change as another commit to your newest open pull request #{number} instead of opening a new one."
+  recycle_confirm_title: "♻️ Add to an open pull request?"
+  recycle_confirm_text_html: "This change to {path} goes into {link} as another commit."
+  recycle_confirm_hint: "Everything in one pull request is reviewed and merged together. If this change doesn’t belong there, open a separate one."
+  recycle_confirm_yes: "♻️ Add to #{number}"
+  recycle_confirm_new: "🚀 Open a new pull request"
+  recycle_confirm_cancel: "Cancel"
+  recycle_cancelled: "Not sent."
   recycle_choose: Choose pull request
   submit_pr_recycle: "♻️ Add to #{number}"
   fill_in: Please fill in “{field}”.
@@ -880,3 +897,10 @@ crypto:
 carousel:
   prev: "Previous"
   next: "Next"
+
+photo:
+  accept: "✅ Use photo"
+  accept_logo: "✅ Use logo"
+  trim: "🔳 Trim margins"
+  trim_empty: "No content found."
+  logo_tip: "Drag a rectangle to set the crop. Transparent areas stay transparent – saved as a PNG without metadata."
