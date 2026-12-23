@@ -175,7 +175,7 @@ Aim for about two minutes, then stop and let them ask. A story where something w
 ## My story bank
 {: #stories}
 
-Six to eight well-prepared stories cover almost every behavioural question. These are my thirteen, with the questions each one answers.
+Six to eight well-prepared stories cover almost every behavioural question. These are my fourteen, with the questions each one answers.
 
 | # | Story | Answers questions about |
 |---|---|---|
@@ -192,6 +192,7 @@ Six to eight well-prepared stories cover almost every behavioural question. Thes
 | 11 | **Follow-the-sun on-call (Wayfair):** my skip-level wasn't convinced; together with my manager I wrote an RFC with outside sources ([Increment's issue on on-call](https://increment.com/on-call/)) and our own data, and put it up for open review. | disagreeing with my boss, influencing upwards, working with the system, on-call |
 | 12 | **Scrum done badly – and how I'd do it (Wayfair):** in my last team, Scrum frustrated me: the ceremonies were there, the purpose wasn't. <span class="todo">what exactly went wrong – e.g. dailies as status reports, blockers mentioned but never followed up, no sprint review with stakeholders – and what I did about it at the time</span> I still believe in the theory: structured dailies, every blocker followed up, sprint results presented every time. | how I run a team day to day, Scrum and agile, delivery, frustration with a process, what I'd do differently |
 | 13 | **A Signal FAQ bot with a local LLM (35services e.V., 2026):** the workshop's open Signal group gets the same questions again and again. I built a small Kotlin service ([signal-faq-bot](https://github.com/35services/openclaw/tree/main/workspace/signal-faq-bot)) that reads the group and answers newcomers by direct message, grounded in the FAQ and the live calendar. Before answering, a chain of LLM yes/no gates decides whether a message is a question at all and whether the FAQ can answer it – otherwise it stays silent or forwards. The prompts are plain text files, the model runs locally (Ollama or Apple Intelligence), and a benchmark plus a replay of the real chat history measure how often the gates are right. | staying technical, AI/LLM experience, how I judge AI quality, side projects, what I learned recently |
+| 14 | **Building a network (ifsmb.de and Wayfair):** at the schools and workshops I'm building a network all the time – I call people, visit, connect them with each other; the [network page]({{ '/network/' | relative_url }}) of this website shows it: 18 partners, around 90 projects, 19 people with a profile. At Wayfair I was well connected beyond my team: to the US colleagues <span class="todo">who, and what came out of it</span> and to the apps team (23 talks at their technical review); made community captain when a new organisation was formed. | strengths, networking, cross-team work, stakeholders, influence without authority, RACI |
 
 ## "Tell me about a challenge in the past where you had to step in as a manager"
 {: #step-in}
@@ -344,6 +345,21 @@ Short, factual, no bitterness – and turn it into a story about ownership:
 <summary>"Describe your management style."</summary>
 
 Servant leader: work for the team, listen first, trust plus safety, close to the details without taking work away, celebrate success.
+
+</details>
+<details class="collapsible" markdown="1">
+<summary>"What's your biggest strength?"</summary>
+{: #networking}
+
+> "Building a network – and keeping it alive. The interactions with people really matter to me: I pick up the phone, I visit, I connect people who should know each other. Right now I'm doing that across schools, open workshops and companies in Berlin – the website I built for it shows the network as a graph, with 18 partners and around 90 projects. At Wayfair it was the same: I was well connected beyond my own team – to the colleagues in the US and to the apps team, where I gave 23 talks in their technical review – and when a new organisation was formed, I was made community captain. For a manager that matters, because most problems in a team are solved outside the team: a dependency, a decision, someone who knows the answer. And a network only helps if it's clear who does what – so when several teams are involved, I like to write it down, for example as a RACI: who's responsible, who's accountable, who needs to be consulted and who just needs to be informed."
+
+**💡 Why it works:** a strength with evidence from two worlds (company and volunteering) and a reason why it matters for the role. RACI shows it's not just being friendly – it turns contacts into clear agreements. Colleagues confirm it: *"very good at organising people around you and processes"* (see "What would your team say about you?" right below).
+
+**❓ Be ready for:**
+
+- *"Give me an example where your network solved a problem."* → <span class="todo">a concrete one – e.g. from the US team at Wayfair, or a school/workshop connection</span>; story 1 also fits (I brought business intelligence into the alert question).
+- *"Where did you use RACI?"* → <span class="todo">a real example – e.g. the handover to India (story 4), the monitoring standards (story 2) or the board</span>
+- *"How do you keep a network alive when you're busy?"* → regular calls even without a reason, thank people publicly, give before I ask – and write down who knows what, as on the website.
 
 </details>
 <details class="collapsible" markdown="1">
@@ -626,7 +642,7 @@ Understand the why first, then use the system: an RFC in the open, with data and
 <details class="collapsible" markdown="1">
 <summary>"How do you influence without authority?"</summary>
 
-Data, written proposals, open review (RFC in story 1, monitoring standards across teams in story 2, 23 talks at the app technical review).
+Data, written proposals, open review (RFC in story 1, monitoring standards across teams in story 2, 23 talks at the app technical review). And relationships before I need them: my network (story 14, [biggest strength](#networking)), with a RACI when several teams have to agree on who decides.
 
 </details>
 <details class="collapsible" markdown="1">
@@ -696,7 +712,7 @@ The knowledge areas EM interviews often assume, with short notes. The ✅ topics
 - **Scrum and Kanban:** sprints vs. flow, WIP limits, what each ceremony is for. ✅ My view: [how I'd run Scrum](#scrum).
 - **Planning:** roadmaps, OKRs (objectives and key results), estimates as ranges, the cost of delay.
 - **Technical debt:** making it visible, a fixed budget, tying it to business impact.
-- **Decision records:** RFCs and architecture decision records (ADRs); RACI or DACI for who decides. ✅ RFCs, knowledge and competence hierarchies.
+- **Decision records:** RFCs and architecture decision records (ADRs); RACI or DACI for who decides. ✅ RFCs, knowledge and competence hierarchies; RACI as part of [my networking answer](#networking).
 
 ### Operations
 {: #topics-operations}
