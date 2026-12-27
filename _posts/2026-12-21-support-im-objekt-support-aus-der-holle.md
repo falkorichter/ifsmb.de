@@ -3,7 +3,7 @@ title: Support im Objekt - Support aus der Hölle
 date: 2026-12-21 21:17:00 +0100
 personal: true
 author: falko-richter
-tags: [rosalind-franklin-gym]
+tags: [spielzeug, Weihnachten, fidget]
 social_media_preview_image: /assets/images/news/support-im-objekt-support-aus-der-holle/01-social.jpg
 uuid: 3b7965d6-f94d-45ff-94f8-7516549dab9d
 ---
@@ -12,6 +12,7 @@ Für die Zwillinge druckt Falko Spielzeug und lernt Stützstrukturen aus der Hö
 
 - [fidget-toy-pasta-fusilli](https://makerworld.com/en/models/3260545-fidget-toy-pasta-fusilli#profileId-3696293)
 - [fidget-ketchup-fidget-toy#profileId-4157336](https://makerworld.com/en/models/3626018-fidget-ketchup-fidget-toy#profileId-4157336)
+- [Kinder Fidget Küchen Spielzeug Sammlung](https://makerworld.com/en/collections/36001286-fidget-children-kitchen)
 
 Suzzz hat ihm [das hier auf Instagram](https://www.instagram.com/p/DfxIHPUM5JQ/) geschickt.
 
