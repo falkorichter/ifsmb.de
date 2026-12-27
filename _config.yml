@@ -152,6 +152,11 @@ nav:
 keep_files:
   - pagefind
 
+# Jekyll skips folders starting with a dot. .well-known/ holds ownership proofs (printables-app.txt: Printables
+# re-checks it every day – keep it as long as the app is listed there)
+include:
+  - .well-known
+
 exclude:
   - Gemfile
   - Gemfile.lock
