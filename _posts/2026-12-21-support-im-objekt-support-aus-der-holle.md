@@ -17,6 +17,9 @@ Suzzz hat ihm [das hier auf Instagram](https://www.instagram.com/p/DfxIHPUM5JQ/)
 
 Leider ist bei diesem Insta-Mist nicht klar, was gedruckt wurde. Scheinbar auch [1516685-pasta-playset-pasta-box-noodles-bowl-funny-fork#profileId-1588827](https://makerworld.com/en/models/1516685-pasta-playset-pasta-box-noodles-bowl-funny-fork#profileId-1588827)
 
+Was wohl noch zu sehen ist: 
+* [Spiegelei](https://makerworld.com/en/models/3695544-fidget-egg-sensory-toy)
+
 ![pasta and ketchup](/assets/dateien/news/support-im-objekt-support-aus-der-holle/pasta-and-ketchup.3mf)
 
 ![Support, angemalt, ordentlich](/assets/images/news/support-im-objekt-support-aus-der-holle/01.jpg)
