@@ -13,7 +13,7 @@ Für die Zwillinge druckt Falko Spielzeug und lernt Stützstrukturen aus der Hö
 - [fidget-toy-pasta-fusilli](https://makerworld.com/en/models/3260545-fidget-toy-pasta-fusilli#profileId-3696293) ✅
 - [fidget-ketchup-fidget-toy#profileId-4157336](https://makerworld.com/en/models/3626018-fidget-ketchup-fidget-toy#profileId-4157336) ✅
 - [Kinder Fidget Küchen Spielzeug Sammlung](https://makerworld.com/en/collections/36001286-fidget-children-kitchen)
-- [3DPmom hat auch eine beeindruckende Fidget Sammlung](https://makerworld.com/en/@3DPmom/upload)
+- [3DPmom hat auch eine beeindruckende Fidget Sammlung](https://makerworld.com/en/@3DPmom/upload) [printables](https://www.printables.com/@3dpmom)
 
 Suzzz hat ihm [das hier auf Instagram](https://www.instagram.com/p/DfxIHPUM5JQ/) geschickt.
 
