@@ -13,7 +13,7 @@ Für die Zwillinge druckt Falko Spielzeug und lernt Stützstrukturen aus der Hö
 - [fidget-toy-pasta-fusilli](https://makerworld.com/en/models/3260545-fidget-toy-pasta-fusilli#profileId-3696293)
 - [fidget-ketchup-fidget-toy#profileId-4157336](https://makerworld.com/en/models/3626018-fidget-ketchup-fidget-toy#profileId-4157336)
 
-Suzzz hat mir [das hier auf Instagram](https://www.instagram.com/p/DfxIHPUM5JQ/) geschickt.
+Suzzz hat ihm [das hier auf Instagram](https://www.instagram.com/p/DfxIHPUM5JQ/) geschickt.
 
 Leider ist bei diesem Insta-Mist nicht klar, was gedruckt wurde. Scheinbar auch [1516685-pasta-playset-pasta-box-noodles-bowl-funny-fork#profileId-1588827](https://makerworld.com/en/models/1516685-pasta-playset-pasta-box-noodles-bowl-funny-fork#profileId-1588827)
 
