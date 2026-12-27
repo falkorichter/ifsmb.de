@@ -3,7 +3,7 @@ title: Support im Objekt - Support aus der Hölle
 date: 2026-12-21 21:17:00 +0100
 personal: true
 author: falko-richter
-tags: [rosalind-franklin-gym]
+tags: [spielzeug, Weihnachten, fidget]
 social_media_preview_image: /assets/images/news/support-im-objekt-support-aus-der-holle/01-social.jpg
 uuid: 3b7965d6-f94d-45ff-94f8-7516549dab9d
 ---
