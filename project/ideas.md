@@ -58,7 +58,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **Ein 3D-gedrucktes RC-Chassis nach 6 Monaten Entwicklung** ([Video](https://www.youtube.com/watch?v=SWU7tfwpoAk))
 - **1:10-Militär-Truck** ([Instructables](https://www.instructables.com/3d-Printed-RC-Military-Truck/), [Video](https://youtu.be/Lvq_5YbNifo))
 - **VW-Bus T3** (Volkswagen Transporter) mit 313 mm Radstand ([Modell auf Cults](https://cults3d.com/de/modell-3d/werkzeuge/stl-3d-model-volkswagen-transporter-t3-313mm-wheelbase))
-- **Tatra 1:10** mit Metallgetriebe ([youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5))
+- **Tatra 817 Force** im Maßstab 1:10 von 4x3D – 3D-gedrucktes Chassis, Antriebsstrang aus Metall und Pendelachsen für viel Verschränkung; Druckdateien kostenpflichtig (49,99 $) ([Projektseite](https://4x3dmodels.eu/pages/1-10-tatra-817-force-1), [youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5), [Bauanleitung](https://docs.google.com/presentation/d/11vFY9dbqb34kOqC-ZX7X4ezUTRBTwc1zfAyt1EyJo7o/edit), [Teileliste](https://docs.google.com/spreadsheets/d/17D5hwOVWLm7rkHtdACSw--t2_GLQ63Qf-QD4TR8O2BY/edit))
 
 ![Vorschau: Scarab (Screenshot von milli.wtf, © milli)](/assets/images/projekt-ideen/autos-buggys-trucks/01.jpg)
 ![Vorschau: 1:8-Auto (Käfer-Karosserie auf Chassis) (Vorschaubild von YouTube, © Model FACTORY Builds)](/assets/images/projekt-ideen/autos-buggys-trucks/02.jpg)
