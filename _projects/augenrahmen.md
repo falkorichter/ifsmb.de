@@ -15,7 +15,7 @@ linked:
   - /projects/3d-druck-ag-rosalind-franklin-gymnasium/
   - /calendar/2026-10-05-augenrahmen-zu-besuch-in-der-ag/
   - /calendar/2026-10-06-augenrahmen-rosalind/
-  - /projects/nonplanarer-druck/#impasto
+  - /news/2026/11/17/impasto-farbe-auf-fertige-3d-drucke/
 image: /assets/images/projekte/augenrahmen/01.jpg
 uuid: 52931a75-f8b0-44ae-8fc8-e1542f29e662
 theme: augenrahmen
