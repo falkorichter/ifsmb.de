@@ -30,7 +30,7 @@ This file can be previewed in Bambu Studio.
 To print, select 'send' rather than 'print plate' (this is located on the top righthand corner). Send to your printer. You will have to press start directly on your printer to print the file.
 
 ## Need Help?
-Email `hello ät claywoven dot com `if you have any questions or need help with your print.
+Use the [contact page on claywoven.com](https://claywoven.com/contact-us/) if you have any questions or need help with your print.
 
 <script type="application/json" class="encrypted-data">
 {
