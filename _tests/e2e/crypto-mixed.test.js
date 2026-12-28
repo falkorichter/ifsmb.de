@@ -23,10 +23,10 @@ afterEach(async (t) => { if (!t.passed) env.logs().forEach((l) => console.log(l)
 // opts: { body(block): the whole body, plain: secret text, files, encrypted: false for a public page }
 async function withMixedPage(fn, opts = {}) {
   const page = PLAIN_PROJECT, original = fs.readFileSync(path.join(ROOT, page.path), "utf8");
-  const fm = original.match(/^---\n([\s\S]*?)\n---\n/)[1].split("\n").filter((l) => !/^(encrypted|search):/.test(l)).join("\n");
+  const fm = original.match(/^---\n([\s\S]*?)\n---\n/)[1].split("\n").filter((l) => !/^(encrypted|search|no_access_link):/.test(l)).join("\n");
   const block = CP.formatEncryptedBody((await CP.encryptPage("Geheimer Text.\n", PASSWORD, opts.attachments || [])).payload);
   const body = opts.body ? opts.body(block) : "\nÖffentlich davor.\n\n" + block + "\n\nÖffentlich danach.\n";
-  const source = "---\n" + fm + (opts.encrypted === false ? "" : "\nencrypted: true") + "\n---\n" + body;
+  const source = "---\n" + fm + (opts.encrypted === false ? "" : "\nencrypted: true") + (opts.noLink ? "\nno_access_link: true" : "") + "\n---\n" + body;
   env.control.seed({ files: Object.assign({ [page.path]: source }, opts.files) });
   const sitePath = path.join(ROOT, "_site/source", page.path), saved = fs.readFileSync(sitePath, "utf8");
   fs.writeFileSync(sitePath, source);
@@ -72,7 +72,8 @@ test("✏️ gemischte Seite ohne Passwort: öffentlicher Text änderbar, versch
   await alice.fill({ text: "Öffentlich davor, neu.\n\nÖffentlich danach." });
   await send(alice);
   assert.equal(bodyOf(savedFile(page)), "\nÖffentlich davor, neu.\n\nÖffentlich danach.\n\n" + block + "\n");
-}));
+  assert.match(savedFile(page), /^no_access_link: true$/m, "gesperrt nicht zu sehen, bleibt aber gesetzt");
+}, { noLink: true }));
 
 test("✏️ gemischte Seite entsperrt: nur der geheime Text ändert sich, nichts davon im Klartext in Datei oder Entwurf", { skip: NO_PROJECT }, () => withMixedPage(async ({ page }) => {
   const alice = await env.person("token-alice");
@@ -225,7 +226,7 @@ test("🔀 beide ändern den geheimen Text → Konflikt ohne Chiffretext, „Mei
   assert.match(await secretOf(savedFile(page)), /Fassung Alice/);
 }));
 
-test("📎 Datei im verschlüsselten Editor: Name nirgends lesbar, alter Anhang bleibt, öffentlich machen bringt den Namen zurück", { skip: NO_PROJECT }, async () => {
+test("📎 Datei im verschlüsselten Editor: erst nach dem Entsperren, Name nirgends lesbar, alter Anhang bleibt, öffentlich machen bringt den Namen zurück", { skip: NO_PROJECT }, async () => {
   const dir = "assets/dateien/projekte/" + PLAIN_PROJECT.path.replace(/^_projects\/|\.md$/g, "") + "/", old = "/" + dir + "alt.stl";
   await withMixedPage(async ({ page, source }) => {
     assert.match(source, /alt\.stl\.blob/); // a page from before: readable name
@@ -233,9 +234,15 @@ test("📎 Datei im verschlüsselten Editor: Name nirgends lesbar, alter Anhang 
     fs.writeFileSync(gcode, "G28 ; home\n");
     const alice = await env.person("token-alice");
     await alice.openEdit(page.url);
-    await alice.page.click("#neu-dialog [data-secret-files]");
-    await alice.waitStatus(/entsperren/);
+    // locked: only the password field; 📎 Datei and the link option come with the right password
+    const extras = () => alice.page.evaluate(() => ["[data-secret-files]", '[name="no_access_link"]', "[data-part-remove]"].map((s) => !!document.querySelector("#neu-dialog " + s)));
+    assert.deepEqual(await extras(), [false, false, false]);
+    await alice.page.fill("#neu-dialog [data-crypto-unlock-pw]", "falsch");
+    await alice.page.click("#neu-dialog [data-crypto-unlock-btn]");
+    await alice.page.waitFor(() => { const e = document.querySelector("#neu-dialog [data-crypto-err]"); return e && !e.hidden && e.textContent; });
+    assert.deepEqual(await extras(), [false, false, false], "falsches Passwort");
     await unlock(alice);
+    assert.deepEqual(await extras(), [true, true, true]);
     // the cursor was last in the public text – the file goes into the encrypted one anyway
     await alice.page.evaluate(() => document.querySelector('#neu-dialog [name="text"]').dispatchEvent(new Event("click", { bubbles: true })));
     alice.page.queueFiles([gcode]);

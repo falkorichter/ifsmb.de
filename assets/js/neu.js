@@ -1110,14 +1110,16 @@ var NeuFormular = (function () {
     var state = aktiv, extra = extraBodyFields(), out = [baueTeil("text", "🌍 " + t("crypto.public_part", null, "Öffentlicher Text"), [baueFeld(f)])];
     var secret = baueTeil("secret", "🔒 " + t("crypto.secret_part", null, "Verschlüsselter Text"), []);
     secret.appendChild(F.el('<div class="form-crypto-box"></div>'));
-    if (!isLocked(state)) secret.appendChild(baueFeld(extra[0]));
-    // files added here always go into the encrypted text (while it is locked, the click asks for the password)
-    var addFile = F.el('<div class="form-part-actions"><button type="button" class="btn btn-small" data-secret-files title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">'
-      + esc(t("form.add_files", null, "📎 Datei")) + '</button><small class="form-hilfe">' + esc(t("crypto.add_file_help", null, "wird verschlüsselt hochgeladen, auch der Dateiname")) + "</small></div>");
-    addFile.querySelector("button").addEventListener("click", function () { if (aktiv === state) direct.addFiles("secret"); });
-    secret.appendChild(addFile);
-    state.felder.forEach(function (x) { if (x.name === "no_access_link") secret.appendChild(baueFeld(x)); });
-    if (!isLocked(state)) secret.appendChild(baueTeilKnoepfe());
+    if (!isLocked(state)) { // locked: only the password field – the rest needs the password anyway
+      secret.appendChild(baueFeld(extra[0]));
+      // files added here always go into the encrypted text
+      var addFile = F.el('<div class="form-part-actions"><button type="button" class="btn btn-small" data-secret-files title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">'
+        + esc(t("form.add_files", null, "📎 Datei")) + '</button><small class="form-hilfe">' + esc(t("crypto.add_file_help", null, "wird verschlüsselt hochgeladen, auch der Dateiname")) + "</small></div>");
+      addFile.querySelector("button").addEventListener("click", function () { if (aktiv === state) direct.addFiles("secret"); });
+      secret.appendChild(addFile);
+      state.felder.forEach(function (x) { if (x.name === "no_access_link") secret.appendChild(baueFeld(x)); });
+      secret.appendChild(baueTeilKnoepfe());
+    }
     out.push(secret);
     fuelleCryptoBox(secret);
     zeigeTeile(out);
