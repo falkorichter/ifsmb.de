@@ -10,6 +10,7 @@ tags: [rc-modellbau]
 team: [falko-richter]
 related: [3dsets-mogster-bauen, mini-250gr-nurflugler, rc-tractor-professorboots, modellbau-ag]
 linked: [/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/, /equipment/fpv-quadrocopter/, /project/ideas/]
+social_media_preview_image: /assets/images/og-preview.jpg
 uuid: df706788-8215-4e12-bc48-f4137c6be863
 ---
 
@@ -67,6 +68,9 @@ Wer nicht basteln will, nimmt einen fertigen Empfänger für **analoges Video au
 
 - **[EWRF 5.8G OTG Receiver](https://de.aliexpress.com/item/1005010645563255.html)** (AliExpress) – eine Antenne, **78,39 €** am 28.12.2026. Auf der Artikelseite gibt es auch Kamera und Sender zur Auswahl, also auf die Variante „OTG Receiver“ achten; sie war an dem Tag ausgegraut
 - Falko hat ein ähnliches Gerät, sogar mit **Diversity**: zwei Antennen, die sich gegenseitig aushelfen
+
+![Beispiel für einen fertigen Empfänger: EWRF 5.8G OTG Receiver mit Antenne und zwei USB-Kabeln für 78,39 € (Screenshot von AliExpress vom 28.12.2026, Produktfoto © Anbieter)](/assets/images/projekte/modellbau-fundgrube/01.jpg)
+{: .gallery}
 
 **Früher war das viel billiger:** Der vergleichbare [Eachine ROTG01](https://www.eachine.com/Eachine-ROTG01-UVC-OTG-5.8G-150CH-Full-Channel-FPV-Receiver-For-Android-Mobile-Phone-Smartphone-p-843.html) stand um 2019 für rund 30 US-Dollar im Shop. Falko vermutet den **Krieg in der Ukraine** als Grund. Belegt ist, dass FPV-Bauteile für das Hobby deshalb schon 2023 [knapp wurden](https://www.digitalcameraworld.com/news/kamikaze-drones-in-the-ukraine-conflict-are-causing-an-fpv-component-shortage); ob das auch den Preis genau dieser Empfänger erklärt, wissen wir nicht. Umso interessanter ist der [WLAN-Stick](#wlan-stick) als Alternative.
 
