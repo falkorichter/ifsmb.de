@@ -5,8 +5,12 @@ personal: true
 author: falko-richter
 tags: [nonplanar]
 linked: [/projects/3d-druck-ag-rosalind-franklin-gymnasium/, /projects/3d-druck-ag-platanus-schule/, /equipment/bambu-lab-a1-mini-platanus/]
+encrypted: true
+social_media_preview_image: /assets/images/news/claywoven-datei-verschlusselt/01-social.jpg
 uuid: d79cd322-38c1-46ac-afdf-2ad0b57badc4
 ---
+
+**UPDATE 28.12.2026: Das hier hat Jasper uns geschickt.** Seine Beschreibung ist für alle lesbar, ein Teil ist mit einem Passwort geschützt. [Mehr zum Update ↓](#update-2026-12-28)
 
 Falko hat angefragt, ob wir ein Beispiel gcode bekommen und diese tollen wasserdichten Vasen einmal ausprobieren können. Jasper baut in Blender wundervollen gcode, der dann wasserdichte Vasen erzeugt oder andere tolle Objekte.
 
@@ -26,3 +30,48 @@ Weil er direkt mit G-Code arbeitet, lässt sich die Datei nicht neu slicen. Druc
 - **Material:** PETG, und zwar sehr gut getrocknet, sonst wird der Druck nicht sauber
 
 Der Testdruck steht noch aus.
+
+## Update 28.12.2026: Das hier hat Jasper uns geschickt {#update-2026-12-28}
+
+Hier ist Jaspers Beschreibung im englischen Original. Der verschlüsselte Teil steht ganz unten und öffnet sich nur mit dem Passwort.
+
+### What’s Included
+G-code – G-code file only for A1 Mini
+
+### Object Size
+
+80mm (Width)
+100mm (Width)
+
+### Notes
+- This is a G-code, not an STL or 3MF model.
+- The toy cannot be re-sliced or modified.
+- A 0.4 mm nozzle is required.
+- Designed for PETG printing.
+
+### How To Print
+
+This file can be previewed in Bambu Studio.
+To print, select 'send' rather than 'print plate' (this is located on the top righthand corner). Send to your printer. You will have to press start directly on your printer to print the file.
+
+### Need Help?
+Use the [contact page on claywoven.com](https://claywoven.com/contact-us/) if you have any questions or need help with your print.
+
+<script type="application/json" class="encrypted-data">
+{
+  "v": 1,
+  "kdf": {
+    "salt": "kp+alpcdjMoW4FEGjcRZ/w==",
+    "iterations": 600000
+  },
+  "iv": "CjJl5RjrrGBnkC8v",
+  "data": "bngIVC+rA6LQLk2cVk3Eq7gSQRtAfkT5nOPdrZoE9QOELtr2ruJk4GzilaneREipJ8Sud4hwrpllhsl0fswOasu8clLp2zZV/pNUAR6XEnAaC6JhcwDoAsGrCG5OUKxLfyXSjIti8/WYG/M=",
+  "attachments": [
+    {
+      "name": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg",
+      "blob": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg.blob",
+      "mime": "image/jpeg"
+    }
+  ]
+}
+</script>
