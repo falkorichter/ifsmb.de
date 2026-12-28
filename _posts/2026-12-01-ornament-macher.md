@@ -2,14 +2,16 @@
 title: "Der Ornament-Macher: Anhänger aus jeder Grafik"
 date: 2026-12-01 18:00:00 +0100
 author: falko-richter
-tags: [u1, mehrfarbdruck, rosalind-franklin-gym, ifsmb-tools]
-linked: [/ornament-macher/, /equipment/snapmaker-u1-falko/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /equipment/drucker-rosalind-franklin-gymnasium/]
+tags: [ornament-macher, u1, mehrfarbdruck, rosalind-franklin-gym, ifsmb-tools]
+linked: [/news/2026/12/01/ornament-maker/, /ornament-macher/, /equipment/snapmaker-u1-falko/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /equipment/drucker-rosalind-franklin-gymnasium/]
 links:
   - title: "falkorichter/2d (noch privat)"
     url: https://github.com/falkorichter/2d
     category: link
 uuid: 150965fa-42de-40dc-b225-cd8864af24dd
 ---
+
+*English version: [The Ornament-Macher: turn any graphic into a hanging ornament]({{ '/news/2026/12/01/ornament-maker/' | relative_url }})*
 
 Pünktlich zur Weihnachtszeit gibt es ein neues Werkzeug auf der Seite: den **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})**. Er macht aus einer SVG-Grafik einen zweifarbigen Anhänger für den 3D-Drucker – direkt im Browser, ohne Installation.
 
