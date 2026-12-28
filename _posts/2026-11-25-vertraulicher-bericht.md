@@ -27,7 +27,7 @@ Bei jedem Foto und jeder Datei lässt sich wählen, ob sie öffentlich oder vers
 Nach dem Entsperren umgibt ein gestrichelter Rahmen den verschlüsselten Teil. So ist klar zu sehen, wo er anfängt und wo er aufhört:
 
 ![Entsperrter Beitrag: Der öffentliche Text steht oben auf normalem Hintergrund, der verschlüsselte Teil darunter in einem gestrichelten, hellgelben Rahmen](/assets/images/news/vertraulicher-bericht/01.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 ### Mit einem Link direkt entsperren
 
