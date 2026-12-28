@@ -29,4 +29,5 @@ Weil er direkt mit G-Code arbeitet, lässt sich die Datei nicht neu slicen. Druc
 Der Testdruck steht noch aus.
 
 ![Das ist das Objekt](/assets/images/news/claywoven-com-angefragt/01.jpg)
+![Das komplette Objekt](/assets/images/news/claywoven-com-angefragt/02.jpg)
 {: .gallery}
