@@ -9,7 +9,7 @@ event_tag: 3d-druck-fundgrube
 tags: [3d-drucker]
 team: [falko-richter]
 related: [alternative-firmware-fur-den-snapmaker-u1, u1-mehrfarbdruck-schneller, rfid-tags-fuer-den-snapmaker-u1, nonplanarer-druck, recherche-ki-tools-cad-openscad]
-linked: [/ornament-macher/, /laser-bmp-konverter/, /project/ideas/, /equipment/snapmaker-u1-falko/]
+linked: [/projects/ornament-macher/, /news/2026/12/28/ornament-macher-bei-printables/, /ornament-macher/, /laser-bmp-konverter/, /project/ideas/, /equipment/snapmaker-u1-falko/]
 uuid: 76078460-be78-4c41-b596-ee7d52407705
 ---
 
@@ -22,13 +22,13 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Website
 
 - **[Make My Sign](https://makerworld.com/en/makerlab/makeMySign)** (MakerWorld, MakerLab) – Schilder selbst gestalten: Form und Dicke wählen, Text, Emojis, Grafiken und Löcher dazu, dann drucken
 - **[Joint Maker](https://rawmechatronics.com/tools/joint-maker/)** (Raw Mechatronics) – zwei Balken platzieren, angeben, wo die Last zieht oder dreht, und eine passende Verbindung als STL bekommen
-- **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** (von uns) – macht aus einer SVG-Grafik einen mehrfarbigen Anhänger
+- **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** (von uns) – macht aus einer SVG-Grafik einen mehrfarbigen Anhänger ([Projekt]({{ '/projects/ornament-macher/' | relative_url }}))
 - **[Laser-BMP-Konverter]({{ '/laser-bmp-konverter/' | relative_url }})** (von uns) – macht aus Bildern BMP-Dateien für das Lasermodul des Anycubic Mega Pro
 
 ## Websites und Verzeichnisse
 {: #websites}
 
-- **[Printables Apps](https://www.printables.com/app)** (Prusa) – neues Verzeichnis für Web-Apps zum 3D-Druck, seit dem 15. Dezember 2026: Generatoren, Konverter, Kalibrierhilfen. Jede App ist als kostenlos oder (teilweise) kostenpflichtig markiert ([Ankündigung](https://www.printables.com/article/introducing-apps-a-new-home-for-3d-printing-tools-0dByyy5))
+- **[Printables Apps](https://www.printables.com/app)** (Prusa) – neues Verzeichnis für Web-Apps zum 3D-Druck, seit dem 15. Dezember 2026: Generatoren, Konverter, Kalibrierhilfen. Jede App ist als kostenlos oder (teilweise) kostenpflichtig markiert ([Ankündigung](https://www.printables.com/article/introducing-apps-a-new-home-for-3d-printing-tools-0dByyy5)). Unser Ornament-Macher ist dort [eingereicht]({{ '/news/2026/12/28/ornament-macher-bei-printables/' | relative_url }})
 - **[Raw Mechatronics](https://rawmechatronics.com/)** – offene Projekte, Werkzeuge und Bauberichte zu 3D-Druck, Motorsteuerung, Robotik und Computer Vision
 
 ## Kalibrieren und Scannen
