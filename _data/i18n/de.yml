@@ -618,6 +618,7 @@ form:
   use_public_help: "im öffentlichen Text, für alle sichtbar"
   use_secret: "🔒 Galerie, verschlüsselt"
   use_secret_help: "im verschlüsselten Text, nur mit Passwort sichtbar"
+  photos_hint: "– Verwendung beim Foto antippen"
   file_use_public: "🌍 Öffentlich"
   file_use_secret: "🔒 Verschlüsselt"
   file_added: "eingefügt – Beschreibung in [ ] gern anpassen. Hochgeladen wird mit dem Pull Request."

@@ -1061,21 +1061,6 @@ var NeuFormular = (function () {
       var b = e.target.closest("[data-photo-remove]"); if (b) { direct.removePhoto(+b.getAttribute("data-photo-remove")); return; }
       var t = e.target.closest("[data-toggle]"); if (t) direct.toggle(+t.closest("[data-photo]").getAttribute("data-photo"), t.getAttribute("data-toggle"));
     });
-    fotosEl.addEventListener("dragstart", function (e) {
-      var c = e.target.closest("[data-photo]"); if (!c) return;
-      e.dataTransfer.setData("text/x-ifsmb-photo", c.getAttribute("data-photo")); e.dataTransfer.effectAllowed = "copy";
-    });
-    fotosEl.addEventListener("dragover", function (e) {
-      var sl = e.target.closest("[data-slot]"); if (!sl || e.dataTransfer.types.indexOf("text/x-ifsmb-photo") < 0) return;
-      e.preventDefault(); sl.classList.add("media-drop");
-    });
-    fotosEl.addEventListener("dragleave", function (e) { var sl = e.target.closest("[data-slot]"); if (sl) sl.classList.remove("media-drop"); });
-    fotosEl.addEventListener("drop", function (e) {
-      var sl = e.target.closest("[data-slot]"); if (!sl) return;
-      e.preventDefault(); sl.classList.remove("media-drop");
-      var i = +e.dataTransfer.getData("text/x-ifsmb-photo"), p = aktiv.photos[i], slot = direct.slots().filter(function (x) { return x.id === sl.getAttribute("data-slot"); })[0];
-      if (p && slot) direct.assign(p, slot).then(direct.showPhotos, function (err) { direct.showError(err); });
-    });
     // direct pull requests: github-api.js is small – load it with the dialog to know whether a token is there
     if (window.ladeSkripte) window.ladeSkripte(["github-api.js"]).then(function () { direct.update(); }).catch(function () {});
 
@@ -2239,7 +2224,7 @@ var NeuFormular = (function () {
         box.querySelector('[data-choice="new"]').focus(); // Enter never adds to someone's PR by accident
       });
     },
-    // Media panel: one card per photo with a toggle per use; cards can also be dragged onto a use.
+    // Media panel: one card per photo with a toggle per use.
     // Above: the uses of this form with what is in them right now (also images already in the file).
     showPhotos: function () {
       var photos = aktiv.photos || [], slots = direct.slots();
@@ -2249,16 +2234,14 @@ var NeuFormular = (function () {
         return p ? (v === direct.url(p, "-social") && p.social ? p.social.preview : p.preview) : v;
       }
       var slotHtml = slots.map(function (sl) {
-        var images = sl.body
-          ? (String((sl.body === "secret" ? aktiv.w.secret : publicText(aktiv)) || "").match(/!\[[^\]]*\]\(([^)\s]+\.(?:jpe?g|png|webp|gif))\)/gi) || []).map(function (m) { return m.replace(/^.*\(/, "").replace(/\)$/, ""); })
-          : (aktiv.w[sl.feld] ? [aktiv.w[sl.feld]] : []);
+        var image = !sl.body && aktiv.w[sl.feld]; // galleries show no images: a text can have several
         return '<li class="media-slot" data-slot="' + sl.id + '"><span class="media-slot-name">' + esc(sl.label) + "</span>"
           + (sl.hilfe ? '<small class="form-hilfe">' + esc(sl.hilfe) + "</small>" : "")
-          + '<span class="media-slot-images">' + (images.length ? images.map(function (b) { return '<img src="' + esc(thumbFor(b)) + '" alt="">'; }).join("") : '<span class="muted small">hierher ziehen</span>') + "</span></li>";
+          + (image ? '<span class="media-slot-images"><img src="' + esc(thumbFor(image)) + '" alt=""></span>' : "") + "</li>";
       }).join("");
       var cards = photos.map(function (p, i) {
         var used = direct.used(p);
-        return '<li class="media-photo' + (used ? "" : " media-unused") + '" draggable="true" data-photo="' + i + '">'
+        return '<li class="media-photo' + (used ? "" : " media-unused") + '" data-photo="' + i + '">'
           + '<img src="' + p.preview + '" alt=""><div class="media-info small"><code>' + esc(p.name) + "</code> " + esc(p.alt)
           + (used ? (direct.isPublic(direct.url(p)) ? "<br><strong data-public-media>" + esc(t("form.file_public", null, "🌍 öffentlich – wird unverschlüsselt hochgeladen")) + "</strong>" : "") : '<br><strong>Noch nicht verwendet</strong> – wird nicht hochgeladen') + '<div class="media-uses">'
           + slots.map(function (sl) { return '<button type="button" class="media-chip" data-toggle="' + sl.id + '" aria-pressed="' + direct.uses(p, sl) + '">' + esc(sl.label) + "</button>"; }).join("")
@@ -2267,7 +2250,7 @@ var NeuFormular = (function () {
       var socialWarn = (aktiv.w && aktiv.w.encrypted && aktiv.w.social_media_preview_image)
         ? '<p class="note small">' + esc(socialWarning()) + "</p>"
         : "";
-      fotosEl.innerHTML = '<p class="media-title"><strong>📷 Fotos</strong> <span class="muted small">– antippen oder auf eine Verwendung ziehen</span></p>'
+      fotosEl.innerHTML = '<p class="media-title"><strong>📷 Fotos</strong> <span class="muted small">' + esc(t("form.photos_hint", null, "– Verwendung beim Foto antippen")) + "</span></p>"
         + socialWarn
         + '<ul class="media-slots">' + slotHtml + '</ul><ul class="media-photos">' + cards + "</ul>";
     },

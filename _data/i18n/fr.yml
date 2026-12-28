@@ -611,6 +611,7 @@ form:
   use_public_help: "dans le texte public, visible par tout le monde"
   use_secret: "🔒 Galerie chiffrée"
   use_secret_help: "dans le texte chiffré, visible uniquement avec le mot de passe"
+  photos_hint: "– touchez une utilisation sur la photo"
   file_use_public: "🌍 Public"
   file_use_secret: "🔒 Chiffré"
   file_added: "inséré – vous pouvez adapter la description entre [ ]. Il est envoyé avec la pull request."
