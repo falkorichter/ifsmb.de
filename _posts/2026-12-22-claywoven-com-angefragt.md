@@ -68,13 +68,18 @@ Use the [contact page on claywoven.com](https://claywoven.com/contact-us/) if yo
     "salt": "kp+alpcdjMoW4FEGjcRZ/w==",
     "iterations": 600000
   },
-  "iv": "CjJl5RjrrGBnkC8v",
-  "data": "bngIVC+rA6LQLk2cVk3Eq7gSQRtAfkT5nOPdrZoE9QOELtr2ruJk4GzilaneREipJ8Sud4hwrpllhsl0fswOasu8clLp2zZV/pNUAR6XEnAaC6JhcwDoAsGrCG5OUKxLfyXSjIti8/WYG/M=",
+  "iv": "XThVYN+0I22buh7A",
+  "data": "16JpLrXq5geDgc5WA/z+h859mn3W/Hhmzie6YWWTl8QXzH5FDXMgu8kCdEp83/4rifyPHOGUgw2Kvo8m1crUH5Bpq97h4iurorY0GxTmfO/Cu5h4TNqGrdj2vFwjIidaPc+UZoIQdil8DZKO2enUuTV7JVEqaYdLH4v03tDMgvo8blvO5KltybaozU7w0FfKBiHRYm59XSk9oYZ6MsYQoYUlgKTtKakT07K1ljw+ESMVEfcEKz++mez7OrqgWdHqNsKWmlYaAdqVGiyE1TqYe/v3EepO3l4dCvANqWybJ+3kl8gqaQTCjW8v+LGqZd/fjKvhKqwmw3KxuLe9",
   "attachments": [
     {
       "name": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg",
       "blob": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg.blob",
       "mime": "image/jpeg"
+    },
+    {
+      "name": "/assets/dateien/news/claywoven-com-angefragt/squeezy-fidget-toy-0-4mm-nozzle-a1-mini-only.gcode",
+      "blob": "/assets/dateien/news/claywoven-com-angefragt/squeezy-fidget-toy-0-4mm-nozzle-a1-mini-only.gcode.blob",
+      "mime": "application/octet-stream"
     }
   ]
 }
