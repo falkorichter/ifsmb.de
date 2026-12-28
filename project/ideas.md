@@ -166,7 +166,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 
 ## Zum Spaß
 
-- **Würfel** ([Short](https://youtube.com/shorts/r2-OGUu57pU))
+- ✅ **Würfelrad** – drehen statt werfen ([Modell auf Printables](https://www.printables.com/model/68835-rotating-dice), [Short](https://youtube.com/shorts/r2-OGUu57pU)) – von Opa Andi [schon gebaut]({{ '/projects/wuerfelrad-opa-andi/' | relative_url }})
 - **Kopfhörer** zum Selberdrucken ([Video](https://youtu.be/WQ7YDj36GPU))
 - **Superflexibles Filament** ([Video](https://www.youtube.com/watch?v=pysK-l3PTWY))
 - **Zwölf praktische Drucke** von Marc3DP ([Video](https://youtu.be/x8SMtZ-UIlM)):
@@ -183,7 +183,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
   - Flexible Schale und Vase ([3DPrintShelf](https://3dprintshelf.com/product-details/1220/))
 - **Strickmaschine** zum Selberbauen ([3Druck.com](https://3druck.com/diy/3d-druck-modell-fuer-selbstgebaute-strickmaschine-veroeffentlicht-42124338/))
 
-![Vorschau: Würfel (Vorschaubild von YouTube, © Dombi3D)](/assets/images/projekt-ideen/zum-spass/01.jpg)
+![Vorschau: Würfelrad (Vorschaubild von YouTube, © Dombi3D)](/assets/images/projekt-ideen/zum-spass/01.jpg)
 ![Vorschau: Kopfhörer zum Selberdrucken (Vorschaubild von YouTube, © DankPods)](/assets/images/projekt-ideen/zum-spass/02.jpg)
 ![Vorschau: Superflexibles Filament (Vorschaubild von YouTube, © Maker's Muse)](/assets/images/projekt-ideen/zum-spass/03.jpg)
 ![Vorschau: Zwölf praktische Drucke, unter anderem Palettenregal, Reifenbox und Dino-Kartenhalter (Vorschaubild von YouTube, © Marc3DP)](/assets/images/projekt-ideen/zum-spass/04.jpg)
