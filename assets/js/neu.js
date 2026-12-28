@@ -2233,8 +2233,9 @@ var NeuFormular = (function () {
         var p = photos.filter(function (x) { return v && (v === direct.url(x) || v === direct.url(x, "-social")); })[0];
         return p ? (v === direct.url(p, "-social") && p.social ? p.social.preview : p.preview) : v;
       }
-      var slotHtml = slots.map(function (sl) {
-        var image = !sl.body && aktiv.w[sl.feld]; // galleries show no images: a text can have several
+      // boxes only for single images, to show which one is set; a text can have several galleries
+      var slotHtml = slots.filter(function (sl) { return !sl.body; }).map(function (sl) {
+        var image = aktiv.w[sl.feld];
         return '<li class="media-slot" data-slot="' + sl.id + '"><span class="media-slot-name">' + esc(sl.label) + "</span>"
           + (sl.hilfe ? '<small class="form-hilfe">' + esc(sl.hilfe) + "</small>" : "")
           + (image ? '<span class="media-slot-images"><img src="' + esc(thumbFor(image)) + '" alt=""></span>' : "") + "</li>";
@@ -2244,7 +2245,7 @@ var NeuFormular = (function () {
         return '<li class="media-photo' + (used ? "" : " media-unused") + '" data-photo="' + i + '">'
           + '<img src="' + p.preview + '" alt=""><div class="media-info small"><code>' + esc(p.name) + "</code> " + esc(p.alt)
           + (used ? (direct.isPublic(direct.url(p)) ? "<br><strong data-public-media>" + esc(t("form.file_public", null, "🌍 öffentlich – wird unverschlüsselt hochgeladen")) + "</strong>" : "") : '<br><strong>Noch nicht verwendet</strong> – wird nicht hochgeladen') + '<div class="media-uses">'
-          + slots.map(function (sl) { return '<button type="button" class="media-chip" data-toggle="' + sl.id + '" aria-pressed="' + direct.uses(p, sl) + '">' + esc(sl.label) + "</button>"; }).join("")
+          + slots.map(function (sl) { return '<button type="button" class="media-chip" data-toggle="' + sl.id + '" aria-pressed="' + direct.uses(p, sl) + '"' + (sl.hilfe ? ' title="' + esc(sl.hilfe) + '"' : "") + ">" + esc(sl.label) + "</button>"; }).join("")
           + '</div></div><button type="button" class="btn btn-small btn-ghost" data-photo-remove="' + i + '" aria-label="Foto entfernen">✕</button></li>';
       }).join("");
       var socialWarn = (aktiv.w && aktiv.w.encrypted && aktiv.w.social_media_preview_image)
@@ -2252,7 +2253,7 @@ var NeuFormular = (function () {
         : "";
       fotosEl.innerHTML = '<p class="media-title"><strong>📷 Fotos</strong> <span class="muted small">' + esc(t("form.photos_hint", null, "– Verwendung beim Foto antippen")) + "</span></p>"
         + socialWarn
-        + '<ul class="media-slots">' + slotHtml + '</ul><ul class="media-photos">' + cards + "</ul>";
+        + (slotHtml ? '<ul class="media-slots">' + slotHtml + "</ul>" : "") + '<ul class="media-photos">' + cards + "</ul>";
     },
     clearPhotos: function () {
       (aktiv && aktiv.photos || []).forEach(function (p) { URL.revokeObjectURL(p.preview); if (p.social) URL.revokeObjectURL(p.social.preview); });

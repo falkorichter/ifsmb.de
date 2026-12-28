@@ -140,7 +140,8 @@ test("➕ Fotos und Dateien: öffentlich oder verschlüsselt wählbar, G-Code nu
   await alice.toggleUse(1, "secret"); // moves: never in both
   assert.doesNotMatch(await alice.value("text"), /Geheimes Foto/);
   assert.match(await alice.value("secret"), /Geheimes Foto/);
-  assert.equal(await alice.page.evaluate(() => document.querySelectorAll('#neu-dialog [data-slot="gallery"] img, #neu-dialog [data-slot="secret"] img, #neu-dialog [draggable]').length), 0, "Galerien ohne Vorschaubilder, nichts zum Ziehen");
+  assert.equal(await alice.page.evaluate(() => document.querySelectorAll('#neu-dialog [data-slot="gallery"], #neu-dialog [data-slot="secret"], #neu-dialog [draggable]').length), 0, "keine Galerie-Kästen, nichts zum Ziehen");
+  assert.ok(await alice.page.evaluate(() => !!document.querySelector('#neu-dialog [data-slot="social"]')), "Kasten der Social-Media-Vorschau bleibt");
   // the file first lands in the public text (the cursor was never in the encrypted one), then 🔒
   const gcode = path.join(env.tmp, "teil.gcode");
   fs.writeFileSync(gcode, "G28 ; home\nG1 X10\n");
