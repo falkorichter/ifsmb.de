@@ -93,3 +93,23 @@
   font-size: 1.4rem; font-weight: 700; background: rgba(0, 0, 0, .45); color: #fff; pointer-events: none;
 }
 .ornament-editor.oe-dragging .oe-drop { display: flex; }
+
+/* "open in EasyPrint / PrusaSlicer": brand buttons after slicer.printables.com/developers/import, same in every theme */
+.oe-slicer {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem; width: 100%; padding: .6rem .8rem;
+  font: inherit; font-weight: 600; line-height: 1; color: #1a1a1a; background: #fff; cursor: pointer;
+  border: 1px solid #dadce0; border-radius: 8px;
+}
+.oe-slicer[hidden] { display: none; }
+.oe-slicer:hover { border-color: #c5c9d0; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+.oe-slicer:focus-visible { outline: 2px solid #fd5000; outline-offset: 2px; }
+.oe-slicer img { display: block; height: 22px; width: auto; }
+.oe-slicer strong { color: #ed6b21; }
+.oe-upload {
+  width: min(22rem, calc(100vw - 2rem)); padding: 1.2rem; text-align: center;
+  color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius);
+}
+.oe-upload::backdrop { background: rgba(0, 0, 0, .45); }
+.oe-upload p { margin: 0 0 .7rem; overflow-wrap: anywhere; }
+.oe-upload progress { width: 100%; accent-color: #fd5000; }
+.oe-upload .oe-upload-percent { color: var(--muted); font-variant-numeric: tabular-nums; }
