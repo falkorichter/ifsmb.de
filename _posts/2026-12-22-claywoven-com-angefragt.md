@@ -5,6 +5,7 @@ personal: true
 author: falko-richter
 tags: [nonplanar]
 linked: [/projects/3d-druck-ag-rosalind-franklin-gymnasium/, /projects/3d-druck-ag-platanus-schule/, /equipment/bambu-lab-a1-mini-platanus/]
+social_media_preview_image: /assets/images/news/claywoven-com-angefragt/01-social.jpg
 uuid: d79cd322-38c1-46ac-afdf-2ad0b57badc4
 ---
 
@@ -26,3 +27,7 @@ Weil er direkt mit G-Code arbeitet, lässt sich die Datei nicht neu slicen. Druc
 - **Material:** PETG, und zwar sehr gut getrocknet, sonst wird der Druck nicht sauber
 
 Der Testdruck steht noch aus.
+
+![Das ist das Objekt](/assets/images/news/claywoven-com-angefragt/01.jpg)
+![Das komplette Objekt](/assets/images/news/claywoven-com-angefragt/02.jpg)
+{: .gallery}
