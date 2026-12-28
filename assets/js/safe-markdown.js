@@ -37,8 +37,8 @@
     attachments = attachments || {};
     var out = escapeHtml(text);
 
-    // Code spans: `code`
-    out = out.replace(/`([^`]+)`/g, function (_, code) {
+    // Code spans: `code`, ```code```
+    out = out.replace(/(`+)([^`]+)\1/g, function (_, ticks, code) {
       return "<code>" + code + "</code>";
     });
 
@@ -171,8 +171,8 @@
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
 
-      // Fenced code blocks
-      if (/^```/.test(line)) {
+      // Fenced code blocks; "```text```" on one line is a code span, not a fence
+      if (/^`{3,}[^`]*$/.test(line)) {
         if (inCode) {
           html.push("<pre><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>");
           codeBuf = [];

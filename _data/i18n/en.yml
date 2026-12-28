@@ -598,6 +598,8 @@ form:
   gallery_help_single: "each image full width, one below the other"
   gallery_help_rules: "Put the images on consecutive lines with the {: …} line right below; a blank line starts a new gallery. Every image needs alt text."
   file_existing: already on the page
+  file_orphan: "not in the text"
+  file_encrypted: "encrypted"
   file_will_delete: "🗑️ will be deleted with the pull request"
   file_unlinked: "no longer embedded (the file stays – it isn't in this page's folder)"
   file_delete: Remove file
@@ -608,6 +610,7 @@ form:
   use_public_help: "in the public text, visible to anyone"
   use_secret: "🔒 Gallery, encrypted"
   use_secret_help: "in the encrypted text, only visible with the password"
+  photos_hint: "– tap a use on the photo"
   file_use_public: "🌍 Public"
   file_use_secret: "🔒 Encrypted"
   file_added: "inserted – feel free to change the description in [ ]. It is uploaded with the pull request."
@@ -884,6 +887,7 @@ word_swap_editor:
   status_manual: Copying didn't work – please copy the text below and paste it on GitHub.
 
 crypto:
+  reencrypt_failed: "The new password couldn't be saved: %{file} couldn't be encrypted again. Nothing was sent."
   part_start: "Encrypted content, unlocked"
   part_end: "End of the encrypted content"
   add_file_help: "uploaded encrypted, including the file name"
