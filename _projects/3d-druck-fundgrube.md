@@ -1,0 +1,49 @@
+---
+title: "3D-Druck-Fundgrube: Tools, Websites und Mods"
+summary: Falko sammelt nützliche Werkzeuge, Websites und Umbauten rund um den 3D-Drucker – von Kalibrierung per Flachbettscanner bis zum Schilder-Generator im Browser.
+status: aktuell
+personal: true
+start: 2026-12-28
+period: seit Dezember 2026
+event_tag: 3d-druck-fundgrube
+tags: [3d-drucker]
+team: [falko-richter]
+related: [alternative-firmware-fur-den-snapmaker-u1, u1-mehrfarbdruck-schneller, rfid-tags-fuer-den-snapmaker-u1, nonplanarer-druck, recherche-ki-tools-cad-openscad]
+linked: [/ornament-macher/, /laser-bmp-konverter/, /project/ideas/, /equipment/snapmaker-u1-falko/]
+uuid: 76078460-be78-4c41-b596-ee7d52407705
+---
+
+Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um den 3D-Druck. Die Liste fängt klein an und wächst. Was man damit **bauen** kann, steht bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um das Werkzeug dafür.
+
+*Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
+
+## Tools im Browser
+{: #tools}
+
+- **[Make My Sign](https://makerworld.com/en/makerlab/makeMySign)** (MakerWorld, MakerLab) – Schilder selbst gestalten: Form und Dicke wählen, Text, Emojis, Grafiken und Löcher dazu, dann drucken
+- **[Joint Maker](https://rawmechatronics.com/tools/joint-maker/)** (Raw Mechatronics) – zwei Balken platzieren, angeben, wo die Last zieht oder dreht, und eine passende Verbindung als STL bekommen
+- **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** (von uns) – macht aus einer SVG-Grafik einen mehrfarbigen Anhänger
+- **[Laser-BMP-Konverter]({{ '/laser-bmp-konverter/' | relative_url }})** (von uns) – macht aus Bildern BMP-Dateien für das Lasermodul des Anycubic Mega Pro
+
+## Websites und Verzeichnisse
+{: #websites}
+
+- **[Printables Apps](https://www.printables.com/app)** (Prusa) – neues Verzeichnis für Web-Apps zum 3D-Druck, seit dem 15. Dezember 2026: Generatoren, Konverter, Kalibrierhilfen. Jede App ist als kostenlos oder (teilweise) kostenpflichtig markiert ([Ankündigung](https://www.printables.com/article/introducing-apps-a-new-home-for-3d-printing-tools-0dByyy5))
+- **[Raw Mechatronics](https://rawmechatronics.com/)** – offene Projekte, Werkzeuge und Bauberichte zu 3D-Druck, Motorsteuerung, Robotik und Computer Vision
+
+## Kalibrieren und Scannen
+{: #kalibrieren}
+
+- **[TrueToSize](https://rawmechatronics.com/projects/truetosize/)** (Raw Mechatronics) – Testblatt drucken, auf den Flachbettscanner legen, und ein Skript schlägt Werte für Pressure Advance, Fluss und Düsenhöhe vor. Braucht Klipper, einen Scanner mit 1200 dpi und Python. Noch in Arbeit und bisher nur auf einem einzigen Drucker getestet
+- **[EasyScanner](https://rawmechatronics.com/projects/easy-scanner/)** (Raw Mechatronics) – 3D-Scannen von Hand mit Handy, Linienlaser und gedruckten Teilen, dazu eine offene Android-App
+- **[Orbiter Lab-Kit](https://rawmechatronics.com/projects/orbiter-v0-1/)** (Raw Mechatronics) – Kamera-Schwenkarm mit WLAN für kalibrierte Fotoserien kleiner Objekte, noch im Alpha-Stadium
+
+## Mods und Firmware
+{: #mods}
+
+Dazu gibt es schon eigene Seiten, vor allem für den [Snapmaker U1]({{ '/equipment/snapmaker-u1-falko/' | relative_url }}):
+
+- [Alternative Firmware für den U1]({{ '/projects/alternative-firmware-fur-den-snapmaker-u1/' | relative_url }}) – mit gedruckten Umbauten
+- [Mehrfarbdruck auf dem U1 schneller machen]({{ '/projects/u1-mehrfarbdruck-schneller/' | relative_url }})
+- [RFID-Tags für den U1 selbst beschreiben]({{ '/projects/rfid-tags-fuer-den-snapmaker-u1/' | relative_url }})
+- [Non-Planar 3D Druck]({{ '/projects/nonplanarer-druck/' | relative_url }}) – mit dem Werkzeug Impasto
