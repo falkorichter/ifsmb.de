@@ -22,6 +22,7 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Website
 
 - **[Make My Sign](https://makerworld.com/en/makerlab/makeMySign)** (MakerWorld, MakerLab) – Schilder selbst gestalten: Form und Dicke wählen, Text, Emojis, Grafiken und Löcher dazu, dann drucken
 - **[Joint Maker](https://rawmechatronics.com/tools/joint-maker/)** (Raw Mechatronics) – zwei Balken platzieren, angeben, wo die Last zieht oder dreht, und eine passende Verbindung als STL bekommen
+- **[Support Fins](https://printfins.com/)** (printfins.com) – setzt dünne Stützrippen zum Abbrechen unter Überhänge, statt Stützen aus dem Slicer. Modell laden (STL, 3MF, STEP oder OBJ), drehen, bis es gut liegt, und als 3MF oder STL mit eingebauten Rippen speichern. Kostenlos, nichts wird hochgeladen, Quellcode auf [GitHub](https://github.com/gittrahan/support-fins), dazu Plugins unter anderem für OrcaSlicer und PrusaSlicer
 - **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** (von uns) – macht aus einer SVG-Grafik einen mehrfarbigen Anhänger ([Projekt]({{ '/projects/ornament-macher/' | relative_url }}))
 - **[Laser-BMP-Konverter]({{ '/laser-bmp-konverter/' | relative_url }})** (von uns) – macht aus Bildern BMP-Dateien für das Lasermodul des Anycubic Mega Pro
 
