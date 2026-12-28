@@ -22,6 +22,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - [3dsets.com](https://3dsets.com/) – Bausätze für 3D-gedruckte RC-Autos
 - [printfully3d.com](https://www.printfully3d.com/)
 - [youmagine.com](https://youmagine.com/explore) – wow!
+- [4x3dmodels.eu](https://4x3dmodels.eu/pages/vehicles) – große RC-Modelle von 4x3D: Pistenraupen, Tatra und passende Elektronik
 
 ## Ferngesteuerte Fahrzeuge
 
@@ -58,7 +59,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **Ein 3D-gedrucktes RC-Chassis nach 6 Monaten Entwicklung** ([Video](https://www.youtube.com/watch?v=SWU7tfwpoAk))
 - **1:10-Militär-Truck** ([Instructables](https://www.instructables.com/3d-Printed-RC-Military-Truck/), [Video](https://youtu.be/Lvq_5YbNifo))
 - **VW-Bus T3** (Volkswagen Transporter) mit 313 mm Radstand ([Modell auf Cults](https://cults3d.com/de/modell-3d/werkzeuge/stl-3d-model-volkswagen-transporter-t3-313mm-wheelbase))
-- **Tatra 1:10** mit Metallgetriebe ([youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5))
+- **Tatra 817 Force** im Maßstab 1:10 von 4x3D – 3D-gedrucktes Chassis, Antriebsstrang aus Metall und Pendelachsen für viel Verschränkung; Druckdateien kostenpflichtig (49,99 $) ([Projektseite](https://4x3dmodels.eu/pages/1-10-tatra-817-force-1), [youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5), [Bauanleitung](https://docs.google.com/presentation/d/11vFY9dbqb34kOqC-ZX7X4ezUTRBTwc1zfAyt1EyJo7o/edit), [Teileliste](https://docs.google.com/spreadsheets/d/17D5hwOVWLm7rkHtdACSw--t2_GLQ63Qf-QD4TR8O2BY/edit))
 
 ![Vorschau: Scarab (Screenshot von milli.wtf, © milli)](/assets/images/projekt-ideen/autos-buggys-trucks/01.jpg)
 ![Vorschau: 1:8-Auto (Käfer-Karosserie auf Chassis) (Vorschaubild von YouTube, © Model FACTORY Builds)](/assets/images/projekt-ideen/autos-buggys-trucks/02.jpg)
@@ -84,7 +85,9 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **RC Avatar Scorpion V2** ([Cults](https://cults3d.com/en/3d-model/game/rc-avatar-scorpion-v2), [Video](https://youtu.be/UkFCE25-XTs))
 - 🕒 **RC Tractor von ProfessorBoots** – wird gerade gebaut: [RC Tractor von ProfessorBoots bauen]({{ '/projects/rc-tractor-professorboots/' | relative_url }}) ([Printables](https://www.printables.com/model/1714813-rc-tractor), [John Deere Hood Mod](https://www.printables.com/model/1813353-john-deere-hood-mod-for-the-rc-tractor/files))
 - **OpenRC Tractor** – empfohlen von [Opa Andi]({{ '/team/opa-andi/' | relative_url }}) ([Printables](https://www.printables.com/model/318896-openrc-tractor-mk3-tea20))
-- **Pistenraupe** ([youmagine](https://youmagine.com/designs/34c46679-cdef-402c-94d7-eb25388172c3)) und [Bambu Labs „Santa's Snowcat“](https://www.youtube.com/watch?v=45_44t7ZurE) ([Video](https://youtu.be/nZYnPq2CSUg))
+- **Sno-Trac** – Pistenraupe im Maßstab 1:7 von 4x3D, für Tiefschnee gebaut: gedruckte Ketten, Metallgetriebe, Federung und LED-Lichtleiste; Druckdateien kostenpflichtig (49,99 $), Teile etwa 250–350 $ ([Projektseite](https://4x3dmodels.eu/pages/1-7-sno-trac-1), [youmagine](https://youmagine.com/designs/34c46679-cdef-402c-94d7-eb25388172c3), [Bauanleitung](https://docs.google.com/presentation/d/1Ho2mliru7-BRGllkCWKfHQRd-I-UMsHcgedZZyGmhdQ/edit), [Teileliste](https://docs.google.com/spreadsheets/d/1D6CUuHcwXe49Qji5yZTyiGilSDn4lRY6q_i4nv5RAno/edit))
+- **Snowcat mit 12-Wege-Schild** – die ganz große Pistenraupe im Maßstab 1:7 von 4x3D: etwa 1,4 m lang, 20 kg schwer, Antriebsstrang aus Metall und funktionierende Fräse; nichts für den Einstieg, Druckdateien kostenpflichtig (169,99 $, frühe Version), Teile etwa 600 $ ([Projektseite](https://4x3dmodels.eu/pages/4x3d-snowcat), [youmagine](https://youmagine.com/designs/ea2e008d-95f2-42de-b343-d7fddfc5ef6f), [Bauanleitung](https://docs.google.com/presentation/d/1zeX96ksQphkWWdNML7I4RQbTLtKoaM9uHr6PAA7IxFk/edit), [Teileliste](https://docs.google.com/spreadsheets/d/1acogJX6UBloWKKrjgky7VDnzbIDch6neih716BcUA1g/edit))
+- **Santa's Snowcat** – Pistenraupe von Bambu Lab ([Video 1](https://www.youtube.com/watch?v=45_44t7ZurE), [Video 2](https://youtu.be/nZYnPq2CSUg))
 
 ![Vorschau: Thumper (Screenshot von Printables, © BlackCrow (RockyTop))](/assets/images/projekt-ideen/gelaende-ketten-traktoren/01.jpg)
 ![Vorschau: Jeep-Gladiator-Karosserie (Screenshot von Cults, © MrPaulM)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/02.jpg)
@@ -94,6 +97,15 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 ![Vorschau: RC Tractor von ProfessorBoots (Screenshot von Printables, © ProfessorBoots)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/06.jpg)
 ![Vorschau: OpenRC Tractor (Screenshot von Printables, © makitprojects)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/07.jpg)
 ![Vorschau: Pistenraupe Sno-Trac im Maßstab 1:7 (Screenshot von youmagine, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/08.jpg)
+![Vorschau: Snowcat mit 12-Wege-Schild im Maßstab 1:7 (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/09.jpg)
+{: .gallery .gallery-small}
+
+### Elektronik und Fernsteuerung
+
+- **Universal Xbox RC Receiver** von 4x3D – steuert RC-Modelle mit einem Xbox-Controller über Bluetooth: 20 Kanäle für normale Servos und Fahrtregler, Einstellungen im Browser über das eigene WLAN (z. B. Mischer für Kettenfahrzeuge, Blinklichter), Reichweite etwa 50–100 m; fertig für 120 € ([Shop](https://4x3dmodels.eu/products/4x3d-universal-xbox-reciever), [Handbuch und Firmware](https://drive.google.com/drive/folders/1S25DHv59ha_jf08Sxdga3CQxl3by5seX))
+  - Achtung: Reißt die Verbindung ab, kann das Modell bis zu 3 Sekunden weiterfahren. Laut Hersteller nur für Crawler und Baufahrzeuge in Schrittgeschwindigkeit – nicht für Flugzeuge, Boote oder schnelle Autos. Nicht wasserdicht.
+
+![Vorschau: Universal Xbox RC Receiver mit Antenne (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/elektronik-fernsteuerung/01.jpg)
 {: .gallery .gallery-small}
 
 ### Roboter
