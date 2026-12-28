@@ -14,7 +14,7 @@ social_media_preview_image: /assets/images/og-preview.jpg
 uuid: df706788-8215-4e12-bc48-f4137c6be863
 ---
 
-Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um RC-Modellbau und FPV. Die Liste fängt klein an und wächst. Modelle zum **Nachbauen** stehen bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um Technik und Werkzeug drumherum. Alles zum 3D-Drucker steht in der [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}).
+Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um RC-Modellbau und FPV. Die Liste fängt klein an und wächst. Modelle zum **Nachbauen** stehen bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um Technik und Werkzeug drumherum. Alles zum 3D-Drucker steht in der [3D-Druck-Tools-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}).
 
 *Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
 
@@ -78,3 +78,12 @@ Wer nicht basteln will, nimmt einen fertigen Empfänger für **analoges Video au
 {: #einsatz}
 
 Der [Mogster fährt schon mit analoger 5,8-GHz-Kamera]({{ '/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/' | relative_url }}). Mit so einem Stick oder Empfänger könnten alle am Handy oder Laptop mitschauen, nicht nur die Person mit der Brille. Auch für den [FPV-Quadrocopter]({{ '/equipment/fpv-quadrocopter/' | relative_url }}) wäre das interessant.
+
+## Elektronik und Fernsteuerung
+{: #elektronik}
+
+- **Universal Xbox RC Receiver** von 4x3D – steuert RC-Modelle mit einem Xbox-Controller über Bluetooth: 20 Kanäle für normale Servos und Fahrtregler, Einstellungen im Browser über das eigene WLAN (z. B. Mischer für Kettenfahrzeuge, Blinklichter), Reichweite etwa 50–100 m; fertig für 120 € ([Shop](https://4x3dmodels.eu/products/4x3d-universal-xbox-reciever), [Handbuch und Firmware](https://drive.google.com/drive/folders/1S25DHv59ha_jf08Sxdga3CQxl3by5seX))
+  - Achtung: Reißt die Verbindung ab, kann das Modell bis zu 3 Sekunden weiterfahren. Laut Hersteller nur für Crawler und Baufahrzeuge in Schrittgeschwindigkeit – nicht für Flugzeuge, Boote oder schnelle Autos. Nicht wasserdicht.
+
+![Vorschau: Universal Xbox RC Receiver mit Antenne (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekte/modellbau-fundgrube/02.jpg)
+{: .gallery .gallery-small}
