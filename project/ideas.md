@@ -22,7 +22,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 **Unsere eigenen Sammlungen** mit Tools, Websites und Mods:
 
 - [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}) – Werkzeuge rund um den Drucker: Generatoren im Browser, Kalibrieren, Scannen, Firmware
-- [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}) – Technik für RC-Modelle und FPV, zum Beispiel WLAN-Sticks als Videoempfänger
+- [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}) – Elektronik, Fernsteuerung und FPV für RC-Modelle, zum Beispiel WLAN-Sticks als Videoempfänger
 
 **Seiten mit Modellen zum Nachbauen:**
 
@@ -107,14 +107,6 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 ![Vorschau: OpenRC Tractor (Screenshot von Printables, © makitprojects)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/07.jpg)
 ![Vorschau: Pistenraupe Sno-Trac im Maßstab 1:7 (Screenshot von youmagine, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/08.jpg)
 ![Vorschau: Snowcat mit 12-Wege-Schild im Maßstab 1:7 (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/09.jpg)
-{: .gallery .gallery-small}
-
-### Elektronik und Fernsteuerung
-
-- **Universal Xbox RC Receiver** von 4x3D – steuert RC-Modelle mit einem Xbox-Controller über Bluetooth: 20 Kanäle für normale Servos und Fahrtregler, Einstellungen im Browser über das eigene WLAN (z. B. Mischer für Kettenfahrzeuge, Blinklichter), Reichweite etwa 50–100 m; fertig für 120 € ([Shop](https://4x3dmodels.eu/products/4x3d-universal-xbox-reciever), [Handbuch und Firmware](https://drive.google.com/drive/folders/1S25DHv59ha_jf08Sxdga3CQxl3by5seX))
-  - Achtung: Reißt die Verbindung ab, kann das Modell bis zu 3 Sekunden weiterfahren. Laut Hersteller nur für Crawler und Baufahrzeuge in Schrittgeschwindigkeit – nicht für Flugzeuge, Boote oder schnelle Autos. Nicht wasserdicht.
-
-![Vorschau: Universal Xbox RC Receiver mit Antenne (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/elektronik-fernsteuerung/01.jpg)
 {: .gallery .gallery-small}
 
 ### Roboter
