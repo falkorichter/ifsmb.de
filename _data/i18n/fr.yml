@@ -878,6 +878,8 @@ word_swap_editor:
 
 crypto:
   partly_intro: "Une partie de cette page est chiffrée, y compris ses pièces jointes. Saisis le mot de passe pour la déchiffrer dans ton navigateur."
+  mixed_warning: "⚠️ Cette page mélange du texte public et du texte chiffré. Le formulaire ne sait pas encore modifier le texte – il reste inchangé à l’enregistrement. Le titre, les mots-clés et les liens restent modifiables."
+  mixed_text: "🔒 Modifie le texte de cette page directement dans le fichier sur GitHub, sans toucher au bloc chiffré."
   no_access_link: "🔗 Interdire les liens d’accès (jamais de mot de passe dans l’URL)"
   no_access_link_help: "seulement pour les pages chiffrées : pas de bouton « 🔗 Lien d’accès », et les liens contenant le mot de passe n’ouvrent pas la page"
   link_disabled: "Les liens d’accès sont désactivés pour cette page. Merci de saisir le mot de passe."
