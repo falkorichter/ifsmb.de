@@ -7,6 +7,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 ## [Unreleased]
 
 ### Hinzugefügt
+- **Teilweise verschlüsselte Seiten:** Text vor und nach dem verschlüsselten Block (`<script … class="encrypted-data">`) erscheint jetzt als normaler, öffentlicher Inhalt; nur der Block selbst braucht das Passwort. Bisher blieb dieser Text unsichtbar. (`_includes/encrypted.html`)
 - **Ordner `.well-known/` wird ausgeliefert** (`include` in `_config.yml`): Dort liegen Besitznachweise für andere Dienste, zuerst `printables-app.txt` für den Ornament-Macher auf Printables. Printables prüft die Datei täglich, sie muss also liegen bleiben.
 - **Auf- und zuklappbare Blöcke im Text:** `<details class="collapsible" markdown="1">` mit `<summary>` macht aus einem Abschnitt einen Block mit Rahmen, der sich per Klick öffnet und schließt (Pfeil ▸, ohne JavaScript, mit `open` anfangs offen); innen Markdown mit Abständen, Listen und Zitaten wie im Beitragstext. Beschrieben in `CLAUDE.md`.
 - **♻️ PR recycling fragt nach:** Vor jedem Anhängen an einen offenen Pull Request erscheint ein kleines Fenster mit Datei und Pull Request – „♻️ An #N anhängen“, „🚀 Eigenen neuen Pull Request“ oder Abbrechen (der Fokus liegt auf „neu“, Enter hängt also nie aus Versehen an).
