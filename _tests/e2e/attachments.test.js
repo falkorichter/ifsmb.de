@@ -226,7 +226,7 @@ test("🔒 📎 STL auf verschlüsseltem Beitrag → nur als verschlüsselte .bl
   fs.writeFileSync(stl, STL);
   const alice = await env.person("token-alice");
   await alice.openNew("/news/", "beitrag");
-  await alice.fill({ title: "E2E Geheimes Modell", text: "Vertraulich.\n", encrypted: true });
+  await alice.fill({ title: "E2E Geheimes Modell", secret: "Vertraulich.\n" });
   await alice.page.waitForSelector("#neu-dialog [data-crypto-pw]");
   await alice.page.fill("#neu-dialog [data-crypto-pw]", "geheim-e2e-2026");
   await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-files]").hidden, [], { message: "📎 auf verschlüsselter Seite fehlt" });
@@ -240,6 +240,7 @@ test("🔒 📎 STL auf verschlüsseltem Beitrag → nur als verschlüsselte .bl
   const file = "assets/dateien/news/" + slug + "/geheim.stl";
   assert.deepEqual(pr.files.map((f) => f.filename).sort(), [post, file + ".blob"].sort(), "keine unverschlüsselte .stl");
   const md = env.control.readFile({ ref: pr.head.ref, path: post }).text;
+  assert.match(md, /^title: E2E Geheimes Modell$/m, "Dateiname nicht in einem anderen Feld gelandet");
   assert.ok(!md.includes("Vertraulich") && !md.includes("geheim.stl)"), "Klartext nicht im Markdown");
   assert.ok(md.includes('"/' + file + '.blob"'), "Payload listet den Anhang");
   assert.ok(md.includes('"model/stl"'), "mit MIME-Typ");

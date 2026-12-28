@@ -7,6 +7,9 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 ## [Unreleased]
 
 ### Hinzugefügt
+- **Zwei Editoren im ➕/✏️-Formular: „🌍 Öffentlicher Text“ und „🔒 Verschlüsselter Text“**, beide auf- und zuklappbar. Der verschlüsselte ist anfangs zu; auf ganz verschlüsselten Seiten ist er offen und der öffentliche zu. Passwort und „Keinen Zugangslink erlauben“ stehen jetzt im verschlüsselten Editor, das Häkchen „Inhalt mit Passwort verschlüsseln“ gibt es nicht mehr: Verschlüsselt ist, was im verschlüsselten Editor steht. Öffentlicher Text lässt sich ohne Passwort ändern, der verschlüsselte Block bleibt dabei Byte für Byte gleich. Knöpfe verschieben den öffentlichen Text in den verschlüsselten Teil oder entfernen den Teil (löschen oder öffentlich machen).
+- **Fotos und Dateien öffentlich oder verschlüsselt:** Im ➕/✏️-Formular ist das pro Foto („🌍 Galerie, öffentlich“ / „🔒 Galerie, verschlüsselt“) und pro Datei wählbar. Verschlüsselte gehen nur als `.blob` hoch.
+- **G-Code als Anhang:** „📎 Datei“ nimmt `.gcode` an, fügt einen Link ein und listet die Datei unter „📎 Dateien“.
 - **Teilweise verschlüsselte Seiten:** Text vor und nach dem verschlüsselten Block (`<script … class="encrypted-data">`) erscheint jetzt als normaler, öffentlicher Inhalt; nur der Block selbst braucht das Passwort. Bisher blieb dieser Text unsichtbar. Das ✏️-Formular zeigt bei solchen Seiten eine Warnung und lässt den Text unverändert; Titel, Stichworte und Verbindungen lassen sich ändern. (`_includes/encrypted.html`, `assets/js/neu.js`)
 - **Ordner `.well-known/` wird ausgeliefert** (`include` in `_config.yml`): Dort liegen Besitznachweise für andere Dienste, zuerst `printables-app.txt` für den Ornament-Macher auf Printables. Printables prüft die Datei täglich, sie muss also liegen bleiben.
 - **Auf- und zuklappbare Blöcke im Text:** `<details class="collapsible" markdown="1">` mit `<summary>` macht aus einem Abschnitt einen Block mit Rahmen, der sich per Klick öffnet und schließt (Pfeil ▸, ohne JavaScript, mit `open` anfangs offen); innen Markdown mit Abständen, Listen und Zitaten wie im Beitragstext. Beschrieben in `CLAUDE.md`.
@@ -42,6 +45,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 - „💬 Frage oder Kommentar?“ steht jetzt direkt unter dem Inhalt, über den „Verbindungen“, und ist so breit wie der Text (`_includes/verbindungen.html` bindet ihn ein; Seiten ohne „Verbindungen“ zeigen ihn wie bisher unter dem Inhalt).
 
 ### Behoben
+- Foto-Editor: Bei mehreren Fotos auf einmal konnte er beim zweiten hängen bleiben, wenn es sehr schnell öffnete (`assets/js/photo-editor.js`).
 - Tabellen auf einfachen Seiten (`layout: page`, z. B. die Unterseiten einer Herausforderung oder `/maschinenlesbar/`) haben jetzt Rahmen, Kopfzeile und Zebrastreifen wie in Beiträgen – vorher standen sie ohne Linien da.
 - Kommentar-Formular scheiterte still: Füllte der Browser oder ein Passwortmanager das versteckte Spam-Fallen-Feld automatisch aus, zeigte das Fenster „Danke“, der Server verwarf die Nachricht aber als Spam. `comment.js` leert das Feld jetzt vor dem Senden; Passwortmanager werden per Attribut davon ferngehalten. Außerdem: Zeitlimits für alle Anfragen (statt endlosem „Wird gesendet …“), jeder Fehler sichtbar mit Code, und Browser ohne die nötigen Funktionen bekommen einen Hinweis statt eines unsichtbaren Formulars.
 -- Knöpfe mit `hidden` waren trotzdem sichtbar (`.btn` setzte `display`): z. B. „📷 Fotos hinzufügen“ und „📎 Datei“ in Formularen ohne Verwendung dafür.

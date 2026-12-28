@@ -188,13 +188,13 @@ test("🔒 verschlüsselter Beitrag mit Foto → Foto wird nur als verschlüssel
   const png = env.makePng("foto-secret.png", { width: 800, height: 600 });
   const alice = await env.person("token-alice");
   await alice.openNew("/news/", "beitrag");
-  await alice.fill({ title: "E2E Geheimer Beitrag", text: "Vertraulicher Text.\n", encrypted: true });
+  await alice.fill({ title: "E2E Geheimer Beitrag", secret: "Vertraulicher Text.\n" });
   await alice.page.waitForSelector("#neu-dialog [data-crypto-pw]");
   await alice.page.fill("#neu-dialog [data-crypto-pw]", "geheim-e2e-2026");
 
   await alice.addPhotos([png], ["Geheimes Foto der Tastatur"]);
   await alice.page.waitForSelector('#neu-dialog [data-photo="0"]');
-  await alice.page.click('#neu-dialog [data-photo="0"] [data-toggle="gallery"]');
+  await alice.page.click('#neu-dialog [data-photo="0"] [data-toggle="secret"]');
   await alice.page.waitFor(() => /01\.jpg\.blob/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
 
   await alice.submit();
