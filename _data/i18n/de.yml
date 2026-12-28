@@ -885,6 +885,9 @@ word_swap_editor:
   status_manual: Kopieren ging nicht – bitte den Text unten kopieren und auf GitHub einfügen.
 
 crypto:
+  partly_intro: "Ein Teil dieser Seite ist verschlüsselt, mitsamt den zugehörigen Anhängen. Gib das Passwort ein, um ihn im Browser zu entschlüsseln."
+  mixed_warning: "⚠️ Diese Seite mischt öffentlichen und verschlüsselten Text. Das Formular kann den Text noch nicht bearbeiten – er bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern."
+  mixed_text: "🔒 Den Text dieser Seite bitte direkt in der Datei auf GitHub ändern – den verschlüsselten Block dabei nicht anfassen."
   no_access_link: "🔗 Keinen Zugangslink erlauben (Passwort nie per URL)"
   no_access_link_help: "nur bei verschlüsselten Seiten: kein Knopf „🔗 Zugangslink“, Links mit Passwort öffnen die Seite nicht"
   link_disabled: "Für diese Seite sind Zugangslinks ausgeschaltet. Bitte gib das Passwort ein."

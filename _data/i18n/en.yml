@@ -876,6 +876,9 @@ word_swap_editor:
   status_manual: Copying didn't work – please copy the text below and paste it on GitHub.
 
 crypto:
+  partly_intro: "Part of this page is encrypted, including its attachments. Enter the password to decrypt it in your browser."
+  mixed_warning: "⚠️ This page mixes public and encrypted text. The form can't edit the text yet – saving leaves it unchanged. You can still change the title, tags and links."
+  mixed_text: "🔒 Please edit this page's text directly in the file on GitHub – and leave the encrypted block alone."
   no_access_link: "🔗 Don't allow access links (never send the password in a URL)"
   no_access_link_help: "only for encrypted pages: no “🔗 Access link” button, and links with the password don't open the page"
   link_disabled: "Access links are switched off for this page. Please enter the password."

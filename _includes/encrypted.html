@@ -5,16 +5,39 @@
   „🔗 Zugangslink“ (access link, after unlocking): a dialog warns first, then shows <page>#a=<base64url password>. Opening such
   a link unlocks the page; the script below removes the fragment from the address bar before anything else loads.
   `no_access_link: true` in the front matter: no button, no dialog, and a link with the password does not unlock.
+  Mixed pages: text before and after the <script class="encrypted-data"> block is public and shown as normal content around
+  the prompt. Without such a block everything stays hidden (as before).
 {%- endcomment -%}
+{%- assign enc_marker = '<script type="application/json" class="encrypted-data">' -%}
+{%- assign enc_parts = content | split: enc_marker -%}
+{%- assign enc_raw = content -%}
+{%- assign enc_before = "" -%}
+{%- assign enc_after = "" -%}
+{%- if enc_parts.size == 2 -%}
+  {%- assign enc_before = enc_parts[0] | strip -%}
+  {%- assign enc_data = enc_parts[1] | split: "</script>" | first -%}
+  {%- assign enc_data_block = enc_data | append: "</script>" -%}
+  {%- assign enc_after = enc_parts[1] | remove_first: enc_data_block | strip -%}
+  {%- assign enc_raw = enc_marker | append: enc_data_block -%}
+{%- endif -%}
+{%- if enc_before != "" %}
+<div class="prose encrypted-public">
+{{ enc_before }}
+</div>
+{%- endif %}
 <div class="encrypted-container" data-pagefind-ignore data-uuid="{{ page.uuid }}"{% if page.no_access_link %} data-no-access-link{% endif %} data-base-path="{{ page.url | relative_url }}">
   <div class="encrypted-raw" hidden>
-    {{ content }}
+    {{ enc_raw }}
   </div>
 
   <div class="encrypted-prompt card" style="max-width: 520px; margin: 2rem auto; padding: 1.5rem; text-align: left;">
     <div style="font-size: 2.2rem; margin-bottom: 0.5rem;" aria-hidden="true">🔒</div>
     <h3 style="margin-top: 0; margin-bottom: 0.5rem;">Geschützter Inhalt</h3>
+    {%- if enc_before != "" or enc_after != "" %}
+    <p class="muted" style="margin-bottom: 1.25rem;" data-i18n="crypto.partly_intro">{{ "crypto.partly_intro" | t }}</p>
+    {%- else %}
     <p class="muted" style="margin-bottom: 1.25rem;">Der Inhalt dieser Seite sowie die zugehörigen Anhänge sind verschlüsselt. Gib das Passwort ein, um den Inhalt im Browser zu entschlüsseln.</p>
+    {%- endif %}
 
     <form class="encrypted-form" onsubmit="event.preventDefault();" style="display: flex; flex-direction: column; gap: 0.85rem;">
       <div>
@@ -74,6 +97,11 @@
   </dialog>
   {%- endunless %}
 </div>
+{%- if enc_after != "" %}
+<div class="prose encrypted-public">
+{{ enc_after }}
+</div>
+{%- endif %}
 
 <script>
   (function () {

@@ -489,18 +489,25 @@ var NeuFormular = (function () {
       return p && p.kdf && p.kdf.salt && p.iv && p.data ? p : null;
     } catch (e) { return null; }
   }
+  // Encrypted page whose body is more than one encrypted block (public text around it, or a block we can't read): the
+  // form would encrypt the public text and the block together. Its body stays locked and is saved byte for byte.
+  function hasMixedBody(w0) {
+    return w0.encrypted === true && /class=["']encrypted-data["']/.test(w0.text) && !parseEncryptedBlock(w0.text);
+  }
   function initCryptoState(state, isEdit) {
     var rawBody = isEdit && state.edit ? state.edit.w0.text : "";
     var payload = isEdit ? parseEncryptedBlock(rawBody) : null;
+    var mixed = !!(isEdit && state.edit && hasMixedBody(state.edit.w0)), locked = !!payload || mixed;
     state.crypto = {
-      wasEncrypted: !!payload,
-      unlocked: !payload,
+      wasEncrypted: locked,
+      unlocked: !locked,
+      mixed: mixed,
       initialPayload: payload,
-      initialEncryptedBlock: payload ? rawBody : null,
+      initialEncryptedBlock: locked ? rawBody : null,
       initialPlaintext: null,
       initialPassword: "",
       password: "",
-      encryptedBlock: payload ? rawBody : null,
+      encryptedBlock: locked ? rawBody : null,
       encryptedForText: null,
       encryptedForPw: null,
       encryptedForAtts: null,
@@ -510,7 +517,7 @@ var NeuFormular = (function () {
       promise: null,
       error: ""
     };
-    if (payload) {
+    if (locked) {
       // keep plaintext field empty while locked so the raw JSON ciphertext is never edited as Markdown
       state.w.text = "";
     }
@@ -983,10 +990,12 @@ var NeuFormular = (function () {
     var c = aktiv.crypto || {}, w = !!aktiv.w.encrypted;
     var lockedExisting = !!(c.wasEncrypted && !c.unlocked);
     var wrap = F.el('<div class="form-feld form-crypto-wrap">'
-      + '<label class="form-check"><input type="checkbox" name="encrypted"' + (w ? " checked" : "") + (lockedExisting ? ' disabled title="Bitte zuerst das Passwort eingeben und entsperren"' : "") + "><span>" + esc(f.label) + "</span></label>"
+      + '<label class="form-check"><input type="checkbox" name="encrypted"' + (w ? " checked" : "") + (lockedExisting ? ' disabled' + (c.mixed ? "" : ' title="Bitte zuerst das Passwort eingeben und entsperren"') : "") + "><span>" + esc(f.label) + "</span></label>"
       + '<div class="form-crypto-box"></div></div>');
     var box = wrap.querySelector(".form-crypto-box");
-    if (lockedExisting) {
+    if (c.mixed) {
+      box.innerHTML = '<p class="note small" data-crypto-mixed style="margin-top: 0.5rem;">' + esc(t("crypto.mixed_warning", null, "⚠️ Diese Seite mischt öffentlichen und verschlüsselten Text. Das Formular kann den Text noch nicht bearbeiten – er bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern.")) + "</p>";
+    } else if (lockedExisting) {
       box.innerHTML = '<div class="card small" style="margin-top: 0.5rem; padding: 0.85rem 1rem; border-left: 4px solid var(--accent, #e6a800);">'
         + '<p style="margin: 0 0 0.5rem;"><strong>🔒 Verschlüsselte Seite entsperren</strong> – gib das Passwort ein, um den Klartext im Editor zu öffnen und zu bearbeiten:</p>'
         + '<div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">'
@@ -1047,7 +1056,8 @@ var NeuFormular = (function () {
     if (f.name === "encrypted") return baueCryptoFeld(f);
     if (f.name === "text" && aktiv.crypto && aktiv.crypto.wasEncrypted && !aktiv.crypto.unlocked) {
       return F.el('<div class="form-feld" data-crypto-locked-text><span>' + esc(f.label) + '</span>'
-        + '<div class="note small" style="margin: 0;">🔒 Der Text dieser Seite ist verschlüsselt. Gib oben das Passwort ein und klicke auf „🔓 Entschlüsseln &amp; Text bearbeiten“, um den Klartext im Editor zu öffnen.</div></div>');
+        + (aktiv.crypto.mixed ? '<div class="note small" style="margin: 0;">' + esc(t("crypto.mixed_text", null, "🔒 Den Text dieser Seite bitte direkt in der Datei auf GitHub ändern – den verschlüsselten Block dabei nicht anfassen.")) + "</div></div>"
+          : '<div class="note small" style="margin: 0;">🔒 Der Text dieser Seite ist verschlüsselt. Gib oben das Passwort ein und klicke auf „🔓 Entschlüsseln &amp; Text bearbeiten“, um den Klartext im Editor zu öffnen.</div></div>'));
     }
     var w = aktiv.w[f.name], hilfe = f.hilfe ? '<small class="form-hilfe">' + esc(f.hilfe) + "</small>" : "";
     var label = esc(f.label) + (isRequired(f) ? ' <span class="form-pflicht" aria-hidden="true">*</span>' : "");
@@ -1654,14 +1664,14 @@ var NeuFormular = (function () {
       if (!loaded || !res) throw new Error("Die Datei hat kein Front Matter.");
       aktiv.edit = loaded; aktiv.beruehrt = allTouched();
       aktiv.w = JSON.parse(JSON.stringify(res.w0));
-      if (parseEncryptedBlock(loaded.w0.text)) {
+      if (parseEncryptedBlock(loaded.w0.text) || hasMixedBody(loaded.w0)) {
         var state = aktiv;
         initCryptoState(state, true); // locked: the plain text field is empty until unlocked
         state.w.encrypted = true;
         baueFelder(); zeigeVorschau();
         withCrypto().then(function (CP) {
           var known = pw || CP.getUnlockedPassword(state.w.uuid) || CP.getUnlockedPassword(state.url);
-          if (!known || aktiv !== state) return;
+          if (!known || aktiv !== state || state.crypto.mixed) return;
           return unlockCryptoForEdit(state, known, true).then(function () {
             if (typed != null && aktiv === state) { state.w.text = typed; baueFelder(); zeigeVorschau(); scheduleCryptoEncrypt(state); }
           });
