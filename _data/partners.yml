@@ -15,6 +15,7 @@
   logo: /assets/images/partner/35services.png
   logo_dark: true
   page: /partners/35services/
+  same_as: https://35services.ifsmb.de/   # die Instanz selbst ist der Partner
   description: Nachbarschaftswerkstatt in Moabit, Mitglied im Verbund Offener Werkstätten.
 
 - name: Rosalind-Franklin-Gymnasium

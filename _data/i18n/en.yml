@@ -734,6 +734,7 @@ microdata:
   short_link: "Short link"
   uuid: "Identifier (uuid)"
   name: "Name"
+  same_as: "Same thing on (sameAs)"
   more: "What is this? →"
   social_heading: "Social media preview"
   social_intro: "This is how a link to this page appears in WhatsApp, Signal, Mastodon, LinkedIn or X – from the Open Graph and Twitter Card tags in the HTML:"
