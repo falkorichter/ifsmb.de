@@ -579,7 +579,7 @@ form:
   new_photos: Nouvelles photos
   add_photos: 📷 Ajouter des photos
   add_files: "📎 Fichier"
-  add_files_title: "Insérer un STL, 3MF, MP4 ou MP3 à la position du curseur"
+  add_files_title: "Insérer un STL, 3MF, G-code, MP4 ou MP3 à la position du curseur"
   logo_upload: "🏷️ Téléverser le logo"
   logo_remove: "✕ Pas de logo"
   logo_light: "Fond clair"
@@ -603,7 +603,9 @@ form:
   file_unlinked: "n’est plus intégré (le fichier reste – il n’est pas dans le dossier de cette page)"
   file_delete: Retirer le fichier
   file_undo: "↩︎ Annuler"
-  file_type: "seulement STL, 3MF, MP4 (ou MOV), MP3 ou M4A"
+  file_type: "seulement STL, 3MF, G-code, MP4 (ou MOV), MP3 ou M4A"
+  file_public: "🌍 public – envoyé sans chiffrement"
+  file_encrypted: "🔒 envoyé chiffré"
   file_added: "inséré – vous pouvez adapter la description entre [ ]. Il est envoyé avec la pull request."
   template_link: Modèle avec tous les champs ↗
   view_on_github: Voir sur GitHub ↗
@@ -878,7 +880,16 @@ word_swap_editor:
 
 crypto:
   partly_intro: "Une partie de cette page est chiffrée, y compris ses pièces jointes. Saisis le mot de passe pour la déchiffrer dans ton navigateur."
-  mixed_warning: "⚠️ Cette page mélange du texte public et du texte chiffré. Le formulaire ne sait pas encore modifier le texte – il reste inchangé à l’enregistrement. Le titre, les mots-clés et les liens restent modifiables."
+  mixed_warning: "⚠️ La partie chiffrée de cette page ne peut pas être lue de façon sûre (plusieurs blocs ou données abîmées). Tout le texte reste inchangé à l’enregistrement. Le titre, les mots-clés et les liens restent modifiables."
+  public_before: "🌍 Texte public au-dessus de la partie chiffrée"
+  public_after: "🌍 Texte public en dessous de la partie chiffrée"
+  public_help: "⚠️ Lisible par tout le monde, même sans mot de passe – y compris les photos et fichiers placés ici. Ce qui est secret va uniquement dans le champ de texte principal."
+  public_placeholder: "laisser vide pour tout chiffrer"
+  public_has_block: "Le texte public contient un bloc chiffré – supprime-le, il ne peut y en avoir qu’un."
+  only_encrypted: "Enregistré uniquement sous forme chiffrée, donc invisible dans le texte public : %{files}. Ajoute-le à nouveau à cet endroit ou supprime les lignes."
+  locked_help: "Le titre, les mots-clés, les liens et le texte public se modifient aussi sans mot de passe – le contenu chiffré reste alors inchangé."
+  draft_locked: "Ton brouillon est enregistré chiffré – il faut le mot de passe que tu as choisi pour l’ouvrir ou l’enregistrer."
+  unlock_draft: "Déverrouille d’abord le brouillon chiffré avec son mot de passe (ou abandonne-le)."
   mixed_text: "🔒 Modifie le texte de cette page directement dans le fichier sur GitHub, sans toucher au bloc chiffré."
   no_access_link: "🔗 Interdire les liens d’accès (jamais de mot de passe dans l’URL)"
   no_access_link_help: "seulement pour les pages chiffrées : pas de bouton « 🔗 Lien d’accès », et les liens contenant le mot de passe n’ouvrent pas la page"

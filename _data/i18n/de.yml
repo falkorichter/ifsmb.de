@@ -586,7 +586,7 @@ form:
   new_photos: Neue Fotos
   add_photos: 📷 Fotos hinzufügen
   add_files: "📎 Datei"
-  add_files_title: "STL, 3MF, MP4 oder MP3 an der Cursor-Position einfügen"
+  add_files_title: "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen"
   logo_upload: "🏷️ Logo hochladen"
   logo_remove: "✕ Kein Logo"
   logo_light: "Heller Hintergrund"
@@ -610,7 +610,9 @@ form:
   file_unlinked: "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)"
   file_delete: Datei entfernen
   file_undo: "↩︎ Zurückholen"
-  file_type: "nur STL, 3MF, MP4 (oder MOV), MP3 oder M4A"
+  file_type: "nur STL, 3MF, G-Code, MP4 (oder MOV), MP3 oder M4A"
+  file_public: "🌍 öffentlich – wird unverschlüsselt hochgeladen"
+  file_encrypted: "🔒 wird verschlüsselt hochgeladen"
   file_added: "eingefügt – Beschreibung in [ ] gern anpassen. Hochgeladen wird mit dem Pull Request."
   template_link: Vorlage mit allen Feldern ↗
   view_on_github: Auf GitHub ansehen ↗
@@ -886,7 +888,16 @@ word_swap_editor:
 
 crypto:
   partly_intro: "Ein Teil dieser Seite ist verschlüsselt, mitsamt den zugehörigen Anhängen. Gib das Passwort ein, um ihn im Browser zu entschlüsseln."
-  mixed_warning: "⚠️ Diese Seite mischt öffentlichen und verschlüsselten Text. Das Formular kann den Text noch nicht bearbeiten – er bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern."
+  mixed_warning: "⚠️ Der verschlüsselte Teil dieser Seite lässt sich nicht sicher lesen (mehrere Blöcke oder beschädigte Daten). Der ganze Text bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern."
+  public_before: "🌍 Öffentlicher Text über dem verschlüsselten Teil"
+  public_after: "🌍 Öffentlicher Text unter dem verschlüsselten Teil"
+  public_help: "⚠️ Für alle lesbar, auch ohne Passwort – ebenso Fotos und Dateien, die hier stehen. Geheimes gehört nur in das Feld „Text“."
+  public_placeholder: "leer lassen, wenn alles verschlüsselt sein soll"
+  public_has_block: "Im öffentlichen Text steht ein verschlüsselter Block – bitte entfernen, es darf nur einen geben."
+  only_encrypted: "Nur verschlüsselt gespeichert und deshalb im öffentlichen Text nicht sichtbar: %{files}. Bitte dort neu hinzufügen oder die Zeilen entfernen."
+  locked_help: "Titel, Stichworte, Verbindungen und der öffentliche Text lassen sich auch ohne Passwort ändern – der verschlüsselte Inhalt bleibt dann unverändert."
+  draft_locked: "Dein Entwurf ist verschlüsselt gespeichert – ohne das Passwort, das du dafür eingegeben hast, lässt er sich nicht öffnen oder speichern."
+  unlock_draft: "Bitte zuerst den verschlüsselten Entwurf mit dem Passwort entsperren (oder verwerfen)."
   mixed_text: "🔒 Den Text dieser Seite bitte direkt in der Datei auf GitHub ändern – den verschlüsselten Block dabei nicht anfassen."
   no_access_link: "🔗 Keinen Zugangslink erlauben (Passwort nie per URL)"
   no_access_link_help: "nur bei verschlüsselten Seiten: kein Knopf „🔗 Zugangslink“, Links mit Passwort öffnen die Seite nicht"

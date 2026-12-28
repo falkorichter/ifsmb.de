@@ -578,7 +578,7 @@ form:
   new_photos: New photos
   add_photos: 📷 Add photos
   add_files: "📎 File"
-  add_files_title: "Insert an STL, 3MF, MP4 or MP3 at the cursor"
+  add_files_title: "Insert an STL, 3MF, G-code, MP4 or MP3 at the cursor"
   logo_upload: "🏷️ Upload logo"
   logo_remove: "✕ No logo"
   logo_light: "Light background"
@@ -602,7 +602,9 @@ form:
   file_unlinked: "no longer embedded (the file stays – it isn't in this page's folder)"
   file_delete: Remove file
   file_undo: "↩︎ Undo"
-  file_type: "only STL, 3MF, MP4 (or MOV), MP3 or M4A"
+  file_type: "only STL, 3MF, G-code, MP4 (or MOV), MP3 or M4A"
+  file_public: "🌍 public – uploaded without encryption"
+  file_encrypted: "🔒 uploaded encrypted"
   file_added: "inserted – feel free to change the description in [ ]. It is uploaded with the pull request."
   template_link: Template with all fields ↗
   view_on_github: View on GitHub ↗
@@ -877,7 +879,16 @@ word_swap_editor:
 
 crypto:
   partly_intro: "Part of this page is encrypted, including its attachments. Enter the password to decrypt it in your browser."
-  mixed_warning: "⚠️ This page mixes public and encrypted text. The form can't edit the text yet – saving leaves it unchanged. You can still change the title, tags and links."
+  mixed_warning: "⚠️ The encrypted part of this page can't be read safely (several blocks or damaged data). Saving leaves the whole text unchanged. You can still change the title, tags and links."
+  public_before: "🌍 Public text above the encrypted part"
+  public_after: "🌍 Public text below the encrypted part"
+  public_help: "⚠️ Anyone can read this without the password – including photos and files placed here. Keep anything secret in the main text field."
+  public_placeholder: "leave empty to encrypt everything"
+  public_has_block: "The public text contains an encrypted block – please remove it, there can only be one."
+  only_encrypted: "Only stored encrypted, so the public text can’t show it: %{files}. Please add it there again or remove the lines."
+  locked_help: "You can change the title, tags, links and the public text without the password – the encrypted content then stays as it is."
+  draft_locked: "Your draft is stored encrypted – you need the password you chose for it to open or save it."
+  unlock_draft: "Please unlock the encrypted draft with its password first (or discard it)."
   mixed_text: "🔒 Please edit this page's text directly in the file on GitHub – and leave the encrypted block alone."
   no_access_link: "🔗 Don't allow access links (never send the password in a URL)"
   no_access_link_help: "only for encrypted pages: no “🔗 Access link” button, and links with the password don't open the page"

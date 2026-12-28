@@ -36,7 +36,7 @@ module Galerie
   MODEL_RE = %r{<p>\s*(<img\b[^>]*?src="[^"]+\.(?:stl|3mf)"[^>]*?/?>)\s*</p>}mi.freeze
   FILES_DIR = '/assets/dateien/'
   TYPE_NAMES = { 'stl' => 'STL', '3mf' => '3MF', 'mp4' => 'Video (MP4)', 'webm' => 'Video (WebM)', 'mov' => 'Video (MOV)', 'm4v' => 'Video (M4V)', 'mp3' => 'Audio (MP3)',
-                 'm4a' => 'Audio (M4A)', 'ogg' => 'Audio (OGG)', 'wav' => 'Audio (WAV)', 'pdf' => 'PDF', 'zip' => 'ZIP' }.freeze
+                 'm4a' => 'Audio (M4A)', 'ogg' => 'Audio (OGG)', 'wav' => 'Audio (WAV)', 'pdf' => 'PDF', 'zip' => 'ZIP', 'gcode' => 'G-Code' }.freeze
   SIZE_CLASSES = %w[gallery-single gallery-small].freeze
 
   module_function
