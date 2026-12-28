@@ -6,6 +6,8 @@ permalink: /project/ideas/
 uuid: b3745d30-8b69-4c76-b404-53a480f39aae
 linked:
   - /projects/3d-druck-ag-rosalind-franklin-gymnasium/
+  - /projects/3d-druck-fundgrube/
+  - /projects/modellbau-fundgrube/
 ---
 <div class="prose ideas" markdown="1">
 
@@ -16,6 +18,13 @@ Hier sammeln wir Projekte, die uns begeistern – für AGs, Workshops oder einfa
 Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects/' | relative_url }}) vorbei oder [meldet euch]({{ '/angebot/' | relative_url }}).
 
 ## Fundgruben
+
+**Unsere eigenen Sammlungen** mit Tools, Websites und Mods:
+
+- [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}) – Werkzeuge rund um den Drucker: Generatoren im Browser, Kalibrieren, Scannen, Firmware
+- [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}) – Technik für RC-Modelle und FPV, zum Beispiel WLAN-Sticks als Videoempfänger
+
+**Seiten mit Modellen zum Nachbauen:**
 
 - [rcprinter.com](https://rcprinter.com/) – viele RC-Projekte (USA)
 - [an3drc.com](https://an3drc.com/) – viele RC-Modelle
