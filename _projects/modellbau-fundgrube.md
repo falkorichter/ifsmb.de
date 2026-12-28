@@ -14,7 +14,7 @@ social_media_preview_image: /assets/images/og-preview.jpg
 uuid: df706788-8215-4e12-bc48-f4137c6be863
 ---
 
-Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um RC-Modellbau und FPV. Die Liste fängt klein an und wächst. Modelle zum **Nachbauen** stehen bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um Technik und Werkzeug drumherum.
+Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um RC-Modellbau und FPV. Die Liste fängt klein an und wächst. Modelle zum **Nachbauen** stehen bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um Technik und Werkzeug drumherum. Alles zum 3D-Drucker steht in der [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}).
 
 *Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
 

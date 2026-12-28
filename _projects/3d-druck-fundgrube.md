@@ -8,12 +8,12 @@ period: seit Dezember 2026
 event_tag: 3d-druck-fundgrube
 tags: [3d-drucker]
 team: [falko-richter]
-related: [alternative-firmware-fur-den-snapmaker-u1, u1-mehrfarbdruck-schneller, rfid-tags-fuer-den-snapmaker-u1, nonplanarer-druck, recherche-ki-tools-cad-openscad]
+related: [modellbau-fundgrube, alternative-firmware-fur-den-snapmaker-u1, u1-mehrfarbdruck-schneller, rfid-tags-fuer-den-snapmaker-u1, nonplanarer-druck, recherche-ki-tools-cad-openscad]
 linked: [/projects/ornament-macher/, /news/2026/12/28/ornament-macher-bei-printables/, /ornament-macher/, /laser-bmp-konverter/, /project/ideas/, /equipment/snapmaker-u1-falko/]
 uuid: 76078460-be78-4c41-b596-ee7d52407705
 ---
 
-Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um den 3D-Druck. Die Liste fängt klein an und wächst. Was man damit **bauen** kann, steht bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um das Werkzeug dafür.
+Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um den 3D-Druck. Die Liste fängt klein an und wächst. Was man damit **bauen** kann, steht bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um das Werkzeug dafür. Fundstücke zu RC-Modellen und FPV stehen in der [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}).
 
 *Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
 
