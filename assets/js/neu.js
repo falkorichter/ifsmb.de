@@ -1095,6 +1095,11 @@ var NeuFormular = (function () {
     var secret = baueTeil("secret", "🔒 " + t("crypto.secret_part", null, "Verschlüsselter Text"), []);
     secret.appendChild(F.el('<div class="form-crypto-box"></div>'));
     if (!isLocked(state)) secret.appendChild(baueFeld(extra[0]));
+    // files added here always go into the encrypted text (while it is locked, the click asks for the password)
+    var addFile = F.el('<div class="form-part-actions"><button type="button" class="btn btn-small" data-secret-files title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">'
+      + esc(t("form.add_files", null, "📎 Datei")) + '</button><small class="form-hilfe">' + esc(t("crypto.add_file_help", null, "wird verschlüsselt hochgeladen")) + "</small></div>");
+    addFile.querySelector("button").addEventListener("click", function () { if (aktiv === state) direct.addFiles("secret"); });
+    secret.appendChild(addFile);
     state.felder.forEach(function (x) { if (x.name === "no_access_link") secret.appendChild(baueFeld(x)); });
     if (!isLocked(state)) secret.appendChild(baueTeilKnoepfe());
     out.push(secret);
@@ -2347,7 +2352,7 @@ var NeuFormular = (function () {
     addFiles: function (name) {
       if (!direct.canAttach()) return;
       name = name || direct.defaultBody();
-      if (!name) { direct.askUnlock(); return; }
+      if (!name || (name === "secret" && isLocked(aktiv))) { direct.askUnlock(); return; }
       if (!direct.active()) { direct.connectDialog(function () { direct.addFiles(name); }); return; }
       var input = F.el('<input type="file" accept="' + FILE_ACCEPT + '" multiple hidden>');
       document.body.appendChild(input);

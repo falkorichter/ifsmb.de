@@ -884,6 +884,7 @@ word_swap_editor:
   status_manual: Copying didn't work – please copy the text below and paste it on GitHub.
 
 crypto:
+  add_file_help: "uploaded encrypted"
   public_part: "Public text"
   secret_part: "Encrypted text"
   secret_label: "Encrypted text (Markdown)"

@@ -1149,7 +1149,7 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .form-crypto-row { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .form-crypto-row input { flex: 1; min-width: 10rem; width: auto; }
 .form-crypto-error { color: #cf222e; margin: .4rem 0 0; }
-.form-part-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.form-part-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .form-part-actions > .note { flex-basis: 100%; margin: 0; }
 .form-part-actions > .note[hidden] { display: none; }
 /* follow-up question on top of the ✏️ form (assets/js/neu.js, #425) */

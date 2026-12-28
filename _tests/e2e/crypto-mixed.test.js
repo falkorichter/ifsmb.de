@@ -223,3 +223,27 @@ test("🔀 beide ändern den geheimen Text → Konflikt ohne Chiffretext, „Mei
   await send(alice);
   assert.match(await secretOf(savedFile(page)), /Fassung Alice/);
 }));
+
+test("📎 Datei im verschlüsselten Editor: gesperrt fragt nach dem Passwort, danach nur als .blob, öffentlicher Text unberührt", { skip: NO_PROJECT }, () => withMixedPage(async ({ page }) => {
+  const gcode = path.join(env.tmp, "geheim.gcode");
+  fs.writeFileSync(gcode, "G28 ; home\n");
+  const alice = await env.person("token-alice");
+  await alice.openEdit(page.url);
+  await alice.page.click("#neu-dialog [data-secret-files]");
+  await alice.waitStatus(/entsperren/);
+  await unlock(alice);
+  // the cursor was last in the public text – the file goes into the encrypted one anyway
+  await alice.page.evaluate(() => document.querySelector('#neu-dialog [name="text"]').dispatchEvent(new Event("click", { bubbles: true })));
+  alice.page.queueFiles([gcode]);
+  await alice.page.click("#neu-dialog [data-secret-files]");
+  await alice.page.waitFor(() => /geheim\.gcode/.test(document.querySelector('#neu-dialog [name="secret"]').value));
+  assert.doesNotMatch(await alice.value("text"), /gcode/);
+  await alice.page.waitFor(() => /geheim\.gcode\.blob/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
+  const pr = await send(alice);
+  assert.deepEqual(pr.files.map((f) => f.filename.split("/").pop()).filter((n) => !/\.md$/.test(n)), ["geheim.gcode.blob"]);
+  // what was uploaded opens with the page's password
+  const md = savedFile(page), payload = CP.parseEncryptedBody(bodyOf(md).match(/<script[^]*?<\/script>/)[0]);
+  const bytes = Buffer.from(env.control.readFile({ ref: pr.head.ref, path: pr.files.find((f) => /blob$/.test(f.filename)).filename }).base64, "base64");
+  const key = await CP.deriveKey(PASSWORD, Buffer.from(payload.kdf.salt, "base64"), payload.kdf.iterations);
+  assert.equal(Buffer.from(await CP.decryptData(bytes.subarray(12), bytes.subarray(0, 12), key)).toString(), "G28 ; home\n");
+}));
