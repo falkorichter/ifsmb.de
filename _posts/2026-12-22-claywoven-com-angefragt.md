@@ -68,14 +68,18 @@ Use the [contact page on claywoven.com](https://claywoven.com/contact-us/) if yo
     "salt": "kp+alpcdjMoW4FEGjcRZ/w==",
     "iterations": 600000
   },
-  "iv": "CjJl5RjrrGBnkC8v",
-  "data": "bngIVC+rA6LQLk2cVk3Eq7gSQRtAfkT5nOPdrZoE9QOELtr2ruJk4GzilaneREipJ8Sud4hwrpllhsl0fswOasu8clLp2zZV/pNUAR6XEnAaC6JhcwDoAsGrCG5OUKxLfyXSjIti8/WYG/M=",
+  "iv": "9THO/4ZE8pzuqP1d",
+  "data": "ZAEl00L3ijLpy0HzA2VljM0LicRQUDQbEtysL58LhXsZTPAXAwTSkUC5nzAsBsJReM/Q/7FW3ZXUF5KtBcLHWAGtOVtfpuvAEOChA+B/04zVwg3Exi4vkEP6YF+b3KSquRB9xLiP5IKblgci2JuZnXRuN8jKxYBf3wUDBbXRee4ZlYTIffT1dM+wdFACK1s9IMUUqzh3f0vJb7YURf5CC5Qw4iJu3LEHpD2nlDeqbhx9udy7xpFR2Y0nE5/vGbVb6Jcf9EGpUZXJG0KDSvlkqaJVEg6nVSyD1fZ0y+bCLmez7/Xft4JOq7LECt6y9B0xcOnouz3TYsjTma4q",
   "attachments": [
     {
       "name": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg",
       "blob": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg.blob",
       "mime": "image/jpeg"
     }
-  ]
+  ],
+  "files": {
+    "iv": "3LCMVeSXgCOwf/zM",
+    "data": "OhJtlDE5jLK8pFfc7LL0ar1GaUtpfGg5OwZsSo1xtaQr7P3gPW5yYiRF3AylIPW1ybpTxv8eHykVB2i06xJl8Ld6zgT4dDryIBbu+oodMa0eQ0nKCeXiy+DReSsc9+GMmDvf2my59ID65zoOmilBf1A+yCu7OwmuzBBaQ7I4xw15zUJtbzIaxA961bznV4p9e7+gyRrVNGfuedQyNOBEVWhGt6VXRK8W9zIkhfu8+F4yE5cbH5y0QNBUfVMt2Mv3WPoM2cduYS/rN1RX7E1tx522t0MmkZ0IdiE/mk/6wcphEMYUYfU8Gv9k"
+  }
 }
 </script>
