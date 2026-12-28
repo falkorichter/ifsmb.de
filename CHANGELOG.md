@@ -50,6 +50,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 - „💬 Frage oder Kommentar?“ steht jetzt direkt unter dem Inhalt, über den „Verbindungen“, und ist so breit wie der Text (`_includes/verbindungen.html` bindet ihn ein; Seiten ohne „Verbindungen“ zeigen ihn wie bisher unter dem Inhalt).
 
 ### Behoben
+- **E2E-Test des Gerätefilters schlägt nicht mehr zufällig fehl (#533):** Nach „Alle zeigen“ zählte der Test die Karten manchmal, während die neu geladene Seite noch aufgebaut wurde (z. B. 0 statt 54). Er wartet jetzt, bis die Filterleiste steht, und vergleicht mit der Zahl der Geräte in der gebauten Seite.
 - **Verschlüsselte Seiten: ` ```Text``` ` in einer Zeile verschluckte den Rest.** Der Renderer hielt es für den Anfang eines Codeblocks, alles danach (auch Bilder) erschien als Rohtext. Jetzt ist es Code im Fließtext, wie auf normalen Seiten.
 - **Neues Passwort machte Anhänge unlesbar:** Wer das Passwort einer verschlüsselten Seite änderte, konnte sie mit Fotos oder Dateien danach nicht mehr öffnen. Jetzt werden sie mit dem neuen Passwort neu verschlüsselt.
 - Foto-Editor: Bei mehreren Fotos auf einmal konnte er beim zweiten hängen bleiben, wenn es sehr schnell öffnete (`assets/js/photo-editor.js`).

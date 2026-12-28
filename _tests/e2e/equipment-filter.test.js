@@ -71,8 +71,16 @@ test("?owner=<Besitz> zeigt nur dessen Geräte, „Alle zeigen“ hebt den Filte
   const counts = await p.page.evaluate(() => [...document.querySelectorAll("[data-equipment-count]")].map((c) => Number(c.textContent)));
   assert.equal(counts.reduce((a, b) => a + b, 0), shown.length);
   await p.page.click(".equipment-filter-status a");
-  await p.page.waitFor(() => !document.querySelector(".equipment-filter-status"));
-  assert.equal((await visible(p)).length, await total(p));
+  // the link loads the page again. "No status line" alone is also true while the new page is still being parsed – then
+  // the two counts below may see different numbers of cards. The bar appears once the deferred filter script has run,
+  // i.e. after the whole page is parsed.
+  await p.page.waitFor(() => {
+    const bar = document.querySelector("[data-equipment-filter]");
+    return !!bar && !bar.hidden && !document.querySelector(".equipment-filter-status");
+  });
+  const all = (await visible(p)).length;
+  assert.equal(all, EQ.total);
+  assert.equal(all, await total(p));
 });
 
 test("?location=<Ort> zeigt die Geräte, die dort stehen", { skip: !EQ.location && "keine Geräte mit Standort-Partner" }, async () => {
