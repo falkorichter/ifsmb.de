@@ -66,13 +66,12 @@ async function send(p) {
 test("✏️ gemischte Seite ohne Passwort: öffentlicher Text änderbar, verschlüsselter Block bleibt Byte für Byte", { skip: NO_PROJECT }, () => withMixedPage(async ({ page, block }) => {
   const alice = await env.person("token-alice");
   await alice.openEdit(page.url);
-  assert.deepEqual(await parts(alice), { text: true, secret: true, public_after: true });
-  assert.equal(await alice.value("text"), "Öffentlich davor.");
-  assert.equal(await alice.value("public_after"), "Öffentlich danach.");
+  assert.deepEqual(await parts(alice), { text: true, secret: true });
+  assert.equal(await alice.value("text"), "Öffentlich davor.\n\nÖffentlich danach.", "ein öffentlicher Editor mit allem");
   assert.equal(await alice.value("secret"), null, "gesperrt: kein Editor");
-  await alice.fill({ text: "Öffentlich davor, neu." });
+  await alice.fill({ text: "Öffentlich davor, neu.\n\nÖffentlich danach." });
   await send(alice);
-  assert.equal(bodyOf(savedFile(page)), "\nÖffentlich davor, neu.\n\n" + block + "\n\nÖffentlich danach.\n");
+  assert.equal(bodyOf(savedFile(page)), "\nÖffentlich davor, neu.\n\nÖffentlich danach.\n\n" + block + "\n");
 }));
 
 test("✏️ gemischte Seite entsperrt: nur der geheime Text ändert sich, nichts davon im Klartext in Datei oder Entwurf", { skip: NO_PROJECT }, () => withMixedPage(async ({ page }) => {

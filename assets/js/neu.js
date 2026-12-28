@@ -474,8 +474,8 @@ var NeuFormular = (function () {
         // never the secret plain text: only its encrypted block, inside the public text like in the file. Without a
         // password there is no block yet – then the draft only has the public text.
         var block = aktiv.w.encrypted ? c.encryptedBlock || c.initialEncryptedBlock || "" : "";
-        wDraft = Object.assign({}, aktiv.w, { encrypted: !!block, text: c.unreadable ? block : block ? composeBody(c.parts, aktiv.w.text, block, aktiv.w.public_after) : publicText(aktiv) });
-        delete wDraft.secret; delete wDraft.public_after;
+        wDraft = Object.assign({}, aktiv.w, { encrypted: !!block, text: c.unreadable ? block : block ? composeBody(c.parts, aktiv.w.text, block) : publicText(aktiv) });
+        delete wDraft.secret;
       }
       localStorage.setItem(aktiv.schluessel, JSON.stringify({ w: wDraft, beruehrt: aktiv.beruehrt, source: aktiv.edit && aktiv.edit.source, pr: aktiv.prBase || null, savedAt: Date.now() }));
     } catch (e) { /* storage blocked */ }
@@ -506,25 +506,25 @@ var NeuFormular = (function () {
   // ---------- public and encrypted text side by side ----------
   // The body is <public text> <script class="encrypted-data">…</script> <public text> (_includes/encrypted.html). In a file
   // (w0, drafts) "text" is this whole body. In the open form it is taken apart (initCryptoState): w.text is the public
-  // text, w.secret the text inside the block, w.public_after public text below the block (only on pages that have some).
+  // text, w.secret the text inside the block. Public text below the block (hand-written files) is shown at the end of the
+  // public text; it stays below the block until the public text is edited.
   // There is no checkbox: a page is encrypted (w.encrypted) as long as there is secret text, see syncEncrypted.
   var ENCRYPTED_RE = /<script\s+type=["']application\/json["']\s+class=["']encrypted-data["']\s*>[\s\S]*?<\/script>/i;
   var ENCRYPTED_MARK = /class=["']encrypted-data["']/gi;
-  var BODY_FIELDS = ["text", "secret", "public_after"];
+  var BODY_FIELDS = ["text", "secret"];
   function extraBodyFields() {
     return [feld("langtext", "secret", t("crypto.secret_label", null, "Verschlüsselter Text (Markdown)"), { markdown: true, zeilen: 6,
-      platzhalter: t("crypto.secret_placeholder", null, "Nur mit Passwort lesbar – mitsamt den Fotos und Dateien, die hier stehen") }),
-      feld("langtext", "public_after", t("crypto.public_after", null, "Text unter dem verschlüsselten Teil (Markdown)"), { markdown: true, zeilen: 4 })];
+      platzhalter: t("crypto.secret_placeholder", null, "Nur mit Passwort lesbar – mitsamt den Fotos und Dateien, die hier stehen") })];
   }
   function trimText(s) { return String(s || "").replace(/^(?:[ \t]*\n)+/, "").replace(/\s+$/, ""); }
-  // text around the one encrypted block → { before, block, after (exact), beforeText, afterText (for the fields) };
+  // text around the one encrypted block → { before, block, after (exact), text (all public text, for the field) };
   // null without a block or with several
   function splitBody(text) {
     text = String(text || "");
     var m = text.match(ENCRYPTED_RE);
     if (!m || (text.match(ENCRYPTED_MARK) || []).length !== 1) return null;
     var before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
-    return { before: before, block: m[0], after: after, beforeText: trimText(before), afterText: trimText(after) };
+    return { before: before, block: m[0], after: after, text: [before, after].map(trimText).filter(Boolean).join("\n\n") };
   }
   // the same for the values of a file, plus the block's payload – null if the form can't safely take the body apart
   function encryptedParts(w0) {
@@ -536,22 +536,15 @@ var NeuFormular = (function () {
   function hasUnreadableBody(w0) {
     return w0.encrypted === true && /class=["']encrypted-data["']/i.test(w0.text) && !encryptedParts(w0);
   }
-  // Body from the public text and the encrypted block. A public part that was not changed keeps its exact bytes.
-  function composeBody(parts, before, block, after) {
-    function side(raw, old, value, isBefore) {
-      var v = trimText(value);
-      if (v === old) return raw;
-      if (!v) return "";
-      var gap = (raw.match(isBefore ? /\s*$/ : /^\s*/) || [""])[0];
-      if (!/\n[ \t]*\n/.test(gap)) gap = "\n\n"; // Markdown needs an empty line around the block
-      return isBefore ? v + gap : gap + v;
-    }
-    parts = parts || { before: "", after: "", beforeText: "", afterText: "" };
-    return side(parts.before, parts.beforeText, before, true) + block + side(parts.after, parts.afterText, after, false);
+  // Body from the public text and the encrypted block. Public text that was not changed keeps its exact bytes (and place).
+  function composeBody(parts, text, block) {
+    var v = trimText(text);
+    if (parts && v === parts.text) return parts.before + block + parts.after;
+    return (v ? v + "\n\n" : "") + block + "\n";
   }
   // everything people without the password will read
   function publicText(state) {
-    return state.w.public_after ? [state.w.text, state.w.public_after].map(trimText).filter(Boolean).join("\n\n") : state.w.text || "";
+    return state.w.text || "";
   }
   function linksTo(text, url) {
     return new RegExp("\\]\\(\\s*<?" + url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[\\s)>#?])").test(String(text || ""));
@@ -595,13 +588,13 @@ var NeuFormular = (function () {
       error: ""
     };
     if (on) {
-      state.w.secret = ""; state.w.public_after = "";
+      state.w.secret = "";
       // (an encrypted page whose draft has no block any more: the encrypted part is back, with the public text of the page)
-      if (now || parts) { state.w.text = (now || parts).beforeText; state.w.public_after = (now || parts).afterText; }
+      if (now || parts) state.w.text = (now || parts).text;
       else if (unreadable) state.w.text = "";
       syncEncrypted(state);
       // which editors are open: the encrypted one only where there is something in it, the public one unless all is encrypted
-      if (!state.open) state.open = { text: !(state.w.encrypted && !publicText(state)), secret: false, public_after: true };
+      if (!state.open) state.open = { text: !(state.w.encrypted && !publicText(state)), secret: false };
       if (state.w.encrypted) state.open.secret = true;
     }
     // title images already moved into the encrypted text (migratePublicImagesToEncrypted) before the draft was saved
@@ -710,7 +703,7 @@ var NeuFormular = (function () {
     if (!state || !state.crypto) return state ? state.w.text : "";
     var c = state.crypto;
     if (c.unreadable) return c.initialEncryptedBlock;
-    return state.w.encrypted ? composeBody(c.parts, state.w.text, blockForSave(state), state.w.public_after) : publicText(state);
+    return state.w.encrypted ? composeBody(c.parts, state.w.text, blockForSave(state)) : publicText(state);
   }
   function blockForSave(state) {
     var c = state.crypto;
@@ -1105,7 +1098,6 @@ var NeuFormular = (function () {
     state.felder.forEach(function (x) { if (x.name === "no_access_link") secret.appendChild(baueFeld(x)); });
     if (!isLocked(state)) secret.appendChild(baueTeilKnoepfe());
     out.push(secret);
-    if (state.w.public_after || (state.crypto.parts && state.crypto.parts.afterText)) out.push(baueTeil("public_after", "🌍 " + t("crypto.public_after_part", null, "Öffentlicher Text darunter"), [baueFeld(extra[1])]));
     fuelleCryptoBox(secret);
     zeigeTeile(out);
     return out;
@@ -1146,7 +1138,7 @@ var NeuFormular = (function () {
       if (b.hasAttribute("data-part-remove")) { ask.hidden = false; return; }
       if (b.hasAttribute("data-part-cancel")) { ask.hidden = true; return; }
       if (b.hasAttribute("data-part-move")) {
-        apply({ secret: [state.w.text, state.w.secret, state.w.public_after].map(trimText).filter(Boolean).join("\n\n"), text: "", public_after: "" }, { text: false, secret: true });
+        apply({ secret: [state.w.text, state.w.secret].map(trimText).filter(Boolean).join("\n\n"), text: "" }, { text: false, secret: true });
         state.crypto.moved = true;
         syncEncrypted(state);
         migratePublicImagesToEncrypted(state);
@@ -1171,7 +1163,6 @@ var NeuFormular = (function () {
     function show(sel, on) { var el = find(sel); if (el) el.hidden = !on; }
     function label(name, text) { var el = find('[data-part="' + name + '"]'); if (el) el.querySelector("[data-part-state]").textContent = text; }
     label("text", trimText(w.text) ? t("crypto.state_public", null, "für alle lesbar") : t("crypto.state_empty", null, "leer"));
-    label("public_after", t("crypto.state_public", null, "für alle lesbar"));
     label("secret", isLocked(state) ? t("crypto.state_locked", null, "gesperrt – Passwort eingeben") : w.encrypted ? t("crypto.state_secret", null, "nur mit Passwort lesbar") : t("crypto.state_optional", null, "leer – optional"));
     show("[data-part-move]", isPublic);
     show("[data-part-remove]", w.encrypted);
@@ -1849,11 +1840,11 @@ var NeuFormular = (function () {
         }
         initCryptoState(state, true);
         var c = state.crypto;
-        if (sp && !c.unreadable) { state.w.text = sp.beforeText; state.w.public_after = sp.afterText; }
+        if (sp && !c.unreadable) state.w.text = sp.text;
         c.moved = prev.moved;
         if (inBase && !c.unreadable) {
           var restore = function () {
-            if (!sp) { state.w.secret = ""; state.w.text = res.w0.text; state.w.public_after = ""; return; } // encrypted part removed here
+            if (!sp) { state.w.secret = ""; state.w.text = res.w0.text; return; } // encrypted part removed here
             if (own) { state.w.secret = prevSecret; c.password = prev.password; }
           };
           if (keepUnlocked(state, prev)) restore();
@@ -1887,7 +1878,7 @@ var NeuFormular = (function () {
         // secret text is only taken from the draft for a page that is not encrypted yet; else the block of the page stays
         if (oldParts) {
           values.encrypted = true;
-          values.text = draftParts ? composeBody(oldParts, draftParts.beforeText, oldParts.block, draftParts.afterText) : old.w0.text;
+          values.text = draftParts ? composeBody(oldParts, draftParts.text, oldParts.block) : old.w0.text;
         }
         var mine = editedText(state.schema, old, values);
         if (mine === draft.source) return; // the draft had no changes
@@ -2083,7 +2074,7 @@ var NeuFormular = (function () {
     },
     unassign: function (p, slot) {
       if (slot.body) {
-        (slot.body === "secret" ? ["secret"] : ["text", "public_after"]).forEach(function (n) { if (aktiv.w[n]) replaceIn(n, withoutFile(aktiv.w[n], direct.url(p))); });
+        replaceIn(slot.body, withoutFile(aktiv.w[slot.body] || "", direct.url(p)));
       } else {
         direct.setField(slot.feld, "");
         if (slot.alt) direct.setField(slot.alt, "");
@@ -3051,7 +3042,7 @@ var NeuFormular = (function () {
   function mineSource(state) {
     var c = state.crypto;
     if (!c || !state.w.encrypted || c.unreadable) return dateiInhalt();
-    return editedText(state.schema, state.edit, Object.assign({}, state.w, { text: composeBody(c.parts, state.w.text, OWN_BLOCK, state.w.public_after) }));
+    return editedText(state.schema, state.edit, Object.assign({}, state.w, { text: composeBody(c.parts, state.w.text, OWN_BLOCK) }));
   }
   // FileMerge.merge for pages with an encrypted block (others: unchanged). build() → the merged file with OWN_BLOCK (my
   // secret text) or BASE_BLOCK (the one in theirs) as stand-in; changed on both sides → a conflict { where: "secret" }.
@@ -3254,7 +3245,7 @@ var NeuFormular = (function () {
       });
     });
   }
-  // (changes.text = the secret text, changes.public_text = the public text above it)
+  // (changes.text = the secret text, changes.public_text = the public text)
   // 2) Encrypt an existing (unencrypted or already encrypted) file with changes and a password → Promise<{ content, payload }>
   function encryptEditedFile(type, source, changes, password, path) {
     var schema = TYPEN[type], editObj = readSource(schema, source, path);
@@ -3263,7 +3254,7 @@ var NeuFormular = (function () {
     var parts = encryptedParts(editObj.w0), existingPayload = parts && parts.payload;
     var w = Object.assign(JSON.parse(JSON.stringify(editObj.w0)), changes || {}, { encrypted: true });
     function result(block, payload) {
-      var wOut = Object.assign({}, w, { text: composeBody(parts, "public_text" in w ? w.public_text : parts ? parts.beforeText : "", block, parts ? parts.afterText : "") });
+      var wOut = Object.assign({}, w, { text: composeBody(parts, "public_text" in w ? w.public_text : parts ? parts.text : "", block) });
       return { content: editedText(schema, editObj, wOut), payload: payload };
     }
     if (parts && !(changes && "text" in changes)) return Promise.resolve(result(parts.block, existingPayload)); // secret part unchanged

@@ -886,8 +886,6 @@ word_swap_editor:
 crypto:
   public_part: "Public text"
   secret_part: "Encrypted text"
-  public_after_part: "Public text below it"
-  public_after: "Text below the encrypted part (Markdown)"
   secret_label: "Encrypted text (Markdown)"
   secret_placeholder: "Only readable with the password – including the photos and files placed here"
   state_public: "anyone can read it"
