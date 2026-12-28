@@ -24,6 +24,8 @@ beide Richtungen (ein Eintrag auf einer der beiden Seiten reicht).
 Frühere deutsche Adressen (`/projekte/…`, `/kalender/…`, `/herausforderungen/…`, `/ausstattung/…`,
 `/partner/…`, `/presse/…`, `/news/persoenlich/`, `/suche/`, `/netzwerk/`, `/karte/`, `/stichworte/`) leitet `_plugins/alte_adressen.rb` automatisch weiter.
 
+**Werkzeuge** sind normale Seiten (z. B. `/ornament-macher/`) mit `tool: true` und optional `tool_icon: "🎄"` im Front Matter – `/news/` listet sie unter „🧰 Werkzeuge zum Ausprobieren“ (Text aus `lead`, Zahl der Beiträge mit der Seite in `linked`).
+
 ## Wie sie zusammenhängen
 
 Jede Ressource zeigt mit ihren Feldern auf andere. Die Pfeile gelten immer auch rückwärts:
@@ -207,7 +209,7 @@ trägt sie überall dieselbe uuid – beim Zusammenführen der Graphen wird dara
 Personen haben nie dieselbe uuid, auch nicht bei gleichem Namen oder Kürzel.
 **`same_as`** (Partner, Geräte, Personen; eine absolute https-Adresse oder eine Liste) sagt: „das ist dasselbe wie diese Seite
 auf einer anderen Instanz oder Website“ – auch ohne gemeinsame uuid, also auch für Partner aus `_data/`. Der Knoten trägt dann
-`"same_as": ["https://35services.ifsmb.de/partners/35-services-e-v/"]` (nur wenn gesetzt; Format bleibt Version 1), die
+`"same_as": ["https://35services.ifsmb.de/"]` (nur wenn gesetzt; Format bleibt Version 1), die
 Microdata der Seite `<link itemprop="sameAs" href="…">` (Partnerseiten nehmen den Wert aus dem Partner-Eintrag). Damit kann
 eine andere Instanz Knoten finden, die auf eine ihrer eigenen Seiten zeigen (eingehende Links, #299). `_plugins/same_as.rb`
 prüft beim Bauen: nur https, keine Adresse der eigenen Website.
@@ -286,6 +288,7 @@ Jede Seite kann ein eigenes Aussehen haben. Welches gilt, entscheidet (das erste
 | `offene-werkstaetten` | Offene Werkstätten | [offene-werkstaetten.org](https://offene-werkstaetten.org/de) |
 | `rfflabs` | RFFLabs | [rfflabs.fr](https://www.rfflabs.fr/) |
 | `slop` | Slop ✨ | [Slopstrap](https://slopstrap.mikelacher.com/) (Parodie auf den „vibecoded“-Look; nur nachgebaut, kein Code übernommen) |
+| `augenrahmen` | augenrahmen | [augenrahmen.de](https://augenrahmen.de/) (Alexander Riedel; dunkel mit Gold und Petrol, nur der Look nachgebaut, keine Dateien übernommen) – auf seinem Teamprofil und seinen eigenen Projekten und Beiträgen |
 
 - Liste: `_data/themes.yml`; das Layout schreibt `data-theme` und `data-page-theme` auf `<html>`, Stile in
   `assets/css/themes.css`, Auswahl im Footer `assets/js/theme.js`.
@@ -324,6 +327,28 @@ footer:
 ```
 
 Links auf Seiten, die eine Instanz nicht hat (`/spenden/`, `/angebot/`, `/todos/` …), stehen in den Layouts in `{% ifpage … %}` und fallen dann weg (`_plugins/instanz.rb`).
+
+## Wiedervorlage
+
+Jede Ressource (Beitrag, Termin, Projekt, Gerät, Herausforderung, Teamprofil, Presse, Seite) und jeder Partner bzw. Pressebericht in `_data/` kann **ein** Datum zur Wiedervorlage tragen. Es verbindet nichts – es ist nur ein Merker zum Planen.
+
+```
+   follow_up: 2027-01-15  ──► /wiedervorlage/  (nach Datum, Filter: Zeitraum, Art, Text)
+                          ──► ✏️-Formular: „weitere Wiedervorlage oder erledigt?“
+                                 ✅ Erledigt  → Zeile verschwindet aus der Datei
+                                 +1 Woche …   → neues Datum (ab heute)
+```
+
+## Kurzlinks
+
+Eine Seite mit `short_link` im Front Matter ist zusätzlich unter `/s/<code>/` erreichbar (`_plugins/short_links.rb`, Weiterleitung). Ohne `short_link` gibt es keinen Kurzlink.
+
+```
+ _projects/3d-druck-ag-ktg.md
+   short_link: ktg   ──► /s/ktg/  ──► /projects/3d-druck-ag-ktg/
+```
+
+Jeder Code nur einmal (sonst Build-Fehler).
 
 ## Sichtbarkeit
 

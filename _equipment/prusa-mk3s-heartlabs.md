@@ -6,10 +6,11 @@ summary: Ein MK3S von HeartLabs – wird gerade bei 35services wieder flott gema
 owner_team: falko-richter
 location_partner: 35 services e. V.
 location: 35services e.V. (in Reparatur)
-image: /assets/images/ausstattung/illustration-drucker.svg
-image_alt: "Illustration eines kartesischen 3D-Druckers (kein Foto des Geräts)"
+image: /assets/images/ausstattung/prusa-mk3s-heartlabs/01.jpg
+image_alt: Drucker als filamenthalter
 image_is_illustration: true
 tags: [prusa-mk3s, prusa-mk3s-heartlabs, 3d-drucker, 35services, heartlabs]
+social_media_preview_image: /assets/images/ausstattung/prusa-mk3s-heartlabs/01-social.jpg
 uuid: 4c5d9773-f63e-44e6-b398-f44643a6ff28
 ---
 

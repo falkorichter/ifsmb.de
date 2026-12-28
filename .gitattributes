@@ -1,1 +1,4 @@
 calendar.ics -text
+
+# CHANGELOG.md: entries are only added – on a conflict keep both sides (built-in union driver)
+CHANGELOG.md merge=union

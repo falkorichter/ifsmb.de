@@ -44,7 +44,7 @@ nehmen zusätzlich volle URLs an, z. B. `team: [falko-richter, https://35service
   # _data/partners.yml auf ifsmb.de
   - name: 35 services e. V.
     page: /partners/35services/
-    same_as: https://35services.ifsmb.de/partners/35-services-e-v/
+    same_as: https://35services.ifsmb.de/
   ```
 
   Steht in den Microdata (`<link itemprop="sameAs">`), in der Box „🤖 Maschinenlesbar“ und am Knoten in `graph.json`

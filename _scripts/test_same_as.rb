@@ -31,7 +31,7 @@ require_relative "../_plugins/same_as"
 class SameAsTest < Minitest::Test
   ROOT = File.expand_path("..", __dir__)
   SITE_DIR = File.join(ROOT, "_site")
-  PEER = "https://35services.ifsmb.de/partners/35-services-e-v/"
+  PEER = "https://35services.ifsmb.de/"
 
   FakeSite = Struct.new(:config, :data, :collections, :pages)
   FakeDoc = Struct.new(:relative_path, :data)

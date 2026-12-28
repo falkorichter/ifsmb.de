@@ -236,3 +236,29 @@ test("SafeMarkdown: 3D-Modelle, Audio, Video als eigene Zeile + „📎 Dateien�
   const bad = SafeMarkdown.render("![x](javascript:alert(1).stl)\n");
   assert.ok(!bad.includes("javascript:"), bad);
 });
+
+test("SafeMarkdown: heading anchors {#id} and jump links stay in the tab", () => {
+  const html = SafeMarkdown.render("## Update {#update-2026-12-16}\n\n[Details](#update-2026-12-16) [Seite](/news/)\n\n## Kaputt {#a\"b}", []);
+  assert.match(html, /<h2 id="update-2026-12-16">Update<\/h2>/);
+  assert.match(html, /<a href="#update-2026-12-16">Details<\/a>/);
+  assert.match(html, /<a href="\/news\/" target="_blank" rel="noopener">Seite<\/a>/);
+  assert.doesNotMatch(html, /id="a/);
+});
+
+test("SafeMarkdown: task lists \"- [ ]\" / \"- [x]\" as disabled checkboxes like kramdown", () => {
+  const html = SafeMarkdown.render("- [ ] offen\n- [x] **erledigt**\n- normal\n\n- ohne Haken\n");
+  assert.match(html, /<ul class="task-list">\n<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" \/>offen<\/li>/);
+  assert.match(html, /<input type="checkbox" class="task-list-item-checkbox" disabled="disabled" checked="checked" \/><strong>erledigt<\/strong><\/li>/);
+  assert.match(html, /<li>normal<\/li>\n<\/ul>\n<ul>\n<li>ohne Haken<\/li>/);
+  assert.doesNotMatch(SafeMarkdown.render("- [<b>] x\n"), /checkbox/);
+});
+
+test("CryptoPage: attachments keep their order, even when a later one finishes first", async () => {
+  // A big first attachment takes longer to encrypt than the small ones after it
+  const big = new Uint8Array(8 * 1024 * 1024);
+  const list = [{ name: "gross.bin", data: big.buffer }];
+  for (let i = 0; i < 8; i++) list.push({ name: `klein-${i}.txt`, data: new TextEncoder().encode(String(i)).buffer });
+  const encrypted = await CryptoPage.encryptPage("x", "pw", list);
+  assert.deepEqual(encrypted.payload.attachments.map((a) => a.name), list.map((a) => a.name));
+  assert.deepEqual(encrypted.blobs.map((b) => b.filename), list.map((a) => a.name + ".blob"));
+});

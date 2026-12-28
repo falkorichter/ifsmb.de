@@ -4,20 +4,34 @@ title: Projekt-Ideen
 lead: Was man alles mit einem 3D-Drucker bauen kann – unsere Sammlung zum Stöbern und Nachbauen.
 permalink: /project/ideas/
 uuid: b3745d30-8b69-4c76-b404-53a480f39aae
+linked:
+  - /projects/3d-druck-ag-rosalind-franklin-gymnasium/
+  - /projects/3d-druck-fundgrube/
+  - /projects/modellbau-fundgrube/
 ---
 <div class="prose ideas" markdown="1">
 
 Hier sammeln wir Projekte, die uns begeistern – für AGs, Workshops oder einfach zum Nachbauen. ✅ heißt: Haben wir schon gebaut; 🕒 heißt: Bauen wir gerade. Die meisten Links führen zu [YouTube](https://www.youtube.com/), [Printables](https://www.printables.com/), [Thingiverse](https://www.thingiverse.com/) oder [Instructables](https://www.instructables.com/); wir binden nichts davon direkt ein.
 
+*Die Vorschaubilder unter jeder Kategorie sind Screenshots zu Werbezwecken – das Copyright bleibt bei den Urheber\*innen der verlinkten Seiten.*
+
 Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects/' | relative_url }}) vorbei oder [meldet euch]({{ '/angebot/' | relative_url }}).
 
 ## Fundgruben
+
+**Unsere eigenen Sammlungen** mit Tools, Websites und Mods:
+
+- [3D-Druck-Tools-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}) – Werkzeuge rund um den Drucker: Generatoren im Browser, Kalibrieren, Scannen, Firmware
+- [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}) – Elektronik, Fernsteuerung und FPV für RC-Modelle, zum Beispiel WLAN-Sticks als Videoempfänger
+
+**Seiten mit Modellen zum Nachbauen:**
 
 - [rcprinter.com](https://rcprinter.com/) – viele RC-Projekte (USA)
 - [an3drc.com](https://an3drc.com/) – viele RC-Modelle
 - [3dsets.com](https://3dsets.com/) – Bausätze für 3D-gedruckte RC-Autos
 - [printfully3d.com](https://www.printfully3d.com/)
 - [youmagine.com](https://youmagine.com/explore) – wow!
+- [4x3dmodels.eu](https://4x3dmodels.eu/pages/vehicles) – große RC-Modelle von 4x3D: Pistenraupen, Tatra und passende Elektronik
 
 ## Ferngesteuerte Fahrzeuge
 
@@ -27,6 +41,13 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
   - Teile: TPU 95A für die Ketten ([Beispiel](https://www.amazon.com/gp/product/B00TI3JUTM)), Getriebemotoren „100rpm 6V N20“ ([Suche bei AliExpress](https://de.aliexpress.com/w/wholesale-100rpm-6v-N20.html)), Motortreiber DRV8833 ([Doku](https://spacehal.github.io/docs/motor/drv8833))
 - ✅ **RC Dump Truck** – der passende Kipplaster dazu ([Video](https://youtu.be/DEg1vcA16jw)) – ebenfalls in der KTG-AG Jahr 1
 - **RC Skid Steer** auf youmagine – ein richtig erwachsenes Projekt ([Modell](https://youmagine.com/designs/f33b782a-935b-499d-b0d5-0b94b3e6fa24#overview))
+- **RC Mini-Radlader CT36** im Maßstab 1:14 ([Modell auf Cults](https://cults3d.com/de/modell-3d/spiel/rc-mini-radlader-ct36-1-14))
+
+![Vorschau: RC Skid Steer V2.0 (Vorschaubild von YouTube, © ProfessorBoots)](/assets/images/projekt-ideen/bagger-und-baustelle/01.jpg)
+![Vorschau: RC Dump Truck (Vorschaubild von YouTube, © ProfessorBoots)](/assets/images/projekt-ideen/bagger-und-baustelle/02.jpg)
+![Vorschau: RC Skid Steer im Maßstab 1:8,5 (Screenshot von youmagine, © AN3DRC)](/assets/images/projekt-ideen/bagger-und-baustelle/03.jpg)
+![Vorschau: RC Mini-Radlader CT36 (Screenshot von Cults, © CT3Ddesign)](/assets/images/projekt-ideen/bagger-und-baustelle/04.jpg)
+{: .gallery .gallery-small}
 
 ### Autos, Buggys und Trucks
 
@@ -47,17 +68,46 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **Ein 3D-gedrucktes RC-Chassis nach 6 Monaten Entwicklung** ([Video](https://www.youtube.com/watch?v=SWU7tfwpoAk))
 - **1:10-Militär-Truck** ([Instructables](https://www.instructables.com/3d-Printed-RC-Military-Truck/), [Video](https://youtu.be/Lvq_5YbNifo))
 - **VW-Bus T3** (Volkswagen Transporter) mit 313 mm Radstand ([Modell auf Cults](https://cults3d.com/de/modell-3d/werkzeuge/stl-3d-model-volkswagen-transporter-t3-313mm-wheelbase))
-- **Tatra 1:10** mit Metallgetriebe ([youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5))
+- **Tatra 817 Force** im Maßstab 1:10 von 4x3D – 3D-gedrucktes Chassis, Antriebsstrang aus Metall und Pendelachsen für viel Verschränkung; Druckdateien kostenpflichtig (49,99 $) ([Projektseite](https://4x3dmodels.eu/pages/1-10-tatra-817-force-1), [youmagine](https://youmagine.com/designs/2efd110f-b3f3-400f-9b9f-af0c296ae6d5), [Bauanleitung](https://docs.google.com/presentation/d/11vFY9dbqb34kOqC-ZX7X4ezUTRBTwc1zfAyt1EyJo7o/edit), [Teileliste](https://docs.google.com/spreadsheets/d/17D5hwOVWLm7rkHtdACSw--t2_GLQ63Qf-QD4TR8O2BY/edit))
+
+![Vorschau: Scarab (Screenshot von milli.wtf, © milli)](/assets/images/projekt-ideen/autos-buggys-trucks/01.jpg)
+![Vorschau: 1:8-Auto (Käfer-Karosserie auf Chassis) (Vorschaubild von YouTube, © Model FACTORY Builds)](/assets/images/projekt-ideen/autos-buggys-trucks/02.jpg)
+![Vorschau: Print-in-Place-RC-Auto (Vorschaubild von YouTube, © ValRC)](/assets/images/projekt-ideen/autos-buggys-trucks/03.jpg)
+![Vorschau: Tarmo5 (Vorschaubild von YouTube, © beyondRC)](/assets/images/projekt-ideen/autos-buggys-trucks/04.jpg)
+![Vorschau: DKS-Pro (Vorschaubild von YouTube, © Duke Doks)](/assets/images/projekt-ideen/autos-buggys-trucks/05.jpg)
+![Vorschau: CRAMER Truggy RC 4x4 (Vorschaubild von YouTube, © Duke Doks)](/assets/images/projekt-ideen/autos-buggys-trucks/06.jpg)
+![Vorschau: 3DSets Bamboo 4x4 (Vorschaubild von YouTube, © 3DPrintSOS)](/assets/images/projekt-ideen/autos-buggys-trucks/07.jpg)
+![Vorschau: Robak Buggy (Vorschaubild von YouTube, © robaki)](/assets/images/projekt-ideen/autos-buggys-trucks/08.jpg)
+![Vorschau: Trophy Truck ARES (Vorschaubild von YouTube, © Patrik Jackmass X Modelnest)](/assets/images/projekt-ideen/autos-buggys-trucks/09.jpg)
+![Vorschau: 3D-gedrucktes RC-Chassis (Vorschaubild von YouTube, © curv lab)](/assets/images/projekt-ideen/autos-buggys-trucks/10.jpg)
+![Vorschau: 1:10-Militär-Truck mit Ketten (Vorschaubild von YouTube, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/autos-buggys-trucks/11.jpg)
+![Vorschau: VW-Bus T3 (Screenshot von Cults, © myrc4x4)](/assets/images/projekt-ideen/autos-buggys-trucks/12.jpg)
+![Vorschau: Tatra 817 im Maßstab 1:10 (Screenshot von youmagine, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/autos-buggys-trucks/13.jpg)
+{: .gallery .gallery-small}
 
 ### Gelände, Ketten und Traktoren
 
 - **Thumper** – ein 1:8-Rock-Crawler im Jeep-CJ7-Stil ([Printables](https://www.printables.com/model/323433-thumper-18-scale-rc-car-cj7-rock-crawler-by-blackc))
+- **Jeep-Gladiator-Karosserie im Maßstab 1:10** – detailliertes Body-Kit von MrPaulM mit Innenraum, Türen zum Öffnen, klappbaren Spiegeln, magnetisch abnehmbarem Hardtop und funktionierenden Scheinwerfern; passt auf seine Pickup-Fahrgestelle (Heck- oder Allradantrieb, separat erhältlich), 61 cm lang, 38 cm Radstand; kostenpflichtig (25 €, nur private Nutzung) ([Cults](https://cults3d.com/en/3d-model/game/jeep-gladiator-body-kit-1-10)) – über die Kommentarfunktion vorgeschlagen
 - **4x4 Mini-RC-Crawler mit eigener Fernsteuerung** – 3D-gedruckter Crawler mit kleinen N20-Getriebemotoren und selbstgebautem RC-Controller von Pro Know ([Video](https://www.youtube.com/watch?v=nN-Kt9q44bw))
 - **Kettenfahrzeuge** ([Video 1](https://www.youtube.com/watch?v=q3XNYwNZ97w), [Video 2](https://youtu.be/6lUlWxRsPhI))
 - **RC Avatar Scorpion V2** ([Cults](https://cults3d.com/en/3d-model/game/rc-avatar-scorpion-v2), [Video](https://youtu.be/UkFCE25-XTs))
 - 🕒 **RC Tractor von ProfessorBoots** – wird gerade gebaut: [RC Tractor von ProfessorBoots bauen]({{ '/projects/rc-tractor-professorboots/' | relative_url }}) ([Printables](https://www.printables.com/model/1714813-rc-tractor), [John Deere Hood Mod](https://www.printables.com/model/1813353-john-deere-hood-mod-for-the-rc-tractor/files))
 - **OpenRC Tractor** – empfohlen von [Opa Andi]({{ '/team/opa-andi/' | relative_url }}) ([Printables](https://www.printables.com/model/318896-openrc-tractor-mk3-tea20))
-- **Pistenraupe** ([youmagine](https://youmagine.com/designs/34c46679-cdef-402c-94d7-eb25388172c3)) und [Bambu Labs „Santa's Snowcat“](https://www.youtube.com/watch?v=45_44t7ZurE) ([Video](https://youtu.be/nZYnPq2CSUg))
+- **Sno-Trac** – Pistenraupe im Maßstab 1:7 von 4x3D, für Tiefschnee gebaut: gedruckte Ketten, Metallgetriebe, Federung und LED-Lichtleiste; Druckdateien kostenpflichtig (49,99 $), Teile etwa 250–350 $ ([Projektseite](https://4x3dmodels.eu/pages/1-7-sno-trac-1), [youmagine](https://youmagine.com/designs/34c46679-cdef-402c-94d7-eb25388172c3), [Bauanleitung](https://docs.google.com/presentation/d/1Ho2mliru7-BRGllkCWKfHQRd-I-UMsHcgedZZyGmhdQ/edit), [Teileliste](https://docs.google.com/spreadsheets/d/1D6CUuHcwXe49Qji5yZTyiGilSDn4lRY6q_i4nv5RAno/edit))
+- **Snowcat mit 12-Wege-Schild** – die ganz große Pistenraupe im Maßstab 1:7 von 4x3D: etwa 1,4 m lang, 20 kg schwer, Antriebsstrang aus Metall und funktionierende Fräse; nichts für den Einstieg, Druckdateien kostenpflichtig (169,99 $, frühe Version), Teile etwa 600 $ ([Projektseite](https://4x3dmodels.eu/pages/4x3d-snowcat), [youmagine](https://youmagine.com/designs/ea2e008d-95f2-42de-b343-d7fddfc5ef6f), [Bauanleitung](https://docs.google.com/presentation/d/1zeX96ksQphkWWdNML7I4RQbTLtKoaM9uHr6PAA7IxFk/edit), [Teileliste](https://docs.google.com/spreadsheets/d/1acogJX6UBloWKKrjgky7VDnzbIDch6neih716BcUA1g/edit))
+- **Santa's Snowcat** – Pistenraupe von Bambu Lab ([Video 1](https://www.youtube.com/watch?v=45_44t7ZurE), [Video 2](https://youtu.be/nZYnPq2CSUg))
+
+![Vorschau: Thumper (Screenshot von Printables, © BlackCrow (RockyTop))](/assets/images/projekt-ideen/gelaende-ketten-traktoren/01.jpg)
+![Vorschau: Jeep-Gladiator-Karosserie (Screenshot von Cults, © MrPaulM)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/02.jpg)
+![Vorschau: 4x4 Mini-RC-Crawler (Vorschaubild von YouTube, © Pro Know)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/03.jpg)
+![Vorschau: Kettenfahrzeug (3D-gedruckter Panzer) (Vorschaubild von YouTube, © How To Mechatronics)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/04.jpg)
+![Vorschau: RC Avatar Scorpion (Vorschaubild von YouTube, © Craft Channel)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/05.jpg)
+![Vorschau: RC Tractor von ProfessorBoots (Screenshot von Printables, © ProfessorBoots)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/06.jpg)
+![Vorschau: OpenRC Tractor (Screenshot von Printables, © makitprojects)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/07.jpg)
+![Vorschau: Pistenraupe Sno-Trac im Maßstab 1:7 (Screenshot von youmagine, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/08.jpg)
+![Vorschau: Snowcat mit 12-Wege-Schild im Maßstab 1:7 (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/09.jpg)
+{: .gallery .gallery-small}
 
 ### Roboter
 
@@ -65,6 +115,14 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **PipBot** – ein 3D-gedruckter Roboter ([3Druck.com](https://3druck.com/diy/neue-version-des-3d-gedruckten-roboters-pipbot-erschienen-36124684/))
 - **Roboter mit Schraubenantrieb und Kamera** ([Instructables](https://www.instructables.com/3D-Printed-Screw-propelled-Robot-With-Video-Feed/), aus dem [Robotik-Wettbewerb 2023](https://www.instructables.com/contest/robotics2023/))
 - **Pi Cam** – eine ferngesteuerte Kamera mit Raspberry Pi ([raspberrypi.com](https://www.raspberrypi.com/news/pi-cam-a-raspberry-pi-powered-remote-camera/))
+- **„Teaching Claude with a Tomato“** von Mostly Automated – Idee für den Makespace am [Rosalind-Franklin-Gymnasium]({{ '/projects/3d-druck-ag-rosalind-franklin-gymnasium/' | relative_url }}) ([Short](https://youtube.com/shorts/-tmtfgocdVM))
+
+![Vorschau: Baby WALL-E (Vorschaubild von YouTube, © ProfessorBoots)](/assets/images/projekt-ideen/roboter/01.jpg)
+![Vorschau: PipBot (Screenshot von 3Druck.com, © 3D Honza)](/assets/images/projekt-ideen/roboter/02.jpg)
+![Vorschau: Roboter mit Schraubenantrieb und Kamera (Screenshot von Instructables, © gokux)](/assets/images/projekt-ideen/roboter/03.jpg)
+![Vorschau: Pi Cam (Screenshot von raspberrypi.com)](/assets/images/projekt-ideen/roboter/04.jpg)
+![Vorschau: Teaching Claude with a Tomato (Vorschaubild von YouTube, © Mostly Automated)](/assets/images/projekt-ideen/roboter/05.jpg)
+{: .gallery .gallery-small}
 
 ## Kamera und Optik
 
@@ -78,6 +136,11 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **Objektiv aus einer Kodak-Einwegkamera** ([Video](https://youtu.be/2ymKt4uhTOw))
 - **Fisheye-Makro-Objektiv** ([Video](https://youtu.be/o234jLTrtkw))
 
+![Vorschau: Wiggle-Linse (Vorschaubild von YouTube, © Mathieu Stern)](/assets/images/projekt-ideen/kamera-und-optik/01.jpg)
+![Vorschau: Objektiv aus einer Kodak-Einwegkamera (Vorschaubild von YouTube, © Mathieu Stern)](/assets/images/projekt-ideen/kamera-und-optik/02.jpg)
+![Vorschau: Fisheye-Makro-Objektiv (Vorschaubild von YouTube, © Micael Widell)](/assets/images/projekt-ideen/kamera-und-optik/03.jpg)
+{: .gallery .gallery-small}
+
 ## Für die Werkstatt
 
 - **3D-Scanner mit Drehteller** fürs Smartphone ([Thingiverse](https://www.thingiverse.com/thing:1762299), [Drehteller-Video](https://www.youtube.com/watch?v=UGwlAmcAsJ4), [30-$-Scanner zusammenbauen](https://www.youtube.com/watch?v=zzcjlBCsNWY)) – siehe auch unsere Idee [Einen OpenScan bauen?]({{ '/projects/openscan-bauen/' | relative_url }})
@@ -86,16 +149,45 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **Schleifpapier-Halter** ([Thingiverse](https://www.thingiverse.com/thing:2404850))
 - **Filamentführung** für den Prusa MK4 ([Video](https://www.youtube.com/watch?v=EtNKQZsVzmw)) und ein [PTFE-Adapter dafür](https://www.youtube.com/watch?v=S_doXKG_Bow)
 - **Filamentbox selber bauen** – die ursprüngliche Anleitung bei anybot3d ist leider nicht mehr erreichbar <span class="todo">[neuen Link suchen]</span>
+- **Pico MMU** – kleine Multi-Material-Einheit für Klipper-Drucker: ein Schrittmotor und ein Servo wechseln zwischen 4 Filamenten, Wechsel in etwa 20 Sekunden ([Wiki auf GitHub](https://github.com/lhndo/LH-Stinger/wiki/Pico-MMU)) – braucht Klipper/Kalico und einen Filamentsensor am Druckkopf
 - **CNC-Fräse aus dem 3D-Drucker** ([All3DP](https://all3dp.com/2/3d-printed-cnc/))
 - **Baukastensystem für Lampen und mehr** – mit einem Trick, Sand in Drucke zu füllen ([Video](https://www.youtube.com/watch?v=htj0Zp5YyEQ); die Produktseite der Schreibtischlampe bei properprinting.pro ist nicht mehr erreichbar)
 - **Werkzeug für Gewindeeinsätze** – setzt Einschmelzmuttern jedes Mal perfekt. Vielleicht sollten wir das mal bauen? ([Video](https://www.youtube.com/watch?v=ZkJdiu_l0eo&t=532s))
 
+![Vorschau: 3D-Scanner mit Drehteller (gescannte Figur) (Vorschaubild von YouTube, © Dave Clarke)](/assets/images/projekt-ideen/werkstatt/01.jpg)
+![Vorschau: Löt-Helfer „Soldering Fingers“ (Screenshot von Thingiverse, © mistertech)](/assets/images/projekt-ideen/werkstatt/02.jpg)
+![Vorschau: Schraubstock (Screenshot von Thingiverse, © TheGoofy)](/assets/images/projekt-ideen/werkstatt/03.jpg)
+![Vorschau: Schleifpapier-Halter (Screenshot von Thingiverse, © mightynozzle)](/assets/images/projekt-ideen/werkstatt/04.jpg)
+![Vorschau: Filamentführung für den Prusa MK4 (Vorschaubild von YouTube, © SuperheroDIY)](/assets/images/projekt-ideen/werkstatt/05.jpg)
+![Vorschau: CNC-Fräse aus dem 3D-Drucker (MPCNC) (Screenshot von All3DP, © allted via Thingiverse)](/assets/images/projekt-ideen/werkstatt/06.jpg)
+![Vorschau: Baukastensystem für Lampen (Vorschaubild von YouTube, © Proper Printing)](/assets/images/projekt-ideen/werkstatt/07.jpg)
+![Vorschau: Werkzeug für Gewindeeinsätze (Vorschaubild von YouTube, © Vector 3D)](/assets/images/projekt-ideen/werkstatt/08.jpg)
+{: .gallery .gallery-small}
+
 ## Zum Spaß
 
-- **Würfel** ([Short](https://youtube.com/shorts/r2-OGUu57pU))
+- ✅ **Würfelrad** – drehen statt werfen ([Thingiverse](https://www.thingiverse.com/thing:4809777), [Printables](https://www.printables.com/model/68835-rotating-dice), [Short](https://youtube.com/shorts/r2-OGUu57pU)) – von Opa Andi [schon gebaut]({{ '/projects/wuerfelrad-opa-andi/' | relative_url }})
 - **Kopfhörer** zum Selberdrucken ([Video](https://youtu.be/WQ7YDj36GPU))
 - **Superflexibles Filament** ([Video](https://www.youtube.com/watch?v=pysK-l3PTWY))
-- **Nachtlicht-Eule** 🦉 ([Video](https://youtu.be/x8SMtZ-UIlM))
+- **Zwölf praktische Drucke** von Marc3DP ([Video](https://youtu.be/x8SMtZ-UIlM)):
+  - Nachtlicht-Eule 🦉 für die Wand ([STLFLIX](https://platform.stlflix.com/product/night-owl-wall-light))
+  - Reifen als Aufbewahrungsbox ([Cults](https://cults3d.com/en/3d-model/game/tire-rim-storage-box))
+  - Mini-Mülleimer für den Schreibtisch ([Printables](https://www.printables.com/model/561643-mini-desktop-trash-can))
+  - Surrealistischer Blumentopf mit Ohren ([Cults](https://cults3d.com/en/3d-model/home/pot-surrealiste))
+  - Mini-Palettenregal ([Printables](https://www.printables.com/model/561782-mini-warehouse))
+  - Spielzeug-Blaster aus einem einzigen Teil ([Printables](https://www.printables.com/model/540528-one-piece-compliant-blaster))
+  - Ständer für den Xbox-Controller ([Printables](https://www.printables.com/model/449970-minimalistic-xbox-controller-stand))
+  - Ständer für Filamentspulen ([Printables](https://www.printables.com/model/313311-filament-spool-storage-stand))
+  - Eierbecher „EG2-D2“ ([Cults](https://cults3d.com/en/3d-model/home/eg2-d2))
+  - Dino als SD-Karten-Halter ([Cults](https://cults3d.com/en/3d-model/home/sdgosaurus-cute-sd-card-storage))
+  - Flexible Schale und Vase ([3DPrintShelf](https://3dprintshelf.com/product-details/1220/))
 - **Strickmaschine** zum Selberbauen ([3Druck.com](https://3druck.com/diy/3d-druck-modell-fuer-selbstgebaute-strickmaschine-veroeffentlicht-42124338/))
+
+![Vorschau: Würfelrad (Vorschaubild von YouTube, © Dombi3D)](/assets/images/projekt-ideen/zum-spass/01.jpg)
+![Vorschau: Kopfhörer zum Selberdrucken (Vorschaubild von YouTube, © DankPods)](/assets/images/projekt-ideen/zum-spass/02.jpg)
+![Vorschau: Superflexibles Filament (Vorschaubild von YouTube, © Maker's Muse)](/assets/images/projekt-ideen/zum-spass/03.jpg)
+![Vorschau: Zwölf praktische Drucke, unter anderem Palettenregal, Reifenbox und Dino-Kartenhalter (Vorschaubild von YouTube, © Marc3DP)](/assets/images/projekt-ideen/zum-spass/04.jpg)
+![Vorschau: Strickmaschine (Screenshot von 3Druck.com, Foto © R. Koolstar / Thingiverse)](/assets/images/projekt-ideen/zum-spass/05.jpg)
+{: .gallery .gallery-small}
 
 </div>

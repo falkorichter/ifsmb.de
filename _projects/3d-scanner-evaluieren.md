@@ -9,12 +9,6 @@ event_tag: 3d-scanner-evaluieren
 tags: [3d-scanner, creality-ferret-se]
 team:
   - falko-richter
-updates:
-  - date: 2026-11-07
-    text: >-
-      Erster Test: eine Enterprise aus Klemmbausteinen gescannt und auf dem Snapmaker U1
-      wieder ausgedruckt – mit Videos im Beitrag
-      [Klemmbaustein-Enterprise gescannt und gedruckt](/news/2026/11/07/klemmbaustein-enterprise-gescannt-und-gedruckt/).
 uuid: 9a4f79a5-be36-4025-8180-fd1028753e45
 ---
 

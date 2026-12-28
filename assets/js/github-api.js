@@ -261,10 +261,11 @@ var GitHubApi = (function () {
   // later changes from the forms can be added to it as more commits. → { number, title, url, branch } or null
   // Only pull requests the forms made (branch "web/…", see branchName): a code change someone opened by hand under
   // the same account must not get content commits mixed in.
+  // Drafts are never offered: a draft is unfinished work of its own, other content must not end up in it.
   // ownFormPulls: all of them, newest first → [{ number, title, url, branch }] (the form offers a choice)
   function ownFormPulls() {
     return Promise.all([whoAmI(), openPulls(true)]).then(function (res) {
-      var me = res[0], mine = res[1].filter(function (pr) { return pr.user === me.login && pr.sameRepo && /^web\//.test(pr.branch); });
+      var me = res[0], mine = res[1].filter(function (pr) { return pr.user === me.login && pr.sameRepo && !pr.draft && /^web\//.test(pr.branch); });
       if (!me.canPush) return [];
       mine.sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)) || b.number - a.number; });
       return mine.map(function (pr) { return { number: pr.number, title: pr.title, url: pr.url, branch: pr.branch }; });

@@ -10,6 +10,7 @@ links:
     url: https://github.com/35services-jan
   - title: Instagram
     url: https://www.instagram.com/bergstrube/
+same_as: [https://35services.ifsmb.de/team/jan/]
 uuid: f376b614-9f90-48e3-8adb-66fb5fe6511c
 ---
 

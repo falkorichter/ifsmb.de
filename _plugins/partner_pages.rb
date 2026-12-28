@@ -3,7 +3,7 @@
 # semantic connections („Verbindungen“: projects, events, posts, equipment … that name the partner). The entry's
 # `page` is set to that address, so every template that links partners (overview, „Verbindungen“, owners, network,
 # map) links the new page. Written pages (partners/<name>/index.md) always win.
-# Content: _includes/partner-seite.html. ✏️ opens the partner's data file on GitHub (page.path).
+# Content: _includes/partner-seite.html. ✏️ opens the form for _data/partner/<name>.yml, else the data file on GitHub.
 module IfsmbPartnerPages
   class Generator < Jekyll::Generator
     priority :high # after IfsmbEinzeldateien (:highest), which appends _data/partner/*.yml to the list
@@ -37,6 +37,12 @@ module IfsmbPartnerPages
           "path" => sources[pt["name"]] || "_data/partners.yml",
           "generated_partner_page" => true
         )
+        # an entry with its own file (_data/partner/<name>.yml) gets the ✏️ form (type "partner" in assets/js/neu.js,
+        # with the logo editor, #574); _plugins/source_files.rb publishes the file under /source/
+        if sources[pt["name"]]
+          page.data["edit_form"] = "partner"
+          page.data["edit_source"] = sources[pt["name"]]
+        end
         page.data["theme"] = pt["theme"] if pt["theme"]
         site.pages << page
         pt["page"] = url

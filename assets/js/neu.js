@@ -111,8 +111,13 @@ var NeuFormular = (function () {
   var leute = function (name, label, x) { return chips(name, label, "personen", Object.assign({ platzhalter: "Name aus dem Team …" }, x)); };
   var partner = function (name, label, x) { return chips(name, label, "partner", Object.assign({ platzhalter: "Partner suchen …" }, x)); };
   var projekte = function (name, label, x) { return chips(name, label, "projekte", Object.assign({ platzhalter: "Projekt suchen …" }, x)); };
-  var persoenlich = function (hilfe) { return haken("personal", "Persönlich", { hilfe: hilfe }); };
+  var persoenlich = function (hilfe, x) { return haken("personal", "Persönlich", Object.assign({ hilfe: hilfe }, x)); };
   var verschluesselt = function () { return haken("encrypted", "🔒 Inhalt mit Passwort verschlüsseln (Ende-zu-Ende im Browser)"); };
+  // only matters for encrypted pages: hides „🔗 Zugangslink“, links with the password don't open the page
+  var keinZugangslink = function () {
+    return haken("no_access_link", t("crypto.no_access_link", null, "🔗 Keinen Zugangslink erlauben (Passwort nie per URL)"),
+      { hilfe: t("crypto.no_access_link_help", null, "nur bei verschlüsselten Seiten: kein Knopf „🔗 Zugangslink“, Links mit Passwort öffnen die Seite nicht") });
+  };
   // Site-specific values (title, url, host, contact_name) from _includes/formular-config.html – none are hard-coded here.
   // Without a page (Node tests) there is no config: empty object, callers fall back.
   function siteCfg() { try { return F.cfg().site || {}; } catch (e) { return {}; } }
@@ -133,6 +138,13 @@ var NeuFormular = (function () {
   }
   var THEMES = [["", "Wie die ganze Website"]].concat(themeList());
   var themeField = function () { return auswahl("theme", "🎨 Theme (Aussehen)", THEMES, { mehr: true, hilfe: "Besucher*innen können unten auf der Seite trotzdem selbst wählen" }); };
+  // short link /s/<code>/ (_plugins/short_links.rb); empty = no short link
+  var kurzlink = function () { return text("short_link", "🔗 Kurzlink /s/…", { mehr: true, platzhalter: "z. B. ktg – leer = kein Kurzlink", hilfe: "Die Seite ist zusätzlich unter /s/<code>/ erreichbar. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal." }); };
+  // follow-up ("Wiedervorlage", #425): one date to look at the entry again – listed on /wiedervorlage/; when editing an
+  // entry that has one, the form asks first: another follow-up or done? (baueWiedervorlageFrage)
+  var wiedervorlage = function () {
+    return datum("follow_up", "📅 Wiedervorlage", { mehr: true, hilfe: "Ein Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Leer = keine Wiedervorlage." });
+  };
   var socialBild = function () { return text("social_media_preview_image", "Social-Media-Vorschaubild (1200×630 px)", { mehr: true, platzhalter: "/assets/images/og-….jpg – leer = erstes Bild oder Standard" }); };
 
   // ---------- values ----------
@@ -177,11 +189,15 @@ var NeuFormular = (function () {
       projekte("related", "↔️ Verwandte Projekte", { mehr: true }),
       verlinkt(),
         externeLinks(),
-      persoenlich("Privates Projekt aus dem Team: nur im Teamprofil, nicht in den Listen des Instituts"),
+      // New projects default to private (personal: true); institute projects untick it.
+      persoenlich("Privates Projekt aus dem Team: nur im Teamprofil, nicht in den Listen des Instituts – neue Projekte sind standardmäßig privat", { standard: true }),
       verschluesselt(),
+      keinZugangslink(),
       inhalt("Ziel, Stand, was gebraucht wird …"),
       text("image", "Titelbild", { mehr: true, platzhalter: "/assets/images/projekte/<name>/01.jpg – ohne Metadaten" }),
       socialBild(),
+      kurzlink(),
+      wiedervorlage(),
       themeField()
     ];
   }
@@ -198,10 +214,13 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Text in Markdown. Fotos als Galerie: ![Was zu sehen ist](/assets/images/news/<dateiname>/01.jpg) und darunter {: .gallery}"),
         adresse("original_url", "Original-Adresse", { mehr: true, hilfe: "nur bei übernommenen Beiträgen" }),
         text("original_site", "Original-Website", { mehr: true, platzhalter: "z. B. 35services.de" }),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -224,9 +243,12 @@ var NeuFormular = (function () {
         [persoenlich("Privater Termin aus dem Team (braucht „Dabei“): nur im Teamprofil"),
           haken("project_only", "Nur auf der Projektseite", { hilfe: "interner Termin: vorher nicht im Kalender, danach normal" })],
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was passiert, wer kann kommen, was mitbringen …"),
         text("date_label", "Text statt Datum", { mehr: true, platzhalter: "z. B. „Januar 2027 – genauer Termin folgt“" }),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -261,12 +283,15 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was das Gerät kann, Erfahrungen, Tipps …"),
         text("image", "Foto", { mehr: true, platzhalter: "eigenes Foto ohne Metadaten – keine Hersteller- oder Shopfotos" }),
         text("image_alt", "Beschreibung des Fotos", { mehr: true }),
         haken("image_is_illustration", "Foto ist eine eigene SVG-Illustration", { mehr: true }),
         gleicheSache(),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ],
       pruefe: function (w) {
@@ -291,10 +316,13 @@ var NeuFormular = (function () {
         externeLinks(),
         persoenlich("Aus einem privaten Projekt im Team"),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was ist das Problem, was wurde schon probiert, was wird gebraucht?"),
         datum("solved_on", "Gelöst am", { mehr: true }),
         feld("langtext", "solution", "Lösung (Markdown)", { mehr: true, markdown: true, zeilen: 4 }),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -308,11 +336,14 @@ var NeuFormular = (function () {
         externeLinks(),
         haken("not_in_team", "Nicht auf /team/ auflisten (nur eigene Seite zum Verlinken)"),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was die Person macht und womit sie im Makespace hilft – keine Wohnadresse, keine privaten E-Mail-Adressen"),
         text("photo", "Foto", { mehr: true, platzhalter: "/assets/images/team/<kürzel>-480w.jpg – nur mit Erlaubnis" }),
         text("photo_credit", "Bildnachweis", { mehr: true, hilfe: "Pflicht bei Fremdfotos (Presse, Agentur)" }),
         gleicheSache(),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -326,9 +357,12 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("**Berlin, Datum** – Erster Absatz mit dem Wichtigsten: wer, was, wann, wo, warum."),
         text("contact_name", "Pressekontakt", { mehr: true, hilfe: "leer = Pressekontakt aus _data/press.yml" }),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -340,10 +374,11 @@ var NeuFormular = (function () {
         adresse("url", "Website", { pflicht: true }),
         text("description", "Beschreibung", { platzhalter: "Wer der Partner ist und wie wir zusammenarbeiten" }),
         adresse("instagram", "Instagram", { mehr: true }),
-        text("logo", "Logo", { mehr: true, platzhalter: "/assets/images/partner/<name>.png" }),
-        haken("logo_dark", "Logo hat helle Elemente (dunkler Hintergrund)", { mehr: true }),
+        text("logo", "Logo", { logo: true, platzhalter: "/assets/images/partner/<name>.png" }),
+        haken("logo_dark", "Logo hat helle Elemente (dunkler Hintergrund)"),
         text("page", "Eigene Partnerseite", { mehr: true, platzhalter: "/partners/<name>/", hilfe: "Nur unsere eigene Unterseite (partners/<name>/index.md) – die Website des Partners gehört oben in „Website“." }),
-        gleicheSache()
+        gleicheSache(),
+        wiedervorlage()
       ]
     },
     // Pages outside the collections, edit only (_plugins/source_files.rb sets page.edit_form, #154).
@@ -357,8 +392,11 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Text der Seite in Markdown"),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ]
     },
@@ -373,6 +411,8 @@ var NeuFormular = (function () {
         feld("langtext", "text", "🧑‍💻 HTML der Seite", { intern: true, mehr: true, code: true, zeilen: 18, klasse: "form-field-code",
           hilfe: "Für Mutige: Listen und Karten entstehen aus Liquid ({% for %} …). Vor dem Speichern wird geprüft, ob alle HTML-Tags und Liquid-Blöcke geschlossen sind." }),
         socialBild(),
+        kurzlink(),
+        wiedervorlage(),
         themeField()
       ],
       // only check the HTML when it was changed – a title change must never be blocked by the checker
@@ -386,7 +426,8 @@ var NeuFormular = (function () {
         [text("medium", "Medium", { pflicht: true, platzhalter: "Zeitung, Website oder Kanal" }), datum("date", "Erschienen am", { standard: F.heute })],
         adresse("url", "Link zum Bericht", { pflicht: true, hilfe: "ohne Tracking-Parameter (?si=, utm_ …)" }),
         chips("occasion", "🔗 Anlass (eigene Seite)", "seiten", { einzeln: true, ausgabe: einerOderListe, platzhalter: "Termin oder Beitrag suchen …" }),
-        text("note", "Hinweis", { platzhalter: "erscheint in Klammern hinter dem Eintrag" })
+        text("note", "Hinweis", { platzhalter: "erscheint in Klammern hinter dem Eintrag" }),
+        wiedervorlage()
       ]
     }
   };
@@ -457,18 +498,25 @@ var NeuFormular = (function () {
       return p && p.kdf && p.kdf.salt && p.iv && p.data ? p : null;
     } catch (e) { return null; }
   }
+  // Encrypted page whose body is more than one encrypted block (public text around it, or a block we can't read): the
+  // form would encrypt the public text and the block together. Its body stays locked and is saved byte for byte.
+  function hasMixedBody(w0) {
+    return w0.encrypted === true && /class=["']encrypted-data["']/.test(w0.text) && !parseEncryptedBlock(w0.text);
+  }
   function initCryptoState(state, isEdit) {
     var rawBody = isEdit && state.edit ? state.edit.w0.text : "";
     var payload = isEdit ? parseEncryptedBlock(rawBody) : null;
+    var mixed = !!(isEdit && state.edit && hasMixedBody(state.edit.w0)), locked = !!payload || mixed;
     state.crypto = {
-      wasEncrypted: !!payload,
-      unlocked: !payload,
+      wasEncrypted: locked,
+      unlocked: !locked,
+      mixed: mixed,
       initialPayload: payload,
-      initialEncryptedBlock: payload ? rawBody : null,
+      initialEncryptedBlock: locked ? rawBody : null,
       initialPlaintext: null,
       initialPassword: "",
       password: "",
-      encryptedBlock: payload ? rawBody : null,
+      encryptedBlock: locked ? rawBody : null,
       encryptedForText: null,
       encryptedForPw: null,
       encryptedForAtts: null,
@@ -478,7 +526,7 @@ var NeuFormular = (function () {
       promise: null,
       error: ""
     };
-    if (payload) {
+    if (locked) {
       // keep plaintext field empty while locked so the raw JSON ciphertext is never edited as Markdown
       state.w.text = "";
     }
@@ -633,7 +681,9 @@ var NeuFormular = (function () {
     var c = state.crypto;
     return withCrypto().then(function (CP) {
       return CP.decryptMarkdown(c.initialPayload, password).then(function (plain) {
-        if (aktiv !== state) return plain;
+        // the form moved on meanwhile (other page, or a new base from a PR – rebase() unlocks that one itself), or it is
+        // unlocked already (a second, late unlock must not reset text typed since)
+        if (aktiv !== state || state.crypto !== c || c.unlocked) return plain;
         var norm = String(plain || "").replace(/^\n+/, "").replace(/\s+$/, "");
         c.unlocked = true;
         c.error = "";
@@ -710,8 +760,11 @@ var NeuFormular = (function () {
   }
   // Reads a source file for a type. → { source, file (blocks + rest), w0 (values as loaded), rawFields ({ name: true }
   // for fields the form can't show, e.g. lists of objects) } or null if the file has no front matter.
+  // Pure YAML files (_data/partner/<name>.yml, schema.format "yaml") are read like front matter without a body –
+  // needed e.g. after the first save of a new partner, when the form carries on in that pull request.
   function readSource(schema, source, path) {
-    var file = F.splitFile(source);
+    var yaml = schema.format === "yaml";
+    var file = F.splitFile(yaml ? "---\n" + String(source).replace(/\r\n/g, "\n").replace(/\n*$/, "\n") + "---\n" : source);
     if (!file) return null;
     var fields = alleFelder(schema), w = anfangswerte(schema), rawFields = {};
     fields.forEach(function (f) { if (f.typ) w[f.name] = f.typ === "chips" || f.typ === "links" ? [] : f.typ === "haken" ? false : ""; });
@@ -725,7 +778,7 @@ var NeuFormular = (function () {
     });
     w.text = file.rest.replace(/^\n+/, "").replace(/\s+$/, "");
     w.datei = path ? path.split("/").pop() : "";
-    return { source: source, file: file, w0: JSON.parse(JSON.stringify(w)), rawFields: rawFields };
+    return { source: source, file: file, w0: JSON.parse(JSON.stringify(w)), rawFields: rawFields, yaml: yaml };
   }
   // The file with the changed fields: unchanged blocks stay as they were, changed ones are written anew (or removed
   // when emptied), new fields go to the end of the front matter. The body only changes when the text was edited.
@@ -769,6 +822,7 @@ var NeuFormular = (function () {
     var body = String(w.text).replace(/^\n+/, "").replace(/\s+$/, ""), gap = (edit.file.rest.match(/^\n*/)[0] || "") || "\n\n";
     if (!/\S/.test(edit.file.rest)) gap = "\n\n";
     var rest = w.text === edit.w0.text ? edit.file.rest : body ? gap + body + "\n" : "\n";
+    if (edit.yaml) return blocks.join("\n").replace(/\n*$/, "\n"); // pure YAML: no "---", no body
     return F.joinFile(blocks, rest);
   }
   // Without DOM: the file after changing some values (tests). → { content, rawFields, values }
@@ -799,6 +853,10 @@ var NeuFormular = (function () {
   // ---------- dialog ----------
   function baueDialog() {
     d = F.dialog({ id: "neu-dialog", klasse: "neu-dialog", kopf: '<a class="neu-vorlage small" data-vorlage target="_blank" rel="noopener"></a>' });
+    // Working in a pull request: images that are only in the PR (not on the site yet) can't load from the site – an
+    // image in the form (file list, social card) that fails is fetched from the PR's branch through the GitHub API
+    // and shown as a blob: URL (error events don't bubble, hence capture).
+    d.addEventListener("error", function (e) { if (e.target && e.target.tagName === "IMG") direct.imageFromPull(e.target); }, true);
     d.insertAdjacentHTML("beforeend",
       '<form class="neu-form" autocomplete="off">'
       + '<div class="neu-spalten"><div class="neu-links"><p class="neu-hinweis muted small"></p><div class="neu-felder"></div>'
@@ -897,6 +955,7 @@ var NeuFormular = (function () {
       if (aktiv.edit) {
         aktiv.w = JSON.parse(JSON.stringify(aktiv.edit.w0));
         aktiv.beruehrt = allTouched();
+        aktiv.followUpAnswered = false;
         if (aktiv.crypto) {
           if (aktiv.crypto.wasEncrypted && aktiv.crypto.unlocked) {
             aktiv.w.text = aktiv.crypto.initialPlaintext;
@@ -940,10 +999,12 @@ var NeuFormular = (function () {
     var c = aktiv.crypto || {}, w = !!aktiv.w.encrypted;
     var lockedExisting = !!(c.wasEncrypted && !c.unlocked);
     var wrap = F.el('<div class="form-feld form-crypto-wrap">'
-      + '<label class="form-check"><input type="checkbox" name="encrypted"' + (w ? " checked" : "") + (lockedExisting ? ' disabled title="Bitte zuerst das Passwort eingeben und entsperren"' : "") + "><span>" + esc(f.label) + "</span></label>"
+      + '<label class="form-check"><input type="checkbox" name="encrypted"' + (w ? " checked" : "") + (lockedExisting ? ' disabled' + (c.mixed ? "" : ' title="Bitte zuerst das Passwort eingeben und entsperren"') : "") + "><span>" + esc(f.label) + "</span></label>"
       + '<div class="form-crypto-box"></div></div>');
     var box = wrap.querySelector(".form-crypto-box");
-    if (lockedExisting) {
+    if (c.mixed) {
+      box.innerHTML = '<p class="note small" data-crypto-mixed style="margin-top: 0.5rem;">' + esc(t("crypto.mixed_warning", null, "⚠️ Diese Seite mischt öffentlichen und verschlüsselten Text. Das Formular kann den Text noch nicht bearbeiten – er bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern.")) + "</p>";
+    } else if (lockedExisting) {
       box.innerHTML = '<div class="card small" style="margin-top: 0.5rem; padding: 0.85rem 1rem; border-left: 4px solid var(--accent, #e6a800);">'
         + '<p style="margin: 0 0 0.5rem;"><strong>🔒 Verschlüsselte Seite entsperren</strong> – gib das Passwort ein, um den Klartext im Editor zu öffnen und zu bearbeiten:</p>'
         + '<div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">'
@@ -1004,7 +1065,8 @@ var NeuFormular = (function () {
     if (f.name === "encrypted") return baueCryptoFeld(f);
     if (f.name === "text" && aktiv.crypto && aktiv.crypto.wasEncrypted && !aktiv.crypto.unlocked) {
       return F.el('<div class="form-feld" data-crypto-locked-text><span>' + esc(f.label) + '</span>'
-        + '<div class="note small" style="margin: 0;">🔒 Der Text dieser Seite ist verschlüsselt. Gib oben das Passwort ein und klicke auf „🔓 Entschlüsseln &amp; Text bearbeiten“, um den Klartext im Editor zu öffnen.</div></div>');
+        + (aktiv.crypto.mixed ? '<div class="note small" style="margin: 0;">' + esc(t("crypto.mixed_text", null, "🔒 Den Text dieser Seite bitte direkt in der Datei auf GitHub ändern – den verschlüsselten Block dabei nicht anfassen.")) + "</div></div>"
+          : '<div class="note small" style="margin: 0;">🔒 Der Text dieser Seite ist verschlüsselt. Gib oben das Passwort ein und klicke auf „🔓 Entschlüsseln &amp; Text bearbeiten“, um den Klartext im Editor zu öffnen.</div></div>'));
     }
     var w = aktiv.w[f.name], hilfe = f.hilfe ? '<small class="form-hilfe">' + esc(f.hilfe) + "</small>" : "";
     var label = esc(f.label) + (isRequired(f) ? ' <span class="form-pflicht" aria-hidden="true">*</span>' : "");
@@ -1017,6 +1079,7 @@ var NeuFormular = (function () {
       });
     }
     if (f.typ === "links") return baueLinksFeld(f);
+    if (f.logo) return baueLogoFeld(f);
     if (f.typ === "haken") {
       return F.el('<label class="form-check"><input type="checkbox" name="' + f.name + '"' + (w ? " checked" : "") + "><span>" + label + "</span>" + hilfe + "</label>");
     }
@@ -1031,6 +1094,43 @@ var NeuFormular = (function () {
       eingabe = '<input type="' + typ + '"' + attr + (f.liste ? ' list="neu-liste-' + f.liste + '"' : "") + ' value="' + esc(w) + '">';
     }
     return F.el('<label class="form-feld' + (f.klasse ? " " + f.klasse : "") + '"><span>' + label + "</span>" + eingabe + hilfe + "</label>");
+  }
+
+  // Logo (partners, #574): the path as text, "🏷️ Logo hochladen" (PNG/JPG/WebP through the photo editor's logo mode
+  // → transparent PNG; SVG checked and taken as it is) and a preview on a light and a dark tile – a click on a tile
+  // sets logo_dark. The file goes into assets/images/partner/ with the pull request (direct.addLogo).
+  function baueLogoFeld(f) {
+    var box = F.el('<div class="form-feld form-logo"><label><span>' + esc(f.label) + '</span>'
+      + '<input type="text" name="' + f.name + '" placeholder="' + esc(f.platzhalter || "") + '" value="' + esc(aktiv.w[f.name]) + '"></label>'
+      + '<div class="form-logo-knoepfe"><button type="button" class="btn btn-small" data-logo-upload>' + esc(t("form.logo_upload", null, "🏷️ Logo hochladen")) + "</button>"
+      + '<button type="button" class="btn btn-small btn-ghost" data-logo-remove hidden>' + esc(t("form.logo_remove", null, "✕ Kein Logo")) + "</button></div>"
+      + '<div class="form-logo-vorschau" data-logo-preview hidden>'
+      + '<button type="button" class="logo-tile" data-logo-dark="false" title="' + esc(t("form.logo_light", null, "Heller Hintergrund")) + '"><img alt=""></button>'
+      + '<button type="button" class="logo-tile logo-tile-dark" data-logo-dark="true" title="' + esc(t("form.logo_dark", null, "Dunkler Hintergrund (logo_dark)")) + '"><img alt=""></button></div>'
+      + '<small class="form-hilfe">' + esc(t("form.logo_help", null, "PNG, JPG, WebP oder SVG. Fotos werden zugeschnitten und als PNG mit Transparenz gespeichert. Hintergrund für die Partnerkarte antippen.")) + "</small></div>");
+    box.querySelector("[data-logo-upload]").addEventListener("click", function () { direct.addLogo(); });
+    box.querySelector("[data-logo-remove]").addEventListener("click", function () { direct.setLogo(null, ""); });
+    box.querySelectorAll("[data-logo-dark]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var dark = b.getAttribute("data-logo-dark") === "true";
+        aktiv.w.logo_dark = dark; aktiv.beruehrt.logo_dark = true;
+        if (form.elements.logo_dark) form.elements.logo_dark.checked = dark;
+        nachAenderung();
+      });
+    });
+    return box;
+  }
+  function zeigeLogo() {
+    var box = form && form.querySelector("[data-logo-preview]");
+    if (!box || !aktiv) return;
+    var v = aktiv.w.logo, src = v && aktiv.logo && v === direct.logoUrl(aktiv.logo) ? aktiv.logo.preview : v;
+    box.hidden = !src;
+    form.querySelector("[data-logo-remove]").hidden = !v;
+    if (!src) return;
+    box.querySelectorAll("img").forEach(function (img) { if (img.getAttribute("src") !== src) img.src = src; });
+    box.querySelectorAll("[data-logo-dark]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-logo-dark") === "true") === !!aktiv.w.logo_dark));
+    });
   }
 
   // External links: list of rows (address, title, kind) + "➕ Link". Adding a link reads title and kind from the
@@ -1103,23 +1203,101 @@ var NeuFormular = (function () {
     return box;
   }
 
+  // ---------- follow-up ("Wiedervorlage", #425) ----------
+  // Editing an entry with follow_up: a box on top asks "another follow-up or done?". Done empties the field (the line
+  // leaves the file), the buttons set a date counted from today. A follow-up that is due (today or earlier) must be
+  // answered before saving (fehlt), one in the future may stay as it is.
+  function followUpQuestion() {
+    return !!(aktiv && aktiv.edit && aktiv.edit.w0.follow_up && !aktiv.edit.rawFields.follow_up &&
+      aktiv.felder.some(function (f) { return f.name === "follow_up"; }));
+  }
+  function isoDay(d) { return d.getFullYear() + "-" + F.zwei(d.getMonth() + 1) + "-" + F.zwei(d.getDate()); }
+  function daysUntil(iso) { return Math.round((new Date(iso + "T12:00:00") - new Date(F.heute() + "T12:00:00")) / 864e5); }
+  // w = one week, m = one month, q = three months – counted from today, not from the old date
+  function followUpFrom(step) {
+    var d = new Date(F.heute() + "T12:00:00");
+    if (step === "w") d.setDate(d.getDate() + 7); else d.setMonth(d.getMonth() + (step === "q" ? 3 : 1));
+    return isoDay(d);
+  }
+  function followUpDate(iso) {
+    var lang = (typeof document !== "undefined" && document.documentElement.lang) || "de";
+    var d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? iso : d.toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+  }
+  function followUpWhen(n) {
+    if (n < -1) return t("form.follow_up.overdue", { n: -n }, "seit " + -n + " Tagen überfällig");
+    if (n === -1) return t("form.follow_up.overdue_one", null, "seit gestern überfällig");
+    if (n === 0) return t("form.follow_up.today", null, "heute fällig");
+    if (n === 1) return t("form.follow_up.tomorrow", null, "morgen fällig");
+    return t("form.follow_up.in_days", { n: n }, "in " + n + " Tagen fällig");
+  }
+  function followUpDue() {
+    return followUpQuestion() && daysUntil(aktiv.edit.w0.follow_up) <= 0 && !aktiv.followUpAnswered && aktiv.w.follow_up === aktiv.edit.w0.follow_up;
+  }
+  function baueWiedervorlageFrage() {
+    var old = aktiv.edit.w0.follow_up, n = daysUntil(old);
+    var knopf = function (k, key, de, extra) {
+      return '<button type="button" class="btn btn-small' + (extra || "") + '" data-follow-up-choice="' + k + '">' + esc(t(key, null, de)) + "</button>";
+    };
+    var box = F.el('<div class="form-follow-up' + (n <= 0 ? " form-follow-up-due" : "") + '" data-follow-up>'
+      + '<p class="form-follow-up-head"><strong>' + esc(t("form.follow_up.title", { date: followUpDate(old) }, "📅 Wiedervorlage: " + followUpDate(old))) + "</strong> · "
+      + "<span>" + esc(followUpWhen(n)) + "</span></p>"
+      + "<p>" + esc(t("form.follow_up.question", null, "Soll es eine weitere Wiedervorlage geben – oder hat es sich erledigt?")) + "</p>"
+      + '<div class="form-follow-up-choices">'
+      + knopf("done", "form.follow_up.done", "✅ Erledigt")
+      + knopf("w", "form.follow_up.plus_week", "+1 Woche", " btn-ghost") + knopf("m", "form.follow_up.plus_month", "+1 Monat", " btn-ghost")
+      + knopf("q", "form.follow_up.plus_quarter", "+3 Monate", " btn-ghost")
+      + '<label class="form-feld"><span>' + esc(t("form.follow_up.new_date", null, "Neues Datum")) + '</span><input type="date" name="follow_up"></label>'
+      + '</div><small class="form-hilfe" data-follow-up-status role="status"></small></div>');
+    var input = box.querySelector("input"), statusEl = box.querySelector("[data-follow-up-status]");
+    input.value = aktiv.w.follow_up || "";
+    function zeige() {
+      var v = aktiv.w.follow_up, changed = aktiv.followUpAnswered || v !== old;
+      statusEl.textContent = !changed ? "" : v
+        ? t("form.follow_up.chosen_date", { date: followUpDate(v) }, "Nächste Wiedervorlage: " + followUpDate(v))
+        : t("form.follow_up.chosen_done", null, "Erledigt – die Wiedervorlage wird beim Speichern entfernt.");
+      Array.prototype.forEach.call(box.querySelectorAll("[data-follow-up-choice]"), function (b) {
+        var k = b.getAttribute("data-follow-up-choice");
+        b.setAttribute("aria-pressed", String(changed && (k === "done" ? !v : v === followUpFrom(k))));
+      });
+    }
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-follow-up-choice]");
+      if (!b) return;
+      var k = b.getAttribute("data-follow-up-choice");
+      input.value = k === "done" ? "" : followUpFrom(k);
+      aktiv.followUpAnswered = true;
+      input.dispatchEvent(new Event("input", { bubbles: true })); // → aenderung() writes aktiv.w.follow_up
+      zeige();
+    });
+    // the form's own input handler (aenderung) runs after this one – show the state once it has written the value
+    input.addEventListener("input", function () { aktiv.followUpAnswered = true; setTimeout(zeige, 0); });
+    zeige();
+    return box;
+  }
+
   function baueFelder() {
     destroyEditors();
     var mehrFelder = mehrBox.querySelector(".neu-felder");
     links.innerHTML = ""; mehrFelder.innerHTML = "";
+    var frage = followUpQuestion();
     aktiv.schema.felder.forEach(function (zeile) {
-      var liste = [].concat(zeile), ziel = liste[0].mehr ? mehrFelder : links;
+      var liste = [].concat(zeile).filter(function (f) { return !(frage && f.name === "follow_up"); });
+      if (!liste.length) return;
+      var ziel = liste[0].mehr ? mehrFelder : links;
       var els = liste.map(baueFeld);
       if (els.length === 1) { ziel.appendChild(els[0]); return; }
       var reihe = F.el('<div class="form-reihe"></div>');
       els.forEach(function (x) { reihe.appendChild(x); });
       ziel.appendChild(reihe);
     });
+    if (frage) links.insertBefore(baueWiedervorlageFrage(), links.firstChild);
     mehrBox.hidden = !mehrFelder.children.length;
-    mehrBox.open = aktiv.felder.some(function (f) { return f.mehr && !F.leer(aktiv.w[f.name]); });
+    mehrBox.open = aktiv.felder.some(function (f) { return f.mehr && !(frage && f.name === "follow_up") && !F.leer(aktiv.w[f.name]); });
     dateiInput.value = aktiv.w.datei;
     aktiv.felder.forEach(function (f) { if (f.liste) fuelleListe(f.liste); });
     createMarkdownEditors();
+    zeigeLogo();
   }
   function fuelleListe(key) {
     F.ladeIndex().then(function (I) {
@@ -1288,6 +1466,7 @@ var NeuFormular = (function () {
     aktiv.gesendet = false;
     status.textContent = "";
     if (filesEl) direct.showFiles(); // existing attachments: removed from the text → "wird gelöscht"
+    zeigeLogo();
   }
   function erstesMarkdownBild(md) {
     var m = String(md || "").match(/!\[[^\]]*\]\(([^)\s]+)\)/);
@@ -1303,7 +1482,8 @@ var NeuFormular = (function () {
       var marked = changedLines(aktiv.edit.source.replace(/\r\n/g, "\n"), text), count = marked.filter(Boolean).length;
       vorschau.innerHTML = text.split("\n").map(function (line, i) { return marked[i] ? '<mark class="changed-line">' + esc(line || " ") + "</mark>" : esc(line); }).join("\n");
       // a change that only deletes lines marks nothing in the new text – compare the whole text
-      var changed = count > 0 || text !== aktiv.edit.source.replace(/\r\n/g, "\n");
+      // a new logo file under the same name changes no line of the YAML, but is a change (#574)
+      var changed = count > 0 || text !== aktiv.edit.source.replace(/\r\n/g, "\n") || !!direct.pendingLogo();
       submitBtn.disabled = !changed;
       submitBtn.title = changed ? "" : t("form.unchanged_short", null, "Noch nichts geändert");
     } else vorschau.textContent = text;
@@ -1329,6 +1509,11 @@ var NeuFormular = (function () {
     }
     if (!aktiv.w.encrypted && aktiv.crypto && aktiv.crypto.wasEncrypted && !aktiv.crypto.unlocked) {
       return "Bitte zuerst den verschlüsselten Inhalt mit dem Passwort entsperren.";
+    }
+    if (followUpDue()) {
+      var fu = form && form.querySelector("[data-follow-up]");
+      if (fu && fu.scrollIntoView) fu.scrollIntoView({ block: "nearest" });
+      return t("form.follow_up.answer_first", null, "Die Wiedervorlage ist fällig: bitte ein neues Datum wählen oder „Erledigt“.");
     }
     return aktiv.schema.pruefe && aktiv.schema.pruefe(aktiv.w);
   }
@@ -1463,6 +1648,14 @@ var NeuFormular = (function () {
         if (aktiv !== state) return;
         if (theirs == null) throw new Error("Die Datei gibt es im Branch von #" + pr.number + " nicht.");
         state.prBase = { number: pr.number, url: pr.url, branch: pr.branch };
+        // encrypted page: lines of ciphertext can't be merged – take the PR's version; rebase() unlocks it with the
+        // known password and keeps text typed here (#338: the editor showed the encrypted JSON)
+        if (state.crypto && (state.crypto.wasEncrypted || state.w.encrypted)) {
+          direct.rebase(theirs, theirs);
+          direct.showPrMode(text);
+          status.textContent = quiet ? "" : "Stand aus #" + pr.number + " geladen.";
+          return;
+        }
         var r = FileMerge.merge(base, mine, theirs);
         if (r.conflicts.length) { direct.showConflicts(r, theirs, "#" + pr.number); direct.showPrMode(text); return; }
         direct.rebase(theirs, r.build());
@@ -1471,11 +1664,29 @@ var NeuFormular = (function () {
       }).catch(function (err) { direct.showError(err); }).then(function () { state.pickingUp = false; });
     },
     // put the form onto a new base (the file as it is now on main or a PR branch) with values from result
+    // Encrypted pages: the new base carries its own encrypted block – the form goes back to "locked" for it and unlocks
+    // it again with the password it already knows (typed or remembered); plain text typed here before is kept.
     rebase: function (baseText, resultText) {
+      var prev = aktiv.crypto, pw = prev ? prev.password || prev.initialPassword || "" : "";
+      var typed = prev && prev.wasEncrypted && prev.unlocked && aktiv.w.text !== prev.initialPlaintext ? aktiv.w.text : null;
       var loaded = readSource(aktiv.schema, baseText, aktiv.path), res = readSource(aktiv.schema, resultText, aktiv.path);
       if (!loaded || !res) throw new Error("Die Datei hat kein Front Matter.");
       aktiv.edit = loaded; aktiv.beruehrt = allTouched();
       aktiv.w = JSON.parse(JSON.stringify(res.w0));
+      if (parseEncryptedBlock(loaded.w0.text) || hasMixedBody(loaded.w0)) {
+        var state = aktiv;
+        initCryptoState(state, true); // locked: the plain text field is empty until unlocked
+        state.w.encrypted = true;
+        baueFelder(); zeigeVorschau();
+        withCrypto().then(function (CP) {
+          var known = pw || CP.getUnlockedPassword(state.w.uuid) || CP.getUnlockedPassword(state.url);
+          if (!known || aktiv !== state || state.crypto.mixed) return;
+          return unlockCryptoForEdit(state, known, true).then(function () {
+            if (typed != null && aktiv === state) { state.w.text = typed; baueFelder(); zeigeVorschau(); scheduleCryptoEncrypt(state); }
+          });
+        }).catch(function () { /* wrong or no password: the form asks */ });
+        return;
+      }
       baueFelder(); zeigeVorschau(); speichereEntwurf();
     },
     // a draft from earlier that doesn't fit the current file any more: merge it onto the current state (K14/K15)
@@ -1551,7 +1762,6 @@ var NeuFormular = (function () {
       if (!(aktiv.w && aktiv.w.encrypted)) {
         if (has("image")) s.push({ id: "image", label: aktiv.typ === "geraet" ? "📸 Foto des Geräts" : "📸 Titelbild", feld: "image", alt: has("image_alt") && "image_alt" });
         if (has("photo")) s.push({ id: "photo", label: "🙂 Profilfoto", feld: "photo" });
-        if (has("logo")) s.push({ id: "logo", label: "🏷️ Logo / Bild auf der Partnerkarte", feld: "logo" });
       }
       if (has("social_media_preview_image")) s.push({
         id: "social",
@@ -1573,6 +1783,63 @@ var NeuFormular = (function () {
       return hit || v;
     },
     url: function (p, variant) { return "/" + p.folder + p.name.replace(/\.jpg$/, (variant || "") + ".jpg"); },
+    // ---------- 🏷️ logo (partners, #574) ----------
+    logoUrl: function (l) { return "/" + l.path; },
+    // the logo file to upload with the pull request – only if it is still the chosen one
+    pendingLogo: function () { return aktiv && aktiv.logo && aktiv.w.logo === direct.logoUrl(aktiv.logo) ? aktiv.logo : null; },
+    // the logo's file: assets/images/partner/<file name of the partner><.png|.svg> – a free name, unless the file is the
+    // partner's own current logo (then it is replaced)
+    logoPath: function (ext) {
+      var folder = "assets/images/partner", name = F.slugify(String(aktiv.w.datei || "").replace(/\.ya?ml$/, "") || aktiv.w.name, "logo") + ext;
+      var own = aktiv.edit && aktiv.edit.w0.logo;
+      if (own === "/" + folder + "/" + name) return Promise.resolve(folder + "/" + name);
+      return direct.freeFileName(folder, name).then(function (free) { return folder + "/" + free; });
+    },
+    setLogo: function (logo, url) {
+      if (aktiv.logo && aktiv.logo !== logo) URL.revokeObjectURL(aktiv.logo.preview);
+      aktiv.logo = logo;
+      aktiv.w.logo = url; aktiv.beruehrt.logo = url !== "";
+      if (form.elements.logo) form.elements.logo.value = url;
+      nachAenderung();
+    },
+    addLogo: function () {
+      if (!direct.active()) { direct.connectDialog(function () { direct.addLogo(); }); return; }
+      var state = aktiv, input = F.el('<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.svg" hidden>');
+      document.body.appendChild(input);
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        input.remove();
+        if (!file) return;
+        var svg = /\.svg$/i.test(file.name) || file.type === "image/svg+xml";
+        var ready = svg ? file.text().then(function (text) {
+          var problem = direct.svgProblem(text, file.size);
+          if (problem) throw new Error(problem);
+          var blob = new Blob([text], { type: "image/svg+xml" });
+          return { full: blob, preview: URL.createObjectURL(blob) };
+        }) : window.ladeSkripte(["photo-editor.js"]).then(function () {
+          return window.PhotoEditor.open(file, { logo: true, title: t("form.logo_editor_title", null, "🏷️ Logo zuschneiden") });
+        });
+        ready.then(function (r) {
+          if (!r || aktiv !== state) return;
+          return direct.logoPath(svg ? ".svg" : ".png").then(function (path) {
+            if (aktiv !== state) return;
+            direct.setLogo({ path: path, blob: r.full, preview: r.preview }, "/" + path);
+            status.textContent = t("form.logo_ready", null, "Logo vorbereitet – hochgeladen wird es mit dem Pull Request.");
+          });
+        }).catch(function (err) { direct.showError(err); });
+      });
+      input.click();
+    },
+    // SVG logos are published as they are: no scripts, no event handlers, nothing loaded from elsewhere (privacy
+    // promise in the Impressum) – otherwise a message why, else null
+    svgProblem: function (text, size) {
+      if (size > 300 * 1024) return t("form.logo_svg_big", null, "Die SVG-Datei ist größer als 300 KB – bitte verkleinern oder als PNG hochladen.");
+      if (!/<svg[\s>]/i.test(text)) return t("form.logo_svg_invalid", null, "Das ist keine SVG-Datei.");
+      if (/<script|<foreignObject|\son[a-z]+\s*=|javascript:|(?:href|src)\s*=\s*["']\s*(?:https?:|\/\/|data:text)|url\(\s*["']?\s*(?:https?:|\/\/)|@import|<!ENTITY/i.test(text)) {
+        return t("form.logo_svg_unsafe", null, "Die SVG-Datei enthält Skripte oder lädt etwas von außen – bitte als PNG hochladen.");
+      }
+      return null;
+    },
     uses: function (p, slot) {
       if (slot.id === "gallery") return String(aktiv.w.text || "").indexOf("](" + direct.url(p) + ")") >= 0;
       return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "");
@@ -1599,7 +1866,7 @@ var NeuFormular = (function () {
         return Promise.resolve();
       }
       var ready = slot.social && !p.social ? window.ladeSkripte(["photo-editor.js"]).then(function () {
-        return window.PhotoEditor.open(new File([p.full], p.name, { type: "image/jpeg" }), { size: [1200, 630], title: "📣 Ausschnitt für die Social-Media-Vorschau (1200×630)" });
+        return window.PhotoEditor.open(new File([p.full], p.name, { type: "image/jpeg" }), { size: [1200, 630], overlay: "/assets/images/og-logo.png", title: "📣 Ausschnitt für die Social-Media-Vorschau (1200×630)" });
       }).then(function (r) { if (r) p.social = r; return r; }) : Promise.resolve(true);
       return ready.then(function (ok) {
         if (!ok) return;
@@ -1688,8 +1955,41 @@ var NeuFormular = (function () {
           status.textContent = "♻️ #" + c.number + " ist schon " + (pr.merged ? "gemergt" : "geschlossen") + " – es wird ein neuer Pull Request.";
           return;
         }
-        state.prBase = { number: c.number, url: c.url, branch: pr.branch };
-        state.recycled = true;
+        // it is too easy to add to a pull request by accident: ask every time (popup), a new one is one click away
+        return direct.confirmRecycle(c, state).then(function (choice) {
+          if (choice === "new") return;
+          if (choice !== "recycle") throw Object.assign(new Error(t("form.recycle_cancelled", null, "Nicht gesendet.")), { kind: "info" });
+          state.prBase = { number: c.number, url: c.url, branch: pr.branch };
+          state.recycled = true;
+        });
+      });
+    },
+    // "♻️ An #N anhängen?" – which pull request, what goes in. → Promise<"recycle" | "new" | null (closed/cancelled)>
+    confirmRecycle: function (c, state) {
+      var box = document.getElementById("recycle-confirm");
+      if (!box) {
+        box = F.dialog({ id: "recycle-confirm", klasse: "recycle-confirm", titel: t("form.recycle_confirm_title", null, "♻️ An einen offenen Pull Request anhängen?") });
+        box.insertAdjacentHTML("beforeend", '<div class="recycle-confirm-body"><p data-recycle-text></p>'
+          + '<p class="muted small" data-i18n="form.recycle_confirm_hint">' + esc(t("form.recycle_confirm_hint", null, "Alles in einem Pull Request wird zusammen geprüft und gemergt. Passt die Änderung nicht dazu, lieber einen eigenen anlegen.")) + "</p>"
+          + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost" data-choice="">' + esc(t("form.recycle_confirm_cancel", null, "Abbrechen")) + "</button>"
+          + '<button type="button" class="btn btn-small" data-choice="new">' + esc(t("form.recycle_confirm_new", null, "🚀 Eigenen neuen Pull Request")) + "</button>"
+          + '<button type="button" class="btn" data-choice="recycle" data-recycle-yes></button></div></div>');
+      }
+      var path = state.edit ? state.path : state.schema.ordner + "/" + String(state.w.datei || "").trim();
+      var link = '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">#' + c.number + " „" + esc(c.title) + "“</a>";
+      box.querySelector("[data-recycle-text]").innerHTML = t("form.recycle_confirm_text_html", { link: link, path: "<code>" + esc(path) + "</code>" },
+        "Diese Änderung an <code>" + esc(path) + "</code> kommt als weiterer Commit in " + link + ".");
+      box.querySelector("[data-recycle-yes]").textContent = t("form.recycle_confirm_yes", { number: c.number }, "♻️ An #" + c.number + " anhängen");
+      return new Promise(function (ok) {
+        var choice = null;
+        function pick(e) { var b = e.target.closest("[data-choice]"); if (!b) return; choice = b.getAttribute("data-choice") || null; box.close(); }
+        box.addEventListener("click", pick);
+        box.addEventListener("close", function done() {
+          box.removeEventListener("click", pick); box.removeEventListener("close", done);
+          ok(choice);
+        });
+        box.showModal();
+        box.querySelector('[data-choice="new"]').focus(); // Enter never adds to someone's PR by accident
       });
     },
     // Media panel: one card per photo with a toggle per use; cards can also be dragged onto a use.
@@ -1728,6 +2028,7 @@ var NeuFormular = (function () {
       (aktiv && aktiv.photos || []).forEach(function (p) { URL.revokeObjectURL(p.preview); if (p.social) URL.revokeObjectURL(p.social.preview); });
       if (aktiv) aktiv.photos = []; if (fotosEl) fotosEl.innerHTML = "";
       if (aktiv) aktiv.files = []; if (filesEl) filesEl.innerHTML = "";
+      if (aktiv && aktiv.logo) { URL.revokeObjectURL(aktiv.logo.preview); aktiv.logo = null; }
     },
     removePhoto: function (i) {
       var p = aktiv.photos[i];
@@ -1945,10 +2246,21 @@ var NeuFormular = (function () {
       var f = direct.existingFiles()[i]; if (!f || f.used) return;
       direct.insertBlock(f.kind === "photo" && /^!\[/.test(f.line) ? f.line + "\n{: .gallery}" : f.line);
     },
+    // short help under "📎 Fotos und Dateien": which gallery classes exist (_plugins/galerie.rb) and the rules
+    galleryHelp: function () {
+      var opt = function (cls, key, fb) { return "<li><code>" + esc(cls) + "</code> – " + esc(t(key, null, fb)) + "</li>"; };
+      return '<details class="media-help small"><summary>' + esc(t("form.gallery_help", null, "Galerie-Optionen")) + "</summary><ul>"
+        + opt("{: .gallery}", "form.gallery_help_default", "Raster mit Bildunterschrift (Alt-Text); ein einzelnes Bild wird groß")
+        + opt("{: .gallery .gallery-small}", "form.gallery_help_small", "kleine Vorschaubilder ohne Unterschrift – ein Klick öffnet das Foto groß")
+        + opt("{: .gallery .gallery-single}", "form.gallery_help_single", "jedes Bild in voller Breite, untereinander")
+        + "</ul><p>" + esc(t("form.gallery_help_rules", null, "Bilder ohne Leerzeile untereinander, die Zeile mit {: …} direkt darunter; eine Leerzeile beginnt eine neue Galerie. Jedes Bild braucht einen Alt-Text.")) + "</p></details>";
+    },
     showFiles: function () {
       var files = (aktiv && aktiv.files) || [], existing = direct.existingFiles();
       if (!files.length && !existing.length) { filesEl.innerHTML = ""; return; }
-      filesEl.innerHTML = '<p class="media-title"><strong>📎 ' + esc(existing.some(function (f) { return f.kind === "photo"; }) ? t("form.files_photos_title", null, "Fotos und Dateien") : t("form.files_title", null, "Dateien")) + "</strong></p><ul class=\"media-files\">"
+      var hasPhotos = existing.some(function (f) { return f.kind === "photo"; });
+      filesEl.innerHTML = '<p class="media-title"><strong>📎 ' + esc(hasPhotos ? t("form.files_photos_title", null, "Fotos und Dateien") : t("form.files_title", null, "Dateien")) + "</strong></p>"
+        + (hasPhotos ? direct.galleryHelp() : "") + "<ul class=\"media-files\">"
         + existing.map(function (f, i) {
           var label = f.used ? '<span class="muted small">' + esc(t("form.file_existing", null, "schon auf der Seite")) + "</span>"
             : '<strong class="small">' + esc(f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
@@ -1977,15 +2289,66 @@ var NeuFormular = (function () {
       aktiv.files.splice(i, 1);
       direct.showFiles();
     },
+    imageFromPull: function (img) {
+      var src = img.getAttribute("src") || "", pr = aktiv && aktiv.prBase;
+      // only site paths: a blob: URL that fails too doesn't match, so there is no loop; the cache keeps it to one request
+      if (!pr || !/^\/assets\/[^?#]+\.(jpe?g|png|webp|gif)$/i.test(src) || !direct.active()) return;
+      var cache = direct.prImages = direct.prImages || {}, key = pr.branch + ":" + src;
+      var load = cache[key] || (cache[key] = GitHubApi.readBinaryFile(src.slice(1), pr.branch).then(function (bytes) {
+        if (!bytes) return null;
+        return URL.createObjectURL(new Blob([bytes], { type: /\.png$/i.test(src) ? "image/png" : /\.webp$/i.test(src) ? "image/webp" : /\.gif$/i.test(src) ? "image/gif" : "image/jpeg" }));
+      }).catch(function () { return null; }));
+      load.then(function (url) { if (url && img.getAttribute("src") === src) img.src = url; });
+    },
+    // Encryption switched off on a page that was encrypted: its attachments (<name>.blob) are decrypted again and stored
+    // under their own name (photos with an NN-600w.jpg preview, like uploads), the .blob files are deleted – otherwise the
+    // now plain page points to images that don't exist. Attachments the text no longer uses are only deleted.
+    decryptAttachments: function (state, files, text) {
+      var c = state.crypto, atts = c && c.wasEncrypted && c.unlocked && c.initialPayload && c.initialPayload.attachments;
+      if (!atts || !atts.length || state.w.encrypted) return Promise.resolve();
+      var ref = state.prBase && state.prBase.branch, payload = c.initialPayload;
+      function b64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+      return withCrypto().then(function (CP) {
+        return CP.deriveKey(c.initialPassword || c.password, b64(payload.kdf.salt), payload.kdf.iterations || 600000).then(function (key) {
+          return Promise.all(atts.map(function (att) {
+            var name = String(att.name || ""), blobPath = String(att.blob || name + ".blob").replace(/^\//, "");
+            if (!/^\/assets\//.test(name)) return null;
+            return GitHubApi.readBinaryFile(blobPath, ref).then(function (bytes) {
+              if (!bytes) return;
+              files.push({ path: blobPath, delete: true });
+              if (String(text).indexOf(name) < 0) return; // not used any more: only delete
+              return CP.decryptData(bytes.subarray(12), bytes.subarray(0, 12), key).then(function (plain) {
+                var blob = new Blob([plain], { type: att.mime || "application/octet-stream" });
+                files.push({ path: name.slice(1), blob: blob });
+                if (/^image\/jpeg$/.test(att.mime) && !/-(600w|social)\.jpg$/.test(name)) {
+                  return direct.thumb600(blob).then(function (t) { if (t) files.push({ path: name.slice(1).replace(/\.jpg$/i, "-600w.jpg"), blob: t }); });
+                }
+              });
+            });
+          }));
+        });
+      });
+    },
+    // NN-600w.jpg preview for a decrypted photo (same size as uploads from the photo editor); null if the browser can't
+    thumb600: function (blob) {
+      if (typeof createImageBitmap !== "function") return Promise.resolve(null);
+      return createImageBitmap(blob).then(function (img) {
+        var k = Math.min(1, 600 / img.width), cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        return new Promise(function (ok) { cv.toBlob(function (b) { ok(b); }, "image/jpeg", 0.85); });
+      }).catch(function () { return null; });
+    },
     submit: function () {
       var newText = dateiInhalt(), path, title, u;
       // sent already and nothing changed since → no second pull request with the same content
       if (aktiv.sent && aktiv.sent.text === newText) {
-        status.innerHTML = 'Schon gesendet: <a href="' + esc(aktiv.sent.url) + '" target="_blank" rel="noopener">Pull Request #' + aktiv.sent.number + "</a>.";
+        var link = '<a href="' + esc(aktiv.sent.url) + '" target="_blank" rel="noopener">#' + aktiv.sent.number + "</a>";
+        status.innerHTML = "✅ " + t("form.already_saved_html", { link: link }, "Alles ist schon in " + link + " gespeichert – seitdem nichts geändert.");
         return;
       }
       if (aktiv.edit) {
-        if (newText === aktiv.edit.source) { status.textContent = t("form.unchanged", null, "Noch nichts geändert."); return; }
+        if (newText === aktiv.edit.source && !direct.pendingLogo()) { status.textContent = t("form.unchanged", null, "Noch nichts geändert."); return; }
         path = aktiv.path;
         title = aktiv.schema.titel + " geändert: " + (aktiv.w.title || aktiv.w.name || path.split("/").pop());
       } else {
@@ -1997,25 +2360,30 @@ var NeuFormular = (function () {
       var usage = photos.map(function (p) { return { p: p, plain: slots.some(function (sl) { return !sl.social && direct.uses(p, sl); }), social: slots.some(function (sl) { return sl.social && direct.uses(p, sl); }) }; });
       var folder = direct.folder(), files = [], parent = null, body = "";
       var attachments = (aktiv.files || []).filter(direct.fileUsed);
+      var logo = direct.pendingLogo();
       var removedFiles = direct.filesToDelete();
       function buildFilesAsync() {
         files = [{ path: path, text: newText }];
         if (!state.w.encrypted) {
           attachments.forEach(function (f) { files.push({ path: direct.fileUrl(f).slice(1), blob: f.blob }); });
+          if (logo) files.push({ path: logo.path, blob: logo.blob });
           usage.forEach(function (u) {
             var base = direct.url(u.p).slice(1);
             if (u.plain) { files.push({ path: base, blob: u.p.full }); files.push({ path: base.replace(/\.jpg$/, "-600w.jpg"), blob: u.p.thumb }); }
             if (u.social && u.p.social) files.push({ path: base.replace(/\.jpg$/, "-social.jpg"), blob: u.p.social.full });
           });
-          if (!removedFiles.length) return Promise.resolve();
+          var decrypting = direct.decryptAttachments(state, files, newText);
+          if (!removedFiles.length) return decrypting;
           // photos/attachments whose embed was removed: delete them too – only if they are (still) there on the target branch
           var paths = [].concat.apply([], removedFiles.map(direct.deletePaths)), byDir = {};
           paths.forEach(function (p) { var d0 = p.slice(0, p.lastIndexOf("/")); (byDir[d0] = byDir[d0] || []).push(p); });
-          return Promise.all(Object.keys(byDir).map(function (d0) {
-            return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
-              byDir[d0].forEach(function (p) { if (names.indexOf(p.slice(d0.length + 1)) >= 0) files.push({ path: p, delete: true }); });
-            });
-          }));
+          return decrypting.then(function () {
+            return Promise.all(Object.keys(byDir).map(function (d0) {
+              return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
+                byDir[d0].forEach(function (p) { if (names.indexOf(p.slice(d0.length + 1)) >= 0) files.push({ path: p, delete: true }); });
+              });
+            }));
+          });
         }
         // Encrypted page: encrypt all gallery photos as .blob files (never upload unencrypted .jpg/-600w.jpg),
         // upload social_media_preview_image (-social.jpg) unencrypted if chosen, and migrate any existing
@@ -2267,6 +2635,7 @@ var NeuFormular = (function () {
       var before = state.edit ? state.edit.source : "", re = /\/(assets\/images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif))/gi, m, refs = {};
       while ((m = re.exec(text))) if (before.indexOf(m[1]) < 0) refs[m[1]] = true;
       (photos || []).forEach(function (p) { ["", "-600w", "-social"].forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
+      if (state.logo) delete refs[state.logo.path]; // the logo comes with this pull request
       var paths = Object.keys(refs);
       if (!paths.length) return Promise.resolve();
       var dirs = {}; paths.forEach(function (x) { var d0 = x.slice(0, x.lastIndexOf("/")); (dirs[d0] = dirs[d0] || []).push(x); });
@@ -2479,6 +2848,31 @@ var NeuFormular = (function () {
     var data = JSON.parse(link.getAttribute("data-edit")), schema = TYPEN[data.type];
     if (!schema) return Promise.reject(new Error("type"));
     return fetch(data.source, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (source) {
+      openEdit(data, source, null);
+    });
+  }
+  // Which form a file in the repository belongs to (folder of the type, see TYPEN) – null for files without a form
+  function typeForPath(path) {
+    var dir = String(path || "").split("/").slice(0, -1).join("/");
+    if (!/\.(md|markdown|html|ya?ml)$/.test(path) || !dir) return null;
+    var hit = Object.keys(TYPEN).filter(function (k) { return TYPEN[k].ordner === dir; })[0]; // _projects → projekt
+    return hit || null;
+  }
+  // Continue in an open pull request from /mitmachen/offen/ (assets/js/open-work.js): the file as it is on the PR's
+  // branch, saving adds a commit there – also for pages that only exist in that pull request (not on the site yet).
+  // pr = { number, url, branch }, path = file in the repository. → Promise
+  function editPull(pr, path) {
+    var type = typeForPath(path);
+    if (!type) return Promise.reject(new Error("Für " + path + " gibt es kein Formular."));
+    return window.ladeSkripte(["github-api.js"]).then(function () { return GitHubApi.readFile(path, pr.branch); }).then(function (source) {
+      if (source == null) throw new Error(path + " gibt es im Branch von #" + pr.number + " nicht.");
+      openEdit({ type: type, path: path, url: "" }, source, pr);
+    });
+  }
+  // data = { type, path, url }, source = the file's text, pr = open pull request to save into (or null)
+  function openEdit(data, source, pr) {
+    var schema = TYPEN[data.type];
+    {
       var loaded = readSource(schema, source, data.path);
       if (!loaded) throw new Error("no front matter");
       if (!d) baueDialog();
@@ -2509,14 +2903,19 @@ var NeuFormular = (function () {
       }
       status.textContent = draftFits ? t("form.draft_restored", null, "Entwurf wiederhergestellt.") : "";
       if (!d.open) d.showModal();
+      F.ladeIndex();
+      if (pr) { // from /mitmachen/offen/: straight into that pull request (no hash – the page is the overview)
+        aktiv.prBase = { number: pr.number, url: pr.url, branch: pr.branch };
+        direct.showPrMode();
+        return;
+      }
       if (draft && !draftFits && draft.source) direct.restoreDraft(draft);
       if (!EDIT_HASH.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search + "#bearbeiten");
-      F.ladeIndex();
       var hasToken = false;
       try { hasToken = !!(sessionStorage.getItem("ifsmb-github-token") || localStorage.getItem("ifsmb-github-token")); } catch (e) { /* storage blocked */ }
       if (hasToken && window.ladeSkripte) window.ladeSkripte(["github-api.js"]).then(function () { direct.update(); direct.checkOpenPulls(); }).catch(function () {});
       else direct.checkOpenPulls();
-    });
+    }
   }
 
   // Headless helpers for automated tests (_scripts/test_crypto.js):
@@ -2549,7 +2948,7 @@ var NeuFormular = (function () {
     });
   }
 
-  return { oeffnen: oeffnen, edit: edit, datei: datei, editedFile: editedFile, decryptFileForEdit: decryptFileForEdit,
+  return { oeffnen: oeffnen, edit: edit, editPull: editPull, typeForPath: typeForPath, datei: datei, editedFile: editedFile, decryptFileForEdit: decryptFileForEdit,
     encryptEditedFile: encryptEditedFile, TYPEN: TYPEN, THEMES: THEMES, alleFelder: alleFelder, checkHtml: checkHtml,
     connect: function () { return direct.connectDialog(); } };
 })();

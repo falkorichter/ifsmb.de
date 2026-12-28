@@ -28,6 +28,7 @@ fabmaker: Fabmaker
 creality-ferret-se: Creality Ferret SE
 creality-cr-6-max: Creality CR-6 Max
 lulzbot: LulzBot
+laserpecker: LaserPecker
 lulzbot-taz-6: LulzBot TAZ 6
 lulzbot-mini: LulzBot Mini
 flexibles-filament: Flexibles Filament
@@ -43,7 +44,7 @@ corexy: CoreXY
 openscan: OpenScan
 tarmo5: Tarmo5
 rc-modellbau: RC-Modellbau
-modellbau-ag-ktg: Modellbau-AG an der KTG
+modellbau-ag: Modellbau-AG an der KTG/Rosalind
 ktg-ag-jahr-1: KTG-AG Jahr 1 (2023/24)
 ktg-ag-jahr-2: KTG-AG Jahr 2 (2024/25)
 lessing-gymnasium: Lessing-Gymnasium
@@ -76,6 +77,7 @@ infinite-cube: Infinite Cube
 notebook-ktg: Notebook der KTG
 itslearning-rfg: itslearning am Rosalind-Franklin-Gymnasium
 ifsmb-de: ifsmb.de
+ifsmb-tools: Spontane Tools
 onshape: Onshape
 lastenanhaenger-theater: Lastenanhänger vom Theater
 35services-3d: "35services/3d (3D-Druck)"
@@ -83,6 +85,29 @@ lastenanhaenger-theater: Lastenanhänger vom Theater
 vokabeltrainer: Vokabeltrainer
 augenrahmen: augenrahmen.de
 impasto: Impasto
+ornament-macher: Ornament-Macher
 monocell: Monocell
 macro-lens: Macro-Lens
 proprinter: IBM Proprinter
+lastenrad: Lastenrad
+foto-pins: Foto-Pins
+muellsammeln: Müll sammeln
+bike-buddy: Bike Buddy
+videos-digitalisieren: Videos digitalisieren
+radelbande: Radelbande
+upsi: UPSI-Lastenrad
+kufa: Kufa
+gruenes-lastenrad: Grünes Lastenrad (Anton)
+cargobike-steuerung: Cargobike-Steuerung
+pedelec: Pedelec
+tallbike: Tallbikes
+bmw-roller: BMW-Roller
+gruenes-dreirad: Grünes Dreirad
+portemonnaie: 3D-gedrucktes Portemonnaie
+urban-arrow: Urban Arrow
+minibikes: Minibikes (Super Bicycles)
+oercamp: OERcamp
+nasenbaeren-leuchtschild: Leuchtschilder Rostocker Nasenbären
+sicherheitsschild: Schild Sicherheitsbereich
+sonnenschirm: Sonnenschirm
+lebensmittelecht: Lebensmittelecht drucken

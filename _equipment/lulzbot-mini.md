@@ -20,7 +20,9 @@ videos:
   - src: /assets/video/news/jugend-hackt-congress-2026/116216.mp4
     poster: /assets/video/news/jugend-hackt-congress-2026/116216.jpg
     caption: "Vom Jugend Hackt Congress 2026: Druck läuft, Laptop angeschlossen"
-tags: [lulzbot-mini, lulzbot, 3d-drucker, flexibles-filament]
+tags: [lulzbot-mini, lulzbot, 3d-drucker, flexibles-filament, tpu]
+linked: [/equipment/lulzbot-taz-6/]
+follow_up: 2026-12-22
 uuid: db992b1e-37a9-47e0-82d0-c3abc26f2357
 ---
 
@@ -37,4 +39,4 @@ Der Haken: Er hat **nicht einmal einen SD-Karten-Slot** und braucht deshalb imme
 
 Mehr zum Drucker beim Hersteller: [LulzBot Mini (Legacy-Drucker)](https://lulzbot.com/legacy-printers/lulzbot-mini)
 
-Sein großer Bruder ist der [LulzBot TAZ 6]({{ '/equipment/lulzbot-taz-6/' | relative_url }}).
+Seine große Schwester ist der [LulzBot TAZ 6]({{ '/equipment/lulzbot-taz-6/' | relative_url }}).

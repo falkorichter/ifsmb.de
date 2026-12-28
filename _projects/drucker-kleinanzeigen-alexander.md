@@ -14,11 +14,8 @@ related:
 linked:
   - /projects/monocell/
 image: /assets/images/projekte/drucker-kleinanzeigen-alexander/01.jpg
-updates:
-  - date: 2026-11-17
-    text: |-
-      **Der Plan steht:** Erst die Stromversorgung, dann der Anschluss. Der Drucker soll am Ende nicht nur an einem Rechner laufen, sondern im Netz hängen – siehe unten.
 uuid: 7e2e4f16-4f66-42a2-96d5-3504be25357e
+theme: augenrahmen
 ---
 
 Ein **IBM Proprinter** ist kein Drucker, den man wegwirft. 24 Nadeln, ein robustes Stahlgestell, eine rauchgraue Abdeckung, die man hochklappen kann, um zu sehen, was im Inneren passiert – und ein Handbuch, das noch erklärt, wie man das Ding wartet.

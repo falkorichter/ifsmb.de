@@ -3,7 +3,7 @@ title: Opa Andi
 role: Falkos Papa, 3D-Druck & RC-Modellbau
 order: 90
 not_in_team: true
-photo: /assets/images/team/opa-andi-480w.jpg
+photo: /assets/images/team/opa-andi/01.jpg
 photo_icon: /assets/images/team/opa-andi-48w.jpg
 linked:
   - /projects/3ddruck-iso-jugend-hackt/
@@ -15,6 +15,7 @@ linked:
   - /news/2026/08/16/papas-mogster-rollt/
   - /news/2026/10/01/falko-baut-seinen-mogster-an-zwei-abenden/
   - /news/2026/10/19/die-mogster-treffen-aufeinander/
+social_media_preview_image: /assets/images/team/opa-andi/01-social.jpg
 uuid: 8d51c202-0703-4c93-b7c1-f81532989e2e
 ---
 

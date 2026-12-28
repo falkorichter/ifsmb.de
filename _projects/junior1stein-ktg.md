@@ -13,10 +13,6 @@ team:
 partners:
   - Kurt-Tucholsky-Grundschule
   - Förderverein der Kurt-Tucholsky-Grundschule
-updates:
-  - date: 2026-11-09
-    text: >-
-      Anfrage über das Kontaktformular von junior1stein geschickt. Wir warten auf Antwort.
 uuid: f296d854-6bcd-4f99-80b6-f5d0b1221f94
 ---
 

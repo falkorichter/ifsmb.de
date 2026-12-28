@@ -3,7 +3,7 @@ title: "Mogster: PC-Blend drucken"
 summary: Teile für den Mogster aus PC-Blend drucken – schwierig, aber die Zahnräder sehen schon gut aus.
 status: aktuell
 personal: true
-start: 2026-09-13
+start: 2026-09-08
 period: seit September 2026
 part_of: [3dsets-mogster-bauen]
 event_tag: mogster-pc-blend

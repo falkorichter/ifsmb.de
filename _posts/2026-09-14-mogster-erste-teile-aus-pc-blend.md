@@ -16,4 +16,5 @@ PC-Blend ist schwierig zu drucken. Vielleicht ist das Filament schon sehr alt �
 ![Nahaufnahme eines gestuften Bauteils aus hellbeigem Filament](/assets/images/news/mogster-pc-blend/03.jpg)
 ![Nahaufnahme einer Riemenscheibe mit feinen Zähnen](/assets/images/news/mogster-pc-blend/04.jpg)
 ![Eine hohe Riemenscheibe mit Zahnprofil auf dem Druckbett](/assets/images/news/mogster-pc-blend/05.jpg)
+![Semi-Erfolg vom 12. September: Ein weißes Zahnrad aus PC-Blend entsteht unter der Düse](/assets/images/news/mogster-pc-blend/06.jpg)
 {: .gallery}

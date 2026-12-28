@@ -24,6 +24,13 @@ async function recycleBox(person) {
   await person.page.waitFor(() => { const b = document.querySelector("#neu-dialog .form-recycle"); return b && !b.hidden; }, [], { message: "♻️-Haken fehlt" });
   return person.page.text("#neu-dialog .form-recycle");
 }
+// the "♻️ An #N anhängen?" popup before every send into an existing pull request → choice: "recycle", "new" or "" (cancel)
+async function answerPopup(person, choice) {
+  await person.page.waitFor(() => { const d = document.querySelector("#recycle-confirm"); return d && d.open; }, [], { message: "♻️-Rückfrage fehlt" });
+  const text = await person.page.text("#recycle-confirm [data-recycle-text]");
+  await person.page.click('#recycle-confirm [data-choice="' + choice + '"]');
+  return text;
+}
 async function tick(person, on) {
   await person.page.evaluate((v) => { const c = document.querySelector("#neu-dialog [data-recycle]"); if (c.checked !== v) c.click(); }, on);
 }
@@ -41,6 +48,7 @@ test("♻️ angehakt: neuer Beitrag landet als Commit in Alices letztem offenen
 
   await alice.fill({ title: "E2E Recycling", text: "Noch was.\n" });
   await alice.submit();
+  assert.match(await answerPopup(alice, "recycle"), /e2e-recycling\.md.*#2 „Neuester PR von Alice“/s, "nennt Datei und Pull Request");
   await alice.waitStatus(/Pull Request #2.*ergänzt/, { timeout: 20000 });
 
   const st = env.control.state();
@@ -69,6 +77,7 @@ test("♻️ angehakt beim Bearbeiten einer anderen Seite: Änderung kommt in de
   await tick(alice, true);
   await alice.fill({ title: "E2E recycelter Titel" });
   await alice.submit();
+  await answerPopup(alice, "recycle");
   await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 20000 });
   assert.equal(env.control.state().pulls.length, 1);
   const text = env.control.readFile({ ref: "web/alice-neu", path: page.path }).text;
@@ -130,6 +139,37 @@ test("♻️ mehrere eigene Formular-PRs → Auswahl; vorausgewählt ist der, in
   await alice.page.waitFor(() => /An #2 anhängen/.test(document.querySelector("#neu-dialog [data-submit]").textContent));
   await alice.fill({ title: "E2E Auswahl", text: "Text.\n" });
   await alice.submit();
+  await answerPopup(alice, "recycle");
   await alice.waitStatus(/Pull Request #2.*ergänzt/, { timeout: 20000 });
   assert.equal(await alice.page.evaluate(() => localStorage.getItem("ifsmb-letzter-pr")), "2", "gemerkt für das nächste Mal");
+});
+
+test("♻️ Entwürfe (Draft-PRs) werden nie angeboten", async () => {
+  seedPull("alice", "web/alice-fertig", "_posts/2026-11-01-fertig.md", "Fertiger PR");
+  seedPull("alice", "web/alice-entwurf", "_posts/2026-11-02-entwurf.md", "Entwurf von Alice"); // newer, but a draft
+  env.control.setPull({ number: 2, draft: true });
+  const alice = await env.person("token-alice");
+  await alice.openNew("/news/", "beitrag");
+  assert.match(await recycleBox(alice), /#1 Fertiger PR/);
+  assert.doesNotMatch(await recycleBox(alice), /Entwurf/);
+});
+
+test("♻️ Rückfrage: Abbrechen sendet nichts, „Eigenen neuen Pull Request“ legt einen neuen an", async () => {
+  const seeded = seedPull("alice", "web/alice-neu", "_posts/2026-11-02-neu.md", "Neuester PR von Alice");
+  const alice = await env.person("token-alice");
+  await alice.openNew("/news/", "beitrag");
+  await recycleBox(alice);
+  await tick(alice, true);
+  await alice.fill({ title: "E2E Rückfrage", text: "Text.\n" });
+  await alice.submit();
+  await answerPopup(alice, "");
+  await alice.waitStatus(/Nicht gesendet/);
+  assert.equal(env.control.state().pulls.length, 1, "nichts gesendet");
+  assert.equal(env.control.log({ ref: "web/alice-neu", limit: 1 })[0].sha, seeded, "kein Commit im PR");
+  assert.match(await alice.page.text("#neu-dialog [data-submit]"), /♻️ An #1 anhängen/, "Haken bleibt, nächster Versuch fragt wieder");
+
+  await alice.submit();
+  await answerPopup(alice, "new");
+  await alice.waitStatus(/Pull Request #2.*angelegt/, { timeout: 20000 });
+  assert.equal(env.control.state().pulls.length, 2);
 });

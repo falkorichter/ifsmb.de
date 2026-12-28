@@ -12,12 +12,22 @@ lang: de
 timezone: Europe/Berlin
 future: true
 
+# /news/: posts with one of these tags are about the website itself and get their own section (news/index.html)
+news:
+  platform_tags: [ifsmb-de]
+
 # Look of the site (_data/themes.yml): default for every page without `theme:` – not `theme:`, Jekyll uses that for gem themes
 # default_theme: ifsmb
 
 # Bearbeiten-Button (_layouts/default.html)
 repository: falkorichter/ifsmb.de
 branch: main
+
+# „💬 Frage oder Kommentar?“ under every content page (_includes/comment-button.html): a GitHub issue (needs `repository`)
+# and, with `endpoint`, a form sent to our own PHP script (_server/comment/comment.php, see its README), which mails it
+# on. The recipient's address lives only in that script's config on the server. Empty: only GitHub.
+comments:
+  endpoint: "https://deadfalkon.de/formsubmit/"
 
 # Connected instances (federation): other sites built from this code base. /network/ and /search/ include their
 # data only after a click ("?verbund=1"); listed in /meta_graph.json. Base URLs without a trailing slash.
@@ -142,6 +152,11 @@ nav:
 keep_files:
   - pagefind
 
+# Jekyll skips folders starting with a dot. .well-known/ holds ownership proofs (printables-app.txt: Printables
+# re-checks it every day – keep it as long as the app is listed there)
+include:
+  - .well-known
+
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -155,6 +170,7 @@ exclude:
   - PLAN_DIRECT_EDITING.md
   - EDITING_CONFLICTS.md
   - FEDERATION.md
+  - COMMENTS.md
   - LICENSE
   - .pages.yml
   - todo.md

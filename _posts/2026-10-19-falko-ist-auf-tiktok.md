@@ -13,3 +13,5 @@ uuid: 42f91d5f-a7fa-4c12-989f-6e1b2efc50d7
 - [Video 2 auf TikTok ansehen](https://www.tiktok.com/@ninaailenna/video/7698402514328243488) (19.10.2026)
 
 <p class="muted small">Wir binden die Videos bewusst nicht direkt ein: So lädt diese Seite nichts von TikTok und setzt keine Cookies. Erst wenn ihr auf einen Link klickt, landet ihr bei TikTok – dort gelten dann deren Datenschutzregeln.</p>
+
+![tik tok](/assets/dateien/news/falko-ist-auf-tiktok/tik-tok-ignore.mp4)

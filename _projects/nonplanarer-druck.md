@@ -14,21 +14,6 @@ team:
 partners:
   - 35 services e. V.
 linked: ["/todos/#falko-richter/non-planar-slicing", "/press/#badge", https://35services.ifsmb.de/equipment/35services-bambu-lab-a1-mini/]
-updates:
-  - date: 2026-11-17
-    text: |-
-      **Das Werkzeug hat jetzt einen Namen:** Aus dem Arbeitstitel „Non-Planar GCoder" ist **Impasto** geworden – der Malerbegriff für Farbe, die so dick aufgetragen ist, dass die Pinselspur aus der Fläche steht. Version 0.4.0 liegt offen auf GitHub: [3p1cball-code/impasto](https://github.com/3p1cball-code/impasto) (AGPL-3.0-or-later).
-
-      Neben dem Namen ist einiges dazugekommen: eine Kollisionsprüfung gegen Kopfprofile, echte Prioritätsregeln bei überlappenden Elementen, ein Wipe beim Rückzug gegen Oozing, ein Schrägen-Ausgleich und ein Warp-Ausgleich, der die Düse über einem verzogenen Bauteil nicht schleifen lässt.
-  - date: 2026-11-15
-    text: |-
-      **Eigener Prozess für nachträglich angepassten G-Code:** Aus verschiedenen Quellen aus dem Netz, seinen eigenen Vorlieben und den Funktionen, die er braucht, hat [Alexander](/team/alexander-riedel/) einen eigenen Prozess entwickelt, um G-Code im Nachhinein anzupassen („Non-Planar GCoder“). Damit behält man die gewohnte Qualität und den normalen Druckprozess aus Bambu Studio – plus optional eine **nonplanare Deckschicht (Top Layer)** auf der gewölbten Oberfläche.
-
-      ![3D-Vorschau auf dem Druckbett: schwarze Brillenfassung auf Baumstützen mit weißen, gewellten nonplanaren Bahnen auf der gewölbten Oberseite](/assets/images/projekte/nonplanarer-druck/01.jpg)
-      ![Nahaufnahme der gedruckten schwarzen Brillenfassung: die weißen, geschwungenen Linien folgen als nonplanare Deckschicht der Wölbung des Rahmens](/assets/images/projekte/nonplanarer-druck/02.jpg)
-      {: .gallery}
-
-      ![Bildschirmaufnahme von Alexanders Tool „Non-Planar GCoder“: Auf der geladenen Brillenfassung aus Bambu Studio werden Wellenmuster, Konturen und Text als nonplanare Deckschicht angelegt und als G-Code erzeugt](/assets/video/projekte/nonplanarer-druck/02.mp4)
 image: /assets/video/projekte/nonplanarer-druck/01.jpg
 uuid: 8ec30934-7816-47da-ac7e-7e7407465672
 ---

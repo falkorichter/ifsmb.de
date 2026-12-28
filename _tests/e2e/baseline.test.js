@@ -6,7 +6,8 @@ const { test, before, after, beforeEach, afterEach } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { startEnv, editPage, jpegSize, ROOT } = require("./lib/helpers.js");
+const { startEnv, editPage, hasPage, jpegSize, ROOT, CONFIG } = require("./lib/helpers.js");
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const { diffLines } = require("./lib/text-diff.js");
 
 let env;
@@ -80,6 +81,8 @@ test("📷 Foto für Galerie und Social-Media-Vorschau → NN.jpg, NN-600w.jpg, 
   await alice.toggleUse(0, "social"); // opens the editor again with a fixed 1200×630 crop, no alt text
   await alice.acceptPhoto(null);
   await alice.page.waitFor(() => /-social\.jpg$/.test(document.querySelector('#neu-dialog [name="social_media_preview_image"]').value));
+  // the logo is drawn into NN-social.jpg in the browser (#345), so the build leaves it as it is
+  assert.ok(await alice.page.evaluate(() => performance.getEntriesByType("resource").some((e) => /\/assets\/images\/og-logo\.png$/.test(e.name))), "og-logo.png nicht geladen");
 
   await alice.submit();
   await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 20000 });
@@ -152,7 +155,7 @@ test("doppelt senden: während des Sendens und danach entsteht kein zweiter PR (
   await alice.page.evaluate(() => { const b = document.querySelector("#neu-dialog [data-submit]"); b.click(); b.click(); });
   await alice.waitStatus(/Pull Request #1.*angelegt/);
   await alice.submit();
-  await alice.waitStatus(/^Schon gesendet: Pull Request #1\.$/);
+  await alice.waitStatus(/^✅ Alles ist schon in #1 gespeichert – seitdem nichts geändert\.$/);
   assert.equal(env.control.state().pulls.length, 1);
   assert.equal(apiCalls("POST", /\/pulls$/).length, 1);
   assert.equal(apiCalls("POST", /\/git\/refs$/).length, 1);
@@ -168,7 +171,7 @@ test("ohne Token: alter Weg (Kopieren → GitHub-Editor), keine einzige Anfrage 
   await anon.waitStatus(/Kopiert|kopieren/);
   let opened = await anon.page.evaluate(() => window.__opened);
   assert.equal(opened.length, 1);
-  assert.match(opened[0], /^https:\/\/github\.com\/falkorichter\/ifsmb\.de\/new\/main\/_posts\?filename=\d{4}-\d{2}-\d{2}-e2e-ohne-token\.md&value=/);
+  assert.match(opened[0], new RegExp("^" + reEsc("https://github.com/" + CONFIG.repository + "/new/" + CONFIG.branch + "/_posts?filename=") + "\\d{4}-\\d{2}-\\d{2}-e2e-ohne-token\\.md&value="));
 
   await anon.openEdit(page.url);
   assert.equal(await anon.page.text("#neu-dialog [data-submit]"), "📋 Auf GitHub speichern");
@@ -176,7 +179,7 @@ test("ohne Token: alter Weg (Kopieren → GitHub-Editor), keine einzige Anfrage 
   await anon.submit();
   await anon.waitStatus(/Kopiert|kopieren/);
   opened = await anon.page.evaluate(() => window.__opened);
-  assert.equal(opened[0], "https://github.com/falkorichter/ifsmb.de/edit/main/" + page.path);
+  assert.equal(opened[0], "https://github.com/" + CONFIG.repository + "/edit/" + CONFIG.branch + "/" + page.path);
   assert.equal(await anon.page.evaluate(() => typeof window.GitHubApi === "undefined" || !window.GitHubApi.connected()), true);
   assert.deepEqual(env.control.requests(), [], "keine Anfrage an die (Fake-)API");
 });
@@ -215,7 +218,7 @@ test("🔒 verschlüsselter Beitrag mit Foto → Foto wird nur als verschlüssel
   assert.notEqual(blobBytes[0] === 0xff && blobBytes[1] === 0xd8, true, ".blob ist verschlüsselt, kein rohes JPEG");
 });
 
-test("✏️ bestehende verschlüsselte Seite mit unverschlüsselten .jpg-Fotos (wie #244 Augenarzttastatur) → konvertiert beim Speichern alle Fotos zu .blob und löscht die .jpg-Dateien", async () => {
+test("✏️ bestehende verschlüsselte Seite mit unverschlüsselten .jpg-Fotos (wie #244 Augenarzttastatur) → konvertiert beim Speichern alle Fotos zu .blob und löscht die .jpg-Dateien", { skip: !hasPage("/projects/augenarzttastatur/") && "kein Projekt /projects/augenarzttastatur/ (Inhalt von ifsmb.de)" }, async () => {
   // Seed main with the unencrypted .jpg files of #244 so we can test the migration on edit. Stand-in bytes instead of
   // the real files: those were migrated to .blob on main (#255), and the form only encrypts the bytes it reads
   // through the API, it never decodes them.

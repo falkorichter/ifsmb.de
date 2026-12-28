@@ -16,18 +16,6 @@ partners:
   - HeartLabs
   - Kurt-Tucholsky-Grundschule
   - 35 services e. V.
-updates:
-  - date: 2026-10-12
-    text: >-
-      Start: eigener Zweig des Jugend-hackt-Images auf GitHub –
-      [35services/3ddruck-jugend-hackt-iso](https://github.com/35services/3ddruck-jugend-hackt-iso).
-  - date: 2026-10-13
-    text: >-
-      Die ersten Laptops der 3D-Druck AG an der KTG starten vom Stick – das klappt hervorragend.
-  - date: 2026-10-14
-    text: >-
-      Experiment mit **MX Linux** auf einem alten 12″-MacBook: läuft spürbar besser auf
-      alter Hardware. Vielleicht wird eine spätere Version des Sticks darauf aufbauen.
 uuid: 694d0a72-9d71-45f3-b2ea-ffcf892b60e9
 ---
 
