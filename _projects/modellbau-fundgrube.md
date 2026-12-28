@@ -1,6 +1,6 @@
 ---
 title: "Modellbau-Fundgrube: Tools, Websites und Mods"
-summary: Falko sammelt nützliche Werkzeuge, Websites und Umbauten rund um RC-Modellbau und FPV – zum Start eine App, die billige WLAN-Sticks zu FPV-Empfängern macht.
+summary: Falko sammelt nützliche Werkzeuge, Websites und Umbauten rund um RC-Modellbau und FPV – zum Start drei verwandte Apps, die billige WLAN-Sticks zu FPV-Empfängern machen.
 status: aktuell
 personal: true
 start: 2026-12-28
@@ -20,15 +20,47 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Website
 ## FPV und Funk
 {: #fpv}
 
-### PlayRX: WLAN-Stick als FPV-Empfänger
-{: #playrx}
+### WLAN-Stick als FPV-Empfänger
+{: #wlan-stick}
 
-**[PlayRX](https://github.com/scerstt/PlayRX)** ist eine Windows-App, die günstige USB-WLAN-Sticks als Empfänger für **analoges FPV-Video auf 5,8 GHz** nutzt. Gelötet wird nichts: Die App bringt einen anderen Treiber mit und liest die rohen Funkdaten des Sticks aus. Das Bild erscheint in einem eigenen Fenster, in OBS, in FPV Trackside oder als Webcam.
+Ein günstiger USB-WLAN-Stick, ein Handy oder Laptop und eine freie App: Damit lässt sich **FPV-Video auf 5,8 GHz** ansehen, ohne Brille und ohne eigenen Empfänger. Gelötet wird nichts, die App liest die rohen Funkdaten des Sticks aus. Dafür gibt es drei Projekte, die eng zusammenhängen:
 
-- **Passende Sticks:** nur solche mit dem Chip **RTL8812BU**, zum Beispiel TP-Link Archer T4U v3 oder Cudy AC1300. Der ähnlich klingende RTL8812**A**U geht nicht
-- **Rechner:** Windows 10 oder 11 (64 Bit) und ein **USB-3-Anschluss** pro Stick, USB 2 ist zu langsam
-- **Mehrere Kameras:** ein Stick pro Videosender, bis zu acht Bilder gleichzeitig
-- **Gut zu wissen:** Mit dem neuen Treiber geht der Stick nicht mehr als WLAN-Karte, bis der Treiber des Herstellers wieder installiert ist. Windows warnt beim Installieren, weil das Programm nicht signiert ist
-- **Stand:** experimentell, Open Source (GPL-2.0)
+| App | Läuft auf | Empfängt | Stärke |
+|---|---|---|---|
+| **[kepyur](https://github.com/gilankpam/kepyur)** | Android, Meta Quest 3, Browser (Chrome, Edge) | analog | das Original, im Browser ganz ohne Installation |
+| **[fpvDROID](https://github.com/Auburn/fpvDROID)** | Android; früh: Windows, macOS, Linux | analog, HDZero | fürs Handy: Spektrum-Anzeige, Aufnahme, Brillen-Modus |
+| **[PlayRX](https://github.com/scerstt/PlayRX)** | Windows, macOS (Apple-Chip), Linux | analog, HDZero | bis zu acht Kameras gleichzeitig, OBS und FPV Trackside |
 
-**Wofür wir das brauchen könnten:** Der [Mogster fährt schon mit analoger 5,8-GHz-Kamera]({{ '/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/' | relative_url }}). Mit PlayRX könnten alle am Laptop mitschauen, nicht nur die Person mit der Brille. Auch für den [FPV-Quadrocopter]({{ '/equipment/fpv-quadrocopter/' | relative_url }}) wäre das interessant.
+**Gemeinsam für alle drei:**
+
+- **Stick:** Es muss der Chip **RTL8812BU** sein. Der TP-Link Archer T4U **v3** steht bei allen dreien auf der Liste. Der ähnlich klingende RTL8812**A**U (T4U v1 und v2) geht bei PlayRX ausdrücklich nicht
+- **USB 3** auf der ganzen Strecke. Am Handy braucht es dafür einen USB-3-OTG-Adapter
+- **Windows:** Der Stick bekommt einen anderen Treiber und ist dann keine WLAN-Karte mehr, bis man das zurückstellt
+- **DJI-Video** zeigt keine der Apps, fpvDROID erkennt nur, dass ein DJI-Signal da ist
+
+### Wie die Projekte zusammenhängen
+{: #beziehungen}
+
+```
+wifi-sdr + devourer    Funkdaten aus dem Stick
+        │
+        ▼
+     kepyur            das Original
+      │    │
+ Fork │    │ Basis
+      ▼    ▼
+fpvDROID ◄──► PlayRX   tauschen Code aus
+```
+
+- **[wifi-sdr](https://github.com/snokvist/wifi-sdr)** und **[devourer](https://github.com/OpenIPC/devourer)** (von OpenIPC) sind das Fundament: Sie machen aus dem WLAN-Chip ein Software-Funkgerät
+- **kepyur** baut darauf die erste App
+- **fpvDROID** ist ein **Fork** von kepyur, mit besserem Bild bei schwachem Signal und weniger Verzögerung
+- **PlayRX** nutzt kepyur als **Basis** für Funk und Bild
+- **Es geht auch zurück:** PlayRX hat den HDZero-Decoder und einen Analog-Decoder von fpvDROID, kepyur hat ebenfalls den Analog-Decoder von fpvDROID übernommen, und dessen Bildverarbeitung stammt wiederum aus PlayRX
+
+Möglich ist das, weil alle drei unter derselben freien Lizenz stehen (GPL-2.0).
+
+### Wofür wir das brauchen könnten
+{: #einsatz}
+
+Der [Mogster fährt schon mit analoger 5,8-GHz-Kamera]({{ '/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/' | relative_url }}). Mit so einem Stick könnten alle am Handy oder Laptop mitschauen, nicht nur die Person mit der Brille. Auch für den [FPV-Quadrocopter]({{ '/equipment/fpv-quadrocopter/' | relative_url }}) wäre das interessant.
