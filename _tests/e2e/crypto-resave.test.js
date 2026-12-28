@@ -20,18 +20,18 @@ afterEach(async (t) => { if (!t.passed) env.logs().forEach((l) => console.log(l)
 test("🔒 verschlüsseltes Projekt: gespeichert, Text geändert, sofort nochmal speichern → Commit im selben PR", { skip: !NEW_PROJECT && "keine Seite mit ➕ Projekt" }, async () => {
   const alice = await env.person("token-alice");
   await alice.openNew(NEW_PROJECT.url, "projekt");
-  await alice.fill({ title: "E2E Geheimes Projekt", text: "Erste Fassung.\n", encrypted: true });
+  await alice.fill({ title: "E2E Geheimes Projekt", secret: "Erste Fassung.\n" });
   await alice.page.waitForSelector("#neu-dialog [data-crypto-pw]");
   await alice.page.fill("#neu-dialog [data-crypto-pw]", "pidgeonhole");
   await alice.addPhotos([env.makePng("a.png")], ["Foto eins"]);
   await alice.page.waitForSelector('#neu-dialog [data-photo="0"]');
-  await alice.toggleUse(0, "gallery");
+  await alice.toggleUse(0, "secret");
   await alice.page.waitFor(() => /01\.jpg\.blob/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
   await alice.submit();
   await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 30000 });
 
   // change the text and save as soon as the button is active again (the new text is encrypted in the background)
-  await alice.fill({ text: "Zweite Fassung mit mehr Notizen.\n\n![Foto eins](" + (await alice.page.evaluate(() => (document.querySelector('#neu-dialog [name="text"]').value.match(/\(([^)]+01\.jpg)\)/) || [])[1])) + ")\n{: .gallery}\n" });
+  await alice.fill({ secret: "Zweite Fassung mit mehr Notizen.\n\n![Foto eins](" + (await alice.page.evaluate(() => (document.querySelector('#neu-dialog [name="secret"]').value.match(/\(([^)]+01\.jpg)\)/) || [])[1])) + ")\n{: .gallery}\n" });
   await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled, [], { timeout: 20000, message: "Speichern-Knopf bleibt aus" });
   await alice.submit();
   await alice.waitStatus(/Pull Request #1.*ergänzt|schon in/, { timeout: 30000 }).catch(async (e) => { e.message += " – Status: " + await alice.status() + " – Knopf: " + await alice.page.text("#neu-dialog [data-submit]"); throw e; });
@@ -64,8 +64,9 @@ test("🔓 Verschlüsselung ausschalten → Klartext, Fotos wieder als NN.jpg + 
     await alice.page.waitForSelector("#neu-dialog [data-crypto-unlock-pw]");
     await alice.page.fill("#neu-dialog [data-crypto-unlock-pw]", "pidgeonhole");
     await alice.page.click("#neu-dialog [data-crypto-unlock-btn]");
-    await alice.page.waitFor(() => /Geheimer Text/.test(document.querySelector('#neu-dialog [name="text"]').value));
-    await alice.page.evaluate(() => { const c = document.querySelector('#neu-dialog [name="encrypted"]'); if (c.checked) c.click(); });
+    await alice.page.waitFor(() => /Geheimer Text/.test(document.querySelector('#neu-dialog [name="secret"]').value));
+    await alice.page.click("#neu-dialog [data-part-remove]");
+    await alice.page.click("#neu-dialog [data-part-publish]");
     await alice.page.waitFor(() => /Geheimer Text/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent), [], { message: "Vorschau zeigt keinen Klartext" });
     await alice.submit();
     await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 30000 });
@@ -108,16 +109,16 @@ async function encryptedWithOwnPull(remembered) {
       await alice.page.fill("#neu-dialog [data-crypto-unlock-pw]", "pidgeonhole");
       await alice.page.click("#neu-dialog [data-crypto-unlock-btn]");
     }
-    await alice.page.waitFor(() => /Stand im PR/.test(document.querySelector('#neu-dialog [name="text"]').value), [], { timeout: 15000, message: "Klartext aus dem PR fehlt" }).catch(async (e) => {
-      e.message += " – Text: " + (await alice.value("text")).slice(0, 80); throw e;
+    await alice.page.waitFor(() => /Stand im PR/.test(document.querySelector('#neu-dialog [name="secret"]').value), [], { timeout: 15000, message: "Klartext aus dem PR fehlt" }).catch(async (e) => {
+      e.message += " – Text: " + (await alice.value("secret")).slice(0, 80); throw e;
     });
-    assert.doesNotMatch(await alice.value("text"), /encrypted-data/, "kein verschlüsselter Block im Editor");
-    assert.equal(await alice.page.evaluate(() => document.querySelector('#neu-dialog [name="encrypted"]').checked), true, "bleibt verschlüsselt");
+    assert.doesNotMatch(await alice.value("secret"), /encrypted-data/, "kein verschlüsselter Block im Editor");
+    assert.equal(await alice.page.evaluate(() => /encrypted-data/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent)), true, "bleibt verschlüsselt");
 
     // change and save into the PR: still encrypted, new plain text
-    await alice.fill({ text: "Stand im PR – schon weiter.\n\nUnd noch ein Satz.\n" });
+    await alice.fill({ secret: "Stand im PR – schon weiter.\n\nUnd noch ein Satz.\n" });
     await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled).catch(async (e) => {
-      e.message += " – " + JSON.stringify(await alice.page.evaluate(() => ({ text: document.querySelector('#neu-dialog [name="text"]').value.slice(0, 60), vorschau: document.querySelector("#neu-dialog .neu-vorschau").textContent.slice(-120), status: document.querySelector("#neu-dialog [data-status]").textContent })));
+      e.message += " – " + JSON.stringify(await alice.page.evaluate(() => ({ text: document.querySelector('#neu-dialog [name="secret"]').value.slice(0, 60), vorschau: document.querySelector("#neu-dialog .neu-vorschau").textContent.slice(-120), status: document.querySelector("#neu-dialog [data-status]").textContent })));
       throw e;
     });
     await alice.submit();

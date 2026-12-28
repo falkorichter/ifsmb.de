@@ -111,6 +111,8 @@ html_of.each do |file, html|
       frag = CGI.unescape(uri.fragment)
       # #diashow-N (assets/js/diashow.js) opens the slideshow at photo N – fine wherever the page has one (id="diashow")
       frag = "diashow" if frag =~ /\Adiashow-\d+\z/
+      # #a=<password> (_includes/encrypted.html) unlocks an encrypted page – fine wherever the page allows such links
+      next if frag.start_with?("a=") && html_of.fetch(target) { File.read(target, encoding: "UTF-8") }.match?(/<div class="encrypted-container"(?![^>]*data-no-access-link)[^>]*>/)
       # #bearbeiten / #edit (_includes/edit-buttons.html) opens the edit form – fine wherever the page has the ✏️ button
       next if %w[bearbeiten edit].include?(frag) && html_of.fetch(target) { File.read(target, encoding: "UTF-8") }.include?("data-edit-open")
       broken[page] << "Anker fehlt: #{ref}" unless ids_of[target].include?(frag)

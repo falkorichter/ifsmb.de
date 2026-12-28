@@ -262,3 +262,32 @@ test("CryptoPage: attachments keep their order, even when a later one finishes f
   assert.deepEqual(encrypted.payload.attachments.map((a) => a.name), list.map((a) => a.name));
   assert.deepEqual(encrypted.blobs.map((b) => b.filename), list.map((a) => a.name + ".blob"));
 });
+
+test("CryptoPage: names of attachments with hidden: true are only in the encrypted list; the page still finds them", async () => {
+  const hidden = { name: "/assets/dateien/x/geheimer-name.gcode", blob: "/assets/dateien/x/0123456789abcdef.blob", mime: "application/octet-stream", hidden: true };
+  const open = { name: "/assets/images/x/01.jpg", blob: "/assets/images/x/01.jpg.blob", mime: "image/jpeg" };
+  const first = await CryptoPage.encryptMarkdownPayload("Text", "pw", null, false, [open, hidden]);
+  assert.ok(!first.block.includes("geheimer-name") && !first.block.includes("0123456789abcdef"));
+  assert.deepEqual(first.payload.attachments, [open]);
+  // same password, list not passed again: kept
+  const again = await CryptoPage.encryptMarkdownPayload("Text 2", "pw", first.payload, true, []);
+  assert.deepEqual((await CryptoPage.openPayload(again.payload, "pw")).attachments, [open, hidden]);
+  // the page: fetches the random name, offers the real one
+  const blob = await CryptoPage.encryptBytesToBlob(new TextEncoder().encode("G28"), again.key), urls = [];
+  global.fetch = async (url) => { urls.push(url); return { ok: true, status: 200, arrayBuffer: async () => blob.buffer.slice(0) }; };
+  const page = await CryptoPage.decryptPage(again.payload, "pw", "");
+  assert.deepEqual(urls.sort(), [hidden.blob, open.blob].sort());
+  assert.ok(page.attachments[hidden.name]);
+});
+
+test("SafeMarkdown and _plugins/galerie.rb: links to G-code get ⚙️⚙️⚙️ … GCODE, once, other links don't", () => {
+  const url = "/assets/dateien/x/toy.gcode", label = (md, atts) => SafeMarkdown.render(md, atts).match(/<a [^>]*>(.*?)<\/a>/)[1];
+  const cases = { "Squeezy Toy": "⚙️⚙️⚙️ Squeezy Toy GCODE", "⚙️⚙️⚙️ Squeezy Toy GCODE": "⚙️⚙️⚙️ Squeezy Toy GCODE", "toy.gcode": "⚙️⚙️⚙️ toy GCODE", "Mein G-Code": "⚙️⚙️⚙️ Mein GCODE", "GCODE": "⚙️⚙️⚙️ GCODE" };
+  for (const [text, want] of Object.entries(cases)) assert.equal(label("[" + text + "](" + url + ")", { [url]: "blob:x" }), want);
+  assert.equal(label("[G-Code erklärt](/news/)"), "G-Code erklärt");
+  assert.ok(SafeMarkdown.render("[Toy](" + url + ")", {}).includes(">⚙️⚙️⚙️ toy.gcode</a>"), "list of files");
+  const ruby = require("child_process").execFileSync("ruby", ["-Ku", "-rjson", "-e",
+    'module Jekyll; module Hooks; def self.register(*); end; end; end; Encoding.default_external = "UTF-8"; load ARGV[0]; puts JSON.generate(JSON.parse(ARGV[1]).map { |l| Galerie.gcode_links(l) })',
+    require("path").join(__dirname, "../_plugins/galerie.rb"), JSON.stringify([...Object.keys(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>'])], { encoding: "utf8" });
+  assert.deepEqual(JSON.parse(ruby), [...Object.values(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>']);
+});

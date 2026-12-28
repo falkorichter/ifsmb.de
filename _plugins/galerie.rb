@@ -36,7 +36,9 @@ module Galerie
   MODEL_RE = %r{<p>\s*(<img\b[^>]*?src="[^"]+\.(?:stl|3mf)"[^>]*?/?>)\s*</p>}mi.freeze
   FILES_DIR = '/assets/dateien/'
   TYPE_NAMES = { 'stl' => 'STL', '3mf' => '3MF', 'mp4' => 'Video (MP4)', 'webm' => 'Video (WebM)', 'mov' => 'Video (MOV)', 'm4v' => 'Video (M4V)', 'mp3' => 'Audio (MP3)',
-                 'm4a' => 'Audio (M4A)', 'ogg' => 'Audio (OGG)', 'wav' => 'Audio (WAV)', 'pdf' => 'PDF', 'zip' => 'ZIP' }.freeze
+                 'm4a' => 'Audio (M4A)', 'ogg' => 'Audio (OGG)', 'wav' => 'Audio (WAV)', 'pdf' => 'PDF', 'zip' => 'ZIP', 'gcode' => 'GCODE' }.freeze
+  GCODE_LINK_RE = %r{(<a\b[^>]*?\bhref="[^"]+\.gcode(?:[?#][^"]*)?"[^>]*>)(.*?)</a>}mi.freeze
+  GEARS = '⚙️⚙️⚙️'
   SIZE_CLASSES = %w[gallery-single gallery-small].freeze
 
   module_function
@@ -127,6 +129,16 @@ module Galerie
     "#{[(bytes / 1024.0).round, 1].max} KB"
   end
 
+  # Links to G-code stand out: "⚙️⚙️⚙️ <text> GCODE" (same in assets/js/safe-markdown.js for encrypted text);
+  # written that way already → not twice
+  def gcode_links(html)
+    html.gsub(GCODE_LINK_RE) do
+      tag = Regexp.last_match(1)
+      text = Regexp.last_match(2).sub(/\A[⚙\uFE0F\s]+/, '').sub(/[\s.]*\bg-?code\s*\z/i, '')
+      "#{tag}#{[GEARS, text, 'GCODE'].reject(&:empty?).join(' ')}</a>"
+    end
+  end
+
   # "📎 Dateien" at the end of the content: every /assets/dateien/ file the text points to, in order, once
   def downloads(doc)
     base = Regexp.escape(doc.site.config['baseurl'].to_s)
@@ -138,7 +150,7 @@ module Galerie
       ext = File.extname(name).delete('.').downcase
       file = local_file(doc.site, url)
       meta = [TYPE_NAMES[ext] || ext.upcase, file && human_size(File.size(file))].compact.join(' · ')
-      %(<li><a href="#{url}" download>#{esc(CGI.unescape(name))}</a> <span class="muted small">#{meta}</span></li>)
+      %(<li><a href="#{url}" download>#{"#{GEARS} " if ext == 'gcode'}#{esc(CGI.unescape(name))}</a> <span class="muted small">#{meta}</span></li>)
     end
     title = IfsmbI18n.lookup(doc.site, 'de', 'files.title') || 'Dateien'
     doc.content += %(\n<section class="post-dateien" data-pagefind-ignore>\n<h2 data-i18n="files.title">#{esc(title)}</h2>\n<ul>\n#{items.join("\n")}\n</ul>\n</section>\n)
@@ -163,5 +175,7 @@ Jekyll::Hooks.register [:pages, :documents], :post_render do |doc|
 end
 
 Jekyll::Hooks.register [:pages, :documents], :post_convert do |doc|
+  # before downloads: that list has its own labels
+  doc.content = Galerie.gcode_links(doc.content) if doc.output_ext == '.html' && doc.content.match?(/\.gcode/i)
   Galerie.downloads(doc) if doc.output_ext == '.html' && doc.content.include?(Galerie::FILES_DIR)
 end

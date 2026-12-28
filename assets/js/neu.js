@@ -469,9 +469,13 @@ var NeuFormular = (function () {
   }
   function speichereEntwurf() {
     try {
-      var wDraft = aktiv.w;
-      if (aktiv.crypto && (aktiv.w.encrypted || aktiv.crypto.wasEncrypted)) {
-        wDraft = Object.assign({}, aktiv.w, { text: aktiv.crypto.encryptedBlock || aktiv.crypto.initialEncryptedBlock || "" });
+      var wDraft = aktiv.w, c = aktiv.crypto;
+      if (c && hasCrypto(aktiv)) {
+        // never the secret plain text: only its encrypted block, inside the public text like in the file. Without a
+        // password there is no block yet – then the draft only has the public text.
+        var block = aktiv.w.encrypted ? c.encryptedBlock || c.initialEncryptedBlock || "" : "";
+        wDraft = Object.assign({}, aktiv.w, { encrypted: !!block, text: c.unreadable ? block : block ? composeBody(c.parts, aktiv.w.text, block) : publicText(aktiv) });
+        delete wDraft.secret;
       }
       localStorage.setItem(aktiv.schluessel, JSON.stringify({ w: wDraft, beruehrt: aktiv.beruehrt, source: aktiv.edit && aktiv.edit.source, pr: aktiv.prBase || null, savedAt: Date.now() }));
     } catch (e) { /* storage blocked */ }
@@ -479,6 +483,7 @@ var NeuFormular = (function () {
   function ladeEntwurf() {
     try { return JSON.parse(localStorage.getItem(aktiv.schluessel) || "null"); } catch (e) { return null; }
   }
+  function draftValues(loaded, w) { return Object.assign(JSON.parse(JSON.stringify(loaded.w0)), w); }
   function loescheEntwurf() { try { localStorage.removeItem(aktiv.schluessel); } catch (e) { /* storage blocked */ } }
 
   // ---------- client-side encryption in the form (assets/js/crypto-page.js) ----------
@@ -498,38 +503,115 @@ var NeuFormular = (function () {
       return p && p.kdf && p.kdf.salt && p.iv && p.data ? p : null;
     } catch (e) { return null; }
   }
-  // Encrypted page whose body is more than one encrypted block (public text around it, or a block we can't read): the
-  // form would encrypt the public text and the block together. Its body stays locked and is saved byte for byte.
-  function hasMixedBody(w0) {
-    return w0.encrypted === true && /class=["']encrypted-data["']/.test(w0.text) && !parseEncryptedBlock(w0.text);
+  // ---------- public and encrypted text side by side ----------
+  // The body is <public text> <script class="encrypted-data">…</script> <public text> (_includes/encrypted.html). In a file
+  // (w0, drafts) "text" is this whole body. In the open form it is taken apart (initCryptoState): w.text is the public
+  // text, w.secret the text inside the block. Public text below the block (hand-written files) is shown at the end of the
+  // public text; it stays below the block until the public text is edited.
+  // There is no checkbox: a page is encrypted (w.encrypted) as long as there is secret text, see syncEncrypted.
+  var ENCRYPTED_RE = /<script\s+type=["']application\/json["']\s+class=["']encrypted-data["']\s*>[\s\S]*?<\/script>/i;
+  var ENCRYPTED_MARK = /class=["']encrypted-data["']/gi;
+  var BODY_FIELDS = ["text", "secret"];
+  function extraBodyFields() {
+    return [feld("langtext", "secret", t("crypto.secret_label", null, "Verschlüsselter Text (Markdown)"), { markdown: true, zeilen: 6,
+      platzhalter: t("crypto.secret_placeholder", null, "Nur mit Passwort lesbar – mitsamt den Fotos und Dateien, die hier stehen") })];
   }
+  function trimText(s) { return String(s || "").replace(/^(?:[ \t]*\n)+/, "").replace(/\s+$/, ""); }
+  // text around the one encrypted block → { before, block, after (exact), text (all public text, for the field) };
+  // null without a block or with several
+  function splitBody(text) {
+    text = String(text || "");
+    var m = text.match(ENCRYPTED_RE);
+    if (!m || (text.match(ENCRYPTED_MARK) || []).length !== 1) return null;
+    var before = text.slice(0, m.index), after = text.slice(m.index + m[0].length);
+    return { before: before, block: m[0], after: after, text: [before, after].map(trimText).filter(Boolean).join("\n\n") };
+  }
+  // the same for the values of a file, plus the block's payload – null if the form can't safely take the body apart
+  function encryptedParts(w0) {
+    var parts = w0.encrypted === true || parseEncryptedBlock(w0.text) ? splitBody(w0.text) : null;
+    if (parts) parts.payload = parseEncryptedBlock(parts.block);
+    return parts && parts.payload ? parts : null;
+  }
+  // Fallback: an encrypted page with several blocks or one we can't read. Its body stays locked and is saved byte for byte.
+  function hasUnreadableBody(w0) {
+    return w0.encrypted === true && /class=["']encrypted-data["']/i.test(w0.text) && !encryptedParts(w0);
+  }
+  // Body from the public text and the encrypted block. Public text that was not changed keeps its exact bytes (and place).
+  function composeBody(parts, text, block) {
+    var v = trimText(text);
+    if (parts && v === parts.text) return parts.before + block + parts.after;
+    return (v ? v + "\n\n" : "") + block + "\n";
+  }
+  // everything people without the password will read
+  function publicText(state) {
+    return state.w.text || "";
+  }
+  function linksTo(text, url) {
+    return new RegExp("\\]\\(\\s*<?" + url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[\\s)>#?])").test(String(text || ""));
+  }
+  function hasCrypto(state) { return state.felder.some(function (f) { return f.name === "encrypted"; }); }
+  function isLocked(state) { var c = state.crypto; return !!(c && c.wasEncrypted && !c.unlocked); }
+  // the form has both editors (not for types without encryption, nor for a body it can't take apart)
+  function hasBothEditors(state) { return !!(state.crypto && !state.crypto.unreadable && hasCrypto(state)); }
+  function syncEncrypted(state) {
+    if (state.crypto && hasCrypto(state)) state.w.encrypted = state.crypto.unreadable || isLocked(state) || !!trimText(state.w.secret);
+  }
+  // state.w comes from the file or a draft (text = the whole body) and is taken apart here
   function initCryptoState(state, isEdit) {
-    var rawBody = isEdit && state.edit ? state.edit.w0.text : "";
-    var payload = isEdit ? parseEncryptedBlock(rawBody) : null;
-    var mixed = !!(isEdit && state.edit && hasMixedBody(state.edit.w0)), locked = !!payload || mixed;
+    var w0 = isEdit && state.edit ? state.edit.w0 : null, on = hasCrypto(state);
+    var parts = on && w0 ? encryptedParts(w0) : null, unreadable = !!(on && w0 && hasUnreadableBody(w0));
+    var now = on && !unreadable ? encryptedParts(state.w) : null;
+    // a page that is only encrypted in this form so far, reopened from the draft: the draft has the block, not the text
+    var drafted = parts ? null : now, source = parts || drafted;
+    var payload = source ? source.payload : null, block = unreadable ? w0.text : source ? source.block : null;
     state.crypto = {
-      wasEncrypted: locked,
-      unlocked: !locked,
-      mixed: mixed,
+      wasEncrypted: !!source || unreadable,
+      unlocked: !source && !unreadable,
+      unreadable: unreadable,
+      drafted: !!drafted,
+      moved: false, // public text of a published page was moved into the encrypted part
+      parts: parts || null,
       initialPayload: payload,
-      initialEncryptedBlock: locked ? rawBody : null,
+      attachments: (payload && payload.attachments) || [], // complete once unlocked (some names are encrypted)
+      initialEncryptedBlock: block,
       initialPlaintext: null,
       initialPassword: "",
       password: "",
-      encryptedBlock: locked ? rawBody : null,
+      encryptedBlock: block,
       encryptedForText: null,
       encryptedForPw: null,
       encryptedForAtts: null,
       lastKey: null,
-      lastPayload: payload || null,
+      lastPayload: payload,
       migratedPublicImages: [],
+      onUnlock: null,
       promise: null,
       error: ""
     };
-    if (locked) {
-      // keep plaintext field empty while locked so the raw JSON ciphertext is never edited as Markdown
-      state.w.text = "";
+    if (on) {
+      state.w.secret = "";
+      // (an encrypted page whose draft has no block any more: the encrypted part is back, with the public text of the page)
+      if (now || parts) state.w.text = (now || parts).text;
+      else if (unreadable) state.w.text = "";
+      syncEncrypted(state);
+      // which editors are open: the encrypted one only where there is something in it, the public one unless all is encrypted
+      if (!state.open) state.open = { text: !(state.w.encrypted && !publicText(state)), secret: false };
+      if (state.w.encrypted) state.open.secret = true;
     }
+    // title images already moved into the encrypted text (migratePublicImagesToEncrypted) before the draft was saved
+    if (drafted && w0) ["image", "photo", "logo"].forEach(function (n) {
+      if (/^\/assets\/images\//.test(w0[n] || "") && !state.w[n]) state.crypto.migratedPublicImages.push(w0[n]);
+    });
+  }
+  // the same encrypted block again (discard, new base with the same block): no need to ask for the password twice
+  function keepUnlocked(state, prev) {
+    var c = state.crypto;
+    if (!prev || !prev.unlocked || !prev.wasEncrypted || prev.initialEncryptedBlock !== c.initialEncryptedBlock) return false;
+    ["unlocked", "initialPassword", "initialPlaintext", "attachments", "lastKey", "lastPayload", "migratedPublicImages"].forEach(function (k) { c[k] = prev[k]; });
+    c.password = c.initialPassword;
+    c.lastPayload = c.initialPayload;
+    state.w.secret = c.initialPlaintext;
+    return true;
   }
   function mimeForPath(p) {
     if (/\.png$/i.test(p)) return "image/png";
@@ -539,36 +621,55 @@ var NeuFormular = (function () {
     if (/\.pdf$/i.test(p)) return "application/pdf";
     if (/\.3mf$/i.test(p)) return "model/3mf";
     if (/\.stl$/i.test(p)) return "model/stl";
+    if (/\.gcode$/i.test(p)) return "application/octet-stream";
     if (/\.(mp4|m4v)$/i.test(p)) return "video/mp4";
     if (/\.webm$/i.test(p)) return "video/webm";
     if (/\.mp3$/i.test(p)) return "audio/mpeg";
     if (/\.m4a$/i.test(p)) return "audio/mp4";
-    return "image/jpeg";
+    return /\.jpe?g$/i.test(p) ? "image/jpeg" : "application/octet-stream";
   }
-  // Collects local images (/assets/images/...) referenced in state.w.text (plus used photos in state.photos)
-  // that need to be listed as .blob attachments in the encrypted payload.
+  // Where an encrypted file is stored. The name of the file could tell what is inside, so it gets a random one (the real
+  // one is in the encrypted list, crypto-page.js); photos called NN.jpg keep theirs – it says nothing and nextNumber counts on it.
+  var NUMBERED_PHOTO = /\/\d+\.jpe?g$/i;
+  function blobFor(state, url) {
+    if (NUMBERED_PHOTO.test(url)) return url + ".blob";
+    var known = state.blobNames = state.blobNames || {};
+    if (!known[url]) known[url] = url.replace(/[^\/]*$/, "") + neueUuid().replace(/-/g, "").slice(0, 16) + ".blob";
+    return known[url];
+  }
+  function setAttachments(state, list) {
+    state.crypto.attachments = list || [];
+    state.blobNames = state.blobNames || {};
+    state.crypto.attachments.forEach(function (a) { if (a.name && a.blob) state.blobNames[a.name] = a.blob; });
+  }
+  // Collects local images (/assets/images/...) referenced in the secret text (plus used photos in state.photos)
+  // that need to be listed as .blob attachments in the encrypted payload. What the public text shows or links to is
+  // public anyway and stays a normal file.
   function collectEncryptedAttachments(state) {
     if (!state || !state.w || !state.w.encrypted) return [];
-    var initialAtts = (state.crypto && state.crypto.initialPayload && Array.isArray(state.crypto.initialPayload.attachments))
-      ? state.crypto.initialPayload.attachments : [];
+    var initialAtts = state.crypto ? state.crypto.attachments : [];
     var alreadyInInitial = {};
     initialAtts.forEach(function (a) { if (a && a.name) alreadyInInitial[a.name] = true; });
-    var found = [], seen = {};
-    function addPath(url) {
-      if (!url || seen[url] || alreadyInInitial[url]) return;
-      seen[url] = true;
-      found.push({ name: url, blob: url + ".blob", mime: mimeForPath(url) });
+    var found = [], seen = {}, pub = publicText(state);
+    // files without a viewer (G-code) are plain links – only those of this page: a link to a file elsewhere stays a link
+    function ownFile(url) {
+      return (state.files || []).some(function (f) { return direct.fileUrl(f) === url; }) || (aktiv === state && url.indexOf("/" + direct.fileFolder()) === 0);
     }
-    // photos and 📎 attachments (/assets/dateien/: 3D models, audio, video)
-    var md = String(state.w.text || ""), re = /!\[[^\]]*\]\((\/assets\/(?:images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif)|dateien\/[^\s)"'\]]+))\)/gi, m;
-    while ((m = re.exec(md))) addPath(m[1]);
+    function addPath(url) {
+      if (!url || seen[url] || alreadyInInitial[url] || linksTo(pub, url)) return;
+      seen[url] = true;
+      found.push({ name: url, blob: blobFor(state, url), mime: mimeForPath(url), hidden: !NUMBERED_PHOTO.test(url) });
+    }
+    // photos and 📎 attachments (/assets/dateien/: 3D models, audio, video, G-code)
+    var md = String(state.w.secret || ""), re = /(!?)\[[^\]]*\]\((\/assets\/(?:images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif)|dateien\/[^\s)"'\]]+))\)/gi, m;
+    while ((m = re.exec(md))) if (m[1] || ownFile(m[2])) addPath(m[2]);
     (state.photos || []).forEach(function (p) {
       var u = "/" + p.folder + p.name;
       if (md.indexOf("](" + u + ")") >= 0) addPath(u);
     });
     return found;
   }
-  // When encryption is enabled, public front-matter image fields (image, photo, logo)
+  // When everything on a page is encrypted, public front-matter image fields (image, photo, logo)
   // would leak unencrypted photos in the public front matter. Move any local image into the
   // encrypted Markdown gallery and clear those public front-matter image fields.
   // social_media_preview_image (-social.jpg) is intentionally kept unencrypted (with a warning in the UI)
@@ -576,7 +677,8 @@ var NeuFormular = (function () {
   function migratePublicImagesToEncrypted(state) {
     if (!state || !state.w || !state.w.encrypted || !state.crypto) return;
     if (state.crypto.wasEncrypted && !state.crypto.unlocked) return;
-    var t = String(state.w.text || "").replace(/\s+$/, "");
+    if (trimText(publicText(state))) return; // a page with public text shows its title image on purpose
+    var t = String(state.w.secret || "").replace(/\s+$/, "");
     function ensureInGallery(imgUrl, altText) {
       if (!imgUrl || !/^\/assets\/images\//.test(imgUrl) || /\/og-preview\.jpg$/.test(imgUrl) || /-social\.jpg$/i.test(imgUrl)) return;
       if (t.indexOf("](" + imgUrl + ")") >= 0) return;
@@ -608,27 +710,25 @@ var NeuFormular = (function () {
       if (altInp) altInp.value = "";
     }
     var newMd = t ? t + "\n" : "";
-    if (newMd.replace(/\s+$/, "") !== String(state.w.text || "").replace(/\s+$/, "")) {
-      state.w.text = newMd.replace(/\s+$/, "");
-      var ed = editors.filter(function (e) { return e.textarea && e.textarea.name === "text"; })[0];
-      if (ed) ed.setValue(state.w.text); else if (form && form.elements.text) form.elements.text.value = state.w.text;
-    }
+    if (newMd.replace(/\s+$/, "") !== String(state.w.secret || "").replace(/\s+$/, "")) state.w.secret = newMd.replace(/\s+$/, "");
   }
+  // the body as it is saved: the encrypted block with the public text around it, or everything as plain Markdown
   function effectiveTextForSave(state) {
     if (!state || !state.crypto) return state ? state.w.text : "";
     var c = state.crypto;
-    if (state.w.encrypted) {
-      if (c.wasEncrypted && !c.unlocked) return c.initialEncryptedBlock;
-      var extraAtts = collectEncryptedAttachments(state);
-      if (c.wasEncrypted && c.unlocked && !extraAtts.length && state.w.text === c.initialPlaintext && c.password === c.initialPassword) {
-        return c.initialEncryptedBlock;
-      }
-      if (c.encryptedBlock) return c.encryptedBlock;
-      if (c.initialEncryptedBlock) return c.initialEncryptedBlock;
-      return '<script type="application/json" class="encrypted-data">\n  /* 🔒 Bitte Passwort eingeben, um den Inhalt zu verschlüsseln */\n</script>';
-    }
+    if (c.unreadable) return c.initialEncryptedBlock;
+    return state.w.encrypted ? composeBody(c.parts, state.w.text, blockForSave(state)) : publicText(state);
+  }
+  function blockForSave(state) {
+    var c = state.crypto;
     if (c.wasEncrypted && !c.unlocked) return c.initialEncryptedBlock;
-    return state.w.text;
+    var extraAtts = collectEncryptedAttachments(state);
+    if (c.wasEncrypted && c.unlocked && !extraAtts.length && state.w.secret === c.initialPlaintext && c.password === c.initialPassword) {
+      return c.initialEncryptedBlock;
+    }
+    if (c.encryptedBlock) return c.encryptedBlock;
+    if (c.initialEncryptedBlock) return c.initialEncryptedBlock;
+    return '<script type="application/json" class="encrypted-data">\n  /* 🔒 Bitte Passwort eingeben, um den Inhalt zu verschlüsseln */\n</script>';
   }
   function scheduleCryptoEncrypt(state) {
     if (!state || !state.crypto || !state.w.encrypted) return Promise.resolve();
@@ -643,31 +743,34 @@ var NeuFormular = (function () {
     }
     var extraAtts = collectEncryptedAttachments(state);
     var attsKey = JSON.stringify(extraAtts);
-    if (c.wasEncrypted && !extraAtts.length && state.w.text === c.initialPlaintext && c.password === c.initialPassword) {
+    if (c.wasEncrypted && !extraAtts.length && state.w.secret === c.initialPlaintext && c.password === c.initialPassword) {
       c.encryptedBlock = c.initialEncryptedBlock;
-      c.encryptedForText = state.w.text;
+      c.encryptedForText = state.w.secret;
       c.encryptedForPw = c.password;
       c.encryptedForAtts = attsKey;
       c.lastPayload = c.initialPayload;
       if (aktiv === state && vorschau) zeigeVorschau();
       return Promise.resolve(c.encryptedBlock);
     }
-    if (c.encryptedBlock && c.encryptedForText === state.w.text && c.encryptedForPw === c.password && c.encryptedForAtts === attsKey && c.lastKey) {
+    if (c.encryptedBlock && c.encryptedForText === state.w.secret && c.encryptedForPw === c.password && c.encryptedForAtts === attsKey && c.lastKey) {
       return Promise.resolve(c.encryptedBlock);
     }
-    var textToEnc = state.w.text, pwToEnc = c.password;
+    var textToEnc = state.w.secret, pwToEnc = c.password;
     var keepKdf = !!(c.wasEncrypted && pwToEnc === c.initialPassword);
     var p = withCrypto().then(function (CP) {
-      return CP.encryptMarkdownPayload(textToEnc, pwToEnc, c.initialPayload, keepKdf, extraAtts);
+      return CP.encryptMarkdownPayload(textToEnc, pwToEnc, c.initialPayload, keepKdf, c.attachments.concat(extraAtts));
     }).then(function (res) {
-      if (state.w.text === textToEnc && c.password === pwToEnc) {
+      if (state.w.secret === textToEnc && c.password === pwToEnc) {
         c.encryptedBlock = res.block;
         c.encryptedForText = textToEnc;
         c.encryptedForPw = pwToEnc;
         c.encryptedForAtts = attsKey;
         c.lastKey = res.key;
         c.lastPayload = res.payload;
-        if (aktiv === state && vorschau) zeigeVorschau();
+        if (aktiv === state && vorschau) {
+          zeigeVorschau();
+          if (ladeEntwurf()) speichereEntwurf(); // the draft still has the block from before this change
+        }
       }
       return res.block;
     });
@@ -680,7 +783,8 @@ var NeuFormular = (function () {
     }
     var c = state.crypto;
     return withCrypto().then(function (CP) {
-      return CP.decryptMarkdown(c.initialPayload, password).then(function (plain) {
+      return CP.openPayload(c.initialPayload, password).then(function (opened) {
+        var plain = opened.markdown;
         // the form moved on meanwhile (other page, or a new base from a PR – rebase() unlocks that one itself), or it is
         // unlocked already (a second, late unlock must not reset text typed since)
         if (aktiv !== state || state.crypto !== c || c.unlocked) return plain;
@@ -688,15 +792,23 @@ var NeuFormular = (function () {
         c.unlocked = true;
         c.error = "";
         c.password = password;
-        c.initialPassword = password;
-        c.initialPlaintext = norm;
-        c.encryptedBlock = c.initialEncryptedBlock;
-        c.encryptedForText = norm;
-        c.encryptedForPw = password;
-        state.w.text = norm;
+        state.w.secret = norm;
+        setAttachments(state, c.drafted ? [] : opened.attachments);
+        if (c.drafted) {
+          // only a draft, no saved block to keep: carry on as "newly encrypted", with everything encrypted (and uploaded) anew
+          Object.assign(c, { drafted: false, wasEncrypted: false, initialPayload: null, initialEncryptedBlock: null, encryptedBlock: null, lastPayload: null });
+        } else {
+          c.initialPassword = password;
+          c.initialPlaintext = norm;
+          c.encryptedBlock = c.initialEncryptedBlock;
+          c.encryptedForText = norm;
+          c.encryptedForPw = password;
+          CP.setUnlockedPassword(state.w.uuid || state.url, password, false);
+        }
+        if (c.onUnlock) { c.onUnlock(); c.onUnlock = null; } // text typed before the form moved onto this base (rebase)
         migratePublicImagesToEncrypted(state);
+        syncEncrypted(state);
         scheduleCryptoEncrypt(state);
-        CP.setUnlockedPassword(state.w.uuid || state.url, password, false);
         if (typeof document !== "undefined") {
           var pageContainer = document.querySelector(".encrypted-container");
           if (pageContainer && typeof pageContainer._cryptoTryUnlock === "function") {
@@ -872,7 +984,7 @@ var NeuFormular = (function () {
       + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-github>' + esc(t("github.connect", null, "🔑 GitHub verbinden")) + '</button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + esc(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + esc(t("form.add_files", null, "📎 Datei")) + '</button>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + esc(t("form.add_files", null, "📎 Datei")) + '</button>'
       + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label>'
       + '<span class="muted small" data-status aria-live="polite"></span>'
       + '<button type="submit" class="btn" data-submit></button></div></form>');
@@ -912,6 +1024,7 @@ var NeuFormular = (function () {
     filesBtn.addEventListener("click", function () { direct.addFiles(); });
     filesEl.addEventListener("click", function (e) {
       var b = e.target.closest("[data-file-remove]"); if (b) direct.removeFile(+b.getAttribute("data-file-remove"));
+      var mv = e.target.closest("[data-file-move]"); if (mv) direct.moveFile(+mv.getAttribute("data-file-index"), mv.getAttribute("data-file-move"));
       var x = e.target.closest("[data-existing-remove]"); if (x) direct.removeExisting(+x.getAttribute("data-existing-remove"));
       var u = e.target.closest("[data-existing-undo]"); if (u) direct.undoRemoveExisting(+u.getAttribute("data-existing-undo"));
     });
@@ -943,7 +1056,10 @@ var NeuFormular = (function () {
     ["keyup", "click", "select", "input", "focusout"].forEach(function (ev) {
       form.addEventListener(ev, function (e) {
         var ta = e.target;
-        if (ta && ta.tagName === "TEXTAREA" && ta.name === "text") ta.setAttribute("data-cursor", String(ta.selectionEnd));
+        if (ta && ta.tagName === "TEXTAREA" && BODY_FIELDS.indexOf(ta.name) >= 0) {
+          ta.setAttribute("data-cursor", String(ta.selectionEnd));
+          if (aktiv) aktiv.lastBody = ta.name;
+        }
       });
     });
     // Enter in a one-line field must not send the form
@@ -957,15 +1073,9 @@ var NeuFormular = (function () {
         aktiv.beruehrt = allTouched();
         aktiv.followUpAnswered = false;
         if (aktiv.crypto) {
-          if (aktiv.crypto.wasEncrypted && aktiv.crypto.unlocked) {
-            aktiv.w.text = aktiv.crypto.initialPlaintext;
-            aktiv.crypto.password = aktiv.crypto.initialPassword;
-            aktiv.crypto.encryptedBlock = aktiv.crypto.initialEncryptedBlock;
-            aktiv.crypto.encryptedForText = aktiv.crypto.initialPlaintext;
-            aktiv.crypto.encryptedForPw = aktiv.crypto.initialPassword;
-          } else {
-            initCryptoState(aktiv, true);
-          }
+          var before = aktiv.crypto;
+          initCryptoState(aktiv, true);
+          if (keepUnlocked(aktiv, before)) syncEncrypted(aktiv);
         }
       } else {
         aktiv.w = anfangswerte(aktiv.schema, aktiv.vorgabe);
@@ -995,78 +1105,144 @@ var NeuFormular = (function () {
 
   // in edit mode a required field only stays required if the file had a value (old posts without date: …)
   function isRequired(f) { return f.pflicht && !(aktiv.edit && F.leer(aktiv.edit.w0[f.name])); }
-  function baueCryptoFeld(f) {
-    var c = aktiv.crypto || {}, w = !!aktiv.w.encrypted;
-    var lockedExisting = !!(c.wasEncrypted && !c.unlocked);
-    var wrap = F.el('<div class="form-feld form-crypto-wrap">'
-      + '<label class="form-check"><input type="checkbox" name="encrypted"' + (w ? " checked" : "") + (lockedExisting ? ' disabled' + (c.mixed ? "" : ' title="Bitte zuerst das Passwort eingeben und entsperren"') : "") + "><span>" + esc(f.label) + "</span></label>"
-      + '<div class="form-crypto-box"></div></div>');
-    var box = wrap.querySelector(".form-crypto-box");
-    if (c.mixed) {
-      box.innerHTML = '<p class="note small" data-crypto-mixed style="margin-top: 0.5rem;">' + esc(t("crypto.mixed_warning", null, "⚠️ Diese Seite mischt öffentlichen und verschlüsselten Text. Das Formular kann den Text noch nicht bearbeiten – er bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern.")) + "</p>";
-    } else if (lockedExisting) {
-      box.innerHTML = '<div class="card small" style="margin-top: 0.5rem; padding: 0.85rem 1rem; border-left: 4px solid var(--accent, #e6a800);">'
-        + '<p style="margin: 0 0 0.5rem;"><strong>🔒 Verschlüsselte Seite entsperren</strong> – gib das Passwort ein, um den Klartext im Editor zu öffnen und zu bearbeiten:</p>'
-        + '<div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">'
-        + '<input type="password" data-crypto-unlock-pw placeholder="Passwort eingeben …" autocomplete="current-password" style="flex: 1; min-width: 180px;">'
-        + '<button type="button" class="btn btn-small" data-crypto-unlock-btn>🔓 Entschlüsseln &amp; Text bearbeiten</button>'
-        + "</div>"
-        + '<p class="small" data-crypto-err style="color: #b00; margin: 0.4rem 0 0;"' + (c.error ? "" : " hidden") + ">" + esc(c.error || "") + "</p>"
-        + '<small class="form-hilfe" style="display: block; margin-top: 0.4rem;">Titel, Stichworte und Verbindungen lassen sich auch ohne Passwort ändern – der verschlüsselte Inhalt bleibt dann unverändert.</small>'
-        + "</div>";
+  // ---------- the two editors: 🌍 public and 🔒 encrypted, each can be folded ----------
+  function baueTextTeile(f) {
+    var state = aktiv, extra = extraBodyFields(), out = [baueTeil("text", "🌍 " + t("crypto.public_part", null, "Öffentlicher Text"), [baueFeld(f)])];
+    var secret = baueTeil("secret", "🔒 " + t("crypto.secret_part", null, "Verschlüsselter Text"), []);
+    secret.appendChild(F.el('<div class="form-crypto-box"></div>'));
+    if (!isLocked(state)) { // locked: only the password field – the rest needs the password anyway
+      secret.appendChild(baueFeld(extra[0]));
+      // files added here always go into the encrypted text
+      var addFile = F.el('<div class="form-part-actions"><button type="button" class="btn btn-small" data-secret-files title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">'
+        + esc(t("form.add_files", null, "📎 Datei")) + '</button><small class="form-hilfe">' + esc(t("crypto.add_file_help", null, "wird verschlüsselt hochgeladen, auch der Dateiname")) + "</small></div>");
+      addFile.querySelector("button").addEventListener("click", function () { if (aktiv === state) direct.addFiles("secret"); });
+      secret.appendChild(addFile);
+      state.felder.forEach(function (x) { if (x.name === "no_access_link") secret.appendChild(baueFeld(x)); });
+      secret.appendChild(baueTeilKnoepfe());
+    }
+    out.push(secret);
+    fuelleCryptoBox(secret);
+    zeigeTeile(out);
+    return out;
+  }
+  function baueTeil(name, titel, kinder) {
+    var state = aktiv, el = F.el('<details class="form-part" data-part="' + name + '"' + (state.open[name] ? " open" : "") + "><summary><strong>" + esc(titel) + '</strong> <span class="muted small" data-part-state></span></summary></details>');
+    kinder.forEach(function (k) { el.appendChild(k); });
+    el.addEventListener("toggle", function () {
+      if (aktiv !== state || !el.isConnected) return;
+      state.open[name] = el.open;
+      if (el.open) createMarkdownEditors(); // an editor can only measure its height while it is visible
+    });
+    return el;
+  }
+  function teil(name) { return form && form.querySelector('[data-part="' + name + '"]'); }
+  function oeffneTeil(name) {
+    var el = teil(name);
+    aktiv.open[name] = true;
+    if (el) el.open = true;
+    return el;
+  }
+  // buttons under the encrypted editor: take the public text in, or remove the encrypted part
+  function baueTeilKnoepfe() {
+    var state = aktiv, box = F.el('<div class="form-part-actions"><button type="button" class="btn btn-small btn-ghost" data-part-move>' + esc(t("crypto.move_in", null, "🔒 Öffentlichen Text hierher verschieben")) + "</button>"
+      + '<button type="button" class="btn btn-small btn-ghost" data-part-remove>' + esc(t("crypto.remove_part", null, "Verschlüsselten Teil entfernen …")) + "</button>"
+      + '<div class="note small" data-part-ask hidden><p>' + esc(t("crypto.remove_ask", null, "Was soll mit dem verschlüsselten Text passieren?")) + "</p>"
+      + '<button type="button" class="btn btn-small" data-part-delete>' + esc(t("crypto.remove_delete", null, "🗑️ Löschen")) + '</button> <button type="button" class="btn btn-small" data-part-publish>' + esc(t("crypto.remove_publish", null, "🌍 Für alle lesbar machen"))
+      + '</button> <button type="button" class="btn btn-small btn-ghost" data-part-cancel>' + esc(t("crypto.remove_cancel", null, "Abbrechen")) + "</button></div></div>");
+    var ask = box.querySelector("[data-part-ask]");
+    function apply(values, open) {
+      Object.assign(state.w, values);
+      Object.assign(state.open, open);
+      state.lastBody = null;
+    }
+    box.addEventListener("click", function (e) {
+      if (aktiv !== state) return;
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-part-remove")) { ask.hidden = false; return; }
+      if (b.hasAttribute("data-part-cancel")) { ask.hidden = true; return; }
+      if (b.hasAttribute("data-part-move")) {
+        apply({ secret: [state.w.text, state.w.secret].map(trimText).filter(Boolean).join("\n\n"), text: "" }, { text: false, secret: true });
+        state.crypto.moved = true;
+        syncEncrypted(state);
+        migratePublicImagesToEncrypted(state);
+      } else if (b.hasAttribute("data-part-delete")) apply({ secret: "" }, { text: true, secret: false });
+      else if (b.hasAttribute("data-part-publish")) {
+        apply({ text: [state.w.text, state.w.secret].map(trimText).filter(Boolean).join("\n\n"), secret: "" }, { text: true, secret: false });
+      }
+      baueFelder(); nachAenderung(); direct.showPhotos();
+      var pw = state.w.encrypted && !state.crypto.password && form.querySelector("[data-crypto-pw]");
+      if (pw) pw.focus();
+    });
+    return box;
+  }
+  // what the headings say, and which buttons and hints make sense right now
+  function zeigeTeile(els) {
+    if (!aktiv || !hasBothEditors(aktiv)) return;
+    var state = aktiv, w = state.w, c = state.crypto, isPublic = !!trimText(publicText(state));
+    function find(sel) {
+      if (!els) return form.querySelector(sel);
+      return els.map(function (el) { return el.matches(sel) ? el : el.querySelector(sel); }).filter(Boolean)[0];
+    }
+    function show(sel, on) { var el = find(sel); if (el) el.hidden = !on; }
+    function label(name, text) { var el = find('[data-part="' + name + '"]'); if (el) el.querySelector("[data-part-state]").textContent = text; }
+    label("text", trimText(w.text) ? t("crypto.state_public", null, "für alle lesbar") : t("crypto.state_empty", null, "leer"));
+    label("secret", isLocked(state) ? t("crypto.state_locked", null, "gesperrt – Passwort eingeben") : w.encrypted ? t("crypto.state_secret", null, "nur mit Passwort lesbar") : t("crypto.state_optional", null, "leer – optional"));
+    show("[data-part-move]", isPublic);
+    show("[data-part-remove]", w.encrypted);
+    if (!w.encrypted) show("[data-part-ask]", false);
+    show("[data-part-removed]", c.wasEncrypted && !w.encrypted);
+    show("[data-crypto-history-note]", c.moved && w.encrypted && !!state.edit);
+    show("[data-crypto-social-warn]", w.encrypted && !!w.social_media_preview_image);
+    show("[data-crypto-image-warn]", w.encrypted && !isPublic && !!(w.image || w.photo));
+  }
+  // password (or unlocking) and hints above the encrypted text
+  function fuelleCryptoBox(teilEl) {
+    var state = aktiv, c = state.crypto, box = teilEl.querySelector(".form-crypto-box");
+    if (isLocked(state)) {
+      box.innerHTML = '<label class="form-feld"><span>🔑 ' + esc(t("crypto.unlock_label", null, "Passwort eingeben, um den Text zu bearbeiten")) + '</span><span class="form-crypto-row">'
+        + '<input type="password" data-crypto-unlock-pw autocomplete="current-password">'
+        + '<button type="button" class="btn btn-small" data-crypto-unlock-btn>' + esc(t("crypto.unlock_button", null, "🔓 Entsperren")) + "</button></span></label>"
+        + '<p class="small form-crypto-error" data-crypto-err' + (c.error ? "" : " hidden") + ">" + esc(c.error || "") + "</p>"
+        + '<small class="form-hilfe">' + esc(c.drafted ? t("crypto.draft_locked", null, "Dein Entwurf ist verschlüsselt gespeichert – ohne das Passwort, das du dafür eingegeben hast, lässt er sich nicht öffnen oder speichern.")
+          : t("crypto.locked_help", null, "Titel, Stichworte, Verbindungen und der öffentliche Text lassen sich auch ohne Passwort ändern – der verschlüsselte Inhalt bleibt dann unverändert.")) + "</small>";
       var unlockInput = box.querySelector("[data-crypto-unlock-pw]"), unlockBtn = box.querySelector("[data-crypto-unlock-btn]");
       var doUnlock = function () {
         var pw = unlockInput.value;
         if (!pw) { unlockInput.focus(); return; }
         unlockBtn.disabled = true;
-        unlockCryptoForEdit(aktiv, pw, false).catch(function () { unlockBtn.disabled = false; unlockInput.focus(); });
+        unlockCryptoForEdit(state, pw, false).catch(function () { unlockBtn.disabled = false; unlockInput.focus(); });
       };
       unlockBtn.addEventListener("click", doUnlock);
       unlockInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doUnlock(); } });
-    } else if (w) {
-      var noteHtml = (aktiv.edit && !c.wasEncrypted)
-        ? '<p class="note small" data-crypto-history-note style="margin: 0 0 0.6rem;">⚠️ <strong>Hinweis zur Git-Historie:</strong> Diese Seite war bisher unverschlüsselt veröffentlicht. Der frühere Klartext bleibt in älteren Git-Commits (und ggf. in Archiven oder Suchmaschinen) weiterhin öffentlich einsehbar. Nur der aktuelle Stand der Seite wird ab jetzt verschlüsselt ausgeliefert. Titel und Front-Matter-Felder bleiben sichtbar.</p>'
-        : (c.wasEncrypted
-          ? '<p class="small muted" style="margin: 0 0 0.5rem;">🔓 <strong>Klartext entsperrt:</strong> Du bearbeitest unten den entschlüsselten Markdown-Text. Beim Speichern wird er automatisch wieder verschlüsselt.</p>'
-          : '<p class="small muted" style="margin: 0 0 0.5rem;">🔒 Der Markdown-Text unten wird vor dem Speichern im Browser mit AES-GCM (256 Bit) verschlüsselt. Titel und Front-Matter-Felder bleiben öffentlich lesbar.</p>');
-      var socialWarnHtml = aktiv.w.social_media_preview_image
-        ? '<p class="note small" data-crypto-social-warn style="margin: 0 0 0.6rem;">⚠️ <strong>Social-Media-Vorschaubild unverschlüsselt:</strong> Das Vorschaubild (<code>' + esc(aktiv.w.social_media_preview_image) + '</code>) bleibt <strong>unverschlüsselt</strong> öffentlich sichtbar, damit Messenger (Signal, WhatsApp, Mastodon …) eine Link-Vorschau laden können.</p>'
-        : "";
-      box.innerHTML = '<div class="card small" style="margin-top: 0.5rem; padding: 0.85rem 1rem;">'
-        + noteHtml
-        + socialWarnHtml
-        + '<label class="form-feld" style="margin: 0;"><span>🔑 Passwort für die Verschlüsselung <span class="form-pflicht" aria-hidden="true">*</span></span>'
-        + '<span style="display: flex; gap: 0.4rem; align-items: center;">'
-        + '<input type="password" data-crypto-pw placeholder="Passwort für diese Seite …" autocomplete="new-password" style="flex: 1;" value="' + esc(c.password || "") + '">'
-        + '<button type="button" class="btn btn-small btn-ghost" data-crypto-toggle-pw title="Passwort anzeigen / verbergen" aria-label="Passwort anzeigen / verbergen">👁️</button>'
-        + "</span></label></div>";
-      var pwInput = box.querySelector("[data-crypto-pw]"), toggleBtn = box.querySelector("[data-crypto-toggle-pw]");
-      pwInput.addEventListener("input", function () {
-        if (!aktiv || !aktiv.crypto) return;
-        aktiv.crypto.password = pwInput.value;
-        scheduleCryptoEncrypt(aktiv);
-        aktiv.gesendet = false;
-        status.textContent = "";
-        zeigeVorschau();
-      });
-      toggleBtn.addEventListener("click", function () {
-        pwInput.type = pwInput.type === "password" ? "text" : "password";
-      });
-    } else if (c.wasEncrypted && c.unlocked) {
-      box.innerHTML = '<p class="note small" style="margin-top: 0.5rem;">🔓 <strong>Verschlüsselung wird aufgehoben:</strong> Beim Speichern wird der entschlüsselte Text wieder als normaler, öffentlicher Klartext gespeichert.</p>';
+      return;
     }
-    return wrap;
+    box.innerHTML = '<p class="note small" data-crypto-history-note hidden>' + esc(t("crypto.history_note", null, "⚠️ Dieser Text war schon öffentlich: In älteren Git-Commits (und vielleicht in Archiven oder Suchmaschinen) bleibt er lesbar. Verschlüsselt ist er erst ab jetzt.")) + "</p>"
+      + '<p class="note small" data-part-removed hidden>' + esc(t("crypto.removed_note", null, "🔓 Der verschlüsselte Teil wird beim Speichern entfernt. Seine Fotos und Dateien werden gelöscht – außer sie stehen jetzt im öffentlichen Text, dann werden sie öffentlich.")) + "</p>"
+      + '<p class="note small" data-crypto-image-warn hidden>' + esc(t("crypto.image_warning", null, "⚠️ Das Titelbild bzw. Profilfoto ist nicht verschlüsselt, alle können es sehen.")) + "</p>"
+      + '<p class="note small" data-crypto-social-warn hidden></p>'
+      + '<label class="form-feld"><span>🔑 ' + esc(t("crypto.password_label", null, "Passwort für den verschlüsselten Text")) + '</span><span class="form-crypto-row">'
+      + '<input type="password" data-crypto-pw autocomplete="new-password" value="' + esc(c.password || "") + '">'
+      + '<button type="button" class="btn btn-small btn-ghost" data-crypto-toggle-pw title="' + esc(t("crypto.password_show", null, "Passwort anzeigen / verbergen")) + '" aria-label="' + esc(t("crypto.password_show", null, "Passwort anzeigen / verbergen")) + '">👁️</button></span></label>'
+      + '<small class="form-hilfe">' + esc(t("crypto.password_help", null, "Wird im Browser verschlüsselt. Titel und die Felder oben bleiben öffentlich. Ohne das Passwort lässt sich der Text nicht wiederherstellen.")) + "</small>";
+    box.querySelector("[data-crypto-social-warn]").textContent = socialWarning();
+    var pwInput = box.querySelector("[data-crypto-pw]");
+    pwInput.addEventListener("input", function () {
+      if (aktiv !== state) return;
+      state.crypto.password = pwInput.value;
+      nachAenderung();
+    });
+    box.querySelector("[data-crypto-toggle-pw]").addEventListener("click", function () {
+      pwInput.type = pwInput.type === "password" ? "text" : "password";
+    });
+  }
+  function socialWarning() {
+    var file = aktiv.w.social_media_preview_image || "";
+    return t("crypto.social_warning", { file: file }, "⚠️ Das Social-Media-Vorschaubild (" + file + ") bleibt unverschlüsselt, damit Messenger eine Link-Vorschau zeigen können.");
   }
 
   function baueFeld(f) {
     if (aktiv.edit && aktiv.edit.rawFields[f.name]) {
       return F.el('<label class="form-feld"><span>' + esc(f.label) + '</span><input type="text" disabled value="(in der Datei als Liste/Objekt – bitte auf GitHub bearbeiten)"></label>');
-    }
-    if (f.name === "encrypted") return baueCryptoFeld(f);
-    if (f.name === "text" && aktiv.crypto && aktiv.crypto.wasEncrypted && !aktiv.crypto.unlocked) {
-      return F.el('<div class="form-feld" data-crypto-locked-text><span>' + esc(f.label) + '</span>'
-        + (aktiv.crypto.mixed ? '<div class="note small" style="margin: 0;">' + esc(t("crypto.mixed_text", null, "🔒 Den Text dieser Seite bitte direkt in der Datei auf GitHub ändern – den verschlüsselten Block dabei nicht anfassen.")) + "</div></div>"
-          : '<div class="note small" style="margin: 0;">🔒 Der Text dieser Seite ist verschlüsselt. Gib oben das Passwort ein und klicke auf „🔓 Entschlüsseln &amp; Text bearbeiten“, um den Klartext im Editor zu öffnen.</div></div>'));
     }
     var w = aktiv.w[f.name], hilfe = f.hilfe ? '<small class="form-hilfe">' + esc(f.hilfe) + "</small>" : "";
     var label = esc(f.label) + (isRequired(f) ? ' <span class="form-pflicht" aria-hidden="true">*</span>' : "");
@@ -1276,15 +1452,26 @@ var NeuFormular = (function () {
     return box;
   }
 
+  function baueUnlesbar() {
+    return F.el('<div class="note small" data-crypto-mixed><p>' + esc(t("crypto.mixed_warning", null, "⚠️ Der verschlüsselte Teil dieser Seite lässt sich nicht sicher lesen (mehrere Blöcke oder beschädigte Daten). Der ganze Text bleibt beim Speichern unverändert. Titel, Stichworte und Verbindungen lassen sich ändern.")) + "</p><p>"
+      + esc(t("crypto.mixed_text", null, "🔒 Den Text dieser Seite bitte direkt in der Datei auf GitHub ändern – den verschlüsselten Block dabei nicht anfassen.")) + "</p></div>");
+  }
   function baueFelder() {
     destroyEditors();
     var mehrFelder = mehrBox.querySelector(".neu-felder");
     links.innerHTML = ""; mehrFelder.innerHTML = "";
     var frage = followUpQuestion();
     aktiv.schema.felder.forEach(function (zeile) {
-      var liste = [].concat(zeile).filter(function (f) { return !(frage && f.name === "follow_up"); });
+      var liste = [].concat(zeile).filter(function (f) {
+        // encryption and its options belong to the encrypted editor
+        return !(frage && f.name === "follow_up") && !(hasCrypto(aktiv) && /^(encrypted|no_access_link)$/.test(f.name));
+      });
       if (!liste.length) return;
       var ziel = liste[0].mehr ? mehrFelder : links;
+      if (hasCrypto(aktiv) && liste[0].name === "text") {
+        (aktiv.crypto.unreadable ? [baueUnlesbar()] : baueTextTeile(liste[0])).forEach(function (el) { ziel.appendChild(el); });
+        return;
+      }
       var els = liste.map(baueFeld);
       if (els.length === 1) { ziel.appendChild(els[0]); return; }
       var reihe = F.el('<div class="form-reihe"></div>');
@@ -1356,13 +1543,13 @@ var NeuFormular = (function () {
       action: function (o) { toggleUnderline(o.editor.textarea); }
     };
     var attach = {
-      name: "attach", actionId: "insertAttachment", title: t("form.add_files_title", null, "STL, 3MF, MP4 oder MP3 an der Cursor-Position einfügen"),
+      name: "attach", actionId: "insertAttachment", title: t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen"),
       icon: '<svg viewBox="0 0 18 18"><path ' + STROKE + ' d="M12.5,8.5l-4.6,4.6a2.6,2.6,0,0,1-3.7-3.7l5.3-5.3a1.8,1.8,0,0,1,2.5,2.5L6.9,11.7a0.9,0.9,0,0,1-1.3-1.3L10.2,5.8"></path></svg>',
       action: function (o) {
         var ta = o.editor.textarea;
-        if (ta.name !== "text") return;
+        if (BODY_FIELDS.indexOf(ta.name) < 0) return;
         ta.setAttribute("data-cursor", String(ta.selectionEnd));
-        direct.addFiles();
+        direct.addFiles(ta.name);
       }
     };
     var i = buttons.indexOf(T.italic);
@@ -1388,11 +1575,17 @@ var NeuFormular = (function () {
     editors = [];
   }
   function createMarkdownEditors() {
-    var state = aktiv, fields = aktiv.felder.filter(function (f) { return f.markdown && form.elements[f.name]; });
+    var state = aktiv, fields = aktiv.felder.concat(extraBodyFields()).filter(function (f) { return f.markdown && form.elements[f.name]; });
     if (!fields.length || !window.ladeSkripte) return;
     window.ladeSkripte(["third-party/overtype/overtype.min.js"]).then(function () {
       if (aktiv !== state || !window.OverType) return; // dialog closed or reopened meanwhile
-      fields.forEach(function (f) { createEditor(f, state); });
+      fields.forEach(function (f) {
+        var ta = form.elements[f.name], fold = ta && ta.closest("details");
+        if (!ta || (fold && !fold.open)) return; // created when its part is opened
+        var ed = editors.filter(function (e) { return e.textarea === ta; })[0];
+        if (ed) ed.setValue(state.w[f.name] || ""); // folded meanwhile: measure again
+        else createEditor(f, state);
+      });
     }).catch(function () { /* plain textarea stays */ });
   }
   function createEditor(f, state) {
@@ -1443,24 +1636,17 @@ var NeuFormular = (function () {
     if (v === aktiv.w[n]) return;
     aktiv.w[n] = v;
     aktiv.beruehrt[n] = v !== ""; // emptied → follows again
-    if (n === "encrypted") {
-      if (v) migratePublicImagesToEncrypted(aktiv);
-      baueFelder();
-      direct.showPhotos();
-      if (v) {
-        scheduleCryptoEncrypt(aktiv);
-        var pwField = form.querySelector("[data-crypto-pw]");
-        if (pwField && !pwField.value) pwField.focus();
-      }
-    }
     folge(t);
     nachAenderung();
   }
   function nachAenderung() {
     folge();
-    if (aktiv.w.encrypted && aktiv.crypto && (!aktiv.crypto.wasEncrypted || aktiv.crypto.unlocked)) {
-      scheduleCryptoEncrypt(aktiv);
-    }
+    syncEncrypted(aktiv);
+    if (aktiv.w.encrypted && !isLocked(aktiv)) scheduleCryptoEncrypt(aktiv);
+    zeigeTeile();
+    var media = aktiv.w.encrypted + "/" + !trimText(publicText(aktiv)); // where photos can go depends on it
+    if (aktiv.mediaKey !== undefined && aktiv.mediaKey !== media && fotosEl) direct.showPhotos();
+    aktiv.mediaKey = media;
     zeigeVorschau();
     speichereEntwurf();
     aktiv.gesendet = false;
@@ -1491,24 +1677,26 @@ var NeuFormular = (function () {
     var w = aktiv.w, istSeite = aktiv.schema.format !== "yaml";
     socialBox.hidden = !istSeite;
     if (!istSeite) return;
-    var bild = w.social_media_preview_image || (!w.encrypted && ((!w.image_is_illustration && !/\.svg$/i.test(w.image || "") && w.image) || w.photo || erstesMarkdownBild(w.text))) || "/assets/images/og-preview.jpg";
+    var bild = w.social_media_preview_image || (!w.encrypted && ((!w.image_is_illustration && !/\.svg$/i.test(w.image || "") && w.image) || w.photo || erstesMarkdownBild(publicText(aktiv)))) || "/assets/images/og-preview.jpg";
     bild = direct.previewFor(bild); // photos not uploaded yet: show the local preview
     if (socialImg.getAttribute("src") !== bild) socialImg.src = bild;
     socialTitel.textContent = w.title || aktiv.schema.titel;
     var codeText = aktiv.felder.some(function (f) { return f.name === "text" && f.code; }); // HTML is no description
-    socialBeschr.textContent = (w.summary || w.subtitle || w.role || w.lead || (codeText ? "" : ersteTextzeile(w.text)) || siteCfg().title || "").slice(0, 160);
+    socialBeschr.textContent = (w.summary || w.subtitle || w.role || w.lead || (codeText ? "" : ersteTextzeile(publicText(aktiv))) || siteCfg().title || "").slice(0, 160);
   }
 
   function fehlt() {
     var leer = aktiv.felder.filter(function (f) { return isRequired(f) && f.typ === "chips" && !aktiv.w[f.name].length; })[0];
     if (leer) return t("form.fill_in", { field: leer.label.replace(/^\W+\s*/, "") }, "Bitte „" + leer.label.replace(/^\W+\s*/, "") + "“ ausfüllen.");
     if (aktiv.w.encrypted && aktiv.crypto && (!aktiv.crypto.wasEncrypted || aktiv.crypto.unlocked) && !aktiv.crypto.password) {
+      if (form) oeffneTeil("secret");
       var pwField = form && form.querySelector("[data-crypto-pw]");
       if (pwField) pwField.focus();
       return "Bitte ein Passwort für die Verschlüsselung eingeben.";
     }
-    if (!aktiv.w.encrypted && aktiv.crypto && aktiv.crypto.wasEncrypted && !aktiv.crypto.unlocked) {
-      return "Bitte zuerst den verschlüsselten Inhalt mit dem Passwort entsperren.";
+    if (aktiv.crypto && aktiv.crypto.drafted) return t("crypto.unlock_draft", null, "Bitte zuerst den verschlüsselten Entwurf mit dem Passwort entsperren (oder verwerfen).");
+    if (hasBothEditors(aktiv) && aktiv.w.encrypted && /class=["']encrypted-data["']/i.test(publicText(aktiv))) {
+      return t("crypto.public_has_block", null, "Im öffentlichen Text steht ein verschlüsselter Block – bitte entfernen, es darf nur einen geben.");
     }
     if (followUpDue()) {
       var fu = form && form.querySelector("[data-follow-up]");
@@ -1540,7 +1728,7 @@ var NeuFormular = (function () {
       if (zuLang) status.textContent = t("form.too_long", null, "Die Datei ist zu lang für die Adresse – sie ist kopiert, bitte im GitHub-Editor einfügen.");
       aktiv.gesendet = true;
     }
-    var needsAsyncCrypto = state.w.encrypted && state.crypto && (!state.crypto.wasEncrypted || state.crypto.unlocked) && (!state.crypto.encryptedBlock || state.crypto.encryptedForText !== state.w.text || state.crypto.encryptedForPw !== state.crypto.password);
+    var needsAsyncCrypto = state.w.encrypted && state.crypto && (!state.crypto.wasEncrypted || state.crypto.unlocked) && (!state.crypto.encryptedBlock || state.crypto.encryptedForText !== state.w.secret || state.crypto.encryptedForPw !== state.crypto.password);
     if (!needsAsyncCrypto) {
       doSubmit();
       return;
@@ -1560,10 +1748,10 @@ var NeuFormular = (function () {
   // With a GitHub token the submit button creates the pull request itself: the file (new or only the changed lines,
   // like before) plus new photos in one commit on a new branch. Without a token everything stays as it was
   // (copy → GitHub's editor). Photos need the token, because they can't be pasted into GitHub's editor.
-  // attachments ("📎 Datei"): 3D models, videos, audio – embedded where the cursor is, listed under the post
+  // attachments ("📎 Datei"): 3D models, G-code (as a link), videos, audio – embedded where the cursor is, listed under the post
   // (_plugins/galerie.rb); videos bigger than 1080p or not MP4 are shrunk in the browser (video-verkleinern.js)
-  var FILE_ACCEPT = ".stl,.3mf,.mp4,.m4v,.mov,.webm,.mp3,.m4a";
-  var FILE_RE = /\.(stl|3mf|mp4|m4v|mov|webm|mp3|m4a)$/i, VIDEO_RE = /\.(mp4|m4v|mov|webm)$/i;
+  var FILE_ACCEPT = ".stl,.3mf,.gcode,.mp4,.m4v,.mov,.webm,.mp3,.m4a";
+  var FILE_RE = /\.(stl|3mf|gcode|mp4|m4v|mov|webm|mp3|m4a)$/i, VIDEO_RE = /\.(mp4|m4v|mov|webm)$/i;
   var MAX_FILE_BYTES = 60 * 1024 * 1024;
   // a video the browser could not convert goes up as it is – up to just under GitHub's limit of 100 MB per file
   var MAX_ORIGINAL_BYTES = 95 * 1024 * 1024;
@@ -1639,7 +1827,7 @@ var NeuFormular = (function () {
     },
     // continue in an open PR: load the file from its branch and carry over what was already typed (merge, K07)
     pickUp: function (pr, text, quiet) {
-      var state = aktiv, mine = dateiInhalt(), base = state.edit.source;
+      var state = aktiv, mine = mineSource(state), base = state.edit.source;
       if (state.pickingUp || (state.prBase && state.prBase.number === pr.number)) return; // already (being) picked up
       state.pickingUp = true;
       status.textContent = "Lade den Stand aus #" + pr.number + " …";
@@ -1648,44 +1836,57 @@ var NeuFormular = (function () {
         if (aktiv !== state) return;
         if (theirs == null) throw new Error("Die Datei gibt es im Branch von #" + pr.number + " nicht.");
         state.prBase = { number: pr.number, url: pr.url, branch: pr.branch };
-        // encrypted page: lines of ciphertext can't be merged – take the PR's version; rebase() unlocks it with the
-        // known password and keeps text typed here (#338: the editor showed the encrypted JSON)
-        if (state.crypto && (state.crypto.wasEncrypted || state.w.encrypted)) {
-          direct.rebase(theirs, theirs);
-          direct.showPrMode(text);
-          status.textContent = quiet ? "" : "Stand aus #" + pr.number + " geladen.";
-          return;
-        }
-        var r = FileMerge.merge(base, mine, theirs);
+        var r = mergeSources(base, mine, theirs, secretChanged(state));
         if (r.conflicts.length) { direct.showConflicts(r, theirs, "#" + pr.number); direct.showPrMode(text); return; }
         direct.rebase(theirs, r.build());
         direct.showPrMode(text);
         status.textContent = quiet ? "" : mine === base ? "Stand aus #" + pr.number + " geladen." : "Stand aus #" + pr.number + " geladen – deine Eingaben sind übernommen.";
       }).catch(function (err) { direct.showError(err); }).then(function () { state.pickingUp = false; });
     },
-    // put the form onto a new base (the file as it is now on main or a PR branch) with values from result
-    // Encrypted pages: the new base carries its own encrypted block – the form goes back to "locked" for it and unlocks
-    // it again with the password it already knows (typed or remembered); plain text typed here before is kept.
+    // put the form onto a new base (the file as it is now on main or a PR branch) with values from result (the merged
+    // file, where OWN_BLOCK / BASE_BLOCK say whose secret text it has, see mergeSources). Encrypted pages: if the base still
+    // has the block this form has already unlocked, it stays unlocked; otherwise the form is locked again and unlocks with
+    // the password it knows (typed or remembered). Secret text typed here is put back once unlocked – unless the merge or
+    // a conflict choice took the other version. The public text comes from the merge like everything else.
     rebase: function (baseText, resultText) {
-      var prev = aktiv.crypto, pw = prev ? prev.password || prev.initialPassword || "" : "";
-      var typed = prev && prev.wasEncrypted && prev.unlocked && aktiv.w.text !== prev.initialPlaintext ? aktiv.w.text : null;
-      var loaded = readSource(aktiv.schema, baseText, aktiv.path), res = readSource(aktiv.schema, resultText, aktiv.path);
+      var state = aktiv, prev = state.crypto, prevSecret = state.w.secret;
+      var loaded = readSource(state.schema, baseText, state.path), res = readSource(state.schema, resultText, state.path);
       if (!loaded || !res) throw new Error("Die Datei hat kein Front Matter.");
-      aktiv.edit = loaded; aktiv.beruehrt = allTouched();
-      aktiv.w = JSON.parse(JSON.stringify(res.w0));
-      if (parseEncryptedBlock(loaded.w0.text) || hasMixedBody(loaded.w0)) {
-        var state = aktiv;
-        initCryptoState(state, true); // locked: the plain text field is empty until unlocked
-        state.w.encrypted = true;
-        baueFelder(); zeigeVorschau();
-        withCrypto().then(function (CP) {
-          var known = pw || CP.getUnlockedPassword(state.w.uuid) || CP.getUnlockedPassword(state.url);
-          if (!known || aktiv !== state || state.crypto.mixed) return;
-          return unlockCryptoForEdit(state, known, true).then(function () {
-            if (typed != null && aktiv === state) { state.w.text = typed; baueFelder(); zeigeVorschau(); scheduleCryptoEncrypt(state); }
-          });
-        }).catch(function () { /* wrong or no password: the form asks */ });
-        return;
+      state.edit = loaded; state.beruehrt = allTouched();
+      state.w = JSON.parse(JSON.stringify(res.w0));
+      if (prev && hasCrypto(state)) {
+        var sp = splitBody(res.w0.text), own = !!sp && sp.block === OWN_BLOCK, inBase = encryptedParts(loaded.w0);
+        if (sp) {
+          state.w.encrypted = true;
+          var real = own ? prev.drafted && prev.initialEncryptedBlock : sp.block === BASE_BLOCK ? inBase && inBase.block : sp.block;
+          if (real) state.w.text = sp.before + real + sp.after;
+        }
+        initCryptoState(state, true);
+        var c = state.crypto;
+        if (sp && !c.unreadable) state.w.text = sp.text;
+        c.moved = prev.moved;
+        if (inBase && !c.unreadable) {
+          var restore = function () {
+            if (!sp) { state.w.secret = ""; state.w.text = res.w0.text; return; } // encrypted part removed here
+            if (own) { state.w.secret = prevSecret; c.password = prev.password; }
+          };
+          if (keepUnlocked(state, prev)) restore();
+          else {
+            c.onUnlock = restore;
+            withCrypto().then(function (CP) {
+              var known = [prev.initialPassword, prev.password, CP.getUnlockedPassword(state.w.uuid), CP.getUnlockedPassword(state.url)]
+                .filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+              return known.reduce(function (chain, pw) {
+                return chain.catch(function () { if (aktiv === state && state.crypto === c) return unlockCryptoForEdit(state, pw, true); });
+              }, Promise.reject(new Error("locked")));
+            }).catch(function () { /* wrong or no password: the form asks */ });
+          }
+        } else if (!c.unreadable && !c.drafted) { // the base is plain text, encrypted only in this form
+          c.password = prev.password;
+          if (own) state.w.secret = prevSecret;
+        }
+        syncEncrypted(state);
+        if (state.w.encrypted) { state.open.secret = true; scheduleCryptoEncrypt(state); }
       }
       baueFelder(); zeigeVorschau(); speichereEntwurf();
     },
@@ -1696,16 +1897,23 @@ var NeuFormular = (function () {
       withMerge().then(function () {
         var old = readSource(state.schema, draft.source, state.path);
         if (!old || aktiv !== state) return;
-        var mine = editedText(state.schema, old, Object.assign(JSON.parse(JSON.stringify(old.w0)), draft.w));
+        var values = draftValues(old, draft.w), oldParts = encryptedParts(old.w0), draftParts = splitBody(values.text);
+        // secret text is only taken from the draft for a page that is not encrypted yet; else the block of the page stays
+        if (oldParts) {
+          values.encrypted = true;
+          values.text = draftParts ? composeBody(oldParts, draftParts.text, oldParts.block) : old.w0.text;
+        }
+        var mine = editedText(state.schema, old, values);
         if (mine === draft.source) return; // the draft had no changes
         if (draft.pr && direct.active()) { // draft belonged to an open PR: continue there
           state.edit = old;
-          state.w = Object.assign(JSON.parse(JSON.stringify(old.w0)), draft.w);
+          state.w = values;
+          initCryptoState(state, true);
           baueFelder(); zeigeVorschau();
           direct.pickUp(draft.pr, "Dein Entwurf vom " + label + " gehört zu #" + draft.pr.number + " – du arbeitest dort weiter.");
           return;
         }
-        var r = FileMerge.merge(draft.source, mine, state.edit.source);
+        var r = mergeSources(draft.source, mine, state.edit.source, false, !oldParts && draftParts ? draftParts.block : null);
         if (r.conflicts.length) { direct.showConflicts(r, state.edit.source, "der Seite"); status.textContent = "Dein Entwurf vom " + label + " ist älter als die Seite – bitte die Konflikte unten lösen."; return; }
         direct.rebase(state.edit.source, r.build());
         status.textContent = "Dein Entwurf vom " + label + " wurde auf den neuen Stand der Seite übertragen.";
@@ -1717,11 +1925,12 @@ var NeuFormular = (function () {
       if (box) box.remove();
       box = F.el('<section class="form-conflicts" role="alert"></section>');
       function label(c) {
+        if (c.where === "secret") return "🔒 Verschlüsselter Text";
         if (c.where === "text") return "Text";
         var f = state.felder.filter(function (x) { return x.name === c.key; })[0];
         return f ? f.label.replace(/^\W+\s*/, "") : c.key || "Feld";
       }
-      function show(t) { return t === "" ? '<em class="muted">(leer / gelöscht)</em>' : "<pre>" + esc(t) + "</pre>"; }
+      function show(t) { return t === "" ? '<em class="muted">(leer / gelöscht)</em>' : "<pre>" + esc(t.replace(ENCRYPTED_RE, "🔒 (verschlüsselter Text)")) + "</pre>"; }
       box.innerHTML = "<h3>⚠️ " + r.conflicts.length + (r.conflicts.length === 1 ? " Konflikt" : " Konflikte") + " – bitte entscheiden</h3>"
         + '<p class="small">Seit du angefangen hast, hat jemand in ' + esc(where) + " dieselben Stellen geändert. Was nicht überlappt, ist schon zusammengeführt.</p>"
         + r.conflicts.map(function (c) {
@@ -1729,7 +1938,8 @@ var NeuFormular = (function () {
             + '<div class="form-conflict-versions"><div><strong>Deine Version</strong>' + show(c.mine) + "</div><div><strong>Neuere Version</strong>" + show(c.theirs) + "</div></div>"
             + '<label><input type="radio" name="' + c.id + '" value="mine" checked> Meine Version</label> '
             + '<label><input type="radio" name="' + c.id + '" value="theirs"> Neuere Version</label>'
-            + (c.where === "text" ? ' <label><input type="radio" name="' + c.id + '" value="both"> Beide</label>' : "")
+            // two versions of an encrypted block can't both stay
+            + (c.where === "text" && !/class="encrypted-data"/.test(c.mine + c.theirs) ? ' <label><input type="radio" name="' + c.id + '" value="both"> Beide</label>' : "")
             + "</fieldset>";
         }).join("")
         + '<p><button type="button" class="btn" data-conflicts-apply>✅ Übernehmen</button> <span class="small muted">Danach kannst du alles im Formular noch anpassen und dann senden.</span></p>';
@@ -1751,17 +1961,23 @@ var NeuFormular = (function () {
       var has = function (n) { return aktiv.felder.some(function (f) { return f.name === n; }) && !(aktiv.edit && aktiv.edit.rawFields[n]); };
       var s = [];
       if (!aktiv.schema.format && has("text") && aktiv.felder.some(function (f) { return f.name === "text" && f.markdown; })) {
-        s.push({
-          id: "gallery",
-          label: (aktiv.w && aktiv.w.encrypted) ? "🖼️ Galerie im Text (verschlüsselt als .blob)" : "🖼️ Galerie im Text",
-          hilfe: (aktiv.w && aktiv.w.encrypted) ? "Fotos werden im Browser als .blob-Dateien verschlüsselt" : "mehrere Fotos, erscheinen als Galerie"
+        var both = hasBothEditors(aktiv);
+        if (!aktiv.crypto || !aktiv.crypto.unreadable) s.push({
+          id: "gallery", body: "text",
+          label: both ? t("form.use_public", null, "🌍 Galerie, öffentlich") : "🖼️ Galerie im Text",
+          hilfe: both ? t("form.use_public_help", null, "im öffentlichen Text, für alle sichtbar") : "mehrere Fotos, erscheinen als Galerie"
+        });
+        if (both) s.push({
+          id: "secret", body: "secret",
+          label: t("form.use_secret", null, "🔒 Galerie, verschlüsselt"),
+          hilfe: t("form.use_secret_help", null, "im verschlüsselten Text, nur mit Passwort sichtbar")
         });
       }
-      // On encrypted pages, content photos go into the encrypted gallery (.blob), while social_media_preview_image
-      // remains available unencrypted with an explicit warning so link previews in messengers continue to work.
-      if (!(aktiv.w && aktiv.w.encrypted)) {
-        if (has("image")) s.push({ id: "image", label: aktiv.typ === "geraet" ? "📸 Foto des Geräts" : "📸 Titelbild", feld: "image", alt: has("image_alt") && "image_alt" });
-        if (has("photo")) s.push({ id: "photo", label: "🙂 Profilfoto", feld: "photo" });
+      // a page where everything is encrypted has no public title image (migratePublicImagesToEncrypted)
+      var allSecret = !!(aktiv.w && aktiv.w.encrypted && !trimText(publicText(aktiv)));
+      if (aktiv.w) {
+        if (has("image") && (!allSecret || aktiv.w.image)) s.push({ id: "image", label: aktiv.typ === "geraet" ? "📸 Foto des Geräts" : "📸 Titelbild", feld: "image", alt: has("image_alt") && "image_alt" });
+        if (has("photo") && (!allSecret || aktiv.w.photo)) s.push({ id: "photo", label: "🙂 Profilfoto", feld: "photo" });
       }
       if (has("social_media_preview_image")) s.push({
         id: "social",
@@ -1841,28 +2057,33 @@ var NeuFormular = (function () {
       return null;
     },
     uses: function (p, slot) {
-      if (slot.id === "gallery") return String(aktiv.w.text || "").indexOf("](" + direct.url(p) + ")") >= 0;
+      if (slot.body) return linksTo(slot.body === "secret" ? aktiv.w.secret : publicText(aktiv), direct.url(p));
       return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "");
     },
-    used: function (p) { return direct.slots().some(function (sl) { return direct.uses(p, sl); }); },
+    // a photo or file in the public text of a page with an encrypted part: goes up as it is, not as .blob
+    isPublic: function (url) { return !!aktiv.w.encrypted && linksTo(publicText(aktiv), url); },
+    used: function (p) { return direct.isPublic(direct.url(p)) || direct.slots().some(function (sl) { return direct.uses(p, sl); }); },
     setField: function (name, v) {
       aktiv.w[name] = v; aktiv.beruehrt[name] = v !== "";
       var input = form.elements[name];
       if (input) { input.value = v; if (mehrBox.contains(input) && v) mehrBox.open = true; }
       if (name === "social_media_preview_image" && aktiv.w.encrypted) {
-        var oldWrap = form.querySelector(".form-crypto-wrap");
-        var fEnc = aktiv.felder.filter(function (f) { return f.name === "encrypted"; })[0];
-        if (oldWrap && fEnc) oldWrap.replaceWith(baueCryptoFeld(fEnc));
+        var warn = form.querySelector("[data-crypto-social-warn]");
+        if (warn) warn.textContent = socialWarning();
       }
       nachAenderung();
     },
     assign: function (p, slot) {
       if (direct.uses(p, slot)) return Promise.resolve();
-      if (slot.id === "gallery") {
-        var line = "![" + p.alt.replace(/[\[\]]/g, "") + "](" + direct.url(p) + ")", t = String(aktiv.w.text || "").replace(/\s+$/, "");
+      if (slot.body) {
+        if (slot.body === "secret" && isLocked(aktiv)) { direct.askUnlock(); return Promise.resolve(); }
+        // public or encrypted, never both
+        BODY_FIELDS.forEach(function (n) { if (n !== slot.body && aktiv.w[n]) replaceIn(n, withoutFile(aktiv.w[n], direct.url(p))); });
+        var line = "![" + p.alt.replace(/[\[\]]/g, "") + "](" + direct.url(p) + ")", t = String(aktiv.w[slot.body] || "").replace(/\s+$/, "");
         // directly under a gallery at the end of the text → same gallery, otherwise a new one
         t = /\n\{: \.gallery[^}]*\}$/.test(t) && /\)\n\{: \.gallery[^}]*\}$/.test(t) ? t.replace(/\n(\{: \.gallery[^}]*\})$/, "\n" + line + "\n$1") : t + (t ? "\n\n" : "") + line + "\n{: .gallery}";
-        setText(t + "\n");
+        setText(t + "\n", slot.body);
+        if (aktiv.open) oeffneTeil(slot.body);
         return Promise.resolve();
       }
       var ready = slot.social && !p.social ? window.ladeSkripte(["photo-editor.js"]).then(function () {
@@ -1875,11 +2096,8 @@ var NeuFormular = (function () {
       });
     },
     unassign: function (p, slot) {
-      if (slot.id === "gallery") {
-        var lines = String(aktiv.w.text || "").split("\n").filter(function (l) { return l.indexOf("](" + direct.url(p) + ")") < 0; });
-        // a gallery marker without images above it is left over → remove it
-        lines = lines.filter(function (l, i) { return !/^\{: \.gallery/.test(l) || /^!\[/.test(lines[i - 1] || ""); });
-        setText(lines.join("\n").replace(/\n{3,}/g, "\n\n"));
+      if (slot.body) {
+        replaceIn(slot.body, withoutFile(aktiv.w[slot.body] || "", direct.url(p)));
       } else {
         direct.setField(slot.feld, "");
         if (slot.alt) direct.setField(slot.alt, "");
@@ -2002,8 +2220,8 @@ var NeuFormular = (function () {
         return p ? (v === direct.url(p, "-social") && p.social ? p.social.preview : p.preview) : v;
       }
       var slotHtml = slots.map(function (sl) {
-        var images = sl.id === "gallery"
-          ? (String(aktiv.w.text || "").match(/!\[[^\]]*\]\(([^)\s]+\.(?:jpe?g|png|webp|gif))\)/gi) || []).map(function (m) { return m.replace(/^.*\(/, "").replace(/\)$/, ""); })
+        var images = sl.body
+          ? (String((sl.body === "secret" ? aktiv.w.secret : publicText(aktiv)) || "").match(/!\[[^\]]*\]\(([^)\s]+\.(?:jpe?g|png|webp|gif))\)/gi) || []).map(function (m) { return m.replace(/^.*\(/, "").replace(/\)$/, ""); })
           : (aktiv.w[sl.feld] ? [aktiv.w[sl.feld]] : []);
         return '<li class="media-slot" data-slot="' + sl.id + '"><span class="media-slot-name">' + esc(sl.label) + "</span>"
           + (sl.hilfe ? '<small class="form-hilfe">' + esc(sl.hilfe) + "</small>" : "")
@@ -2013,12 +2231,12 @@ var NeuFormular = (function () {
         var used = direct.used(p);
         return '<li class="media-photo' + (used ? "" : " media-unused") + '" draggable="true" data-photo="' + i + '">'
           + '<img src="' + p.preview + '" alt=""><div class="media-info small"><code>' + esc(p.name) + "</code> " + esc(p.alt)
-          + (used ? "" : '<br><strong>Noch nicht verwendet</strong> – wird nicht hochgeladen') + '<div class="media-uses">'
+          + (used ? (direct.isPublic(direct.url(p)) ? "<br><strong data-public-media>" + esc(t("form.file_public", null, "🌍 öffentlich – wird unverschlüsselt hochgeladen")) + "</strong>" : "") : '<br><strong>Noch nicht verwendet</strong> – wird nicht hochgeladen') + '<div class="media-uses">'
           + slots.map(function (sl) { return '<button type="button" class="media-chip" data-toggle="' + sl.id + '" aria-pressed="' + direct.uses(p, sl) + '">' + esc(sl.label) + "</button>"; }).join("")
           + '</div></div><button type="button" class="btn btn-small btn-ghost" data-photo-remove="' + i + '" aria-label="Foto entfernen">✕</button></li>';
       }).join("");
       var socialWarn = (aktiv.w && aktiv.w.encrypted && aktiv.w.social_media_preview_image)
-        ? '<p class="note small" data-crypto-social-warn style="margin: 0.35rem 0;">⚠️ <strong>Hinweis:</strong> Das Social-Media-Vorschaubild (<code>' + esc(aktiv.w.social_media_preview_image) + '</code>) wird <strong>unverschlüsselt</strong> veröffentlicht, damit Messenger (Signal, WhatsApp, Mastodon …) eine Link-Vorschau anzeigen können.</p>'
+        ? '<p class="note small">' + esc(socialWarning()) + "</p>"
         : "";
       fotosEl.innerHTML = '<p class="media-title"><strong>📷 Fotos</strong> <span class="muted small">– antippen oder auf eine Verwendung ziehen</span></p>'
         + socialWarn
@@ -2081,7 +2299,7 @@ var NeuFormular = (function () {
     // ---------- attachments (📎) ----------
     fileFolder: function () { return direct.folder().replace(/^assets\/images\//, "assets/dateien/"); },
     fileUrl: function (f) { return "/" + f.folder + f.name; },
-    fileUsed: function (f) { return String(aktiv.w.text || "").indexOf(direct.fileUrl(f)) >= 0; },
+    fileUsed: function (f) { return BODY_FIELDS.some(function (n) { return String(aktiv.w[n] || "").indexOf(direct.fileUrl(f)) >= 0; }); },
     // "Mein Modell (v2).3MF" → "mein-modell-v2.3mf"; videos that get shrunk become .mp4
     fileName: function (name, ext) {
       var m = String(name).match(/\.([a-z0-9]+)$/i), base = String(name).replace(/\.[^.]+$/, "");
@@ -2090,21 +2308,24 @@ var NeuFormular = (function () {
     // a free name in the folder: existing files on GitHub, in open PRs and added in this form → "-2", "-3" …
     freeFileName: function (folder, name) {
       return Promise.all([GitHubApi.listFolder(folder, aktiv.prBase && aktiv.prBase.branch), GitHubApi.namesInOpenPulls(folder)]).then(function (res) {
-        var taken = res[0].concat(res[1]).concat((aktiv.files || []).filter(function (f) { return f.folder === folder; }).map(function (f) { return f.name; }));
+        var taken = res[0].concat(res[1]).concat((aktiv.files || []).filter(function (f) { return f.folder === folder; }).map(function (f) { return f.name; }))
+          .concat(((aktiv.crypto && aktiv.crypto.attachments) || []).map(function (a) { return String(a.name).replace("/" + folder.replace(/\/$/, "") + "/", ""); }));
         var base = name.replace(/\.[^.]+$/, ""), ext = name.slice(base.length), n = 1, out = name;
         while (taken.indexOf(out) >= 0) out = base + "-" + (++n) + ext;
         return out;
       });
     },
     // the Markdown text field (OverType's textarea or the plain one)
-    textArea: function () {
-      var ed = editors.filter(function (e) { return e.textarea && e.textarea.name === "text"; })[0];
-      return ed ? ed.textarea : form.elements.text;
+    textArea: function (name) {
+      var ed = editors.filter(function (e) { return e.textarea && e.textarea.name === name; })[0];
+      return ed ? ed.textarea : form.elements[name];
     },
     // put a block (an embed line) at the cursor as its own paragraph – at the end of the line the cursor is in;
-    // without a cursor in the text (never clicked into it) at the end
-    insertBlock: function (line) {
-      var ta = direct.textArea(), text = String(aktiv.w.text || "");
+    // without a cursor in the text (never clicked into it) at the end. name: the field (default: the text)
+    insertBlock: function (line, name) {
+      name = name || "text";
+      if (aktiv.open) oeffneTeil(name); // a folded editor can't take the focus
+      var ta = direct.textArea(name), text = String(aktiv.w[name] || "");
       var pos = ta && ta.getAttribute("data-cursor") != null ? Math.min(+ta.getAttribute("data-cursor"), text.length) : text.length;
       var eol = text.indexOf("\n", pos); pos = eol < 0 ? text.length : eol;
       var before = text.slice(0, pos), after = text.slice(pos);
@@ -2116,38 +2337,55 @@ var NeuFormular = (function () {
       if (ta) {
         ta.focus();
         ta.setSelectionRange(pos, end0);
-        // insertText keeps undo (⌘Z) working; fallback for browsers without it
-        if (!(document.execCommand && document.execCommand("insertText", false, ins) && ta.value.indexOf(line) >= 0)) {
+        // insertText keeps undo (⌘Z) working; fallback for browsers without it. It types into whatever has the focus – never
+        // use it if that is another field (a secret file name would end up in the public title)
+        if (!(document.activeElement === ta && document.execCommand && document.execCommand("insertText", false, ins) && ta.value.indexOf(line) >= 0)) {
           ta.value = before + ins + after;
           ta.dispatchEvent(new Event("input", { bubbles: true }));
         }
         var end = before.length + ins.length - post.length;
         ta.setSelectionRange(end, end);
         ta.setAttribute("data-cursor", String(end));
-        if (aktiv.w.text !== ta.value) { aktiv.w.text = ta.value; nachAenderung(); }
-      } else setText(before + ins + after);
+        if (aktiv.w[name] !== ta.value) { aktiv.w[name] = ta.value; nachAenderung(); }
+      } else setText(before + ins + after, name);
     },
-    // on encrypted pages too (uploaded as .blob) – but only once the content is unlocked
     canAttach: function () {
-      var c = aktiv.crypto;
-      return direct.slots().some(function (sl) { return sl.id === "gallery"; }) && !(aktiv.w && aktiv.w.encrypted && c && c.wasEncrypted && !c.unlocked);
+      return direct.slots().some(function (sl) { return sl.id === "gallery"; });
     },
-    addFiles: function () {
+    // the encrypted text is needed, but still locked: show where the password goes
+    askUnlock: function () {
+      oeffneTeil("secret");
+      var pw = form.querySelector("[data-crypto-unlock-pw]");
+      if (pw) pw.focus();
+      status.textContent = "🔒 " + t("crypto.unlock_first", null, "Bitte zuerst den verschlüsselten Text mit dem Passwort entsperren.");
+    },
+    // field for a file added with the button in the footer: where the cursor was last, else the public text – but on a
+    // page where everything is encrypted the encrypted text (null: still locked)
+    defaultBody: function () {
+      var last = aktiv.lastBody;
+      if (last && form.elements[last]) return last;
+      if (!aktiv.w.encrypted || trimText(publicText(aktiv))) return "text";
+      return isLocked(aktiv) ? null : "secret";
+    },
+    // name: field the file goes into (toolbar of a public text; those are open without the password), default: defaultBody
+    addFiles: function (name) {
       if (!direct.canAttach()) return;
-      if (!direct.active()) { direct.connectDialog(function () { direct.addFiles(); }); return; }
+      name = name || direct.defaultBody();
+      if (!name || (name === "secret" && isLocked(aktiv))) { direct.askUnlock(); return; }
+      if (!direct.active()) { direct.connectDialog(function () { direct.addFiles(name); }); return; }
       var input = F.el('<input type="file" accept="' + FILE_ACCEPT + '" multiple hidden>');
       document.body.appendChild(input);
       input.addEventListener("change", function () {
         var picked = Array.prototype.slice.call(input.files || []), folder = direct.fileFolder(), state = aktiv;
         input.remove();
         picked.reduce(function (chain, file) {
-          return chain.then(function () { if (aktiv === state) return direct.addFile(file, folder); });
+          return chain.then(function () { if (aktiv === state) return direct.addFile(file, folder, name); });
         }, Promise.resolve()).catch(function (err) { direct.showError(err); });
       });
       input.click();
     },
-    addFile: function (file, folder) {
-      if (!FILE_RE.test(file.name)) { status.textContent = "⚠️ " + file.name + ": " + t("form.file_type", null, "nur STL, 3MF, MP4 (oder MOV), MP3 oder M4A"); return Promise.resolve(); }
+    addFile: function (file, folder, field) {
+      if (!FILE_RE.test(file.name)) { status.textContent = "⚠️ " + file.name + ": " + t("form.file_type", null, "nur STL, 3MF, G-Code, MP4 (oder MOV), MP3 oder M4A"); return Promise.resolve(); }
       var ready = VIDEO_RE.test(file.name) ? direct.prepareVideo(file) : Promise.resolve(file);
       return ready.then(function (blob) {
         if (!blob) return;
@@ -2161,9 +2399,11 @@ var NeuFormular = (function () {
           var f = { folder: folder, name: free, blob: blob, size: blob.size, original: file.name, shrunk: blob !== file, asIs: asIs ? (direct.videoFailure || "nicht verkleinert") : "" };
           aktiv.files.push(f);
           var alt = file.name.replace(/\.[^.]+$/, "").replace(/[\[\]]/g, "");
-          direct.insertBlock("![" + alt + "](" + direct.fileUrl(f) + ")");
+          // there is no viewer for G-code: a normal link (it is listed under "📎 Dateien" like the others)
+          direct.insertBlock((/\.gcode$/i.test(free) ? "" : "!") + "[" + alt + "](" + direct.fileUrl(f) + ")", field);
           direct.showFiles();
           status.textContent = "📎 " + free + " " + t("form.file_added", null, "eingefügt – Beschreibung in [ ] gern anpassen. Hochgeladen wird mit dem Pull Request.")
+            + (direct.isPublic(direct.fileUrl(f)) ? " " + t("form.file_public", null, "🌍 öffentlich – wird unverschlüsselt hochgeladen") : "")
             + (f.asIs ? " ⚠️ Video im Original (" + f.asIs + ") – evtl. mit Standort in den Metadaten." : "");
         });
       }).catch(function (err) { status.textContent = "⚠️ " + ((err && err.message) || err); });
@@ -2210,15 +2450,17 @@ var NeuFormular = (function () {
     // Photos too: every image under /assets/images/ in the loaded text (kind "photo"); it counts as used while the
     // file still points to it anywhere (text or a field like image:), and deleting takes NN.jpg, -600w and -social.
     existingFiles: function () {
-      if (!aktiv || !aktiv.edit || aktiv.w.encrypted) return [];
-      var src = String(aktiv.edit.source || ""), text = String(aktiv.w.text || ""), whole = dateiInhalt(), seen = {}, out = [];
+      if (!aktiv || !aktiv.edit || isLocked(aktiv)) return []; // locked: the secret text may still show them
+      var src = String(aktiv.edit.source || ""), text = publicText(aktiv) + "\n" + (aktiv.w.secret || ""), whole = dateiInhalt() + "\n" + (aktiv.w.secret || ""), seen = {}, out = [];
       var ownFiles = "/" + direct.fileFolder(), ownPhotos = "/" + direct.folder();
       var re = /!?\[[^\]]*\]\((\/assets\/(?:dateien\/[^)\s]+|images\/[^)\s]+\.(?:jpe?g|png|webp|gif)))\)/gi, m;
       while ((m = re.exec(src))) {
         var url = m[1], photo = /^\/assets\/images\//.test(url);
         if (seen[url]) continue;
         seen[url] = true;
+        // for "↩︎ Zurückholen": the whole line if it is only this embed/link, else just the link from the sentence
         var line = src.split("\n").filter(function (l) { return l.indexOf("(" + url + ")") >= 0; })[0] || m[0];
+        if (withoutFile(line, url).trim()) line = m[0];
         out.push({ url: url, name: url.split("/").pop(), kind: photo ? "photo" : "file", own: url.indexOf(photo ? ownPhotos : ownFiles) === 0,
           used: (photo ? whole : text).indexOf(url) >= 0, line: line.trim() });
       }
@@ -2237,10 +2479,7 @@ var NeuFormular = (function () {
     filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used; }); },
     removeExisting: function (i) {
       var f = direct.existingFiles()[i]; if (!f) return;
-      var lines = String(aktiv.w.text || "").split("\n").filter(function (l) { return l.indexOf("(" + f.url + ")") < 0; });
-      // a gallery marker without images above it is left over → remove it
-      lines = lines.filter(function (l, k) { return !/^\{: \.gallery/.test(l) || /^!\[/.test(lines[k - 1] || ""); });
-      setText(lines.join("\n").replace(/\n{3,}/g, "\n\n"));
+      changeBody(function (text) { return withoutFile(text, f.url); });
     },
     undoRemoveExisting: function (i) {
       var f = direct.existingFiles()[i]; if (!f || f.used) return;
@@ -2277,15 +2516,29 @@ var NeuFormular = (function () {
           return '<li class="media-file' + (used ? "" : " media-unused") + '"><code>' + esc(f.name) + "</code> <span class=\"muted small\">"
             + (f.size / 1048576).toFixed(1).replace(".", ",") + " MB" + (f.shrunk ? " · neu aufgenommen aus " + esc(f.original) : "") + "</span>"
             + (f.asIs ? ' <span class="small" title="' + esc(f.asIs) + '">⚠️ Original, nicht verkleinert</span>' : "")
+            + (hasBothEditors(aktiv) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].map(function (x) {
+              return '<button type="button" class="media-chip" data-file-move="' + x[0] + '" data-file-index="' + i + '" aria-pressed="' + x[1] + '">' + esc(x[2]) + "</button>";
+            }).join("") + "</span>" : "")
             + (used ? "" : ' <strong class="small">Nicht mehr im Text – wird nicht hochgeladen</strong>')
             + ' <button type="button" class="btn btn-small btn-ghost" data-file-remove="' + i + '" aria-label="Datei entfernen">✕</button></li>';
         }).join("") + "</ul>";
     },
+    // 🌍/🔒 on a file: move its line into the other text
+    moveFile: function (i, name) {
+      var f = aktiv.files[i]; if (!f) return;
+      if (name === "secret" && isLocked(aktiv)) { direct.askUnlock(); return; }
+      var url = direct.fileUrl(f), text = BODY_FIELDS.map(function (n) { return aktiv.w[n] || ""; }).join("\n");
+      var line = (text.match(new RegExp("!?\\[[^\\]]*\\]\\(" + url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\)")) || [])[0]
+        || (/\.gcode$/i.test(f.name) ? "" : "!") + "[" + f.name + "](" + url + ")";
+      BODY_FIELDS.forEach(function (n) { if (n !== name && aktiv.w[n]) replaceIn(n, withoutFile(aktiv.w[n], url)); });
+      if (!linksTo(aktiv.w[name], url)) direct.insertBlock(line, name);
+      oeffneTeil(name);
+      direct.showFiles();
+    },
     removeFile: function (i) {
       var f = aktiv.files[i]; if (!f) return;
       var url = direct.fileUrl(f);
-      var lines = String(aktiv.w.text || "").split("\n").filter(function (l) { return l.indexOf("](" + url + ")") < 0; });
-      setText(lines.join("\n").replace(/\n{3,}/g, "\n\n"));
+      changeBody(function (text) { return withoutFile(text, url); });
       aktiv.files.splice(i, 1);
       direct.showFiles();
     },
@@ -2304,7 +2557,7 @@ var NeuFormular = (function () {
     // under their own name (photos with an NN-600w.jpg preview, like uploads), the .blob files are deleted – otherwise the
     // now plain page points to images that don't exist. Attachments the text no longer uses are only deleted.
     decryptAttachments: function (state, files, text) {
-      var c = state.crypto, atts = c && c.wasEncrypted && c.unlocked && c.initialPayload && c.initialPayload.attachments;
+      var c = state.crypto, atts = c && c.wasEncrypted && c.unlocked && c.initialPayload && c.attachments;
       if (!atts || !atts.length || state.w.encrypted) return Promise.resolve();
       var ref = state.prBase && state.prBase.branch, payload = c.initialPayload;
       function b64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
@@ -2357,11 +2610,24 @@ var NeuFormular = (function () {
       }
       // only photos that are used somewhere are uploaded (no orphans in assets/)
       var slots = direct.slots(), photos = aktiv.photos.filter(direct.used), unused = aktiv.photos.length - photos.length;
-      var usage = photos.map(function (p) { return { p: p, plain: slots.some(function (sl) { return !sl.social && direct.uses(p, sl); }), social: slots.some(function (sl) { return sl.social && direct.uses(p, sl); }) }; });
+      var usage = photos.map(function (p) { return { p: p, isPublic: direct.isPublic(direct.url(p)) || slots.some(function (sl) { return sl.feld && !sl.social && direct.uses(p, sl); }),
+        secret: linksTo(aktiv.w.secret, direct.url(p)) && !direct.isPublic(direct.url(p)), plain: slots.some(function (sl) { return !sl.social && direct.uses(p, sl); }), social: slots.some(function (sl) { return sl.social && direct.uses(p, sl); }) }; });
       var folder = direct.folder(), files = [], parent = null, body = "";
       var attachments = (aktiv.files || []).filter(direct.fileUsed);
       var logo = direct.pendingLogo();
       var removedFiles = direct.filesToDelete();
+      // photos/attachments whose embed was removed: delete them too – only if they are (still) there on the target branch
+      function deleteRemoved() {
+        var paths = [].concat.apply([], removedFiles.map(direct.deletePaths)), byDir = {};
+        paths.forEach(function (p) { var d0 = p.slice(0, p.lastIndexOf("/")); (byDir[d0] = byDir[d0] || []).push(p); });
+        return Promise.all(Object.keys(byDir).map(function (d0) {
+          return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
+            byDir[d0].forEach(function (p) {
+              if (names.indexOf(p.slice(d0.length + 1)) >= 0 && !files.some(function (f) { return f.path === p; })) files.push({ path: p, delete: true });
+            });
+          });
+        }));
+      }
       function buildFilesAsync() {
         files = [{ path: path, text: newText }];
         if (!state.w.encrypted) {
@@ -2373,21 +2639,19 @@ var NeuFormular = (function () {
             if (u.social && u.p.social) files.push({ path: base.replace(/\.jpg$/, "-social.jpg"), blob: u.p.social.full });
           });
           var decrypting = direct.decryptAttachments(state, files, newText);
-          if (!removedFiles.length) return decrypting;
-          // photos/attachments whose embed was removed: delete them too – only if they are (still) there on the target branch
-          var paths = [].concat.apply([], removedFiles.map(direct.deletePaths)), byDir = {};
-          paths.forEach(function (p) { var d0 = p.slice(0, p.lastIndexOf("/")); (byDir[d0] = byDir[d0] || []).push(p); });
-          return decrypting.then(function () {
-            return Promise.all(Object.keys(byDir).map(function (d0) {
-              return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
-                byDir[d0].forEach(function (p) { if (names.indexOf(p.slice(d0.length + 1)) >= 0) files.push({ path: p, delete: true }); });
-              });
-            }));
-          });
+          return decrypting.then(deleteRemoved);
         }
-        // Encrypted page: encrypt all gallery photos as .blob files (never upload unencrypted .jpg/-600w.jpg),
+        // Page with an encrypted part: encrypt its photos as .blob files (never upload unencrypted .jpg/-600w.jpg),
         // upload social_media_preview_image (-social.jpg) unencrypted if chosen, and migrate any existing
         // unencrypted local gallery/title images referenced in the page to .blob files + delete their .jpg files.
+        // What the public text shows is public: uploaded as it is, also while the encrypted part is locked.
+        usage.forEach(function (u) {
+          var base = direct.url(u.p).slice(1);
+          if (u.social && u.p.social) files.push({ path: base.replace(/\.jpg$/, "-social.jpg"), blob: u.p.social.full });
+          if (!u.isPublic) return;
+          files.push({ path: base, blob: u.p.full }, { path: base.replace(/\.jpg$/, "-600w.jpg"), blob: u.p.thumb });
+        });
+        attachments.filter(function (f) { return direct.isPublic(direct.fileUrl(f)); }).forEach(function (f) { files.push({ path: direct.fileUrl(f).slice(1), blob: f.blob }); });
         if (state.crypto && state.crypto.wasEncrypted && !state.crypto.unlocked) return Promise.resolve();
         return scheduleCryptoEncrypt(state).then(function () {
           newText = dateiInhalt();
@@ -2398,14 +2662,9 @@ var NeuFormular = (function () {
             var newPhotoUrls = {}, keptSocialRel = state.w.social_media_preview_image ? state.w.social_media_preview_image.replace(/^\//, "") : "";
             var newPhotoPromises = usage.map(function (u) {
               var fullUrl = direct.url(u.p), base = fullUrl.slice(1);
-              if (u.social && u.p.social) {
-                var socialPath = base.replace(/\.jpg$/, "-social.jpg");
-                files.push({ path: socialPath, blob: u.p.social.full });
-                keptSocialRel = socialPath;
-              }
-              if (!u.plain) return Promise.resolve();
+              if (!u.secret) return Promise.resolve();
               newPhotoUrls[fullUrl] = true;
-              var blobPath = base + ".blob";
+              var blobPath = blobFor(state, fullUrl).slice(1);
               return u.p.full.arrayBuffer().then(function (buf) {
                 return CP.encryptBytesToBlob(buf, key);
               }).then(function (encBytes) {
@@ -2413,11 +2672,11 @@ var NeuFormular = (function () {
               });
             });
             // 📎 attachments: encrypted like the photos (.blob next to where the file would be), never as plain files
-            var newFilePromises = attachments.map(function (f) {
+            var newFilePromises = attachments.filter(function (f) { return !direct.isPublic(direct.fileUrl(f)); }).map(function (f) {
               var url = direct.fileUrl(f);
               newPhotoUrls[url] = true;
               return f.blob.arrayBuffer().then(function (buf) { return CP.encryptBytesToBlob(buf, key); }).then(function (encBytes) {
-                files.push({ path: url.slice(1) + ".blob", blob: new Blob([encBytes], { type: "application/octet-stream" }) });
+                files.push({ path: blobFor(state, url).slice(1), blob: new Blob([encBytes], { type: "application/octet-stream" }) });
               });
             });
             return Promise.all(newPhotoPromises.concat(newFilePromises)).then(function () {
@@ -2430,8 +2689,10 @@ var NeuFormular = (function () {
                 if (slash < 0) return;
                 var dir = rel.slice(0, slash), fname = rel.slice(slash + 1);
                 var baseName = fname.replace(/(-600w|-social)?(\.[a-zA-Z0-9]+)$/, "$2");
-                var list = toDeleteByDir[dir] = toDeleteByDir[dir] || [];
-                [fname, baseName, baseName.replace(/(\.[a-zA-Z0-9]+)$/, "-600w$1"), baseName.replace(/(\.[a-zA-Z0-9]+)$/, "-social$1")].forEach(function (cand) {
+                var list = toDeleteByDir[dir] = toDeleteByDir[dir] || [], pub = [publicText(state), state.w.image, state.w.photo].join("\n");
+                var versions = [fname, baseName, baseName.replace(/(\.[a-zA-Z0-9]+)$/, "-600w$1"), baseName.replace(/(\.[a-zA-Z0-9]+)$/, "-social$1")];
+                if (versions.some(function (v) { return pub.indexOf("/" + dir + "/" + v) >= 0; })) return; // still shown in public
+                versions.forEach(function (cand) {
                   if (dir + "/" + cand === keptSocialRel) return;
                   if (list.indexOf(cand) < 0) list.push(cand);
                 });
@@ -2462,7 +2723,7 @@ var NeuFormular = (function () {
                 }));
               });
             });
-          });
+          }).then(deleteRemoved);
         });
       }
       if (unused) status.textContent = unused + " Foto(s) werden nirgends verwendet und nicht hochgeladen.";
@@ -2486,7 +2747,7 @@ var NeuFormular = (function () {
           moved.forEach(function (m) {
             ["", "-600w", "-social"].forEach(function (v) {
               newText = newText.split(direct.url(m.from, v)).join(direct.url(m.to, v));
-              if (state.w.encrypted) state.w.text = String(state.w.text || "").split(direct.url(m.from, v)).join(direct.url(m.to, v));
+              if (state.w.encrypted) BODY_FIELDS.forEach(function (n) { state.w[n] = String(state.w[n] || "").split(direct.url(m.from, v)).join(direct.url(m.to, v)); });
             });
           });
           // attachments follow the file name too (same name, new folder; a free name if it is taken there)
@@ -2494,8 +2755,10 @@ var NeuFormular = (function () {
             fmoved.forEach(function (m) { newText = newText.split(m.from).join(m.to); });
           });
         }).then(function () {
-          var checkTarget = state.w.encrypted ? state.w.text : newText;
-          return direct.checkMissingImages(state, checkTarget, photos);
+          var checkTarget = state.w.encrypted ? state.w.secret : newText;
+          return direct.checkMissingImages(state, checkTarget, photos, attachments).then(function () {
+            if (state.w.encrypted) return direct.checkMissingImages(state, publicText(state), photos, attachments, true);
+          });
         });
       }).then(function () {
         return buildFilesAsync();
@@ -2513,11 +2776,14 @@ var NeuFormular = (function () {
           parent = prep.parent;
         });
       }).then(function () {
+        // names of encrypted files stay out of the public pull request
+        var shown = attachments.filter(function (f) { return !state.w.encrypted || direct.isPublic(direct.fileUrl(f)); });
         body = (state.edit ? "Änderung an `" + path + "`" : "Neue Datei `" + path + "`") + " – über das Formular auf " + siteHost() + " von @" + u.login
           + " ([Seite](" + location.origin + location.pathname + ")).\n\n"
           + (photos.length ? "**Fotos:** " + photos.length + " (im Browser vorbereitet: verkleinert auf max. 1600 px + 600w-Vorschau, ohne Metadaten/GPS)\n\n" : "")
           + (removedFiles.length ? "**Gelöschte Dateien:** " + removedFiles.map(function (f) { return "`" + f.name + "`"; }).join(", ") + "\n\n" : "")
-          + (attachments.length ? "**Dateien:** " + attachments.map(function (f) { return "`" + f.name + "` (" + (f.size / 1048576).toFixed(1) + " MB" + (f.shrunk ? ", im Browser neu aufgenommen: max. 1080p, ohne Metadaten" : f.asIs ? ", ⚠️ Original – im Browser nicht verkleinert: " + f.asIs : "") + ")"; }).join(", ") + "\n\n" : "")
+          + (shown.length ? "**Dateien:** " + shown.map(function (f) { return "`" + f.name + "` (" + (f.size / 1048576).toFixed(1) + " MB" + (f.shrunk ? ", im Browser neu aufgenommen: max. 1080p, ohne Metadaten" : f.asIs ? ", ⚠️ Original – im Browser nicht verkleinert: " + f.asIs : "") + ")"; }).join(", ") + "\n\n" : "")
+          + (attachments.length > shown.length ? "**Verschlüsselte Dateien:** " + (attachments.length - shown.length) + " (Namen nur mit Passwort lesbar)\n\n" : "")
           + "### Vor dem Mergen prüfen\n\n- [ ] Text: Makespace statt Makerspace, keine Wohnadressen, keine fremden E-Mail-Adressen\n"
           + (photos.length ? "- [ ] Fotos: keine erkennbaren Kindergesichter, Kennzeichen, Namen oder Zugangscodes\n" : "")
           + (attachments.length ? "- [ ] Dateien: Videos ohne erkennbare Kindergesichter, keine fremden Dateien ohne Erlaubnis\n" : "")
@@ -2559,8 +2825,9 @@ var NeuFormular = (function () {
       loescheEntwurf();
       state.recycled = false;
       state.gesendet = true; state.retries = 0;
-      var savedPlain = state.crypto && state.crypto.unlocked ? state.w.text : null;
+      var savedPlain = state.crypto && state.crypto.unlocked && state.w.encrypted ? state.w.secret : null;
       var savedPw = state.crypto ? state.crypto.password : "";
+      var savedAtts = savedPlain != null ? state.crypto.attachments.concat(collectEncryptedAttachments(state)) : [];
       function syncEditAfterSave() {
         state.edit = readSource(state.schema, text, path) || state.edit;
         state.w = JSON.parse(JSON.stringify(state.edit.w0)); state.beruehrt = allTouched();
@@ -2572,7 +2839,8 @@ var NeuFormular = (function () {
           state.crypto.initialPlaintext = savedPlain;
           state.crypto.encryptedForText = savedPlain;
           state.crypto.encryptedForPw = savedPw;
-          state.w.text = savedPlain;
+          state.w.secret = savedPlain;
+          setAttachments(state, savedAtts);
         }
       }
       // through the person's own fork (no push access, #186): the branch lives in the fork, so the next send starts a new
@@ -2623,7 +2891,7 @@ var NeuFormular = (function () {
           var from = direct.fileUrl(f);
           return direct.freeFileName(target, f.name).then(function (free) {
             f.folder = target; f.name = free;
-            aktiv.w.text = String(aktiv.w.text || "").split(from).join(direct.fileUrl(f));
+            BODY_FIELDS.forEach(function (n) { if (aktiv.w[n]) aktiv.w[n] = aktiv.w[n].split(from).join(direct.fileUrl(f)); });
             return out.concat([{ from: from, to: direct.fileUrl(f) }]);
           });
         });
@@ -2631,11 +2899,23 @@ var NeuFormular = (function () {
     },
     // images the text/fields newly point to must exist: in the photo pool, on the target branch or already before (K46 –
     // after a reload the pool is empty but the lines are still in the text)
-    checkMissingImages: function (state, text, photos) {
-      var before = state.edit ? state.edit.source : "", re = /\/(assets\/images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif))/gi, m, refs = {};
+    // The same for 📎 files. plainOnly: for the public text of an encrypted page – a file that is only there encrypted
+    // (.blob) can't be shown there.
+    checkMissingImages: function (state, text, photos, attachments, plainOnly) {
+      var parts = plainOnly && state.crypto && state.crypto.parts;
+      var before = parts ? parts.before + parts.after : state.edit ? state.edit.source : "";
+      var re = /\/(assets\/(?:images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif)|dateien\/[^\s)"'\]#?]+))/gi, m, refs = {};
       while ((m = re.exec(text))) if (before.indexOf(m[1]) < 0) refs[m[1]] = true;
       (photos || []).forEach(function (p) { ["", "-600w", "-social"].forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
+      (attachments || []).forEach(function (f) { delete refs[direct.fileUrl(f).slice(1)]; });
       if (state.logo) delete refs[state.logo.path]; // the logo comes with this pull request
+      var onlyEncrypted = [];
+      ((state.crypto && state.crypto.attachments) || []).forEach(function (a) {
+        var rel = String(a.name).slice(1);
+        if (!refs[rel]) return;
+        if (!plainOnly) delete refs[rel];
+        else if (a.hidden) onlyEncrypted.push(rel.split("/").pop());
+      });
       var paths = Object.keys(refs);
       if (!paths.length) return Promise.resolve();
       var dirs = {}; paths.forEach(function (x) { var d0 = x.slice(0, x.lastIndexOf("/")); (dirs[d0] = dirs[d0] || []).push(x); });
@@ -2643,12 +2923,17 @@ var NeuFormular = (function () {
         return GitHubApi.listFolder(d0, state.prBase && state.prBase.branch).then(function (names) {
           return dirs[d0].filter(function (x) {
             var fn = x.slice(d0.length + 1);
+            if (plainOnly && names.indexOf(fn) < 0 && names.indexOf(fn + ".blob") >= 0) onlyEncrypted.push(fn);
             return names.indexOf(fn) < 0 && names.indexOf(fn + ".blob") < 0;
           });
         });
       })).then(function (lists) {
         var missing = [].concat.apply([], lists);
-        if (missing.length) throw Object.assign(new Error("Diese Fotos stehen im Text, sind aber nicht mehr da (z. B. nach dem Neuladen der Seite): "
+        if (onlyEncrypted.length) {
+          throw Object.assign(new Error(t("crypto.only_encrypted", { files: onlyEncrypted.join(", ") }, "Nur verschlüsselt gespeichert und deshalb im öffentlichen Text nicht sichtbar: " + onlyEncrypted.join(", ")
+            + ". Bitte dort neu hinzufügen oder die Zeilen entfernen.")), { kind: "missing" });
+        }
+        if (missing.length) throw Object.assign(new Error((missing.some(function (x) { return /^assets\/dateien\//.test(x); }) ? "Diese Dateien" : "Diese Fotos") + " stehen im Text, sind aber nicht mehr da (z. B. nach dem Neuladen der Seite): "
           + missing.map(function (x) { return x.split("/").pop(); }).join(", ") + ". Bitte neu hinzufügen oder die Zeilen entfernen."), { kind: "missing" });
       });
     },
@@ -2672,13 +2957,13 @@ var NeuFormular = (function () {
           var mine = mineText, base = state.edit.source;
           if (theirs == null) return { stop: new Error("Die Datei " + path + " gibt es dort nicht mehr – sie wurde inzwischen gelöscht oder umbenannt.") };
           if (theirs === base) return { text: mine, parent: head };
-          var r = FileMerge.merge(base, mine, theirs);
+          var r = mergeSources(base, mine, theirs, secretChanged(state));
           if (r.conflicts.length) {
             direct.showConflicts(r, theirs, state.prBase ? "#" + state.prBase.number : "der Seite");
             var stop = new Error("conflicts"); stop.conflicts = true; return { stop: stop };
           }
-          var merged = r.build();
-          direct.rebase(theirs, merged); // the form now shows the combined state
+          var combined = r.build(), merged = withRealBlocks(combined, mine, theirs);
+          direct.rebase(theirs, combined); // the form now shows the combined state
           if (merged === theirs) return { stop: Object.assign(new Error("Deine Änderungen sind dort schon enthalten – nichts zu senden."), { kind: "info" }) };
           status.textContent = "ℹ️ Die Seite wurde inzwischen geändert – deine Änderung wird auf den neuen Stand übertragen.";
           return { text: merged, parent: head };
@@ -2778,11 +3063,74 @@ var NeuFormular = (function () {
   };
   // three-way merge (assets/js/merge.js), loaded on first use
   function withMerge() { return window.FileMerge ? Promise.resolve(window.FileMerge) : window.ladeSkripte(["merge.js"]).then(function () { return window.FileMerge; }); }
-  function setText(v) {
-    aktiv.w.text = v;
-    var ed = editors.filter(function (e) { return e.textarea && e.textarea.name === "text"; })[0];
-    if (ed) ed.setValue(v); else if (form.elements.text) form.elements.text.value = v;
+  // Encrypted text can't be merged line by line. For merging, a one-line stand-in takes the place of the block, so that the
+  // public text around it merges like any other text, and the result says whose secret text it has.
+  function standIn(s) { return '<script type="application/json" class="encrypted-data">' + s + "</script>"; }
+  var OWN_BLOCK = standIn("own"), BASE_BLOCK = standIn("base"), SAME_BLOCK = standIn("same");
+  // secret text (or its password) changed in this form?
+  function secretChanged(state) {
+    var c = state.crypto;
+    if (!c || !state.w.encrypted || c.unreadable) return false;
+    if (!c.wasEncrypted || c.drafted) return true;
+    return c.unlocked && (state.w.secret !== c.initialPlaintext || c.password !== c.initialPassword);
+  }
+  // the file with my changes for merging – without waiting for the encryption of what was typed last
+  function mineSource(state) {
+    var c = state.crypto;
+    if (!c || !state.w.encrypted || c.unreadable) return dateiInhalt();
+    return editedText(state.schema, state.edit, Object.assign({}, state.w, { text: composeBody(c.parts, state.w.text, OWN_BLOCK) }));
+  }
+  // FileMerge.merge for pages with an encrypted block (others: unchanged). build() → the merged file with OWN_BLOCK (my
+  // secret text) or BASE_BLOCK (the one in theirs) as stand-in; changed on both sides → a conflict { where: "secret" }.
+  // ownBlock: use this real block instead of OWN_BLOCK (draft of a page that gets encrypted)
+  function mergeSources(base, mine, theirs, changed, ownBlock) {
+    var b = splitBody(base), m = splitBody(mine), th = splitBody(theirs);
+    if (!b && !m && !th) return FileMerge.merge(base, mine, theirs);
+    function put(text, sp, block) { return sp ? sp.before + block + sp.after : text; }
+    var all = !!(b && m && th), sameTheirs = !!(b && th && b.block === th.block), clash = all && changed && !sameTheirs;
+    var r = FileMerge.merge(put(base, b, SAME_BLOCK), put(mine, m, all || (b && !changed) ? SAME_BLOCK : OWN_BLOCK), put(theirs, th, all || sameTheirs ? SAME_BLOCK : BASE_BLOCK));
+    return {
+      conflicts: r.conflicts.concat(clash ? [{ id: "secret", where: "secret", base: SAME_BLOCK, mine: OWN_BLOCK, theirs: BASE_BLOCK }] : []),
+      build: function (choices) {
+        var same = all ? (changed && !(clash && choices && choices.secret === "theirs") ? OWN_BLOCK : BASE_BLOCK) : th ? BASE_BLOCK : b ? b.block : OWN_BLOCK;
+        var out = r.build(choices).split(SAME_BLOCK).join(same);
+        return ownBlock ? out.split(OWN_BLOCK).join(ownBlock) : out;
+      }
+    };
+  }
+  function withRealBlocks(text, mine, theirs) {
+    var m = splitBody(mine), th = splitBody(theirs);
+    if (m) text = text.split(OWN_BLOCK).join(m.block);
+    return th ? text.split(BASE_BLOCK).join(th.block) : text;
+  }
+  function replaceIn(name, v) {
+    if (v === aktiv.w[name]) return;
+    aktiv.w[name] = v;
+    var ed = editors.filter(function (e) { return e.textarea && e.textarea.name === name; })[0];
+    if (ed) ed.setValue(v); else if (form.elements[name]) form.elements[name].value = v;
+  }
+  function setText(v, name) {
+    replaceIn(name || "text", v);
     nachAenderung();
+  }
+  // change the text and the public parts with fn (only the fields where something changes)
+  function changeBody(fn) {
+    BODY_FIELDS.forEach(function (n) {
+      if (typeof aktiv.w[n] !== "string") return;
+      var v = fn(aktiv.w[n]);
+      if (v !== aktiv.w[n]) setText(v, n);
+    });
+  }
+  // the text without the embeds of and links to a file: a line of its own goes, a link in a sentence leaves its words
+  function withoutFile(text, url) {
+    var target = "\\[([^\\]]*)\\]\\(" + url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\)";
+    if (!new RegExp(target).test(text)) return text;
+    var ownLine = new RegExp("^\\s*(?:[-*+]\\s+|\\d+\\.\\s+)?!?" + target + "\\s*$"), inline = new RegExp("(!?)" + target, "g");
+    var lines = text.split("\n").filter(function (l) { return !ownLine.test(l); })
+      .map(function (l) { return l.replace(inline, function (all, image, label) { return image ? "" : label; }); });
+    // a gallery marker without images above it is left over → remove it
+    lines = lines.filter(function (l, k) { return !/^\{: \.gallery/.test(l) || /^!\[/.test(lines[k - 1] || ""); });
+    return lines.join("\n").replace(/\n{3,}/g, "\n\n");
   }
 
   // step lists shown in the dialog (UI strings form.steps_*, German fallback; they contain <strong>)
@@ -2881,7 +3229,7 @@ var NeuFormular = (function () {
         url: data.url || (typeof location !== "undefined" ? location.pathname : ""), schluessel: "ifsmb-edit:" + data.path };
       aktiv.beruehrt = allTouched(); // nothing is derived while editing (file name, event_tag, end …)
       var draft = ladeEntwurf(), draftFits = draft && draft.source === source && !draft.pr;
-      aktiv.w = draftFits ? Object.assign(JSON.parse(JSON.stringify(loaded.w0)), draft.w) : JSON.parse(JSON.stringify(loaded.w0));
+      aktiv.w = draftFits ? draftValues(loaded, draft.w) : JSON.parse(JSON.stringify(loaded.w0));
       initCryptoState(aktiv, true);
       // a draft that no longer fits (the page changed since, or it belongs to an open PR) is never thrown away: it is
       // carried over onto the current state below (direct.restoreDraft), with a conflict box if both changed the same thing
@@ -2923,7 +3271,7 @@ var NeuFormular = (function () {
   function decryptFileForEdit(type, source, password, path) {
     var schema = TYPEN[type], editObj = readSource(schema, source, path);
     if (!editObj) return Promise.reject(new Error("Kein Front Matter"));
-    var payload = parseEncryptedBlock(editObj.w0.text);
+    var parts = encryptedParts(editObj.w0), payload = parts && parts.payload;
     if (!payload) return Promise.reject(new Error("Kein verschlüsselter Block in der Datei"));
     return withCrypto().then(function (CP) {
       return CP.decryptMarkdown(payload, password).then(function (plain) {
@@ -2933,18 +3281,21 @@ var NeuFormular = (function () {
       });
     });
   }
+  // (changes.text = the secret text, changes.public_text = the public text)
   // 2) Encrypt an existing (unencrypted or already encrypted) file with changes and a password → Promise<{ content, payload }>
   function encryptEditedFile(type, source, changes, password, path) {
     var schema = TYPEN[type], editObj = readSource(schema, source, path);
     if (!editObj) return Promise.reject(new Error("Kein Front Matter"));
-    var existingPayload = parseEncryptedBlock(editObj.w0.text);
+    if (hasUnreadableBody(editObj.w0)) return Promise.reject(new Error("Der verschlüsselte Teil lässt sich nicht lesen"));
+    var parts = encryptedParts(editObj.w0), existingPayload = parts && parts.payload;
     var w = Object.assign(JSON.parse(JSON.stringify(editObj.w0)), changes || {}, { encrypted: true });
-    var keepKdf = !!existingPayload;
+    function result(block, payload) {
+      var wOut = Object.assign({}, w, { text: composeBody(parts, "public_text" in w ? w.public_text : parts ? parts.text : "", block) });
+      return { content: editedText(schema, editObj, wOut), payload: payload };
+    }
+    if (parts && !(changes && "text" in changes)) return Promise.resolve(result(parts.block, existingPayload)); // secret part unchanged
     return withCrypto().then(function (CP) {
-      return CP.encryptMarkdownPayload(w.text, password, existingPayload, keepKdf).then(function (res) {
-        var wOut = Object.assign({}, w, { text: res.block });
-        return { content: editedText(schema, editObj, wOut), payload: res.payload };
-      });
+      return CP.encryptMarkdownPayload(w.text, password, existingPayload, !!existingPayload).then(function (res) { return result(res.block, res.payload); });
     });
   }
 

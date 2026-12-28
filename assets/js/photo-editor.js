@@ -65,7 +65,8 @@ var PhotoEditor = (function () {
       var b = e.target.closest("[data-remove]"); if (!b) return;
       state.blurs.splice(+b.getAttribute("data-remove"), 1); render();
     });
-    d.addEventListener("close", function () { if (resolveFn) { var r = resolveFn; resolveFn = null; r(null); } });
+    // "close" fires a moment after close(): if the next photo is already open, the event is not about that one
+    d.addEventListener("close", function () { if (!d.open && resolveFn) { var r = resolveFn; resolveFn = null; r(null); } });
     canvas.addEventListener("pointerdown", down);
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerup", up);

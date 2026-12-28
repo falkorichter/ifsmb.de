@@ -26,6 +26,13 @@
     return path;
   }
 
+  // Links to G-code stand out: "⚙️⚙️⚙️ <text> GCODE" (same in _plugins/galerie.rb); written that way already → not twice
+  var GCODE_RE = /\.gcode(?:[?#]|$)/i, GEARS = "⚙️⚙️⚙️";
+  function gcodeLabel(label) {
+    var text = label.replace(/^[⚙\uFE0F\s]+/, "").replace(/[\s.]*\bg-?code\s*$/i, "");
+    return GEARS + " " + (text ? text + " " : "") + "GCODE";
+  }
+
   function renderInline(text, attachments) {
     attachments = attachments || {};
     var out = escapeHtml(text);
@@ -53,6 +60,7 @@
     // Links: [text](url)
     out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
       href = href.trim();
+      if (GCODE_RE.test(href)) label = gcodeLabel(label);
       var resolved = resolveAttachment(href, attachments);
       var isBlob = resolved.startsWith("blob:");
       var downloadName = isBlob ? href.split("/").pop() : "";
@@ -143,7 +151,7 @@
       seen[src] = true;
       var url = resolveAttachment(src, attachments), name = src.split("/").pop();
       if (!/^(https?:\/\/|blob:|\/)/.test(url)) continue;
-      items.push('<li><a href="' + escapeHtml(url) + '" download="' + escapeHtml(name) + '">' + escapeHtml(name) + '</a> <span class="muted small">' + escapeHtml(name.split(".").pop().toUpperCase()) + "</span></li>");
+      items.push('<li><a href="' + escapeHtml(url) + '" download="' + escapeHtml(name) + '">' + (GCODE_RE.test(src) ? GEARS + " " : "") + escapeHtml(name) + '</a> <span class="muted small">' + escapeHtml(name.split(".").pop().toUpperCase()) + "</span></li>");
     }
     if (!items.length) return "";
     return '<section class="post-dateien"><h2 data-i18n="files.title">📎 Dateien</h2><ul>\n' + items.join("\n") + "\n</ul></section>";
