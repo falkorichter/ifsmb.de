@@ -169,13 +169,24 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **Würfel** ([Short](https://youtube.com/shorts/r2-OGUu57pU))
 - **Kopfhörer** zum Selberdrucken ([Video](https://youtu.be/WQ7YDj36GPU))
 - **Superflexibles Filament** ([Video](https://www.youtube.com/watch?v=pysK-l3PTWY))
-- **Nachtlicht-Eule** 🦉 ([Video](https://youtu.be/x8SMtZ-UIlM))
+- **Zwölf praktische Drucke** von Marc3DP ([Video](https://youtu.be/x8SMtZ-UIlM)):
+  - Nachtlicht-Eule 🦉 für die Wand ([STLFLIX](https://platform.stlflix.com/product/night-owl-wall-light))
+  - Reifen als Aufbewahrungsbox ([Cults](https://cults3d.com/en/3d-model/game/tire-rim-storage-box))
+  - Mini-Mülleimer für den Schreibtisch ([Printables](https://www.printables.com/model/561643-mini-desktop-trash-can))
+  - Surrealistischer Blumentopf mit Ohren ([Cults](https://cults3d.com/en/3d-model/home/pot-surrealiste))
+  - Mini-Palettenregal ([Printables](https://www.printables.com/model/561782-mini-warehouse))
+  - Spielzeug-Blaster aus einem einzigen Teil ([Printables](https://www.printables.com/model/540528-one-piece-compliant-blaster))
+  - Ständer für den Xbox-Controller ([Printables](https://www.printables.com/model/449970-minimalistic-xbox-controller-stand))
+  - Ständer für Filamentspulen ([Printables](https://www.printables.com/model/313311-filament-spool-storage-stand))
+  - Eierbecher „EG2-D2“ ([Cults](https://cults3d.com/en/3d-model/home/eg2-d2))
+  - Dino als SD-Karten-Halter ([Cults](https://cults3d.com/en/3d-model/home/sdgosaurus-cute-sd-card-storage))
+  - Flexible Schale und Vase ([3DPrintShelf](https://3dprintshelf.com/product-details/1220/))
 - **Strickmaschine** zum Selberbauen ([3Druck.com](https://3druck.com/diy/3d-druck-modell-fuer-selbstgebaute-strickmaschine-veroeffentlicht-42124338/))
 
 ![Vorschau: Würfel (Vorschaubild von YouTube, © Dombi3D)](/assets/images/projekt-ideen/zum-spass/01.jpg)
 ![Vorschau: Kopfhörer zum Selberdrucken (Vorschaubild von YouTube, © DankPods)](/assets/images/projekt-ideen/zum-spass/02.jpg)
 ![Vorschau: Superflexibles Filament (Vorschaubild von YouTube, © Maker's Muse)](/assets/images/projekt-ideen/zum-spass/03.jpg)
-![Vorschau: Nachtlicht-Eule (Video mit zwölf praktischen Drucken) (Vorschaubild von YouTube, © Marc3DP)](/assets/images/projekt-ideen/zum-spass/04.jpg)
+![Vorschau: Zwölf praktische Drucke, unter anderem Palettenregal, Reifenbox und Dino-Kartenhalter (Vorschaubild von YouTube, © Marc3DP)](/assets/images/projekt-ideen/zum-spass/04.jpg)
 ![Vorschau: Strickmaschine (Screenshot von 3Druck.com, Foto © R. Koolstar / Thingiverse)](/assets/images/projekt-ideen/zum-spass/05.jpg)
 {: .gallery .gallery-small}
 
