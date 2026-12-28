@@ -281,3 +281,91 @@ test("📎 Datei im verschlüsselten Editor: erst nach dem Entsperren, Name nirg
     assert.ok(!names.some((n) => /\.blob$/.test(n)), names.join());
   }, { attachments: [{ name: old, data: Buffer.from("solid alt"), mime: "model/stl" }] });
 });
+
+// an unlocked page with encrypted files: a photo and an STL in the text, one file no text points to, one from another folder
+async function withEncryptedFiles(fn) {
+  const slug = PLAIN_PROJECT.path.replace(/^_projects\/|\.md$/g, ""), dir = "/assets/dateien/projekte/" + slug + "/";
+  const names = { stl: dir + "quietschente.stl", photo: "/assets/images/projekte/" + slug + "/77.jpg", orphan: dir + "vergessen.stl", foreign: "/assets/dateien/projekte/anderes/fremd.stl" };
+  const blobs = { stl: dir + "0123456789abcdef.blob", photo: names.photo + ".blob", orphan: dir + "fedcba9876543210.blob", foreign: names.foreign + ".blob" };
+  const list = Object.keys(names).map((k) => ({ name: names[k], blob: blobs[k], mime: k === "photo" ? "image/jpeg" : "model/stl", hidden: k === "stl" || k === "orphan" }));
+  const secret = "Geheim.\n\n![Ente](" + names.stl + ")\n\n![Foto](" + names.photo + ")\n{: .gallery}\n\n![Fremd](" + names.foreign + ")";
+  const enc = await CP.encryptMarkdownPayload(secret, PASSWORD, null, false, list), files = {};
+  for (const k of Object.keys(blobs)) files[blobs[k].slice(1)] = { base64: Buffer.from(await CP.encryptBytesToBlob(Buffer.from("Inhalt " + k), enc.key)).toString("base64") };
+  await withMixedPage((x) => fn({ ...x, names, blobs, secret }), { body: () => "\nÖffentlich.\n\n" + enc.block + "\n", files });
+}
+const fileRow = (p, name) => p.page.evaluate((n) => { const li = [...document.querySelectorAll("#neu-dialog [data-existing-file]")].find((e) => e.dataset.existingFile === n); return li && li.textContent; }, name);
+const fileButton = (p, name) => p.page.evaluate((n) => { [...document.querySelectorAll("#neu-dialog [data-existing-file]")].find((e) => e.dataset.existingFile === n).querySelector("button").click(); return true; }, name);
+const payloadOf = (page) => CP.parseEncryptedBody(bodyOf(savedFile(page)).match(/<script[^]*?<\/script>/)[0]);
+const listOf = async (page) => (await CP.openPayload(payloadOf(page), PASSWORD)).attachments.map((a) => a.name).sort();
+
+test("🗑️ verschlüsselte Dateien: erst entsperrt gelistet, ✕ löscht .blob und Eintrag, ↩︎ holt zurück, Name nicht im PR", { skip: NO_PROJECT }, () => withEncryptedFiles(async ({ page, names, blobs }) => {
+  const alice = await env.person("token-alice");
+  await alice.openEdit(page.url);
+  assert.equal(await fileRow(alice, "quietschente.stl"), undefined, "gesperrt: nicht gelistet");
+  await unlock(alice);
+  await alice.page.waitFor(() => document.querySelectorAll("#neu-dialog [data-existing-file]").length === 4);
+  assert.match(await fileRow(alice, "quietschente.stl"), /🔒.*schon auf der Seite/s);
+  assert.match(await fileRow(alice, "vergessen.stl"), /steht nicht im Text/);
+  // ✕ and back again
+  await fileButton(alice, "quietschente.stl");
+  assert.doesNotMatch(await alice.value("secret"), /quietschente/);
+  assert.match(await fileRow(alice, "quietschente.stl"), /wird mit dem Pull Request gelöscht/);
+  await fileButton(alice, "quietschente.stl");
+  assert.match(await alice.value("secret"), /!\[Ente\]\(.*quietschente\.stl\)/);
+  assert.match(await fileRow(alice, "quietschente.stl"), /schon auf der Seite/);
+  // for real: STL with ✕, photo by removing its line, the forgotten one with ✕, the one from another folder stays
+  await fileButton(alice, "quietschente.stl");
+  await fileButton(alice, "vergessen.stl");
+  await alice.fill({ secret: "Geheim." });
+  assert.match(await fileRow(alice, "77.jpg"), /wird mit dem Pull Request gelöscht/);
+  assert.match(await fileRow(alice, "fremd.stl"), /Datei bleibt/);
+  await send(alice);
+  const pr = env.control.state().pulls[0], gone = pr.files.filter((f) => f.status === "removed").map((f) => "/" + f.filename).sort();
+  assert.deepEqual(gone, [blobs.stl, blobs.photo, blobs.orphan].sort());
+  assert.deepEqual(await listOf(page), [names.foreign]);
+  assert.doesNotMatch(JSON.stringify(pr) + savedFile(page), /quietschente|vergessen/);
+  assert.match(pr.body, /Gelöschte verschlüsselte Dateien:\*\* 3/);
+  // still in the form: the deleted ones are no longer offered, a second save keeps the list
+  assert.equal(await fileRow(alice, "quietschente.stl"), undefined);
+  await alice.fill({ secret: "Geheim, nochmal." });
+  await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled);
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 30000 });
+  assert.deepEqual(await listOf(page), [names.foreign]);
+}));
+
+test("🗑️ nur eine vergessene verschlüsselte Datei löschen: Text bleibt, ohne ✕ wird nichts gelöscht", { skip: NO_PROJECT }, () => withEncryptedFiles(async ({ page, names, blobs, secret }) => {
+  const alice = await env.person("token-alice");
+  await alice.openEdit(page.url);
+  await unlock(alice);
+  await alice.page.waitFor(() => document.querySelectorAll("#neu-dialog [data-existing-file]").length === 4);
+  await alice.fill({ text: "Öffentlich, neu." });
+  await send(alice);
+  assert.deepEqual(env.control.state().pulls[0].files.map((f) => f.filename), [page.path], "nichts gelöscht");
+  await alice.page.waitFor(() => document.querySelectorAll("#neu-dialog [data-existing-file]").length === 4);
+  await fileButton(alice, "vergessen.stl");
+  await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled);
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 30000 });
+  assert.ok(env.control.state().pulls[0].files.some((f) => f.status === "removed" && "/" + f.filename === blobs.orphan));
+  assert.deepEqual(await listOf(page), [names.stl, names.photo, names.foreign].sort());
+  assert.equal(await secretOf(savedFile(page)), secret);
+}));
+
+test("🔑 neues Passwort: vorhandene verschlüsselte Dateien werden neu verschlüsselt, das alte öffnet nichts mehr", { skip: NO_PROJECT }, () => withEncryptedFiles(async ({ page, names, blobs }) => {
+  const alice = await env.person("token-alice"), NEW = "neues-passwort-2026";
+  await alice.openEdit(page.url);
+  await unlock(alice);
+  await fileButton(alice, "quietschente.stl");
+  await alice.page.fill("#neu-dialog [data-crypto-pw]", NEW);
+  await send(alice);
+  const pr = env.control.state().pulls[0], payload = payloadOf(page);
+  await assert.rejects(CP.openPayload(payload, PASSWORD));
+  const list = (await CP.openPayload(payload, NEW)).attachments, key = await CP.deriveKey(NEW, Buffer.from(payload.kdf.salt, "base64"), payload.kdf.iterations);
+  assert.deepEqual(list.map((a) => a.name).sort(), [names.photo, names.orphan, names.foreign].sort());
+  for (const k of ["photo", "orphan", "foreign"]) {
+    const b = Buffer.from(env.control.readFile({ ref: pr.head.ref, path: blobs[k].slice(1) }).base64, "base64");
+    assert.equal(Buffer.from(await CP.decryptData(b.subarray(12), b.subarray(0, 12), key)).toString(), "Inhalt " + k);
+  }
+  assert.ok(pr.files.some((f) => f.status === "removed" && "/" + f.filename === blobs.stl), "gelöschte Datei nicht neu verschlüsselt");
+}));

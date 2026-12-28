@@ -606,6 +606,8 @@ form:
   gallery_help_single: "jedes Bild in voller Breite, untereinander"
   gallery_help_rules: "Bilder ohne Leerzeile untereinander, die Zeile mit {: …} direkt darunter; eine Leerzeile beginnt eine neue Galerie. Jedes Bild braucht einen Alt-Text."
   file_existing: schon auf der Seite
+  file_orphan: "steht nicht im Text"
+  file_encrypted: "verschlüsselt"
   file_will_delete: "🗑️ wird mit dem Pull Request gelöscht"
   file_unlinked: "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)"
   file_delete: Datei entfernen
@@ -893,6 +895,7 @@ word_swap_editor:
   status_manual: Kopieren ging nicht – bitte den Text unten kopieren und auf GitHub einfügen.
 
 crypto:
+  reencrypt_failed: "Das neue Passwort konnte nicht gespeichert werden: %{file} ließ sich nicht neu verschlüsseln. Es wurde nichts gesendet."
   part_start: "Verschlüsselter Inhalt, entsperrt"
   part_end: "Ende des verschlüsselten Inhalts"
   add_file_help: "wird verschlüsselt hochgeladen, auch der Dateiname"
