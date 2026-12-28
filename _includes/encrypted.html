@@ -57,7 +57,7 @@
 
   <div class="encrypted-view" hidden>
     <div class="encrypted-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border, #eee); font-size: 0.9rem;">
-      <span class="muted"><span aria-hidden="true">🔒</span> Verschlüsselter Inhalt · <strong>Entsperrt</strong></span>
+      <strong><span aria-hidden="true">🔓</span> <span data-i18n="crypto.part_start">{{ "crypto.part_start" | t }}</span></strong>
       <span style="display: flex; gap: 0.5rem; align-items: center;">
         {%- unless page.no_access_link %}
         <button type="button" class="btn btn-ghost encrypted-share-btn" aria-haspopup="dialog" style="font-size: 0.85rem; padding: 0.3rem 0.7rem;" data-i18n="crypto.share_button">{{ "crypto.share_button" | t }}</button>
@@ -68,6 +68,7 @@
     </div>
     <p class="encrypted-link-note note small" hidden data-i18n="crypto.opened_by_link">{{ "crypto.opened_by_link" | t }}</p>
     <div class="encrypted-content prose"></div>
+    <p class="encrypted-end muted small"><span aria-hidden="true">🔒</span> <span data-i18n="crypto.part_end">{{ "crypto.part_end" | t }}</span></p>
   </div>
 
   {%- unless page.no_access_link %}

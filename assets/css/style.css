@@ -1137,6 +1137,10 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .form-check { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .45rem; font-size: .85rem; font-weight: 700; align-self: end; padding-bottom: .45rem; }
 .form-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--ink); margin: 0; }
 .form-check .form-hilfe { grid-column: 2; }
+/* encrypted page after unlocking: a frame shows where the encrypted part starts and ends */
+.encrypted-view { margin: 2rem 0; padding: 1rem 1.1rem; border: 2px dashed var(--ink); border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
+.encrypted-end { margin: 1.5rem 0 0; padding-top: .6rem; border-top: 2px dashed var(--ink); }
+
 /* ➕/✏️ form: the public and the encrypted text, each can be folded (baueTeil in assets/js/neu.js) */
 .form-part { border: 2px solid var(--line); border-radius: var(--radius); padding: 0 .75rem; min-width: 0; }
 .form-part > summary { cursor: pointer; padding: .55rem 0; font-size: .95rem; }

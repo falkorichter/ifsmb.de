@@ -1,12 +1,47 @@
 ---
-title: "Vertraulicher Prototyp: Verschlüsselte Inhalte & Anhänge -> geheim123 "
+title: "Vertraulicher Bericht: Verschlüsselte Inhalte & Anhänge -> geheim123 "
 date: 2026-11-25 10:00:00 +0100
 author: falko-richter
 tags: [35services, experiment]
+linked: [/news/2026/12/22/claywoven-com-angefragt/]
+social_media_preview_image: /assets/images/news/vertraulicher-bericht/01-social.jpg
 uuid: 9b2d8e41-47fa-4e9b-a312-32b04781df59
 encrypted: true
 search: false # Verschlüsselter Inhalt nicht im öffentlichen Suchindex
 ---
+
+**UPDATE 28.12.2026: Eine Seite kann jetzt beides – öffentlich und verschlüsselt.** Diesen Absatz können alle lesen, der Teil darunter öffnet sich nur mit dem Passwort. Bei dieser Demo steht es zum Ausprobieren im Titel: `geheim123`.
+
+## Öffentlich und verschlüsselt auf einer Seite
+{: #gemischte-inhalte}
+
+Bisher war bei einer verschlüsselten Seite der ganze Text geheim. Jetzt steht oben ein **öffentlicher Teil** und darunter ein **verschlüsselter Teil**. Praktisch, wenn alle wissen dürfen, worum es geht, aber nicht alles für alle bestimmt ist – so wie beim Beitrag [claywoven.com angefragt](/news/2026/12/22/claywoven-com-angefragt/).
+
+Im ➕/✏️-Formular gibt es dafür zwei Editoren:
+
+- **🌍 Öffentlicher Text:** können alle lesen.
+- **🔒 Verschlüsselter Text:** wird schon im Browser verschlüsselt. Passwort und Dateien gehören hier direkt dazu.
+
+Bei jedem Foto und jeder Datei lässt sich wählen, ob sie öffentlich oder verschlüsselt hochgeladen wird.
+
+Nach dem Entsperren umgibt ein gestrichelter Rahmen den verschlüsselten Teil. So ist klar zu sehen, wo er anfängt und wo er aufhört:
+
+![Entsperrter Beitrag: Der öffentliche Text steht oben auf normalem Hintergrund, der verschlüsselte Teil darunter in einem gestrichelten, hellgelben Rahmen](/assets/images/news/vertraulicher-bericht/01.jpg)
+{: .gallery}
+
+### Mit einem Link direkt entsperren
+
+Ein Link kann das Passwort schon enthalten. Wer ihn öffnet, muss nichts eintippen und sieht den verschlüsselten Teil weiter unten sofort. Zum Ausprobieren: **[Diesen Beitrag per Link entsperren](/news/2026/11/25/vertraulicher-bericht/#a=Z2VoZWltMTIz)**
+
+Das Passwort steckt hinter `#a=` und ist dort nur umgeschrieben, nicht verschlüsselt. Wer so einen Link hat, kann also alles lesen. Bei dieser Demo ist das egal, bei echten Geheimnissen sollte man ihn nur gezielt weitergeben.
+
+### So sieht das in der Datei aus
+
+Die Seite ist eine ganz normale Markdown-Datei auf GitHub, die sich alle ansehen können: **[Markdown-Datei dieses Beitrags auf GitHub ansehen](https://github.com/falkorichter/ifsmb.de/blob/main/_posts/2026-11-25-vertraulicher-bericht.md?plain=1)**
+
+Oben steht dieser Text im Klartext. Darunter kommt ein Block, der mit `<script …>` beginnt und mit `</script>` endet. Unter `data` steht dort der geheime Text, ohne Passwort nur Buchstabensalat.
+
+**Was trotzdem alle sehen:** Titel, Datum und Stichworte, und dass es einen verschlüsselten Teil gibt. In diesem älteren Beitrag sind auch die Dateinamen der Anhänge lesbar. Bei neuen Dateien steckt der Name mit in der Verschlüsselung; nur durchnummerierte Fotos wie `01.jpg` behalten ihren.
 
 <script type="application/json" class="encrypted-data">
 {

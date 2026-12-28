@@ -884,6 +884,8 @@ word_swap_editor:
   status_manual: Copying didn't work – please copy the text below and paste it on GitHub.
 
 crypto:
+  part_start: "Encrypted content, unlocked"
+  part_end: "End of the encrypted content"
   add_file_help: "uploaded encrypted, including the file name"
   public_part: "Public text"
   secret_part: "Encrypted text"
