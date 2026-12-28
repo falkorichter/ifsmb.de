@@ -31,4 +31,4 @@ Eine App darf nur eintragen, wer sie selbst gemacht hat. Dafür verlangt Printab
 
 - Alles zum Werkzeug steht jetzt auf einer eigenen [Projektseite]({{ '/projects/ornament-macher/' | relative_url }})
 - Der [Beitrag zum Start]({{ '/news/2026/12/01/ornament-macher/' | relative_url }}) erklärt, wie es funktioniert, jetzt auch [auf Englisch]({{ '/news/2026/12/01/ornament-maker/' | relative_url }})
-- Weitere Tools, Websites und Mods sammelt Falko in der neuen [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }})
+- Weitere Tools, Websites und Mods sammelt Falko in der neuen [3D-Druck-Tools-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }})

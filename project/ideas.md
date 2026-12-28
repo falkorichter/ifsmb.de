@@ -6,6 +6,8 @@ permalink: /project/ideas/
 uuid: b3745d30-8b69-4c76-b404-53a480f39aae
 linked:
   - /projects/3d-druck-ag-rosalind-franklin-gymnasium/
+  - /projects/3d-druck-fundgrube/
+  - /projects/modellbau-fundgrube/
 ---
 <div class="prose ideas" markdown="1">
 
@@ -16,6 +18,13 @@ Hier sammeln wir Projekte, die uns begeistern – für AGs, Workshops oder einfa
 Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects/' | relative_url }}) vorbei oder [meldet euch]({{ '/angebot/' | relative_url }}).
 
 ## Fundgruben
+
+**Unsere eigenen Sammlungen** mit Tools, Websites und Mods:
+
+- [3D-Druck-Tools-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}) – Werkzeuge rund um den Drucker: Generatoren im Browser, Kalibrieren, Scannen, Firmware
+- [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}) – Elektronik, Fernsteuerung und FPV für RC-Modelle, zum Beispiel WLAN-Sticks als Videoempfänger
+
+**Seiten mit Modellen zum Nachbauen:**
 
 - [rcprinter.com](https://rcprinter.com/) – viele RC-Projekte (USA)
 - [an3drc.com](https://an3drc.com/) – viele RC-Modelle
@@ -100,14 +109,6 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 ![Vorschau: Snowcat mit 12-Wege-Schild im Maßstab 1:7 (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/gelaende-ketten-traktoren/09.jpg)
 {: .gallery .gallery-small}
 
-### Elektronik und Fernsteuerung
-
-- **Universal Xbox RC Receiver** von 4x3D – steuert RC-Modelle mit einem Xbox-Controller über Bluetooth: 20 Kanäle für normale Servos und Fahrtregler, Einstellungen im Browser über das eigene WLAN (z. B. Mischer für Kettenfahrzeuge, Blinklichter), Reichweite etwa 50–100 m; fertig für 120 € ([Shop](https://4x3dmodels.eu/products/4x3d-universal-xbox-reciever), [Handbuch und Firmware](https://drive.google.com/drive/folders/1S25DHv59ha_jf08Sxdga3CQxl3by5seX))
-  - Achtung: Reißt die Verbindung ab, kann das Modell bis zu 3 Sekunden weiterfahren. Laut Hersteller nur für Crawler und Baufahrzeuge in Schrittgeschwindigkeit – nicht für Flugzeuge, Boote oder schnelle Autos. Nicht wasserdicht.
-
-![Vorschau: Universal Xbox RC Receiver mit Antenne (Screenshot von 4x3dmodels.eu, © 4x3D Model Vehicles)](/assets/images/projekt-ideen/elektronik-fernsteuerung/01.jpg)
-{: .gallery .gallery-small}
-
 ### Roboter
 
 - **Baby WALL-E** – voll funktionsfähig ([Printables](https://www.printables.com/model/465213-baby-wall-e-fully-functional), [Video](https://www.youtube.com/watch?v=iaqVNqsvQwI))
@@ -165,16 +166,27 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 
 ## Zum Spaß
 
-- **Würfel** ([Short](https://youtube.com/shorts/r2-OGUu57pU))
+- ✅ **Würfelrad** – drehen statt werfen ([Thingiverse](https://www.thingiverse.com/thing:4809777), [Printables](https://www.printables.com/model/68835-rotating-dice), [Short](https://youtube.com/shorts/r2-OGUu57pU)) – von Opa Andi [schon gebaut]({{ '/projects/wuerfelrad-opa-andi/' | relative_url }})
 - **Kopfhörer** zum Selberdrucken ([Video](https://youtu.be/WQ7YDj36GPU))
 - **Superflexibles Filament** ([Video](https://www.youtube.com/watch?v=pysK-l3PTWY))
-- **Nachtlicht-Eule** 🦉 ([Video](https://youtu.be/x8SMtZ-UIlM))
+- **Zwölf praktische Drucke** von Marc3DP ([Video](https://youtu.be/x8SMtZ-UIlM)):
+  - Nachtlicht-Eule 🦉 für die Wand ([STLFLIX](https://platform.stlflix.com/product/night-owl-wall-light))
+  - Reifen als Aufbewahrungsbox ([Cults](https://cults3d.com/en/3d-model/game/tire-rim-storage-box))
+  - Mini-Mülleimer für den Schreibtisch ([Printables](https://www.printables.com/model/561643-mini-desktop-trash-can))
+  - Surrealistischer Blumentopf mit Ohren ([Cults](https://cults3d.com/en/3d-model/home/pot-surrealiste))
+  - Mini-Palettenregal ([Printables](https://www.printables.com/model/561782-mini-warehouse))
+  - Spielzeug-Blaster aus einem einzigen Teil ([Printables](https://www.printables.com/model/540528-one-piece-compliant-blaster))
+  - Ständer für den Xbox-Controller ([Printables](https://www.printables.com/model/449970-minimalistic-xbox-controller-stand))
+  - Ständer für Filamentspulen ([Printables](https://www.printables.com/model/313311-filament-spool-storage-stand))
+  - Eierbecher „EG2-D2“ ([Cults](https://cults3d.com/en/3d-model/home/eg2-d2))
+  - Dino als SD-Karten-Halter ([Cults](https://cults3d.com/en/3d-model/home/sdgosaurus-cute-sd-card-storage))
+  - Flexible Schale und Vase ([3DPrintShelf](https://3dprintshelf.com/product-details/1220/))
 - **Strickmaschine** zum Selberbauen ([3Druck.com](https://3druck.com/diy/3d-druck-modell-fuer-selbstgebaute-strickmaschine-veroeffentlicht-42124338/))
 
-![Vorschau: Würfel (Vorschaubild von YouTube, © Dombi3D)](/assets/images/projekt-ideen/zum-spass/01.jpg)
+![Vorschau: Würfelrad (Vorschaubild von YouTube, © Dombi3D)](/assets/images/projekt-ideen/zum-spass/01.jpg)
 ![Vorschau: Kopfhörer zum Selberdrucken (Vorschaubild von YouTube, © DankPods)](/assets/images/projekt-ideen/zum-spass/02.jpg)
 ![Vorschau: Superflexibles Filament (Vorschaubild von YouTube, © Maker's Muse)](/assets/images/projekt-ideen/zum-spass/03.jpg)
-![Vorschau: Nachtlicht-Eule (Video mit zwölf praktischen Drucken) (Vorschaubild von YouTube, © Marc3DP)](/assets/images/projekt-ideen/zum-spass/04.jpg)
+![Vorschau: Zwölf praktische Drucke, unter anderem Palettenregal, Reifenbox und Dino-Kartenhalter (Vorschaubild von YouTube, © Marc3DP)](/assets/images/projekt-ideen/zum-spass/04.jpg)
 ![Vorschau: Strickmaschine (Screenshot von 3Druck.com, Foto © R. Koolstar / Thingiverse)](/assets/images/projekt-ideen/zum-spass/05.jpg)
 {: .gallery .gallery-small}
 

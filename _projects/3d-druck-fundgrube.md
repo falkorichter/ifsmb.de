@@ -1,5 +1,5 @@
 ---
-title: "3D-Druck-Fundgrube: Tools, Websites und Mods"
+title: "3D-Druck-Tools-Fundgrube: Software, Websites und Mods"
 summary: Falko sammelt nützliche Werkzeuge, Websites und Umbauten rund um den 3D-Drucker – von Kalibrierung per Flachbettscanner bis zum Schilder-Generator im Browser.
 status: aktuell
 personal: true
@@ -13,7 +13,7 @@ linked: [/projects/ornament-macher/, /news/2026/12/28/ornament-macher-bei-printa
 uuid: 76078460-be78-4c41-b596-ee7d52407705
 ---
 
-Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um den 3D-Druck. Die Liste fängt klein an und wächst. Was man damit **bauen** kann, steht bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um das Werkzeug dafür. Fundstücke zu RC-Modellen und FPV stehen in der [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}).
+Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** für den 3D-Druck: Software, Websites und Mods für den Drucker. Die Liste fängt klein an und wächst. Modelle und Projekte zum **Nachbauen** stehen nicht hier, sondern bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}). Fundstücke zu RC-Modellen und FPV stehen in der [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}).
 
 *Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
 
@@ -23,6 +23,7 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Website
 - **[Make My Sign](https://makerworld.com/en/makerlab/makeMySign)** (MakerWorld, MakerLab) – Schilder selbst gestalten: Form und Dicke wählen, Text, Emojis, Grafiken und Löcher dazu, dann drucken
 - **[Joint Maker](https://rawmechatronics.com/tools/joint-maker/)** (Raw Mechatronics) – zwei Balken platzieren, angeben, wo die Last zieht oder dreht, und eine passende Verbindung als STL bekommen
 - **[Support Fins](https://printfins.com/)** (printfins.com) – setzt dünne Stützrippen zum Abbrechen unter Überhänge, statt Stützen aus dem Slicer. Modell laden (STL, 3MF, STEP oder OBJ), drehen, bis es gut liegt, und als 3MF oder STL mit eingebauten Rippen speichern. Kostenlos, nichts wird hochgeladen, Quellcode auf [GitHub](https://github.com/gittrahan/support-fins), dazu Plugins unter anderem für OrcaSlicer und PrusaSlicer
+- **[Autolack-Filamente](https://martincollar.github.io/car-paint-filaments/)** (Martin Collar) – welche Filamentfarbe passt zu welchem echten Autolack? Die Seite vergleicht Original-Farbkarten klassischer Autos mit PLA, PETG und ASA. Bisher für einige Modelle von 3DSets, die Filamente stammen aus tschechischen Onlineshops ([Quellcode](https://github.com/martincollar/car-paint-filaments))
 - **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** (von uns) – macht aus einer SVG-Grafik einen mehrfarbigen Anhänger ([Projekt]({{ '/projects/ornament-macher/' | relative_url }}))
 - **[Laser-BMP-Konverter]({{ '/laser-bmp-konverter/' | relative_url }})** (von uns) – macht aus Bildern BMP-Dateien für das Lasermodul des Anycubic Mega Pro
 
