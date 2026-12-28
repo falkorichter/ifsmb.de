@@ -60,7 +60,17 @@ fpvDROID ◄──► PlayRX   tauschen Code aus
 
 Möglich ist das, weil alle drei unter derselben freien Lizenz stehen (GPL-2.0).
 
+### Fertiger USB-Empfänger fürs Handy
+{: #usb-empfaenger}
+
+Wer nicht basteln will, nimmt einen fertigen Empfänger für **analoges Video auf 5,8 GHz**: per USB-Kabel ans Android-Handy, dort meldet er sich wie eine Webcam (**UVC**). Das Handy muss USB-OTG und UVC unterstützen.
+
+- **[EWRF 5.8G OTG Receiver](https://de.aliexpress.com/item/1005010645563255.html)** (AliExpress) – eine Antenne, **78,39 €** am 28.12.2026. Auf der Artikelseite gibt es auch Kamera und Sender zur Auswahl, also auf die Variante „OTG Receiver“ achten; sie war an dem Tag ausgegraut
+- Falko hat ein ähnliches Gerät, sogar mit **Diversity**: zwei Antennen, die sich gegenseitig aushelfen
+
+**Früher war das viel billiger:** Der vergleichbare [Eachine ROTG01](https://www.eachine.com/Eachine-ROTG01-UVC-OTG-5.8G-150CH-Full-Channel-FPV-Receiver-For-Android-Mobile-Phone-Smartphone-p-843.html) stand um 2019 für rund 30 US-Dollar im Shop. Falko vermutet den **Krieg in der Ukraine** als Grund. Belegt ist, dass FPV-Bauteile für das Hobby deshalb schon 2023 [knapp wurden](https://www.digitalcameraworld.com/news/kamikaze-drones-in-the-ukraine-conflict-are-causing-an-fpv-component-shortage); ob das auch den Preis genau dieser Empfänger erklärt, wissen wir nicht. Umso interessanter ist der [WLAN-Stick](#wlan-stick) als Alternative.
+
 ### Wofür wir das brauchen könnten
 {: #einsatz}
 
-Der [Mogster fährt schon mit analoger 5,8-GHz-Kamera]({{ '/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/' | relative_url }}). Mit so einem Stick könnten alle am Handy oder Laptop mitschauen, nicht nur die Person mit der Brille. Auch für den [FPV-Quadrocopter]({{ '/equipment/fpv-quadrocopter/' | relative_url }}) wäre das interessant.
+Der [Mogster fährt schon mit analoger 5,8-GHz-Kamera]({{ '/news/2026/10/03/mogster-fpv-auf-dem-spielplatz/' | relative_url }}). Mit so einem Stick oder Empfänger könnten alle am Handy oder Laptop mitschauen, nicht nur die Person mit der Brille. Auch für den [FPV-Quadrocopter]({{ '/equipment/fpv-quadrocopter/' | relative_url }}) wäre das interessant.
