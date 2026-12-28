@@ -291,3 +291,11 @@ test("SafeMarkdown and _plugins/galerie.rb: links to G-code get ⚙️⚙️⚙�
     require("path").join(__dirname, "../_plugins/galerie.rb"), JSON.stringify([...Object.keys(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>'])], { encoding: "utf8" });
   assert.deepEqual(JSON.parse(ruby), [...Object.values(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>']);
 });
+
+test("SafeMarkdown: ```text``` on one line is inline code and doesn't swallow the rest of the page", () => {
+  const html = SafeMarkdown.render("Vorher\n\n```kommt wieder```\n\n## Danach\n\n```js\nlet a = `x`;\n```\n\nEnde `kurz`");
+  assert.match(html, /<p><code>kommt wieder<\/code><\/p>/);
+  assert.match(html, /<h2[^>]*>Danach<\/h2>/);
+  assert.match(html, /<pre><code>let a = `x`;<\/code><\/pre>/);
+  assert.match(html, /Ende <code>kurz<\/code>/);
+});

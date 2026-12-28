@@ -50,6 +50,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 - „💬 Frage oder Kommentar?“ steht jetzt direkt unter dem Inhalt, über den „Verbindungen“, und ist so breit wie der Text (`_includes/verbindungen.html` bindet ihn ein; Seiten ohne „Verbindungen“ zeigen ihn wie bisher unter dem Inhalt).
 
 ### Behoben
+- **Verschlüsselte Seiten: ` ```Text``` ` in einer Zeile verschluckte den Rest.** Der Renderer hielt es für den Anfang eines Codeblocks, alles danach (auch Bilder) erschien als Rohtext. Jetzt ist es Code im Fließtext, wie auf normalen Seiten.
 - **Neues Passwort machte Anhänge unlesbar:** Wer das Passwort einer verschlüsselten Seite änderte, konnte sie mit Fotos oder Dateien danach nicht mehr öffnen. Jetzt werden sie mit dem neuen Passwort neu verschlüsselt.
 - Foto-Editor: Bei mehreren Fotos auf einmal konnte er beim zweiten hängen bleiben, wenn es sehr schnell öffnete (`assets/js/photo-editor.js`).
 - Tabellen auf einfachen Seiten (`layout: page`, z. B. die Unterseiten einer Herausforderung oder `/maschinenlesbar/`) haben jetzt Rahmen, Kopfzeile und Zebrastreifen wie in Beiträgen – vorher standen sie ohne Linien da.
