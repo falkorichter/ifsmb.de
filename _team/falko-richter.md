@@ -17,6 +17,9 @@ links:
   - title: volkersfreunde Blog
     url: https://falkorichter.github.io/volkersfreunde-jekyll/
     category: link
+  - title: Wartung Urban Arrow
+    url: https://35services.ifsmb.de/projects/wartung-urban-arrow/
+    category: project
 same_as: [https://35services.ifsmb.de/team/falko-richter/]
 uuid: 12917a5c-7d81-49d0-8960-c930308a7079
 ---
