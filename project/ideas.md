@@ -21,7 +21,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 
 **Unsere eigenen Sammlungen** mit Tools, Websites und Mods:
 
-- [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}) – Werkzeuge rund um den Drucker: Generatoren im Browser, Kalibrieren, Scannen, Firmware
+- [3D-Druck-Tools-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}) – Werkzeuge rund um den Drucker: Generatoren im Browser, Kalibrieren, Scannen, Firmware
 - [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}) – Elektronik, Fernsteuerung und FPV für RC-Modelle, zum Beispiel WLAN-Sticks als Videoempfänger
 
 **Seiten mit Modellen zum Nachbauen:**

@@ -24,4 +24,4 @@ Der **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** macht aus ei
 - **10. Dezember 2026:** Neu sind „Farben behalten“, Linien und Beschneidungspfade. Außerdem druckt [Falko]({{ '/team/falko-richter/' | relative_url }}) [Ornamente auf Bestellung]({{ '/news/2026/12/10/weihnachtsornamente-kaufen/' | relative_url }})
 - **28. Dezember 2026:** Der Ornament-Macher ist [bei Printables Apps eingereicht]({{ '/news/2026/12/28/ornament-macher-bei-printables/' | relative_url }}) und wartet auf die Freigabe
 
-Gedruckt und getestet wird auf [Falkos Snapmaker U1]({{ '/equipment/snapmaker-u1-falko/' | relative_url }}). Mehr Werkzeuge rund um den Drucker sammeln wir in der [3D-Druck-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}).
+Gedruckt und getestet wird auf [Falkos Snapmaker U1]({{ '/equipment/snapmaker-u1-falko/' | relative_url }}). Mehr Werkzeuge rund um den Drucker sammeln wir in der [3D-Druck-Tools-Fundgrube]({{ '/projects/3d-druck-fundgrube/' | relative_url }}).

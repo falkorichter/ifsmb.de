@@ -1,5 +1,5 @@
 ---
-title: "3D-Druck-Fundgrube: Tools, Websites und Mods"
+title: "3D-Druck-Tools-Fundgrube: Software, Websites und Mods"
 summary: Falko sammelt nützliche Werkzeuge, Websites und Umbauten rund um den 3D-Drucker – von Kalibrierung per Flachbettscanner bis zum Schilder-Generator im Browser.
 status: aktuell
 personal: true
@@ -13,7 +13,7 @@ linked: [/projects/ornament-macher/, /news/2026/12/28/ornament-macher-bei-printa
 uuid: 76078460-be78-4c41-b596-ee7d52407705
 ---
 
-Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) Tools, Websites und Mods rund um den 3D-Druck. Die Liste fängt klein an und wächst. Was man damit **bauen** kann, steht bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}); hier geht es um das Werkzeug dafür. Fundstücke zu RC-Modellen und FPV stehen in der [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}).
+Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** für den 3D-Druck: Software, Websites und Mods für den Drucker. Die Liste fängt klein an und wächst. Modelle und Projekte zum **Nachbauen** stehen nicht hier, sondern bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}). Fundstücke zu RC-Modellen und FPV stehen in der [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}).
 
 *Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
 
