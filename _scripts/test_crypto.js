@@ -279,3 +279,15 @@ test("CryptoPage: names of attachments with hidden: true are only in the encrypt
   assert.deepEqual(urls.sort(), [hidden.blob, open.blob].sort());
   assert.ok(page.attachments[hidden.name]);
 });
+
+test("SafeMarkdown and _plugins/galerie.rb: links to G-code get ⚙️⚙️⚙️ … GCODE, once, other links don't", () => {
+  const url = "/assets/dateien/x/toy.gcode", label = (md, atts) => SafeMarkdown.render(md, atts).match(/<a [^>]*>(.*?)<\/a>/)[1];
+  const cases = { "Squeezy Toy": "⚙️⚙️⚙️ Squeezy Toy GCODE", "⚙️⚙️⚙️ Squeezy Toy GCODE": "⚙️⚙️⚙️ Squeezy Toy GCODE", "toy.gcode": "⚙️⚙️⚙️ toy GCODE", "Mein G-Code": "⚙️⚙️⚙️ Mein GCODE", "GCODE": "⚙️⚙️⚙️ GCODE" };
+  for (const [text, want] of Object.entries(cases)) assert.equal(label("[" + text + "](" + url + ")", { [url]: "blob:x" }), want);
+  assert.equal(label("[G-Code erklärt](/news/)"), "G-Code erklärt");
+  assert.ok(SafeMarkdown.render("[Toy](" + url + ")", {}).includes(">⚙️⚙️⚙️ toy.gcode</a>"), "list of files");
+  const ruby = require("child_process").execFileSync("ruby", ["-Ku", "-rjson", "-e",
+    'module Jekyll; module Hooks; def self.register(*); end; end; end; Encoding.default_external = "UTF-8"; load ARGV[0]; puts JSON.generate(JSON.parse(ARGV[1]).map { |l| Galerie.gcode_links(l) })',
+    require("path").join(__dirname, "../_plugins/galerie.rb"), JSON.stringify([...Object.keys(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>'])], { encoding: "utf8" });
+  assert.deepEqual(JSON.parse(ruby), [...Object.values(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>']);
+});
