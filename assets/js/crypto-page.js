@@ -219,7 +219,8 @@
   // remain decryptable with the same key while generating a fresh random 12-byte IV for the Markdown ciphertext.
   // extraAttachments is an optional array of { name, blob, mime, hidden } to add; hidden: true → encrypted list payload.files.
   // With the same key the encrypted list of existingPayload is kept; with a new password pass its entries here.
-  function encryptMarkdownPayload(markdownText, password, existingPayload, keepKdf, extraAttachments) {
+  // dropNames: names of attachments that are deleted and leave the list.
+  function encryptMarkdownPayload(markdownText, password, existingPayload, keepKdf, extraAttachments, dropNames) {
     var enc = new TextEncoder();
     var reuse = !!(keepKdf && existingPayload && existingPayload.kdf && existingPayload.kdf.salt);
     var salt = reuse ? base64ToBytes(existingPayload.kdf.salt) : randomBytes(16);
@@ -230,7 +231,7 @@
     var mergedAtts = [];
     var hiddenAtts = [];
     function addAtt(a) {
-      if (!a || !a.name || seenNames[a.name]) return;
+      if (!a || !a.name || seenNames[a.name] || (dropNames || []).indexOf(a.name) >= 0) return;
       seenNames[a.name] = true;
       (a.hidden ? hiddenAtts : mergedAtts).push({
         name: a.name,
