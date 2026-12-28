@@ -885,7 +885,7 @@ word_swap_editor:
   status_manual: La copie n'a pas marché – copie le texte ci-dessous et colle-le sur GitHub.
 
 crypto:
-  add_file_help: "envoyé chiffré"
+  add_file_help: "envoyé chiffré, nom du fichier compris"
   public_part: "Texte public"
   secret_part: "Texte chiffré"
   secret_label: "Texte chiffré (Markdown)"

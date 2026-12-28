@@ -262,3 +262,20 @@ test("CryptoPage: attachments keep their order, even when a later one finishes f
   assert.deepEqual(encrypted.payload.attachments.map((a) => a.name), list.map((a) => a.name));
   assert.deepEqual(encrypted.blobs.map((b) => b.filename), list.map((a) => a.name + ".blob"));
 });
+
+test("CryptoPage: names of attachments with hidden: true are only in the encrypted list; the page still finds them", async () => {
+  const hidden = { name: "/assets/dateien/x/geheimer-name.gcode", blob: "/assets/dateien/x/0123456789abcdef.blob", mime: "application/octet-stream", hidden: true };
+  const open = { name: "/assets/images/x/01.jpg", blob: "/assets/images/x/01.jpg.blob", mime: "image/jpeg" };
+  const first = await CryptoPage.encryptMarkdownPayload("Text", "pw", null, false, [open, hidden]);
+  assert.ok(!first.block.includes("geheimer-name") && !first.block.includes("0123456789abcdef"));
+  assert.deepEqual(first.payload.attachments, [open]);
+  // same password, list not passed again: kept
+  const again = await CryptoPage.encryptMarkdownPayload("Text 2", "pw", first.payload, true, []);
+  assert.deepEqual((await CryptoPage.openPayload(again.payload, "pw")).attachments, [open, hidden]);
+  // the page: fetches the random name, offers the real one
+  const blob = await CryptoPage.encryptBytesToBlob(new TextEncoder().encode("G28"), again.key), urls = [];
+  global.fetch = async (url) => { urls.push(url); return { ok: true, status: 200, arrayBuffer: async () => blob.buffer.slice(0) }; };
+  const page = await CryptoPage.decryptPage(again.payload, "pw", "");
+  assert.deepEqual(urls.sort(), [hidden.blob, open.blob].sort());
+  assert.ok(page.attachments[hidden.name]);
+});

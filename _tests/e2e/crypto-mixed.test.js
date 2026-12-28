@@ -24,7 +24,7 @@ afterEach(async (t) => { if (!t.passed) env.logs().forEach((l) => console.log(l)
 async function withMixedPage(fn, opts = {}) {
   const page = PLAIN_PROJECT, original = fs.readFileSync(path.join(ROOT, page.path), "utf8");
   const fm = original.match(/^---\n([\s\S]*?)\n---\n/)[1].split("\n").filter((l) => !/^(encrypted|search):/.test(l)).join("\n");
-  const block = CP.formatEncryptedBody((await CP.encryptPage("Geheimer Text.\n", PASSWORD, [])).payload);
+  const block = CP.formatEncryptedBody((await CP.encryptPage("Geheimer Text.\n", PASSWORD, opts.attachments || [])).payload);
   const body = opts.body ? opts.body(block) : "\nÖffentlich davor.\n\n" + block + "\n\nÖffentlich danach.\n";
   const source = "---\n" + fm + (opts.encrypted === false ? "" : "\nencrypted: true") + "\n---\n" + body;
   env.control.seed({ files: Object.assign({ [page.path]: source }, opts.files) });
@@ -151,10 +151,11 @@ test("➕ Fotos und Dateien: öffentlich oder verschlüsselt wählbar, G-Code nu
   assert.doesNotMatch(await alice.value("text"), /teil\.gcode/);
   assert.match(await alice.value("secret"), /[^!]\[teil\]\([^)]*teil\.gcode\)/);
   assert.doesNotMatch(await drafts(alice), /Eingeweihte|Geheimes Foto/);
-  await alice.page.waitFor(() => /teil\.gcode\.blob/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
+  await alice.page.waitFor(() => /"files": /.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
   const pr = await send(alice), names = pr.files.map((f) => f.filename.split("/").pop()).sort();
   const md = env.control.readFile({ ref: pr.head.ref, path: pr.files.find((f) => /^_projects\//.test(f.filename)).filename }).text;
-  assert.deepEqual(names.filter((n) => !/\.md$/.test(n)), ["01-600w.jpg", "01.jpg", "02.jpg.blob", "teil.gcode.blob"]);
+  assert.deepEqual(names.filter((n) => !/\.md$/.test(n)), ["01-600w.jpg", "01.jpg", "02.jpg.blob", names.find((n) => /^[0-9a-f]{16}\.blob$/.test(n))].sort());
+  assert.doesNotMatch(md, /teil\.gcode/);
   assert.match(md, /^no_access_link: true$/m);
   assert.match(md, /^encrypted: true$/m);
   assert.match(bodyOf(md), /^\n*Für alle\.[^]*Offenes Foto[^]*<script/);
@@ -224,26 +225,52 @@ test("🔀 beide ändern den geheimen Text → Konflikt ohne Chiffretext, „Mei
   assert.match(await secretOf(savedFile(page)), /Fassung Alice/);
 }));
 
-test("📎 Datei im verschlüsselten Editor: gesperrt fragt nach dem Passwort, danach nur als .blob, öffentlicher Text unberührt", { skip: NO_PROJECT }, () => withMixedPage(async ({ page }) => {
-  const gcode = path.join(env.tmp, "geheim.gcode");
-  fs.writeFileSync(gcode, "G28 ; home\n");
-  const alice = await env.person("token-alice");
-  await alice.openEdit(page.url);
-  await alice.page.click("#neu-dialog [data-secret-files]");
-  await alice.waitStatus(/entsperren/);
-  await unlock(alice);
-  // the cursor was last in the public text – the file goes into the encrypted one anyway
-  await alice.page.evaluate(() => document.querySelector('#neu-dialog [name="text"]').dispatchEvent(new Event("click", { bubbles: true })));
-  alice.page.queueFiles([gcode]);
-  await alice.page.click("#neu-dialog [data-secret-files]");
-  await alice.page.waitFor(() => /geheim\.gcode/.test(document.querySelector('#neu-dialog [name="secret"]').value));
-  assert.doesNotMatch(await alice.value("text"), /gcode/);
-  await alice.page.waitFor(() => /geheim\.gcode\.blob/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
-  const pr = await send(alice);
-  assert.deepEqual(pr.files.map((f) => f.filename.split("/").pop()).filter((n) => !/\.md$/.test(n)), ["geheim.gcode.blob"]);
-  // what was uploaded opens with the page's password
-  const md = savedFile(page), payload = CP.parseEncryptedBody(bodyOf(md).match(/<script[^]*?<\/script>/)[0]);
-  const bytes = Buffer.from(env.control.readFile({ ref: pr.head.ref, path: pr.files.find((f) => /blob$/.test(f.filename)).filename }).base64, "base64");
-  const key = await CP.deriveKey(PASSWORD, Buffer.from(payload.kdf.salt, "base64"), payload.kdf.iterations);
-  assert.equal(Buffer.from(await CP.decryptData(bytes.subarray(12), bytes.subarray(0, 12), key)).toString(), "G28 ; home\n");
-}));
+test("📎 Datei im verschlüsselten Editor: Name nirgends lesbar, alter Anhang bleibt, öffentlich machen bringt den Namen zurück", { skip: NO_PROJECT }, async () => {
+  const dir = "assets/dateien/projekte/" + PLAIN_PROJECT.path.replace(/^_projects\/|\.md$/g, "") + "/", old = "/" + dir + "alt.stl";
+  await withMixedPage(async ({ page, source }) => {
+    assert.match(source, /alt\.stl\.blob/); // a page from before: readable name
+    const gcode = path.join(env.tmp, "quietschente.gcode");
+    fs.writeFileSync(gcode, "G28 ; home\n");
+    const alice = await env.person("token-alice");
+    await alice.openEdit(page.url);
+    await alice.page.click("#neu-dialog [data-secret-files]");
+    await alice.waitStatus(/entsperren/);
+    await unlock(alice);
+    // the cursor was last in the public text – the file goes into the encrypted one anyway
+    await alice.page.evaluate(() => document.querySelector('#neu-dialog [name="text"]').dispatchEvent(new Event("click", { bubbles: true })));
+    alice.page.queueFiles([gcode]);
+    await alice.page.click("#neu-dialog [data-secret-files]");
+    await alice.page.waitFor(() => /quietschente\.gcode/.test(document.querySelector('#neu-dialog [name="secret"]').value));
+    assert.doesNotMatch(await alice.value("text"), /gcode/);
+    await alice.page.waitFor(() => /"files": /.test(document.querySelector("#neu-dialog .neu-vorschau").textContent));
+    const pr = await send(alice), stored = pr.files.map((f) => f.filename).filter((n) => n !== page.path);
+    assert.equal(stored.length, 1);
+    assert.match(stored[0], new RegExp("^" + dir + "[0-9a-f]{16}\\.blob$"));
+    const md = savedFile(page), payload = CP.parseEncryptedBody(bodyOf(md).match(/<script[^]*?<\/script>/)[0]);
+    assert.doesNotMatch(md + JSON.stringify(pr), /quietschente/, "Name in Datei oder Pull Request");
+    assert.deepEqual(payload.attachments.map((a) => a.name), [old], "alter Anhang unverändert gelistet");
+    const list = (await CP.openPayload(payload, PASSWORD)).attachments;
+    assert.deepEqual(list.map((a) => a.name), [old, "/" + dir + "quietschente.gcode"]);
+    const bytes = Buffer.from(env.control.readFile({ ref: pr.head.ref, path: stored[0] }).base64, "base64");
+    const key = await CP.deriveKey(PASSWORD, Buffer.from(payload.kdf.salt, "base64"), payload.kdf.iterations);
+    assert.equal(Buffer.from(await CP.decryptData(bytes.subarray(12), bytes.subarray(0, 12), key)).toString(), "G28 ; home\n");
+
+    // change the text once more: the encrypted list survives, no second blob
+    await alice.fill({ secret: (await alice.value("secret")) + "\n\nNoch ein Satz." });
+    await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled);
+    await alice.submit();
+    await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 30000 });
+    const second = CP.parseEncryptedBody(bodyOf(savedFile(page)).match(/<script[^]*?<\/script>/)[0]);
+    assert.deepEqual((await CP.openPayload(second, PASSWORD)).attachments, list);
+
+    // 🌍 make it public: the real name is back, the random blob is gone
+    await alice.page.click("#neu-dialog [data-part-remove]");
+    await alice.page.click("#neu-dialog [data-part-publish]");
+    await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-submit]").disabled);
+    await alice.submit();
+    await alice.page.waitFor(() => !/encrypted-data/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent) && /ergänzt/.test(document.querySelector("#neu-dialog [data-status]").textContent), [], { timeout: 30000 });
+    const names = env.control.state().pulls[0].files.filter((f) => f.status !== "removed").map((f) => f.filename);
+    assert.ok(names.includes(dir + "quietschente.gcode"), names.join());
+    assert.ok(!names.some((n) => /\.blob$/.test(n)), names.join());
+  }, { attachments: [{ name: old, data: Buffer.from("solid alt"), mime: "model/stl" }] });
+});

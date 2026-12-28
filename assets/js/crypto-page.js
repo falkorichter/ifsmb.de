@@ -158,6 +158,33 @@
     try { localStorage.removeItem("ifsmb-crypto:" + key); } catch (e) {}
   }
 
+  // Attachments of a payload: { name, blob, mime }. payload.attachments is readable by anyone (older pages, photos called
+  // NN.jpg); payload.files = { iv, data } is the same kind of list, encrypted with the key of the page – there the blob has
+  // a random name, so neither the Markdown nor the file in Git tells what it is. → Promise<list>, hidden: true for the latter
+  function readAttachments(payload, key) {
+    var open = Array.isArray(payload.attachments) ? payload.attachments.slice() : [];
+    if (!payload.files || !payload.files.iv || !payload.files.data) return Promise.resolve(open);
+    return decryptData(base64ToBytes(payload.files.data), base64ToBytes(payload.files.iv), key).then(function (bytes) {
+      return open.concat(JSON.parse(new TextDecoder("utf-8").decode(bytes)).map(function (a) {
+        return { name: a.name, blob: a.blob, mime: a.mime, hidden: true };
+      }));
+    });
+  }
+
+  // Text and attachment list of a payload (without fetching the .blob files) → Promise<{ markdown, attachments }>
+  function openPayload(payload, password) {
+    if (!payload || !payload.kdf || !payload.iv || !payload.data) {
+      return Promise.reject(new Error("Ungültige verschlüsselte Daten."));
+    }
+    return deriveKey(password, base64ToBytes(payload.kdf.salt), payload.kdf.iterations || 600000).then(function (key) {
+      return decryptData(base64ToBytes(payload.data), base64ToBytes(payload.iv), key).then(function (bytes) {
+        return readAttachments(payload, key).then(function (list) {
+          return { markdown: new TextDecoder("utf-8").decode(bytes), attachments: list };
+        });
+      });
+    });
+  }
+
   // Decrypt only the Markdown text from a payload (without fetching .blob attachments).
   function decryptMarkdown(payload, password) {
     if (!payload || !payload.kdf || !payload.iv || !payload.data) {
@@ -190,7 +217,8 @@
   // Encrypt Markdown text into an encrypted payload and <script class="encrypted-data"> block.
   // When keepKdf is true and existingPayload has kdf.salt, reuses the salt/iterations so existing .blob attachments
   // remain decryptable with the same key while generating a fresh random 12-byte IV for the Markdown ciphertext.
-  // extraAttachments is an optional array of { name, blob, mime } to include in payload.attachments.
+  // extraAttachments is an optional array of { name, blob, mime, hidden } to add; hidden: true → encrypted list payload.files.
+  // With the same key the encrypted list of existingPayload is kept; with a new password pass its entries here.
   function encryptMarkdownPayload(markdownText, password, existingPayload, keepKdf, extraAttachments) {
     var enc = new TextEncoder();
     var reuse = !!(keepKdf && existingPayload && existingPayload.kdf && existingPayload.kdf.salt);
@@ -200,17 +228,28 @@
     var baseAtts = (existingPayload && Array.isArray(existingPayload.attachments)) ? existingPayload.attachments.slice() : [];
     var seenNames = {};
     var mergedAtts = [];
-    baseAtts.concat(extraAttachments || []).forEach(function (a) {
+    var hiddenAtts = [];
+    function addAtt(a) {
       if (!a || !a.name || seenNames[a.name]) return;
       seenNames[a.name] = true;
-      mergedAtts.push({
+      (a.hidden ? hiddenAtts : mergedAtts).push({
         name: a.name,
         blob: a.blob || (a.name + ".blob"),
         mime: a.mime || "application/octet-stream"
       });
-    });
+    }
 
     return deriveKey(password, salt, iterations).then(function (key) {
+      return (reuse ? readAttachments(existingPayload, key) : Promise.resolve(baseAtts)).then(function (list) {
+        list.concat(extraAttachments || []).forEach(addAtt);
+        if (!hiddenAtts.length) return null;
+        var listIv = randomBytes(12);
+        return encryptData(enc.encode(JSON.stringify(hiddenAtts)), listIv, key).then(function (bytes) {
+          return { iv: bytesToBase64(listIv), data: bytesToBase64(new Uint8Array(bytes)) };
+        });
+      }).then(function (files) { return { key: key, files: files }; });
+    }).then(function (prepared) {
+      var key = prepared.key;
       var iv = randomBytes(12);
       var plainBytes = enc.encode(markdownText || "");
       return encryptData(plainBytes, iv, key).then(function (cipherBytes) {
@@ -224,6 +263,7 @@
           data: bytesToBase64(new Uint8Array(cipherBytes)),
           attachments: mergedAtts
         };
+        if (prepared.files) payload.files = prepared.files;
         return {
           payload: payload,
           block: formatEncryptedBody(payload),
@@ -261,11 +301,11 @@
     if (basePath && !basePath.endsWith("/")) basePath += "/";
 
     return deriveKey(password, salt, iterations).then(function (key) {
-      return decryptData(ciphertext, iv, key).then(function (decryptedBytes) {
+      return Promise.all([decryptData(ciphertext, iv, key), readAttachments(payload, key)]).then(function (res) {
         var dec = new TextDecoder("utf-8");
-        var markdownText = dec.decode(decryptedBytes);
+        var markdownText = dec.decode(res[0]);
 
-        var attachments = payload.attachments || [];
+        var attachments = res[1];
         var attachmentMap = {};
 
         var attPromises = attachments.map(function (att) {
@@ -585,6 +625,7 @@
     parseEncryptedBody: parseEncryptedBody,
     formatEncryptedBody: formatEncryptedBody,
     decryptMarkdown: decryptMarkdown,
+    openPayload: openPayload,
     encryptMarkdownPayload: encryptMarkdownPayload,
     encryptBytesToBlob: encryptBytesToBlob,
     getUnlockedPassword: getUnlockedPassword,

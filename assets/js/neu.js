@@ -572,6 +572,7 @@ var NeuFormular = (function () {
       moved: false, // public text of a published page was moved into the encrypted part
       parts: parts || null,
       initialPayload: payload,
+      attachments: (payload && payload.attachments) || [], // complete once unlocked (some names are encrypted)
       initialEncryptedBlock: block,
       initialPlaintext: null,
       initialPassword: "",
@@ -606,7 +607,7 @@ var NeuFormular = (function () {
   function keepUnlocked(state, prev) {
     var c = state.crypto;
     if (!prev || !prev.unlocked || !prev.wasEncrypted || prev.initialEncryptedBlock !== c.initialEncryptedBlock) return false;
-    ["unlocked", "initialPassword", "initialPlaintext", "lastKey", "lastPayload", "migratedPublicImages"].forEach(function (k) { c[k] = prev[k]; });
+    ["unlocked", "initialPassword", "initialPlaintext", "attachments", "lastKey", "lastPayload", "migratedPublicImages"].forEach(function (k) { c[k] = prev[k]; });
     c.password = c.initialPassword;
     c.lastPayload = c.initialPayload;
     state.w.secret = c.initialPlaintext;
@@ -627,13 +628,26 @@ var NeuFormular = (function () {
     if (/\.m4a$/i.test(p)) return "audio/mp4";
     return /\.jpe?g$/i.test(p) ? "image/jpeg" : "application/octet-stream";
   }
+  // Where an encrypted file is stored. The name of the file could tell what is inside, so it gets a random one (the real
+  // one is in the encrypted list, crypto-page.js); photos called NN.jpg keep theirs – it says nothing and nextNumber counts on it.
+  var NUMBERED_PHOTO = /\/\d+\.jpe?g$/i;
+  function blobFor(state, url) {
+    if (NUMBERED_PHOTO.test(url)) return url + ".blob";
+    var known = state.blobNames = state.blobNames || {};
+    if (!known[url]) known[url] = url.replace(/[^\/]*$/, "") + neueUuid().replace(/-/g, "").slice(0, 16) + ".blob";
+    return known[url];
+  }
+  function setAttachments(state, list) {
+    state.crypto.attachments = list || [];
+    state.blobNames = state.blobNames || {};
+    state.crypto.attachments.forEach(function (a) { if (a.name && a.blob) state.blobNames[a.name] = a.blob; });
+  }
   // Collects local images (/assets/images/...) referenced in the secret text (plus used photos in state.photos)
   // that need to be listed as .blob attachments in the encrypted payload. What the public text shows or links to is
   // public anyway and stays a normal file.
   function collectEncryptedAttachments(state) {
     if (!state || !state.w || !state.w.encrypted) return [];
-    var initialAtts = (state.crypto && state.crypto.initialPayload && Array.isArray(state.crypto.initialPayload.attachments))
-      ? state.crypto.initialPayload.attachments : [];
+    var initialAtts = state.crypto ? state.crypto.attachments : [];
     var alreadyInInitial = {};
     initialAtts.forEach(function (a) { if (a && a.name) alreadyInInitial[a.name] = true; });
     var found = [], seen = {}, pub = publicText(state);
@@ -644,7 +658,7 @@ var NeuFormular = (function () {
     function addPath(url) {
       if (!url || seen[url] || alreadyInInitial[url] || linksTo(pub, url)) return;
       seen[url] = true;
-      found.push({ name: url, blob: url + ".blob", mime: mimeForPath(url) });
+      found.push({ name: url, blob: blobFor(state, url), mime: mimeForPath(url), hidden: !NUMBERED_PHOTO.test(url) });
     }
     // photos and 📎 attachments (/assets/dateien/: 3D models, audio, video, G-code)
     var md = String(state.w.secret || ""), re = /(!?)\[[^\]]*\]\((\/assets\/(?:images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif)|dateien\/[^\s)"'\]]+))\)/gi, m;
@@ -744,7 +758,7 @@ var NeuFormular = (function () {
     var textToEnc = state.w.secret, pwToEnc = c.password;
     var keepKdf = !!(c.wasEncrypted && pwToEnc === c.initialPassword);
     var p = withCrypto().then(function (CP) {
-      return CP.encryptMarkdownPayload(textToEnc, pwToEnc, c.initialPayload, keepKdf, extraAtts);
+      return CP.encryptMarkdownPayload(textToEnc, pwToEnc, c.initialPayload, keepKdf, c.attachments.concat(extraAtts));
     }).then(function (res) {
       if (state.w.secret === textToEnc && c.password === pwToEnc) {
         c.encryptedBlock = res.block;
@@ -769,7 +783,8 @@ var NeuFormular = (function () {
     }
     var c = state.crypto;
     return withCrypto().then(function (CP) {
-      return CP.decryptMarkdown(c.initialPayload, password).then(function (plain) {
+      return CP.openPayload(c.initialPayload, password).then(function (opened) {
+        var plain = opened.markdown;
         // the form moved on meanwhile (other page, or a new base from a PR – rebase() unlocks that one itself), or it is
         // unlocked already (a second, late unlock must not reset text typed since)
         if (aktiv !== state || state.crypto !== c || c.unlocked) return plain;
@@ -778,6 +793,7 @@ var NeuFormular = (function () {
         c.error = "";
         c.password = password;
         state.w.secret = norm;
+        setAttachments(state, c.drafted ? [] : opened.attachments);
         if (c.drafted) {
           // only a draft, no saved block to keep: carry on as "newly encrypted", with everything encrypted (and uploaded) anew
           Object.assign(c, { drafted: false, wasEncrypted: false, initialPayload: null, initialEncryptedBlock: null, encryptedBlock: null, lastPayload: null });
@@ -1097,7 +1113,7 @@ var NeuFormular = (function () {
     if (!isLocked(state)) secret.appendChild(baueFeld(extra[0]));
     // files added here always go into the encrypted text (while it is locked, the click asks for the password)
     var addFile = F.el('<div class="form-part-actions"><button type="button" class="btn btn-small" data-secret-files title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">'
-      + esc(t("form.add_files", null, "📎 Datei")) + '</button><small class="form-hilfe">' + esc(t("crypto.add_file_help", null, "wird verschlüsselt hochgeladen")) + "</small></div>");
+      + esc(t("form.add_files", null, "📎 Datei")) + '</button><small class="form-hilfe">' + esc(t("crypto.add_file_help", null, "wird verschlüsselt hochgeladen, auch der Dateiname")) + "</small></div>");
     addFile.querySelector("button").addEventListener("click", function () { if (aktiv === state) direct.addFiles("secret"); });
     secret.appendChild(addFile);
     state.felder.forEach(function (x) { if (x.name === "no_access_link") secret.appendChild(baueFeld(x)); });
@@ -2290,7 +2306,8 @@ var NeuFormular = (function () {
     // a free name in the folder: existing files on GitHub, in open PRs and added in this form → "-2", "-3" …
     freeFileName: function (folder, name) {
       return Promise.all([GitHubApi.listFolder(folder, aktiv.prBase && aktiv.prBase.branch), GitHubApi.namesInOpenPulls(folder)]).then(function (res) {
-        var taken = res[0].concat(res[1]).concat((aktiv.files || []).filter(function (f) { return f.folder === folder; }).map(function (f) { return f.name; }));
+        var taken = res[0].concat(res[1]).concat((aktiv.files || []).filter(function (f) { return f.folder === folder; }).map(function (f) { return f.name; }))
+          .concat(((aktiv.crypto && aktiv.crypto.attachments) || []).map(function (a) { return String(a.name).replace("/" + folder.replace(/\/$/, "") + "/", ""); }));
         var base = name.replace(/\.[^.]+$/, ""), ext = name.slice(base.length), n = 1, out = name;
         while (taken.indexOf(out) >= 0) out = base + "-" + (++n) + ext;
         return out;
@@ -2538,7 +2555,7 @@ var NeuFormular = (function () {
     // under their own name (photos with an NN-600w.jpg preview, like uploads), the .blob files are deleted – otherwise the
     // now plain page points to images that don't exist. Attachments the text no longer uses are only deleted.
     decryptAttachments: function (state, files, text) {
-      var c = state.crypto, atts = c && c.wasEncrypted && c.unlocked && c.initialPayload && c.initialPayload.attachments;
+      var c = state.crypto, atts = c && c.wasEncrypted && c.unlocked && c.initialPayload && c.attachments;
       if (!atts || !atts.length || state.w.encrypted) return Promise.resolve();
       var ref = state.prBase && state.prBase.branch, payload = c.initialPayload;
       function b64(s) { var bin = atob(s), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
@@ -2645,7 +2662,7 @@ var NeuFormular = (function () {
               var fullUrl = direct.url(u.p), base = fullUrl.slice(1);
               if (!u.secret) return Promise.resolve();
               newPhotoUrls[fullUrl] = true;
-              var blobPath = base + ".blob";
+              var blobPath = blobFor(state, fullUrl).slice(1);
               return u.p.full.arrayBuffer().then(function (buf) {
                 return CP.encryptBytesToBlob(buf, key);
               }).then(function (encBytes) {
@@ -2657,7 +2674,7 @@ var NeuFormular = (function () {
               var url = direct.fileUrl(f);
               newPhotoUrls[url] = true;
               return f.blob.arrayBuffer().then(function (buf) { return CP.encryptBytesToBlob(buf, key); }).then(function (encBytes) {
-                files.push({ path: url.slice(1) + ".blob", blob: new Blob([encBytes], { type: "application/octet-stream" }) });
+                files.push({ path: blobFor(state, url).slice(1), blob: new Blob([encBytes], { type: "application/octet-stream" }) });
               });
             });
             return Promise.all(newPhotoPromises.concat(newFilePromises)).then(function () {
@@ -2757,11 +2774,14 @@ var NeuFormular = (function () {
           parent = prep.parent;
         });
       }).then(function () {
+        // names of encrypted files stay out of the public pull request
+        var shown = attachments.filter(function (f) { return !state.w.encrypted || direct.isPublic(direct.fileUrl(f)); });
         body = (state.edit ? "Änderung an `" + path + "`" : "Neue Datei `" + path + "`") + " – über das Formular auf " + siteHost() + " von @" + u.login
           + " ([Seite](" + location.origin + location.pathname + ")).\n\n"
           + (photos.length ? "**Fotos:** " + photos.length + " (im Browser vorbereitet: verkleinert auf max. 1600 px + 600w-Vorschau, ohne Metadaten/GPS)\n\n" : "")
           + (removedFiles.length ? "**Gelöschte Dateien:** " + removedFiles.map(function (f) { return "`" + f.name + "`"; }).join(", ") + "\n\n" : "")
-          + (attachments.length ? "**Dateien:** " + attachments.map(function (f) { return "`" + f.name + "` (" + (f.size / 1048576).toFixed(1) + " MB" + (f.shrunk ? ", im Browser neu aufgenommen: max. 1080p, ohne Metadaten" : f.asIs ? ", ⚠️ Original – im Browser nicht verkleinert: " + f.asIs : "") + ")"; }).join(", ") + "\n\n" : "")
+          + (shown.length ? "**Dateien:** " + shown.map(function (f) { return "`" + f.name + "` (" + (f.size / 1048576).toFixed(1) + " MB" + (f.shrunk ? ", im Browser neu aufgenommen: max. 1080p, ohne Metadaten" : f.asIs ? ", ⚠️ Original – im Browser nicht verkleinert: " + f.asIs : "") + ")"; }).join(", ") + "\n\n" : "")
+          + (attachments.length > shown.length ? "**Verschlüsselte Dateien:** " + (attachments.length - shown.length) + " (Namen nur mit Passwort lesbar)\n\n" : "")
           + "### Vor dem Mergen prüfen\n\n- [ ] Text: Makespace statt Makerspace, keine Wohnadressen, keine fremden E-Mail-Adressen\n"
           + (photos.length ? "- [ ] Fotos: keine erkennbaren Kindergesichter, Kennzeichen, Namen oder Zugangscodes\n" : "")
           + (attachments.length ? "- [ ] Dateien: Videos ohne erkennbare Kindergesichter, keine fremden Dateien ohne Erlaubnis\n" : "")
@@ -2805,6 +2825,7 @@ var NeuFormular = (function () {
       state.gesendet = true; state.retries = 0;
       var savedPlain = state.crypto && state.crypto.unlocked && state.w.encrypted ? state.w.secret : null;
       var savedPw = state.crypto ? state.crypto.password : "";
+      var savedAtts = savedPlain != null ? state.crypto.attachments.concat(collectEncryptedAttachments(state)) : [];
       function syncEditAfterSave() {
         state.edit = readSource(state.schema, text, path) || state.edit;
         state.w = JSON.parse(JSON.stringify(state.edit.w0)); state.beruehrt = allTouched();
@@ -2817,6 +2838,7 @@ var NeuFormular = (function () {
           state.crypto.encryptedForText = savedPlain;
           state.crypto.encryptedForPw = savedPw;
           state.w.secret = savedPlain;
+          setAttachments(state, savedAtts);
         }
       }
       // through the person's own fork (no push access, #186): the branch lives in the fork, so the next send starts a new
@@ -2885,7 +2907,14 @@ var NeuFormular = (function () {
       (photos || []).forEach(function (p) { ["", "-600w", "-social"].forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
       (attachments || []).forEach(function (f) { delete refs[direct.fileUrl(f).slice(1)]; });
       if (state.logo) delete refs[state.logo.path]; // the logo comes with this pull request
-      var paths = Object.keys(refs), onlyEncrypted = [];
+      var onlyEncrypted = [];
+      ((state.crypto && state.crypto.attachments) || []).forEach(function (a) {
+        var rel = String(a.name).slice(1);
+        if (!refs[rel]) return;
+        if (!plainOnly) delete refs[rel];
+        else if (a.hidden) onlyEncrypted.push(rel.split("/").pop());
+      });
+      var paths = Object.keys(refs);
       if (!paths.length) return Promise.resolve();
       var dirs = {}; paths.forEach(function (x) { var d0 = x.slice(0, x.lastIndexOf("/")); (dirs[d0] = dirs[d0] || []).push(x); });
       return Promise.all(Object.keys(dirs).map(function (d0) {

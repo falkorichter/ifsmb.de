@@ -7,6 +7,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
+const CP = require("../../assets/js/crypto-page.js");
 const { startEnv, editPage, ROOT } = require("./lib/helpers.js");
 
 let env;
@@ -221,7 +222,7 @@ test("✏️ vorhandene Fotos: ✕ entfernt das Bild und löscht NN.jpg + NN-600
   }
 });
 
-test("🔒 📎 STL auf verschlüsseltem Beitrag → nur als verschlüsselte .blob-Datei, im Payload gelistet", async () => {
+test("🔒 📎 STL auf verschlüsseltem Beitrag → nur als verschlüsselte .blob-Datei, Name nur im verschlüsselten Teil", async () => {
   const stl = path.join(env.tmp, "geheim.stl");
   fs.writeFileSync(stl, STL);
   const alice = await env.person("token-alice");
@@ -231,19 +232,22 @@ test("🔒 📎 STL auf verschlüsseltem Beitrag → nur als verschlüsselte .bl
   await alice.page.fill("#neu-dialog [data-crypto-pw]", "geheim-e2e-2026");
   await alice.page.waitFor(() => !document.querySelector("#neu-dialog [data-files]").hidden, [], { message: "📎 auf verschlüsselter Seite fehlt" });
   await attach(alice, [stl]);
-  await alice.page.waitFor(() => /geheim\.stl\.blob/.test(document.querySelector("#neu-dialog .neu-vorschau").textContent), [], { message: "Payload listet die .blob-Datei nicht" });
+  await alice.page.waitFor(() => /"files": /.test(document.querySelector("#neu-dialog .neu-vorschau").textContent), [], { message: "Payload listet die .blob-Datei nicht" });
   await alice.submit();
   await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 20000 });
   const pr = env.control.state().pulls[0];
   const post = pr.files.find((f) => f.filename.startsWith("_posts/")).filename;
   const slug = post.replace(/^_posts\/\d{4}-\d{2}-\d{2}-|\.md$/g, "");
   const file = "assets/dateien/news/" + slug + "/geheim.stl";
-  assert.deepEqual(pr.files.map((f) => f.filename).sort(), [post, file + ".blob"].sort(), "keine unverschlüsselte .stl");
+  const stored = pr.files.map((f) => f.filename).filter((f) => f !== post);
+  assert.equal(stored.length, 1, "keine unverschlüsselte .stl");
+  assert.match(stored[0], new RegExp("^assets/dateien/news/" + slug + "/[0-9a-f]{16}\\.blob$"), "Zufallsname statt Dateiname");
   const md = env.control.readFile({ ref: pr.head.ref, path: post }).text;
   assert.match(md, /^title: E2E Geheimes Modell$/m, "Dateiname nicht in einem anderen Feld gelandet");
   assert.ok(!md.includes("Vertraulich") && !md.includes("geheim.stl)"), "Klartext nicht im Markdown");
-  assert.ok(md.includes('"/' + file + '.blob"'), "Payload listet den Anhang");
-  assert.ok(md.includes('"model/stl"'), "mit MIME-Typ");
-  const blob = Buffer.from(env.control.readFile({ ref: pr.head.ref, path: file + ".blob" }).base64, "base64");
+  assert.ok(!md.includes("geheim.stl"), "Dateiname nicht lesbar");
+  const opened = await CP.openPayload(CP.parseEncryptedBody(md.split(/\n---\n/).slice(1).join("\n---\n")), "geheim-e2e-2026");
+  assert.deepEqual(opened.attachments, [{ name: "/" + file, blob: "/" + stored[0], mime: "model/stl", hidden: true }]);
+  const blob = Buffer.from(env.control.readFile({ ref: pr.head.ref, path: stored[0] }).base64, "base64");
   assert.ok(!blob.toString("latin1").includes("solid"), "verschlüsselt, kein STL-Text");
 });

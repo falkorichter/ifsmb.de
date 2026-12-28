@@ -893,7 +893,7 @@ word_swap_editor:
   status_manual: Kopieren ging nicht – bitte den Text unten kopieren und auf GitHub einfügen.
 
 crypto:
-  add_file_help: "wird verschlüsselt hochgeladen"
+  add_file_help: "wird verschlüsselt hochgeladen, auch der Dateiname"
   public_part: "Öffentlicher Text"
   secret_part: "Verschlüsselter Text"
   secret_label: "Verschlüsselter Text (Markdown)"
