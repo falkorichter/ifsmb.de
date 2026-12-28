@@ -10,6 +10,9 @@ tags: [3d-drucker]
 team: [opa-andi]
 linked: [/project/ideas/]
 links:
+  - title: "Rotating Dice (Original auf Thingiverse)"
+    url: https://www.thingiverse.com/thing:4809777
+    category: link
   - title: "Rotating Dice (Modell auf Printables)"
     url: https://www.printables.com/model/68835-rotating-dice
     category: link
@@ -25,11 +28,21 @@ uuid: 16b392ab-7d9d-48b0-8424-2b2e483bbf38
 
 ## Die Vorlage
 
-Das Modell stammt von **Dombi3D**:
+Das Modell heißt **„Rotating Dice“** und stammt von **Gustavo Rezende**:
 
-- [„Rotating Dice“ auf Printables](https://www.printables.com/model/68835-rotating-dice) – die Dateien zum Selberdrucken
-- [Short auf YouTube](https://youtube.com/shorts/r2-OGUu57pU) – zeigt den Zusammenbau
+- [Original auf Thingiverse](https://www.thingiverse.com/thing:4809777)
+- [Dasselbe Modell auf Printables](https://www.printables.com/model/68835-rotating-dice), von Thingiverse übernommen
+- [Short von Dombi3D](https://youtube.com/shorts/r2-OGUu57pU), zeigt den Zusammenbau
 
-Später hat Dombi3D daraus die „DiceWheels“ entwickelt, ein modulares System mit fertigen Sets, zum Beispiel für Kniffel oder Dungeons & Dragons. Der eigene Shop dazu (dicewheels.com) war am 28.12.2026 nicht erreichbar, die Sets stehen auch [bei Etsy](https://www.etsy.com/shop/Dombi3D).
+**Außer den gedruckten Teilen braucht man:**
+
+- 4 kleine Kugellager (3 × 10 × 4 mm)
+- 14 Magnetkugeln (3 mm)
+- eine Metallstange, 45 mm lang und knapp 3 mm dick
+- 2 Schrauben M3 × 16 mm
+
+Achtung: Die kleinen Magnetkugeln gehören nicht in Kinderhände. Verschluckte Magnete sind lebensgefährlich.
+
+Dombi3D hat später unter dem Namen „DiceWheels“ ein eigenes, modulares System entwickelt, zum Beispiel für Kniffel oder Dungeons & Dragons. Der Shop dazu (dicewheels.com) war am 28.12.2026 nicht erreichbar, die Sets stehen auch [bei Etsy](https://www.etsy.com/shop/Dombi3D).
 
 Mehr zum Nachbauen gibt es bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}).

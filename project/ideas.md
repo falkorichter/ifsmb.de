@@ -166,7 +166,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 
 ## Zum Spaß
 
-- ✅ **Würfelrad** – drehen statt werfen ([Modell auf Printables](https://www.printables.com/model/68835-rotating-dice), [Short](https://youtube.com/shorts/r2-OGUu57pU)) – von Opa Andi [schon gebaut]({{ '/projects/wuerfelrad-opa-andi/' | relative_url }})
+- ✅ **Würfelrad** – drehen statt werfen ([Thingiverse](https://www.thingiverse.com/thing:4809777), [Printables](https://www.printables.com/model/68835-rotating-dice), [Short](https://youtube.com/shorts/r2-OGUu57pU)) – von Opa Andi [schon gebaut]({{ '/projects/wuerfelrad-opa-andi/' | relative_url }})
 - **Kopfhörer** zum Selberdrucken ([Video](https://youtu.be/WQ7YDj36GPU))
 - **Superflexibles Filament** ([Video](https://www.youtube.com/watch?v=pysK-l3PTWY))
 - **Zwölf praktische Drucke** von Marc3DP ([Video](https://youtu.be/x8SMtZ-UIlM)):
