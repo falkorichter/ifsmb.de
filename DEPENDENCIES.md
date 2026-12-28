@@ -78,21 +78,22 @@ Stand: 28.12.2026
 | Aktualisieren | gleiche Version des Pakets mit `npm pack` in einen leeren Ordner holen, Datei ersetzen, wieder auf externe Adressen prüfen. Danach auf `/ornament-macher/` das Beispiel laden, einen Verbinder verschieben, 3MF herunterladen und mit `python3 check_3mf.py` (Repo `falkorichter/2d`) prüfen: 0 offene Kanten. Version und SHA-256 hier und in der README daneben, `CHANGELOG.md` |
 | Entfernen | Ordner löschen – dann kann der Ornament-Macher keine 3MF-Datei mehr speichern |
 
-### Prusa-Import – Ornament in EasyPrint oder PrusaSlicer öffnen (Dienst)
+### Prusa-Import – Ornament in EasyPrint, PrusaSlicer, Snapmaker Orca oder Orca Slicer öffnen (Dienst)
 
 | | |
 |---|---|
-| Zweck | „Drucken mit EasyPrint“ und „In PrusaSlicer öffnen“ im Ornament-Macher: 3MF hochladen, Link für die App zurückbekommen. Ohne den Dienst bleibt „3MF herunterladen“ |
+| Zweck | „Drucken mit EasyPrint“ und „In PrusaSlicer / Snapmaker Orca / Orca Slicer öffnen“ im Ornament-Macher: 3MF hochladen, Link für die App zurückbekommen. Ohne den Dienst bleibt „3MF herunterladen“ |
 | Version | keine – Prusa nennt keine; Stand der Anleitung: 28.12.2026 |
-| Herkunft | https://slicer.printables.com/developers/import (Weg B, JSON-Antwort): `POST https://slicer.printables.com/import` mit `file`, `file_name`, `file_source_name`, `file_source_url` → `easyprint_url`, `prusaslicer_url` |
+| Herkunft | https://slicer.printables.com/developers/import (Weg B, JSON-Antwort): `POST https://slicer.printables.com/import` mit `file`, `file_name`, `file_source_name`, `file_source_url` → `easyprint_url`, `prusaslicer_url`, `file_url`. Die Links für Snapmaker Orca (`snapmaker-orca://open?file=…`, [Quelltext](https://github.com/Snapmaker/OrcaSlicer/blob/v2.4.3/src/slic3r/GUI/Downloader.cpp#L208)) und Orca Slicer (`orcaslicer://open?file=…`, [Quelltext](https://github.com/OrcaSlicer/OrcaSlicer/blob/v2.5.5/src/slic3r/GUI/Downloader.cpp#L161)) baut die Seite selbst aus `file_url` |
+| Offener Punkt | Prusas Anleitung sieht `file_url` nur für die Übergabe an EasyPrint oder PrusaSlicer vor. Die Knöpfe für Snapmaker Orca und Orca Slicer brauchen deshalb die Zustimmung von Prusa ([Issue 608](https://github.com/falkorichter/ifsmb.de/issues/608)) |
 | Liegt in | Adresse in `ornament-macher/index.html` (`data-slicer-import`), Logos für die Knöpfe in `assets/ornament/easyprint.svg` und `prusaslicer.svg` (aus der Anleitung, dort zum Kopieren angeboten; Marken von Prusa) |
 | SHA-256 | `c84c6f1b850fd15445ed6b544f6692aa8fbff2b344d43c1cb27b5a039be74b56` (`easyprint.svg`), `8c89585967b4e221c36fc3985b5685314d9960b90eb03bb9d938182f84b5b144` (`prusaslicer.svg`) |
 | Benutzt von | `assets/js/ornament-editor.js` (`openInSlicer`, `uploadForSlicer`) |
-| Wann geladen | nie von selbst – Anfrage erst nach einem Klick auf einen der beiden Knöpfe |
-| Geprüft | kein Skript von Prusa auf der Seite, keine Cookies; Links aus der Antwort werden nur mit `https://www.printables.com/` bzw. `prusaslicer://` geöffnet; Datei ohne Projekt und SVG; Grenzen laut Anleitung: 100 MB, Link 30 Minuten gültig |
+| Wann geladen | nie von selbst – Anfrage erst nach einem Klick auf einen der Knöpfe |
+| Geprüft | kein Skript von Prusa auf der Seite, keine Cookies; Links aus der Antwort werden nur mit `https://www.printables.com/` bzw. `prusaslicer://` geöffnet, `file_url` nur mit https auf `slicer.printables.com` und `.3mf` am Ende; Datei ohne Projekt und SVG; Grenzen laut Anleitung: 100 MB, Link 30 Minuten gültig |
 | Änderungen | an den Logos nur Klassen und Leerraum entfernt |
-| Aktualisieren | Anleitung neu lesen, `_tests/e2e/ornament-slicer.test.js` laufen lassen (gegen eine nachgemachte Antwort) und beide Knöpfe einmal von Hand mit dem Beispiel testen |
-| Entfernen | Abschnitt „Direkt im Slicer öffnen“ und `<dialog>` in `ornament-macher/index.html`, den Block „open in EasyPrint / PrusaSlicer“ in `ornament-editor.js`, `.oe-slicer`/`.oe-upload` im CSS, die beiden Logos, den Test und den Satz im Impressum löschen |
+| Aktualisieren | Anleitung neu lesen, `_tests/e2e/ornament-slicer.test.js` laufen lassen (gegen eine nachgemachte Antwort) und alle Knöpfe einmal von Hand mit dem Beispiel testen |
+| Entfernen | Abschnitt „Direkt im Slicer öffnen“ und `<dialog>` in `ornament-macher/index.html`, den Block „open in EasyPrint / PrusaSlicer / Snapmaker Orca / Orca Slicer“ in `ornament-editor.js`, `.oe-slicer`/`.oe-upload` im CSS, die beiden Logos, den Test und den Satz im Impressum löschen. Nur Snapmaker Orca und Orca Slicer: ihre Knöpfe, die beiden Einträge in `SLICERS`, `slicerLink` vereinfachen und die Texte dazu |
 
 ### Pagefind – Volltextsuche (`/search/`)
 

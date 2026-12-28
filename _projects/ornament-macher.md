@@ -14,7 +14,7 @@ image: /assets/images/news/ornament-macher/01.jpg
 uuid: c0ec1a17-7a5e-44b3-8d3c-aa49c5b6ef40
 ---
 
-Der **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** macht aus einer SVG-Grafik einen Anhänger für den 3D-Drucker. Er findet lose Teile, verbindet sie mit Stegen in einer zweiten Farbe, setzt eine Öse zum Aufhängen dazu und speichert alles als 3MF-Datei. Das läuft komplett im Browser, ohne Installation, und die Grafik wird nirgendwohin hochgeladen. Auf Wunsch öffnet sich der fertige Anhänger direkt in EasyPrint oder PrusaSlicer; nur dafür geht die 3MF-Datei an Prusa.
+Der **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** macht aus einer SVG-Grafik einen Anhänger für den 3D-Drucker. Er findet lose Teile, verbindet sie mit Stegen in einer zweiten Farbe, setzt eine Öse zum Aufhängen dazu und speichert alles als 3MF-Datei. Das läuft komplett im Browser, ohne Installation, und die Grafik wird nirgendwohin hochgeladen. Auf Wunsch öffnet sich der fertige Anhänger direkt in EasyPrint, PrusaSlicer, Snapmaker Orca oder Orca Slicer; nur dafür geht die 3MF-Datei an Prusa.
 
 **[Ornament-Macher öffnen →]({{ '/ornament-macher/' | relative_url }})**
 
