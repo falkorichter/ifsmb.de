@@ -20,7 +20,7 @@ Am Ende jeder Seite steht eine Zeile mit Knöpfen:
 - **➕ …** legt etwas Neues an, zum Beispiel einen Beitrag zu einem Projekt oder eine weitere Herausforderung. Die Verbindung zur Seite, auf der du gerade bist, ist dann schon eingetragen.
 
 ![Die Zeile unten auf einer Seite: ein gelber Knopf mit Stift zum Bearbeiten, daneben das GitHub-Logo mit dem Dateinamen und zwei Knöpfe zum Anlegen von „Beitrag dazu“ und „Weitere Herausforderung“](/assets/images/news/mitschreiben-leicht-gemacht/03.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 Beim Bearbeiten wird nur das geändert, was du wirklich änderst. Alles andere in der Datei – Fotogalerien, Links, Kommentare – bleibt genau so, wie es war. Rechts im Formular siehst du immer die fertige Datei; geänderte Zeilen sind gelb markiert. Fürs Ausfüllen gibt es Auswahllisten und Vorschläge: Wer ein paar Buchstaben eines Namens, Projekts oder Stichworts tippt, bekommt passende Einträge angeboten.
 
@@ -29,12 +29,12 @@ Beim Bearbeiten wird nur das geändert, was du wirklich änderst. Alles andere i
 Der Text einer Seite ist [Markdown](https://de.wikipedia.org/wiki/Markdown) – einfache Zeichen wie Sternchen und Rauten für Fett und Überschriften. Damit man sich die nicht merken muss, ist das Textfeld jetzt ein Editor mit **Werkzeugleiste**: Fett, Kursiv, Durchgestrichen, Unterstrichen, Code, Link, Überschriften, Listen, Aufgabenlisten, Ein- und Ausrücken, Zitat und eine Vorschau. Text markieren, Knopf drücken, fertig. Die Formatierung siehst du schon beim Schreiben: Überschriften und Fettes sind hervorgehoben, Links und Code farbig.
 
 ![Das Formular „Beitrag“ mit dem neuen Editor: oben die Werkzeugleiste mit Knöpfen für Fett, Kursiv, Durchgestrichen, Unterstrichen, Code, Link, Überschriften, Listen, Zitat und Vorschau, darunter ein Beispieltext mit hervorgehobener Überschrift, fettem, durchgestrichenem und unterstrichenem Text, einer Liste und einem Link; rechts die fertige Datei und die Social-Media-Vorschau](/assets/images/news/mitschreiben-leicht-gemacht/01.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 **Auf dem Handy** ist der Platz knapp. Deshalb ist die Werkzeugleiste dort anfangs ausgeblendet, und du hast mehr Fläche zum Schreiben. Mit **🛠️ Werkzeugleiste** über dem Textfeld blendest du sie ein oder aus – dein Browser merkt sich die Wahl.
 
 ![Das Formular auf dem Handy: über dem Textfeld der Knopf „Werkzeugleiste“, die Leiste selbst ist ausgeblendet, darunter der Beispieltext mit Hervorhebungen und die fertige Datei](/assets/images/news/mitschreiben-leicht-gemacht/02.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 ### Tastenkürzel
 
@@ -78,12 +78,12 @@ Seit dem 18. November geht es ohne Kopieren und Einfügen. Unten im Formular ste
 **📷 Fotos hinzufügen** öffnet einen Foto-Editor direkt im Browser. Dort kannst du das Foto drehen, zuschneiden und **Bereiche unkenntlich machen** – Gesichter von Kindern, Autokennzeichen, Namen oder Zugangscodes werden grob verpixelt. In manchen Browsern schlägt der Editor QR-Codes und Gesichter sogar selbst vor; nachschauen musst du trotzdem. Eine kurze Beschreibung, was auf dem Foto zu sehen ist, ist Pflicht. Beim Speichern wird das Foto verkleinert und **ohne Standortdaten und andere Metadaten** neu gespeichert.
 
 ![Der Foto-Editor: oben Knöpfe zum Drehen, Zuschneiden, Unkenntlichmachen und für die automatische Suche, in der Mitte ein Foto aus der Werkstatt mit einem verpixelten Bereich, rechts das Feld für die Bildbeschreibung und eine Liste, worauf vor dem Hochladen zu achten ist](/assets/images/news/mitschreiben-leicht-gemacht/04.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 Danach liegt das Foto in einer kleinen Ablage im Formular. Per Antippen oder Ziehen entscheidest du, **wofür es gebraucht wird** – je nach Seite als Galerie im Text, als Titelbild oder Foto des Geräts, als Profilfoto, als Bild auf der Partnerkarte oder als **Vorschaubild für WhatsApp, Signal & Co.** (dafür wählst du einen eigenen Ausschnitt im Querformat). Ein Foto darf mehrere Aufgaben haben; hochgeladen wird nur, was auch verwendet wird.
 
 ![Das Formular mit der Foto-Ablage: oben die Verwendungen „Galerie im Text“ und „Social-Media-Vorschau“ mit kleinen Vorschaubildern, darunter zwei Fotos mit Knöpfen, die anzeigen, wofür sie verwendet werden](/assets/images/news/mitschreiben-leicht-gemacht/05.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 Noch zwei Kleinigkeiten, die beim gemeinsamen Schreiben helfen:
 
