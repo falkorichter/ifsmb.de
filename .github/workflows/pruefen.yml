@@ -47,6 +47,8 @@ jobs:
         run: ruby _scripts/test_instanz.rb
       - name: Zusammenführen (Konflikte) testen
         run: node _scripts/test_merge.js
+      - name: Bausteine im Texteditor testen
+        run: node --test _scripts/test_markdown_blocks.js
       - name: Verschlüsselte Seiten (Markdown-Renderer, Krypto) testen
         run: node --test _scripts/test_crypto.js
       - name: Slogans (fett, Links; JavaScript = Ruby) testen

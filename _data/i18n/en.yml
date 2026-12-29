@@ -579,6 +579,7 @@ form:
   add_photos: 📷 Add photos
   add_files: "📎 File"
   add_files_title: "Insert an STL, 3MF, G-code, MP4 or MP3 at the cursor"
+  more_actions: More actions
   logo_upload: "🏷️ Upload logo"
   logo_remove: "✕ No logo"
   logo_light: "Light background"
@@ -592,6 +593,30 @@ form:
   new_files: New files
   files_title: Files
   files_photos_title: Photos and files
+  blocks:
+    button: "➕ Block"
+    button_title: "Insert collapsible blocks, tables, a table of contents …"
+    collapsible: "Collapsible block"
+    collapsible_help: "Shows only the title; a click opens the rest. Selected text goes inside."
+    collapsible_title: "Title to click"
+    collapsible_body: "Text that folds in and out."
+    collapsible_open: "Collapsible, open at first"
+    collapsible_open_help: "The same block, but already open."
+    table: "Table"
+    table_help: "Three columns, two rows – just type more rows below."
+    table_column: "Column"
+    contents: "Table of contents"
+    contents_help: "One line with links to every level 2 heading (##). Click again to update it."
+    contents_empty: "The text needs at least one level 2 heading for this (## Heading)."
+    anchor: "Jump mark"
+    anchor_help: "Gives the heading at the cursor a name. Link to it: [Text](#name)"
+    anchor_heading: "Heading"
+    tip: "Tip"
+    tip_help: "A paragraph that starts with a symbol and a bold keyword."
+    tip_body: "What to remember."
+    todo: "To be completed"
+    todo_help: "Marks a spot where something is still missing."
+    todo_body: "add this"
   gallery_help: "Gallery options"
   gallery_help_default: "grid with captions (alt text); a single image is shown large"
   gallery_help_small: "small thumbnails without captions – click to open the photo large"
@@ -602,6 +627,7 @@ form:
   file_encrypted: "encrypted"
   file_will_delete: "🗑️ will be deleted with the pull request"
   file_unlinked: "no longer embedded (the file stays – it isn't in this page's folder)"
+  file_locked: "no longer embedded (the file stays – unlock the encrypted text to delete it)"
   file_delete: Remove file
   file_undo: "↩︎ Undo"
   file_type: "only STL, 3MF, G-code, MP4 (or MOV), MP3 or M4A"

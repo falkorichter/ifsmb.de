@@ -580,6 +580,7 @@ form:
   add_photos: 📷 Ajouter des photos
   add_files: "📎 Fichier"
   add_files_title: "Insérer un STL, 3MF, G-code, MP4 ou MP3 à la position du curseur"
+  more_actions: Autres actions
   logo_upload: "🏷️ Téléverser le logo"
   logo_remove: "✕ Pas de logo"
   logo_light: "Fond clair"
@@ -593,6 +594,30 @@ form:
   new_files: Nouveaux fichiers
   files_title: Fichiers
   files_photos_title: Photos et fichiers
+  blocks:
+    button: "➕ Bloc"
+    button_title: "Insérer des blocs repliables, des tableaux, un sommaire …"
+    collapsible: "Bloc repliable"
+    collapsible_help: "N’affiche que le titre, un clic ouvre le reste. Le texte sélectionné est placé dedans."
+    collapsible_title: "Titre à cliquer"
+    collapsible_body: "Texte qui se plie et se déplie."
+    collapsible_open: "Repliable, ouvert au départ"
+    collapsible_open_help: "Le même bloc, mais déjà ouvert."
+    table: "Tableau"
+    table_help: "Trois colonnes, deux lignes – ajoutez d’autres lignes en dessous."
+    table_column: "Colonne"
+    contents: "Sommaire"
+    contents_help: "Une ligne avec des liens vers tous les titres de niveau 2 (##). Un nouveau clic la met à jour."
+    contents_empty: "Il faut au moins un titre de niveau 2 dans le texte (## Titre)."
+    anchor: "Ancre"
+    anchor_help: "Donne un nom au titre où se trouve le curseur. Lien : [Texte](#nom)"
+    anchor_heading: "Titre"
+    tip: "Astuce"
+    tip_help: "Un paragraphe qui commence par un symbole et un mot-clé en gras."
+    tip_body: "Ce qu’il faut retenir."
+    todo: "À compléter"
+    todo_help: "Marque un endroit où il manque encore quelque chose."
+    todo_body: "à compléter"
   gallery_help: "Options de galerie"
   gallery_help_default: "grille avec légendes (texte alternatif) ; une seule image s’affiche en grand"
   gallery_help_small: "petites vignettes sans légende – un clic ouvre la photo en grand"
@@ -603,6 +628,7 @@ form:
   file_encrypted: "chiffré"
   file_will_delete: "🗑️ sera supprimé avec la pull request"
   file_unlinked: "n’est plus intégré (le fichier reste – il n’est pas dans le dossier de cette page)"
+  file_locked: "n’est plus intégré (le fichier reste – déverrouillez le texte chiffré pour le supprimer)"
   file_delete: Retirer le fichier
   file_undo: "↩︎ Annuler"
   file_type: "seulement STL, 3MF, G-code, MP4 (ou MOV), MP3 ou M4A"

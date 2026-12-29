@@ -7,6 +7,7 @@ location: "Kurt-Tucholsky-Grundschule, Rathenower Str. 18, 10559 Berlin"
 location_url: https://kurt-tucholsky-grundschule.de/
 summary: Schulstadtrat Benjamin Fritz besucht die 3D-Druck AG und lässt sich den neuen 4-Farb-Drucker zeigen.
 team: [falko-richter, gregor-dill, frieder-euteneuer]
+social_media_preview_image: /assets/images/kalender/2026-03-09-schulstadtrat-benjamin-fritz-zu-besuch-bei-der-3d-druck-ag/01-social.jpg
 uuid: b098c2be-92b5-4e81-ad0a-104b871a5157
 ---
 

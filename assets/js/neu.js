@@ -1002,6 +1002,15 @@ var NeuFormular = (function () {
   }
 
   // ---------- dialog ----------
+  // "📷 Add photos" → icon and label in separate elements: on a phone the bar shows only the icon (the label stays for screen readers)
+  function iconLabel(text) {
+    var i = text.indexOf(" ");
+    return i < 0 ? esc(text) : esc(text.slice(0, i)) + ' <span class="form-bar-label">' + esc(text.slice(i + 1)) + "</span>";
+  }
+  function toggleMore(open) {
+    d.querySelector(".form-more").classList.toggle("is-open", open);
+    d.querySelector("[data-more]").setAttribute("aria-expanded", String(open));
+  }
   function baueDialog() {
     d = F.dialog({ id: "neu-dialog", klasse: "neu-dialog", kopf: '<a class="neu-vorlage small" data-vorlage target="_blank" rel="noopener"></a>' });
     // Working in a pull request: images that are only in the PR (not on the site yet) can't load from the site – an
@@ -1020,11 +1029,13 @@ var NeuFormular = (function () {
       + '<div class="form-photos" aria-label="' + esc(t("form.new_photos", null, "Neue Fotos")) + '"></div>'
       + '<div class="form-files" aria-label="' + esc(t("form.new_files", null, "Neue Dateien")) + '"></div>'
       + '<ol class="neu-schritte small"></ol></aside></div>'
-      + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
+      // .form-more: on a phone a menu behind "⋯", on wide screens its buttons sit in the bar as before (CSS)
+      + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost form-more-btn" data-more aria-expanded="false" aria-controls="form-more" aria-label="' + esc(t("form.more_actions", null, "Weitere Aktionen")) + '">⋯</button>'
+      + '<div class="form-more" id="form-more"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-github>' + esc(t("github.connect", null, "🔑 GitHub verbinden")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + esc(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + esc(t("form.add_files", null, "📎 Datei")) + '</button>'
-      + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label>'
+      + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label></div>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + iconLabel(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + iconLabel(t("form.add_files", null, "📎 Datei")) + '</button>'
       + '<span class="muted small" data-status aria-live="polite"></span>'
       + '<button type="submit" class="btn" data-submit></button></div></form>');
     form = d.querySelector("form");
@@ -1058,6 +1069,16 @@ var NeuFormular = (function () {
       direct.update();
     });
     filesEl = d.querySelector(".form-files");
+    d.addEventListener("click", function (e) {
+      var open = d.querySelector(".form-more").classList.contains("is-open");
+      if (e.target.closest("[data-more]")) toggleMore(!open);
+      else if (open && !e.target.closest(".form-recycle")) toggleMore(false); // a choice in the menu or a tap outside
+    });
+    // Escape closes the menu first, not the whole form
+    d.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !d.querySelector(".form-more").classList.contains("is-open")) return;
+      e.preventDefault(); toggleMore(false); d.querySelector("[data-more]").focus();
+    });
     githubBtn.addEventListener("click", function () { direct.connectDialog(); });
     fotosBtn.addEventListener("click", function () { direct.addPhotos(); });
     filesBtn.addEventListener("click", function () { direct.addFiles(); });
@@ -1608,7 +1629,7 @@ var NeuFormular = (function () {
   function createMarkdownEditors() {
     var state = aktiv, fields = aktiv.felder.concat(extraBodyFields()).filter(function (f) { return f.markdown && form.elements[f.name]; });
     if (!fields.length || !window.ladeSkripte) return;
-    window.ladeSkripte(["third-party/overtype/overtype.min.js"]).then(function () {
+    window.ladeSkripte(["markdown-blocks.js", "third-party/overtype/overtype.min.js"]).then(function () {
       if (aktiv !== state || !window.OverType) return; // dialog closed or reopened meanwhile
       fields.forEach(function (f) {
         var ta = form.elements[f.name], fold = ta && ta.closest("details");
@@ -1644,6 +1665,8 @@ var NeuFormular = (function () {
       }
     })[0];
     editors.push(editor);
+    // "➕ Baustein": collapsible block, table, contents … (assets/js/markdown-blocks.js)
+    window.MarkdownBlocks.build(field.querySelector(".form-md-head"), function () { return editor.textarea; }, { name: f.name, encrypted: f.name === "secret" });
     var toggle = field.querySelector(".form-md-toggle");
     toggle.addEventListener("click", function () {
       var show = toggle.getAttribute("aria-pressed") !== "true";
@@ -1998,7 +2021,8 @@ var NeuFormular = (function () {
       var has = function (n) { return aktiv.felder.some(function (f) { return f.name === n; }) && !(aktiv.edit && aktiv.edit.rawFields[n]); };
       var s = [];
       if (!aktiv.schema.format && has("text") && aktiv.felder.some(function (f) { return f.name === "text" && f.markdown; })) {
-        var both = hasBothEditors(aktiv);
+        // the encrypted text is only offered once there is something in it (or it is still locked)
+        var both = hasBothEditors(aktiv) && !!aktiv.w.encrypted;
         if (!aktiv.crypto || !aktiv.crypto.unreadable) s.push({
           id: "gallery", body: "text",
           label: both ? t("form.use_public", null, "🌍 Galerie, öffentlich") : "🖼️ Galerie im Text",
@@ -2597,7 +2621,9 @@ var NeuFormular = (function () {
     // Photos too: every image under /assets/images/ in the loaded text (kind "photo"); it counts as used while the
     // file still points to it anywhere (text or a field like image:), and deleting takes NN.jpg, -600w and -social.
     existingFiles: function () {
-      if (!aktiv || !aktiv.edit || isLocked(aktiv)) return []; // locked: the secret text may still show them
+      if (!aktiv || !aktiv.edit || (aktiv.crypto && aktiv.crypto.unreadable)) return [];
+      // locked: the files of the public text are listed, but none is deleted – the secret text may show them too
+      var locked = isLocked(aktiv);
       var src = String(aktiv.edit.source || ""), text = publicText(aktiv) + "\n" + (aktiv.w.secret || ""), whole = dateiInhalt() + "\n" + (aktiv.w.secret || ""), seen = {}, out = [];
       var ownFiles = "/" + direct.fileFolder(), ownPhotos = "/" + direct.folder();
       var re = /!?\[[^\]]*\]\((\/assets\/(?:dateien\/[^)\s]+|images\/[^)\s]+\.(?:jpe?g|png|webp|gif)))\)/gi, m;
@@ -2609,7 +2635,7 @@ var NeuFormular = (function () {
         var line = src.split("\n").filter(function (l) { return l.indexOf("(" + url + ")") >= 0; })[0] || m[0];
         if (withoutFile(line, url).trim()) line = m[0];
         out.push({ url: url, name: url.split("/").pop(), kind: photo ? "photo" : "file", own: url.indexOf(photo ? ownPhotos : ownFiles) === 0,
-          used: (photo ? whole : text).indexOf(url) >= 0, line: line.trim() });
+          used: (photo ? whole : text).indexOf(url) >= 0, locked: locked, line: line.trim() });
       }
       return out.concat(encryptedFiles(aktiv).filter(function (f) { return !seen[f.url]; }));
     },
@@ -2624,7 +2650,7 @@ var NeuFormular = (function () {
         .filter(function (p) { return whole.indexOf("/" + p) < 0; });
     },
     // existing own attachments whose embed is gone → deleted with the pull request
-    filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used; }); },
+    filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used && !f.locked; }); },
     removeExisting: function (i) {
       var f = direct.existingFiles()[i]; if (!f) return;
       if (f.encrypted && !targetsOf(publicText(aktiv) + "\n" + aktiv.w.secret, f.url).length) { direct.drop(f, true); return; }
@@ -2658,7 +2684,7 @@ var NeuFormular = (function () {
         + (hasPhotos ? direct.galleryHelp() : "") + "<ul class=\"media-files\">"
         + existing.map(function (f, i) {
           var label = f.used ? '<span class="muted small">' + esc(f.encrypted && !f.linked ? t("form.file_orphan", null, "steht nicht im Text") : t("form.file_existing", null, "schon auf der Seite")) + "</span>"
-            : '<strong class="small">' + esc(f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
+            : '<strong class="small">' + esc(f.own && f.locked ? t("form.file_locked", null, "nicht mehr eingebunden (Datei bleibt – zum Löschen erst den verschlüsselten Text entsperren)") : f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
           return '<li class="media-file' + (f.used ? "" : " media-unused") + '" data-existing-file="' + esc(f.name) + '">'
             + (f.encrypted ? '<span title="' + esc(t("form.file_encrypted", null, "verschlüsselt")) + '">🔒</span> ' : f.kind === "photo" ? '<img class="media-file-thumb" src="' + esc(f.url) + '" alt="" loading="lazy">' : "")
             + "<code>" + esc(f.name) + "</code> " + label
@@ -2672,7 +2698,7 @@ var NeuFormular = (function () {
           return '<li class="media-file' + (used ? "" : " media-unused") + '"><code>' + esc(f.name) + "</code> <span class=\"muted small\">"
             + (f.size / 1048576).toFixed(1).replace(".", ",") + " MB" + (f.shrunk ? " · neu aufgenommen aus " + esc(f.original) : "") + "</span>"
             + (f.asIs ? ' <span class="small" title="' + esc(f.asIs) + '">⚠️ Original, nicht verkleinert</span>' : "")
-            + (hasBothEditors(aktiv) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].map(function (x) {
+            + (hasBothEditors(aktiv) && (aktiv.w.encrypted || !used) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].slice(0, aktiv.w.encrypted ? 2 : 1).map(function (x) {
               return '<button type="button" class="media-chip" data-file-move="' + x[0] + '" data-file-index="' + i + '" aria-pressed="' + x[1] + '">' + esc(x[2]) + "</button>";
             }).join("") + "</span>" : "")
             + (used ? "" : ' <strong class="small">Nicht mehr im Text – wird nicht hochgeladen</strong>')
@@ -2842,7 +2868,7 @@ var NeuFormular = (function () {
           newText = dateiInhalt();
           files[0].text = newText;
           var key = state.crypto && state.crypto.lastKey;
-          if (!key) return;
+          if (!key) return deleteRemoved(); // unlocked, but the encrypted text is unchanged: nothing to encrypt
           return withCrypto().then(function (CP) {
             var newPhotoUrls = {}, keptSocialRel = state.w.social_media_preview_image ? state.w.social_media_preview_image.replace(/^\//, "") : "";
             var newPhotoPromises = usage.map(function (u) {
@@ -3075,7 +3101,7 @@ var NeuFormular = (function () {
       syncEditAfterSave();
       baueFelder(); zeigeVorschau();
       direct.showPrMode("Gespeichert in #" + pr.number + ".");
-      status.innerHTML = '✅ <a href="' + esc(pr.url) + '" target="_blank" rel="noopener">Pull Request #' + pr.number + "</a> ist " + (pr.updated ? "ergänzt" : "angelegt") + " – danke! Weitere Änderungen landen im selben Pull Request.";
+      status.innerHTML = '✅ <a href="' + esc(pr.url) + '" target="_blank" rel="noopener">Pull Request #' + pr.number + "</a> ist " + (pr.updated ? "ergänzt" : "angelegt") + '<span class="form-bar-extra"> – danke! Weitere Änderungen landen im selben Pull Request.</span>';
     },
     // photos whose folder changed (new file renamed after adding them): free numbers in the new folder → [{ from, to }]
     relocate: function (photos, folder) {
@@ -3378,6 +3404,7 @@ var NeuFormular = (function () {
     discardBtn.textContent = editing ? t("form.discard", null, "↩️ Änderungen verwerfen") : t("form.restart", null, "🗑️ Neu anfangen");
     submitBtn.textContent = editing ? t("form.submit_edit", null, "📋 Auf GitHub speichern") : t("form.submit_new", null, "📋 Auf GitHub anlegen");
     submitBtn.disabled = false; submitBtn.title = "";
+    toggleMore(false);
     direct.update();
     dateiInput.readOnly = !!editing;
     d.querySelector(".neu-pfad").previousElementSibling.textContent = editing ? t("form.file", null, "Datei") : t("form.new_file", null, "Neue Datei");
