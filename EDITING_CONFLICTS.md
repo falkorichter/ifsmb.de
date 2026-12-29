@@ -928,7 +928,7 @@ Fehlerübersetzung (offener Punkt 18) zentral in `GitHubApi.call`: `err.kind` = 
 6. **Nach Erfolg im PR-Modus bleiben** (K17, K18, K19) und **PR-Zustand vor dem Commit prüfen** (K10, K11, K12).
 7. **`pickUp` mit Merge statt Zurücksetzen**, eigener PR automatisch (K07, K16), Rückfrage bei neuen fremden PRs beim Senden (K01, K06).
 8. **Wiederaufnahme** über `pending` und eindeutige Branchnamen (K41–K44).
-9. **Fotonummern beim Senden vergeben**, Umzug ohne Überschreiben, fehlende Fotos erkennen (K25, K26, K46); danach Fotos in IndexedDB (offener Punkt 6).
+9. **Fotonummern beim Senden vergeben**, Umzug ohne Überschreiben, fehlende Fotos erkennen (K25, K26, K46); Fotos in IndexedDB: umgesetzt (`assets/js/photo-drafts.js`, `_tests/e2e/photo-drafts.test.js`).
 10. **Basis beim Öffnen von GitHub** statt `/source/`, wenn neuer (K28).
 11. Rest: Tabs (K13), PR hinter `main` mit Merge-Commit (K31), neue Dateien (K22–K24), Lebenszyklus-Sonderfälle (K32–K36), Fotos (K47, K48), Verwerfen rückgängig (K21).
 

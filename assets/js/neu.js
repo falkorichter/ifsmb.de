@@ -468,6 +468,8 @@ var NeuFormular = (function () {
     }).map(function (f) { return f.name; });
   }
   function speichereEntwurf() {
+    // encrypted text added or removed: photos are only kept for pages without (direct.savePhotos)
+    if (aktiv.photosFor !== undefined && aktiv.photosFor !== !!aktiv.w.encrypted) direct.savePhotos(aktiv);
     try {
       var wDraft = aktiv.w, c = aktiv.crypto;
       if (c && hasCrypto(aktiv)) {
@@ -484,7 +486,10 @@ var NeuFormular = (function () {
     try { return JSON.parse(localStorage.getItem(aktiv.schluessel) || "null"); } catch (e) { return null; }
   }
   function draftValues(loaded, w) { return Object.assign(JSON.parse(JSON.stringify(loaded.w0)), w); }
-  function loescheEntwurf() { try { localStorage.removeItem(aktiv.schluessel); } catch (e) { /* storage blocked */ } }
+  function loescheEntwurf() {
+    try { localStorage.removeItem(aktiv.schluessel); } catch (e) { /* storage blocked */ }
+    if (window.PhotoDrafts) window.PhotoDrafts.remove(aktiv.schluessel);
+  }
 
   // ---------- client-side encryption in the form (assets/js/crypto-page.js) ----------
   function withCrypto() {
@@ -1119,6 +1124,11 @@ var NeuFormular = (function () {
       }
       folge(); baueFelder(); zeigeVorschau();
       status.textContent = aktiv.edit ? t("form.discarded", null, "Änderungen verworfen.") : t("form.restarted", null, "Neu angefangen.");
+    });
+    // a reload would lose something that is not in the draft (see direct.unsaved): the browser asks first
+    window.addEventListener("beforeunload", function (e) {
+      if (!d.open || !direct.unsaved()) return;
+      e.preventDefault(); e.returnValue = "";
     });
     // "close" fires a moment after close(); if the dialog was opened again meanwhile, leave the new form alone
     d.addEventListener("close", function () {
@@ -2333,6 +2343,7 @@ var NeuFormular = (function () {
     // Above: the uses of this form with what is in them right now (also images already in the file).
     showPhotos: function () {
       var photos = aktiv.photos || [], slots = direct.slots();
+      direct.savePhotos(aktiv);
       if (!photos.length) { fotosEl.innerHTML = ""; return; }
       function thumbFor(v) {
         var p = photos.filter(function (x) { return v && (v === direct.url(x) || v === direct.url(x, "-social")); })[0];
@@ -2362,9 +2373,82 @@ var NeuFormular = (function () {
     },
     clearPhotos: function () {
       (aktiv && aktiv.photos || []).forEach(function (p) { URL.revokeObjectURL(p.preview); if (p.social) URL.revokeObjectURL(p.social.preview); });
-      if (aktiv) aktiv.photos = []; if (fotosEl) fotosEl.innerHTML = "";
+      if (aktiv) { aktiv.photos = []; aktiv.photosReady = null; aktiv.photosSaved = true; } if (fotosEl) fotosEl.innerHTML = "";
       if (aktiv) aktiv.files = []; if (filesEl) filesEl.innerHTML = "";
       if (aktiv && aktiv.logo) { URL.revokeObjectURL(aktiv.logo.preview); aktiv.logo = null; }
+    },
+    // ---------- photos in the draft (assets/js/photo-drafts.js, #129) ----------
+    // Keep the prepared photos in IndexedDB until they are sent. Never for a page with encrypted text: there the draft
+    // is only the text. → Promise<true if a reload brings them back>
+    savePhotos: function (state) {
+      var secret = !!state.w.encrypted, list = secret ? [] : state.photos.map(function (p) {
+        return { folder: p.folder, name: p.name, alt: p.alt, video: p.video || null, full: p.full, thumb: p.thumb, social: p.social ? p.social.full : null };
+      });
+      // still loading the stored ones: don't overwrite them, loadPhotos saves when it is done
+      if (state.photosReady) return state.photosReady.then(function () { return direct.savePhotos(state); });
+      state.photosFor = secret;
+      state.photosSaved = !state.photos.length;
+      if (!window.PhotoDrafts) return Promise.resolve(false);
+      var turn = state.photosTurn = (state.photosTurn || 0) + 1;
+      return window.PhotoDrafts.save(state.schluessel, list).then(function (ok) {
+        if (turn === state.photosTurn) state.photosSaved = !state.photos.length || (ok && !secret);
+        return ok && !secret;
+      });
+    },
+    // when a form opens: bring back the photos of the last time
+    loadPhotos: function () {
+      var state = aktiv;
+      if (!window.ladeSkripte) return;
+      var ready = state.photosReady = window.ladeSkripte(["photo-drafts.js"]).then(function () {
+        window.PhotoDrafts.cleanUp();
+        return window.PhotoDrafts.load(state.schluessel);
+      }).catch(function () { return []; }).then(function (list) {
+        if (state.photosReady !== ready) return; // discarded or sent meanwhile
+        state.photosReady = null;
+        if (aktiv !== state || !list.length || state.w.encrypted) return;
+        state.photos = list.map(function (p) {
+          return { folder: p.folder, name: p.name, alt: p.alt, video: p.video || undefined, full: p.full, thumb: p.thumb, preview: URL.createObjectURL(p.thumb || p.full),
+            social: p.social ? { full: p.social, preview: URL.createObjectURL(p.social) } : undefined, restored: true };
+        }).concat(state.photos);
+        direct.showPhotos(); zeigeVorschau();
+        // a more important message (conflicts, open pull request) stays
+        if (!status.textContent || status.textContent === t("form.draft_restored", null, "Entwurf wiederhergestellt.")) {
+          status.textContent = t("form.photos_restored", { n: list.length }, "Entwurf wiederhergestellt, mit " + list.length + " Foto(s).");
+        }
+      });
+    },
+    // would a reload lose something? Photos that could not be stored, files (📎) and a new logo
+    unsaved: function () {
+      return !!(aktiv && ((aktiv.photos.length && !aktiv.photosSaved) || (aktiv.files || []).some(direct.fileUsed) || direct.pendingLogo()));
+    },
+    // A draft can be days old: if someone else used the number of a restored photo since, it gets a free one – above all
+    // numbers in use, so no two photos swap names. Lines and fields that were in the page already stay as they are.
+    renumberRestored: function (state) {
+      var folder = direct.folder(), list = state.photos.filter(function (p) { return p.restored && p.folder === folder; });
+      function done() { state.photos.forEach(function (p) { delete p.restored; }); }
+      if (!list.length) { done(); return Promise.resolve(); }
+      return Promise.all([GitHubApi.listFolder(folder, state.prBase && state.prBase.branch), GitHubApi.namesInOpenPulls(folder)]).then(function (res) {
+        if (aktiv !== state) return;
+        var taken = res[0].concat(res[1]).map(function (n) { return parseInt(n, 10); }).filter(function (n) { return n > 0; });
+        var next = Math.max.apply(null, [0].concat(taken, state.photos.map(function (p) { return parseInt(p.name, 10) || 0; })));
+        var before = state.edit ? state.edit.source.split("\n") : [], w0 = state.edit ? state.edit.w0 : {}, changed = false;
+        list.forEach(function (p) {
+          if (taken.indexOf(parseInt(p.name, 10)) < 0) return;
+          var from = ["", "-600w", "-social"].map(function (v) { return direct.url(p, v); });
+          p.name = F.zwei(++next) + ".jpg";
+          var to = ["", "-600w", "-social"].map(function (v) { return direct.url(p, v); });
+          Object.keys(state.w).forEach(function (n) {
+            if (typeof state.w[n] !== "string") return;
+            if (BODY_FIELDS.indexOf(n) < 0 && state.w[n] === w0[n]) return;
+            state.w[n] = state.w[n].split("\n").map(function (line) {
+              return before.indexOf(line) >= 0 ? line : from.reduce(function (l, f, i) { return l.split(f).join(to[i]); }, line);
+            }).join("\n");
+          });
+          changed = true;
+        });
+        done();
+        if (changed) { baueFelder(); direct.showPhotos(); zeigeVorschau(); speichereEntwurf(); }
+      });
     },
     removePhoto: function (i) {
       var p = aktiv.photos[i];
@@ -2375,8 +2459,8 @@ var NeuFormular = (function () {
     },
     // next free number NN in the folder: existing files on GitHub (incl. .blob) + photos added in this form
     nextNumber: function (folder) {
-      var taken = (aktiv.photos || []).map(function (p) { return parseInt(p.name, 10); });
-      return Promise.all([GitHubApi.listFolder(folder, aktiv.prBase && aktiv.prBase.branch), GitHubApi.namesInOpenPulls(folder)]).then(function (res) {
+      return Promise.all([GitHubApi.listFolder(folder, aktiv.prBase && aktiv.prBase.branch), GitHubApi.namesInOpenPulls(folder), aktiv.photosReady]).then(function (res) {
+        var taken = (aktiv.photos || []).map(function (p) { return parseInt(p.name, 10); });
         res[0].concat(res[1]).forEach(function (n) { var m = n.match(/^(\d+)(-\w+)?\.(jpe?g|png|webp)(\.blob)?$/i); if (m) taken.push(+m[1]); });
         return taken.reduce(function (a, b) { return Math.max(a, b); }, 0) + 1;
       });
@@ -2397,6 +2481,7 @@ var NeuFormular = (function () {
                 return direct.nextNumber(folder).then(function (nr) {
                   var photo = { folder: folder, name: F.zwei(nr) + ".jpg", full: r.full, thumb: r.thumb, alt: r.alt, preview: r.preview };
                   aktiv.photos.push(photo); added.push(photo);
+                  direct.savePhotos(aktiv);
                 });
               }, function (err) { status.textContent = "⚠️ " + file.name + ": " + err.message; });
             });
@@ -2408,7 +2493,11 @@ var NeuFormular = (function () {
           var chain = slots.length === 1 ? added.reduce(function (pr, p) { return pr.then(function () { return direct.assign(p, slots[0]); }); }, Promise.resolve()) : Promise.resolve();
           return chain.then(function () {
             direct.showPhotos();
-            status.textContent = added.length + " Foto(s) vorbereitet – " + (slots.length === 1 ? "eingefügt" : "jetzt eine Verwendung wählen") + ". Hochgeladen wird mit dem Pull Request (nicht im Entwurf gespeichert).";
+            var text = added.length + " Foto(s) vorbereitet – " + (slots.length === 1 ? "eingefügt" : "jetzt eine Verwendung wählen") + ". Hochgeladen wird mit dem Pull Request", state = aktiv;
+            status.textContent = text + ".";
+            return direct.savePhotos(state).then(function (ok) {
+              if (aktiv === state && status.textContent === text + ".") status.textContent = text + (ok ? " (bis dahin im Entwurf auf diesem Gerät gespeichert)." : " (nicht im Entwurf gespeichert).");
+            });
           });
         }).catch(function (err) { direct.showError(err); });
       });
@@ -2776,6 +2865,17 @@ var NeuFormular = (function () {
       }).catch(function () { return null; });
     },
     submit: function () {
+      // the photos of the draft are still loading, or may need new numbers: that first
+      if (aktiv.photosReady || aktiv.photos.some(function (p) { return p.restored; })) {
+        var waiting = aktiv;
+        submitBtn.disabled = true;
+        Promise.resolve(waiting.photosReady).then(function () { return aktiv === waiting && direct.renumberRestored(waiting); }).then(function () {
+          if (aktiv !== waiting) return;
+          submitBtn.disabled = false;
+          direct.submit();
+        }, function (err) { if (aktiv === waiting) { submitBtn.disabled = false; direct.showError(err); } });
+        return;
+      }
       var newText = dateiInhalt(), path, title, u;
       // sent already and nothing changed since → no second pull request with the same content
       if (aktiv.sent && aktiv.sent.text === newText) {
@@ -3382,6 +3482,7 @@ var NeuFormular = (function () {
     baueFelder();
     zeigeVorschau();
     status.textContent = entwurf ? t("form.draft_restored", null, "Entwurf wiederhergestellt.") : "";
+    direct.loadPhotos();
     if (!d.open) d.showModal();
     var erstes = form.querySelector(".neu-links input:not([type=checkbox]), .neu-links textarea");
     if (erstes) erstes.focus();
@@ -3447,6 +3548,7 @@ var NeuFormular = (function () {
         }).catch(function () {});
       }
       status.textContent = draftFits ? t("form.draft_restored", null, "Entwurf wiederhergestellt.") : "";
+      direct.loadPhotos();
       if (!d.open) d.showModal();
       F.ladeIndex();
       if (pr) { // from /mitmachen/offen/: straight into that pull request (no hash – the page is the overview)

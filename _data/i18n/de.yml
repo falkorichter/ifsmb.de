@@ -675,6 +675,7 @@ form:
   discarded: Änderungen verworfen.
   restarted: Neu angefangen.
   draft_restored: Entwurf wiederhergestellt.
+  photos_restored: "Entwurf wiederhergestellt, mit {n} Foto(s)."
   submit_new: 📋 Auf GitHub anlegen
   submit_edit: 📋 Auf GitHub speichern
   submit_pr_new: 🚀 Als Pull Request anlegen

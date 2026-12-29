@@ -330,8 +330,10 @@ test("K46 Seite neu geladen, Foto neu hinzugefügt: ohne neuen Ausschnitt fehlt 
   await alice.acceptPhoto(null);
   await alice.page.waitFor(socialSet);
 
-  // reload: the draft brings back the text and the field, but not the photos
-  await alice.openNew("/news/", "beitrag");
+  // reload, and the browser has lost the stored photos (photo-drafts.js): the draft only has the text and the field
+  await alice.open("/news/");
+  await alice.page.evaluate(() => new Promise((ok, fail) => { const r = indexedDB.deleteDatabase("form-drafts"); r.onsuccess = () => ok(true); r.onerror = () => fail(r.error); }));
+  await alice.openNew(null, "beitrag");
   await alice.page.waitFor(socialSet);
   await alice.addPhotos([png], ["Testfoto vor dem Neuladen"]);
   await alice.page.waitForSelector('#neu-dialog [data-photo="0"]');

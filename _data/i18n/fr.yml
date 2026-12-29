@@ -668,6 +668,7 @@ form:
   discarded: Modifications annulées.
   restarted: C’est reparti de zéro.
   draft_restored: Brouillon restauré.
+  photos_restored: "Brouillon restauré, avec {n} photo(s)."
   submit_new: 📋 Créer sur GitHub
   submit_edit: 📋 Enregistrer sur GitHub
   submit_pr_new: 🚀 Créer une pull request

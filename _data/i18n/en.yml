@@ -667,6 +667,7 @@ form:
   discarded: Changes discarded.
   restarted: Started over.
   draft_restored: Draft restored.
+  photos_restored: "Draft restored, with {n} photo(s)."
   submit_new: 📋 Create on GitHub
   submit_edit: 📋 Save on GitHub
   submit_pr_new: 🚀 Create as pull request
