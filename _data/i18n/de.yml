@@ -664,6 +664,7 @@ form:
   use_secret: "🔒 Galerie, verschlüsselt"
   use_secret_help: "im verschlüsselten Text, nur mit Passwort sichtbar"
   photos_hint: "– Verwendung beim Foto antippen"
+  social_missing: "Das Social-Media-Vorschaubild {file} ist nicht mehr da (z. B. nach dem Neuladen der Seite). Bitte beim Foto nochmal „📣 Social-Media-Vorschau“ antippen oder das Feld leeren."
   file_use_public: "🌍 Öffentlich"
   file_use_secret: "🔒 Verschlüsselt"
   file_added: "eingefügt – Beschreibung in [ ] gern anpassen. Hochgeladen wird mit dem Pull Request."
@@ -674,6 +675,7 @@ form:
   discarded: Änderungen verworfen.
   restarted: Neu angefangen.
   draft_restored: Entwurf wiederhergestellt.
+  photos_restored: "Entwurf wiederhergestellt, mit {n} Foto(s)."
   submit_new: 📋 Auf GitHub anlegen
   submit_edit: 📋 Auf GitHub speichern
   submit_pr_new: 🚀 Als Pull Request anlegen

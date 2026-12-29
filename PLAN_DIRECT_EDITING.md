@@ -156,7 +156,7 @@ Sortiert nach Wichtigkeit. ⭐ = als Nächstes sinnvoll.
 
 ### Fotos
 
-6. ⭐ **Fotos im Entwurf** (IndexedDB) – nach Neuladen sind sie bisher weg, nur die Zeilen im Text bleiben.
+6. ~~**Fotos im Entwurf** (IndexedDB)~~ – umgesetzt (`assets/js/photo-drafts.js`) für Seiten ohne verschlüsselten Text. Anhänge (📎) und Partner-Logos überstehen ein Neuladen weiter nicht; dann fragt der Browser vorher nach.
 7. **Bestehende Bilder neu zuordnen** (z. B. ein Galeriefoto als Social-Media-Vorschau) – die Ablage kennt nur neue Fotos. Idee: Bilder aus Text und Feldern der Seite als Karten ohne Blob in die Ablage aufnehmen.
 8. **`gallery:`-Listen im Front Matter** (Geräte, Termine) befüllen – bisher gehen Galerien als Markdown in den Text. Dazu müsste `editedText` Listen aus Objekten schreiben können (heute „bitte auf GitHub bearbeiten“).
 9. **PNG/Transparenz für Logos** – der Editor speichert immer JPEG. Für echte Logos: PNG behalten (ohne Metadaten neu speichern), kein Verpixeln nötig.
