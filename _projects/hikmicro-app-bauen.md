@@ -3,7 +3,7 @@ title: HIKMICRO app bauen
 status: aktuell
 start: 2026-12-07
 period: seit 2026
-event_tag: hikmikro-app-bauen
+event_tag: hikmicro-app-bauen
 team: [falko-richter]
 linked: [/news/2026/12/06/waermebildkamera-am-mac-und-android/, /news/2026/12/06/thermal-camera-on-mac-and-android/, /equipment/waermebildkamera/]
 personal: true
