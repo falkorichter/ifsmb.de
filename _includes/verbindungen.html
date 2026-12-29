@@ -14,7 +14,9 @@
     ohne_personen    skip the people group (personal events show cards instead)
   Sub-projects of a project are not listed here – the project layout shows them as cards.
   On project pages, events and posts carrying the project's event_tag are skipped (listed above already).
-  On team pages, only explicit links are shown (the profile lists everything else).
+  On team pages, only explicit links are shown (the profile lists everything else). Linked events, equipment and
+  challenges go into the profile's own sections (_layouts/member.html prints linked_events_html,
+  linked_equipment_html and linked_challenges_html), so no section appears twice.
 {%- endcomment -%}
 {%- comment -%}„💬 Frage oder Kommentar?“ directly below the content, above the links{%- endcomment -%}
 {% include comment-button.html page=page inline=true %}
@@ -42,6 +44,7 @@
 {%- assign g_projects = "" | split: "" -%}
 {%- for x in site.projects -%}
   {%- if x.url == P.url %}{% continue %}{% endif -%}
+  {%- if kind == "team" and x.team contains P.slug %}{% continue %}{% endif -%}
   {%- assign x_links = x.linked | join: "," | split: "," -%}
   {%- assign x_parents = x.part_of | join: "," | split: "," -%}
   {%- assign x_rel = x.related | join: "," | split: "," -%}
@@ -65,6 +68,7 @@
 {%- assign g_events = "" | split: "" -%}
 {%- for x in site.events -%}
   {%- if x.url == P.url %}{% continue %}{% endif -%}
+  {%- if kind == "team" and x.team contains P.slug %}{% continue %}{% endif -%}
   {%- assign x_links = x.linked | join: "," | split: "," -%}
   {%- assign x_proj = x.projects | join: "," | split: "," -%}
   {%- assign x_tags = x.tags | join: "," | split: "," -%}
@@ -84,6 +88,7 @@
 {%- assign g_posts = "" | split: "" -%}
 {%- for x in site.posts -%}
   {%- if x.url == P.url %}{% continue %}{% endif -%}
+  {%- if kind == "team" and x.personal and x.author contains P.slug %}{% continue %}{% endif -%}
   {%- assign x_links = x.linked | join: "," | split: "," -%}
   {%- assign x_tags = x.tags | join: "," | split: "," -%}
   {%- if kind == "projects" and P.event_tag and x_tags contains P.event_tag %}{% continue %}{% endif -%}
@@ -99,6 +104,7 @@
 {%- assign g_challenges = "" | split: "" -%}
 {%- for x in site.challenges -%}
   {%- if x.url == P.url %}{% continue %}{% endif -%}
+  {%- if kind == "team" and x.team contains P.slug %}{% continue %}{% endif -%}
   {%- assign x_links = x.linked | join: "," | split: "," -%}
   {%- assign x_proj = x.projects | join: "," | split: "," -%}
   {%- assign x_tags = x.tags | join: "," | split: "," -%}
@@ -136,6 +142,7 @@
 {%- assign g_equipment = "" | split: "" -%}
 {%- for x in site.equipment -%}
   {%- if x.url == P.url %}{% continue %}{% endif -%}
+  {%- if kind == "team" and x.owner_team contains P.slug %}{% continue %}{% endif -%}
   {%- assign x_links = x.linked | join: "," | split: "," -%}
   {%- assign x_tags = x.tags | join: "," | split: "," -%}
   {%- assign hit = false -%}
@@ -169,6 +176,7 @@
 {%- assign g_federated = g_federated | uniq -%}
 {%- assign fed_projects = "" | split: "" -%}{%- assign fed_events = "" | split: "" -%}{%- assign fed_posts = "" | split: "" -%}
 {%- assign fed_challenges = "" | split: "" -%}{%- assign fed_people = "" | split: "" -%}{%- assign fed_partners = "" | split: "" -%}
+{%- assign fed_press = "" | split: "" -%}
 {%- assign fed_equipment = "" | split: "" -%}{%- assign fed_other = "" | split: "" -%}
 {%- comment -%}external links with title and kind: `links: [{ title, url, category }]` (filter external_link). On team
   profiles, links without a kind (GitHub, website …) stay in the profile itself (_layouts/member.html).{%- endcomment -%}
@@ -190,10 +198,42 @@
   {%- elsif fi.type == "challenge" -%}{%- assign fed_challenges = fed_challenges | push: fi -%}
   {%- elsif fi.type == "person" -%}{%- assign fed_people = fed_people | push: fi -%}
   {%- elsif fi.type == "partner" -%}{%- assign fed_partners = fed_partners | push: fi -%}
+  {%- elsif fi.type == "press" -%}{%- assign fed_press = fed_press | push: fi -%}
   {%- elsif fi.type == "equipment" -%}{%- assign fed_equipment = fed_equipment | push: fi -%}
   {%- else -%}{%- assign fed_other = fed_other | push: fi -%}
   {%- endif -%}
 {%- endfor -%}
+
+{%- comment -%}--- list items ---{%- endcomment -%}
+{%- capture ev_items %}
+    {% for x in g_events %}<li data-event-end="{{ x.end | default: x.start | date: '%Y-%m-%d' }}"><a href="{{ x.url | relative_url }}"><span aria-hidden="true">📅</span> {{ x.title }} <span class="link-meta">{% if x.date_label and x.date_label != "" %}{{ x.start | date: "%m/%Y" }}{% else %}{{ x.start | i18n_date }}{% endif %}</span>{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
+    {% for f in fed_events %}{% include federation-item.html f=f %}{% endfor %}
+{% endcapture -%}
+{%- capture ch_items %}
+    {% for x in g_challenges %}<li><a href="{{ x.url | relative_url }}"><span aria-hidden="true">🧗</span> {{ x.title }} {% if x.status == "geloest" %}<span class="link-meta" data-i18n="connections.solved">{{ "connections.solved" | t }}</span>{% elsif x.status == "in-arbeit" %}<span class="link-meta" data-i18n="connections.in_progress">{{ "connections.in_progress" | t }}</span>{% else %}<span class="link-meta" data-i18n="connections.open">{{ "connections.open" | t }}</span>{% endif %}{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
+    {% for f in fed_challenges %}{% include federation-item.html f=f %}{% endfor %}
+{% endcapture -%}
+{%- capture eq_items %}
+    {% for x in g_equipment %}{% assign x_op = x.owner_partner | join: "|" | split: "|" %}{% assign x_sp = x.location_partner | join: "|" | split: "|" %}<li><a href="{{ x.url | relative_url }}"><span aria-hidden="true">🛠️</span> {{ x.title }}{% if kind == "partner" %}{% if x_op contains include.partner %} <span class="link-meta" data-i18n="connections.ownership">{{ "connections.ownership" | t }}</span>{% endif %}{% if x_sp contains include.partner %} <span class="link-meta" data-i18n="connections.location">{{ "connections.location" | t }}</span>{% endif %}{% endif %}</a></li>{% endfor %}
+    {% for f in fed_equipment %}{% include federation-item.html f=f %}{% endfor %}
+{% endcapture -%}
+
+{%- comment -%}--- team profiles: hand linked events, equipment and challenges over to the profile ---{%- endcomment -%}
+{%- if kind == "team" -%}
+  {%- assign linked_events = g_events | concat: fed_events -%}
+  {%- assign linked_equipment = g_equipment | concat: fed_equipment -%}
+  {%- assign linked_challenges = g_challenges | concat: fed_challenges -%}
+  {%- capture linked_head %}<h3 class="cal-heading" data-i18n="connections.also_linked">{{ "connections.also_linked" | t }}</h3>
+  <ul class="link-list link-list-connections">{% endcapture -%}
+  {%- capture linked_events_html %}{% if linked_events.size > 0 %}{{ linked_head }}{{ ev_items }}</ul>{% endif %}{% endcapture -%}
+  {%- capture linked_equipment_html %}{% if linked_equipment.size > 0 %}{{ linked_head }}{{ eq_items }}</ul>{% endif %}{% endcapture -%}
+  {%- capture linked_challenges_html %}{% if linked_challenges.size > 0 %}{{ linked_head }}{{ ch_items }}</ul>{% endif %}{% endcapture -%}
+  {%- assign none = "" | split: "" -%}
+  {%- assign g_events = none -%}{%- assign fed_events = none -%}{%- assign g_equipment = none -%}{%- assign fed_equipment = none -%}
+  {%- assign g_challenges = none -%}{%- assign fed_challenges = none -%}
+  {%- assign g_federated = none -%}
+  {%- assign g_resolved = fed_projects | concat: fed_posts | concat: fed_people | concat: fed_partners | concat: fed_press | concat: fed_other -%}
+{%- endif -%}
 
 {%- comment -%}--- output ---{%- endcomment -%}
 {%- assign has_owner = false -%}{%- if o_partners.size > 0 or o_team.size > 0 or o_names.size > 0 %}{% assign has_owner = true %}{% endif -%}
@@ -225,8 +265,7 @@
   <h2 data-i18n="calendar.events">{{ "calendar.events" | t }}</h2>
   {%- endif %}
   <ul class="link-list link-list-connections">
-    {% for x in g_events %}<li data-event-end="{{ x.end | default: x.start | date: '%Y-%m-%d' }}"><a href="{{ x.url | relative_url }}"><span aria-hidden="true">📅</span> {{ x.title }} <span class="link-meta">{% if x.date_label and x.date_label != "" %}{{ x.start | date: "%m/%Y" }}{% else %}{{ x.start | i18n_date }}{% endif %}</span>{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
-    {% for f in fed_events %}{% include federation-item.html f=f %}{% endfor %}
+    {{ ev_items }}
   </ul>
   {%- endif %}
   {%- if g_posts.size > 0 or fed_posts.size > 0 %}
@@ -239,8 +278,7 @@
   {%- if g_challenges.size > 0 or fed_challenges.size > 0 %}
   <h2 data-i18n="challenge.heading">{{ "challenge.heading" | t }}</h2>
   <ul class="link-list link-list-connections">
-    {% for x in g_challenges %}<li><a href="{{ x.url | relative_url }}"><span aria-hidden="true">🧗</span> {{ x.title }} {% if x.status == "geloest" %}<span class="link-meta" data-i18n="connections.solved">{{ "connections.solved" | t }}</span>{% elsif x.status == "in-arbeit" %}<span class="link-meta" data-i18n="connections.in_progress">{{ "connections.in_progress" | t }}</span>{% else %}<span class="link-meta" data-i18n="connections.open">{{ "connections.open" | t }}</span>{% endif %}{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
-    {% for f in fed_challenges %}{% include federation-item.html f=f %}{% endfor %}
+    {{ ch_items }}
   </ul>
   {%- endif %}
   {%- if has_owner %}
@@ -282,8 +320,13 @@
   {%- if g_equipment.size > 0 or fed_equipment.size > 0 %}
   <h2 data-i18n="equipment.heading">{{ "equipment.heading" | t }}</h2>
   <ul class="link-list link-list-connections">
-    {% for x in g_equipment %}{% assign x_op = x.owner_partner | join: "|" | split: "|" %}{% assign x_sp = x.location_partner | join: "|" | split: "|" %}<li><a href="{{ x.url | relative_url }}"><span aria-hidden="true">🛠️</span> {{ x.title }}{% if kind == "partner" %}{% if x_op contains include.partner %} <span class="link-meta" data-i18n="connections.ownership">{{ "connections.ownership" | t }}</span>{% endif %}{% if x_sp contains include.partner %} <span class="link-meta" data-i18n="connections.location">{{ "connections.location" | t }}</span>{% endif %}{% endif %}</a></li>{% endfor %}
-    {% for f in fed_equipment %}{% include federation-item.html f=f %}{% endfor %}
+    {{ eq_items }}
+  </ul>
+  {%- endif %}
+  {%- if fed_press.size > 0 %}
+  <h2 data-i18n="connections.press">{{ "connections.press" | t }}</h2>
+  <ul class="link-list link-list-connections">
+    {% for f in fed_press %}{% include federation-item.html f=f %}{% endfor %}
   </ul>
   {%- endif %}
   {%- if fed_other.size > 0 %}
