@@ -3,8 +3,8 @@ title: "Schleifpapier-Halter: ein Geschenk von Opa Andi"
 summary: Opa Andi hat einen Schleifpapier-Halter aus dem 3D-Drucker gebaut und Falko geschenkt – er liegt jetzt in der Werkstatt.
 status: abgeschlossen
 personal: true
-start: 2022-01-01   # Platzhalter, genaues Datum unbekannt – bitte durch das echte Datum ersetzen, wird zum Sortieren genutzt
-period: Datum noch offen
+start: 2022-01-01   # geschätzt („vor ein paar Jahren“) – bitte durch das echte Datum ersetzen, wird zum Sortieren genutzt
+period: vor ein paar Jahren
 event_tag: schleifpapier-halter
 tags: [3d-drucker]
 team: [opa-andi]
@@ -16,7 +16,7 @@ links:
 uuid: 468561d4-ab26-41b7-a870-ef3776208cd2
 ---
 
-[Opa Andi]({{ '/team/opa-andi/' | relative_url }}) hat einen **Schleifpapier-Halter** gedruckt und [Falko]({{ '/team/falko-richter/' | relative_url }}) geschenkt. Er liegt jetzt in der Werkstatt.
+[Opa Andi]({{ '/team/opa-andi/' | relative_url }}) hat vor ein paar Jahren einen **Schleifpapier-Halter** gedruckt und [Falko]({{ '/team/falko-richter/' | relative_url }}) geschenkt. Er liegt jetzt in der Werkstatt.
 
 <span class="todo">[Fotos vom Schleifpapier-Halter folgen]</span>
 
