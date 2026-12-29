@@ -648,7 +648,7 @@
 [data-theme="augenrahmen"] .post-video,
 [data-theme="augenrahmen"] .video-link,
 [data-theme="augenrahmen"] .avatar { border: 1px solid rgba(255, 255, 255, .08); box-shadow: none; }
-[data-theme="augenrahmen"] .gallery img { filter: grayscale(90%) brightness(.85); transition: filter .4s; }
+[data-theme="augenrahmen"] .gallery img { filter: grayscale(90%) brightness(.85); transition: filter .4s, transform .2s; }
 [data-theme="augenrahmen"] .gallery a:hover img,
 [data-theme="augenrahmen"] .gallery a:focus-visible img { filter: none; }
 

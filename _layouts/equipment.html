@@ -19,7 +19,7 @@ layout: default
     {% include diashow-knopf.html %}
     {% if page.image %}
     <div class="gallery gallery-single equipment-hero">
-      <a href="{{ page.image | relative_url }}" class="lightbox"><img src="{{ page.thumb | default: page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}"></a>
+      <a href="{{ page.image | relative_url }}" class="lightbox"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}"></a>
     </div>
     {% if page.image_caption %}<p class="muted small image-caption">{{ page.image_caption }}</p>{% endif %}
     {% if page.image_is_illustration %}{% if page.status == "in-aussicht" %}<p class="muted small" data-i18n="equipment.illustration_prospect">{{ "equipment.illustration_prospect" | t }}</p>{% else %}<p class="muted small" data-i18n="equipment.illustration">{{ "equipment.illustration" | t }}</p>{% endif %}{% endif %}

@@ -1591,7 +1591,7 @@ var NeuFormular = (function () {
   function createMarkdownEditors() {
     var state = aktiv, fields = aktiv.felder.concat(extraBodyFields()).filter(function (f) { return f.markdown && form.elements[f.name]; });
     if (!fields.length || !window.ladeSkripte) return;
-    window.ladeSkripte(["third-party/overtype/overtype.min.js"]).then(function () {
+    window.ladeSkripte(["markdown-blocks.js", "third-party/overtype/overtype.min.js"]).then(function () {
       if (aktiv !== state || !window.OverType) return; // dialog closed or reopened meanwhile
       fields.forEach(function (f) {
         var ta = form.elements[f.name], fold = ta && ta.closest("details");
@@ -1627,6 +1627,8 @@ var NeuFormular = (function () {
       }
     })[0];
     editors.push(editor);
+    // "➕ Baustein": collapsible block, table, contents … (assets/js/markdown-blocks.js)
+    window.MarkdownBlocks.build(field.querySelector(".form-md-head"), function () { return editor.textarea; }, { name: f.name, encrypted: f.name === "secret" });
     var toggle = field.querySelector(".form-md-toggle");
     toggle.addEventListener("click", function () {
       var show = toggle.getAttribute("aria-pressed") !== "true";
