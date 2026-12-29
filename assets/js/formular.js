@@ -78,6 +78,7 @@ var Formular = (function () {
   // treffer(nq, text) → [{ wert, name, typ, person }]; beschreibe(wert) → { name, url, person }.
   // Optional: neu(text) → entry for free input (new tag, address), neuZuerst, leer = true: an empty query (focus)
   // already lists every entry, pagefind = Pagefind full-text search as extra source.
+  // Entries with first: true come before all others (what the form already links, links inside the site).
   // There is no cap on the number of hits: the list scrolls and shows how many there are (#autocomplete-all).
   function passt(nq) { var a = Array.prototype.slice.call(arguments, 1); return !nq || a.some(function (s) { return norm(s).indexOf(nq) >= 0; }); }
   function finde(liste, key, wert) { return liste.filter(function (x) { return x[key] === wert; })[0]; }
@@ -135,6 +136,16 @@ var Formular = (function () {
       beschreibe: function (v) { var p = finde(I("partner"), "name", v); return { name: v, url: p && p.url }; }
     }
   };
+  // Everything on this site a text can link to: { wert (address), name, typ, person } – people, projects, partners with a
+  // page here, then events, posts, devices, pages …
+  function resources() {
+    var seen = {};
+    return I("personen").map(function (p) { return { wert: p.url, name: p.name, typ: "Person", person: p.id }; })
+      .concat(I("projekte").map(function (p) { return { wert: p.url, name: p.name, typ: p.status === "abgeschlossen" ? "Archiv" : "Projekt" }; }))
+      .concat(I("partner").map(function (p) { return { wert: p.url, name: p.name, typ: "Partner" }; }))
+      .concat(I("seiten").map(function (s) { return { wert: s.url, name: s.name, typ: s.typ + (s.datum ? " · " + datumDE(s.datum) : "") }; }))
+      .filter(function (x) { return /^\/(?!\/)/.test(x.wert || "") && !seen[x.wert] && (seen[x.wert] = true); });
+  }
 
   // ---------- chip field ----------
   // A list of values (people, projects, tags, pages …) with autocomplete. Returns the element; element.aktualisiere()
@@ -212,6 +223,7 @@ var Formular = (function () {
       if (!nq) return r;
       var wort = new RegExp("(^|[^a-z0-9])" + nq.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
       function rang(x) {
+        if (x.first) return -1;
         var n = norm(x.name), w = norm(x.wert);
         if (n === nq || w === nq) return 0;
         if (n.indexOf(nq) === 0 || w.indexOf(nq) === 0) return 1;
@@ -536,11 +548,11 @@ var Formular = (function () {
 
   return {
     t: t, esc: esc, norm: norm, slugify: slugify, heute: heute, datumDE: datumDE, el: el, zwei: zwei,
-    cfg: cfg, ladeIndex: ladeIndex, index: function () { return INDEX; },
+    cfg: cfg, ladeIndex: ladeIndex, I: I, index: function () { return INDEX; },
     personen: personen, person: person, avatar: avatar,
     QUELLEN: QUELLEN, chipFeld: chipFeld, dialog: dialog,
     yaml: yaml, yamlText: yamlText, yamlListe: yamlListe, frontMatter: frontMatter, leer: leer,
-    splitFile: splitFile, joinFile: joinFile, yamlValue: yamlValue, yamlLinks: yamlLinks, LINK_KINDS: LINK_KINDS, linkMetadata: linkMetadata,
+    splitFile: splitFile, joinFile: joinFile, yamlValue: yamlValue, yamlLinks: yamlLinks, LINK_KINDS: LINK_KINDS, linkMetadata: linkMetadata, resources: resources, passt: passt,
     githubNeu: githubNeu, githubEdit: githubEdit, githubFile: githubFile, kopierenUndOeffnen: kopierenUndOeffnen
   };
 })();

@@ -57,5 +57,5 @@ test("➕ Baustein: im verschlüsselten Text ohne Bausteine, die HTML brauchen",
   await alice.page.evaluate(() => { document.querySelector('#neu-dialog [name="secret"]').closest("details").open = true; });
   await alice.page.waitFor(() => !!document.querySelector("#form-blocks-secret"), [], { message: "kein Baustein-Menü im verschlüsselten Text" });
   const names = await alice.page.evaluate(() => [...document.querySelectorAll("#form-blocks-secret [data-block]")].map((b) => b.getAttribute("data-block")));
-  assert.deepEqual(names, ["table", "contents", "anchor", "tip"]);
+  assert.deepEqual(names, ["table", "contents", "anchor", "youtube", "tip"]);
 });

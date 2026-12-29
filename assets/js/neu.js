@@ -1587,11 +1587,86 @@ var NeuFormular = (function () {
         direct.addFiles(ta.name);
       }
     };
+    var internal = {
+      name: "internalLink", actionId: "insertInternalLink", title: t("form.internal_link.button", null, "Seite dieser Website verlinken (mit Suche)"),
+      icon: '<svg viewBox="0 0 18 18"><path ' + STROKE + ' d="M2.5,8.5L9,3l6.5,5.5M4.5,7.5V15h4"></path><circle ' + STROKE + ' cx="12" cy="12" r="2.3"></circle><line ' + STROKE + ' x1="13.8" x2="16" y1="13.8" y2="16"></line></svg>',
+      action: function (o) { openLinkSearch(o.editor.textarea); }
+    };
     var i = buttons.indexOf(T.italic);
     buttons.splice(i < 0 ? 2 : i + 1, 0, T.strikethrough, underline);
-    if (T.link) { var li = buttons.indexOf(T.link); buttons.splice(li < 0 ? buttons.length : li + 1, 0, attach); }
-    else buttons.push(attach);
+    if (T.link) { var li = buttons.indexOf(T.link); buttons.splice(li < 0 ? buttons.length : li + 1, 0, internal, attach); }
+    else buttons.push(internal, attach);
     return buttons;
+  }
+  // ---------- link inside the site: search, pick, done ----------
+  // Addresses of everything the form already connects this entry with: its fields and the links in the text
+  function connectedUrls(state) {
+    var out = [], all = F.resources(), add = function (u) { if (u && out.indexOf(u) < 0) out.push(u); };
+    state.felder.forEach(function (f) {
+      if (f.typ !== "chips" || f.name === "same_as") return;
+      [].concat(state.w[f.name] || []).forEach(function (v) { add(f.quelle === "seiten" ? v : F.QUELLEN[f.quelle].beschreibe(v).url); });
+    });
+    var tags = [].concat(state.w.tags || [], state.w.event_tag || []);
+    F.I("projekte").forEach(function (p) { if (p.tag && tags.indexOf(p.tag) >= 0) add(p.url); });
+    BODY_FIELDS.forEach(function (n) {
+      String(state.w[n] || "").replace(/\]\((?:\{\{\s*['"]([^'"]+)['"]\s*\|\s*relative_url\s*\}\}|(\/[^)\s#?]*))/g, function (_, liquid, path) { add(liquid || path); return ""; });
+    });
+    return out.filter(function (u) { return all.some(function (x) { return x.wert === u; }); });
+  }
+  // Connections are public, so a link in the encrypted text is never added. /network/ connects everything anyway.
+  function addLinked(state, url) {
+    var f = state.felder.filter(function (x) { return x.name === "linked"; })[0];
+    if (!f || url === "/network/" || ownAddresses(state.url).indexOf(url) >= 0 || (state.edit && state.edit.rawFields.linked)) return false;
+    if (connectedUrls(Object.assign({}, state, { w: Object.assign({}, state.w, { text: "", secret: "" }) })).indexOf(url) >= 0) return false;
+    state.w.linked = (state.w.linked || []).concat([url]);
+    state.beruehrt.linked = true;
+    form.querySelectorAll(".form-chips-feld").forEach(function (x) { x.aktualisiere(); });
+    nachAenderung();
+    return true;
+  }
+  function openLinkSearch(ta) {
+    var state = aktiv, name = ta.name, range = window.MarkdownBlocks.linkRange(ta.value, ta.selectionStart, ta.selectionEnd), picked = null;
+    var box = F.dialog({ id: "internal-link", klasse: "internal-link", titel: t("form.internal_link.title", null, "🔗 Seite dieser Website verlinken") });
+    var connected = [];
+    var source = {
+      leer: true, pagefind: true,
+      treffer: function (nq) {
+        return F.resources().filter(function (x) { return (nq || connected.indexOf(x.wert) >= 0) && F.passt(nq, x.name, x.wert); }).map(function (x) {
+          return connected.indexOf(x.wert) < 0 ? x : Object.assign({}, x, { first: true, typ: "🔗 " + x.typ });
+        });
+      },
+      beschreibe: function (v) { return { name: v }; }
+    };
+    var field = F.chipFeld({
+      label: range.label ? t("form.internal_link.label_selected", { text: range.label }, "Wohin soll „" + range.label + "“ führen?") : t("form.internal_link.label", null, "Welche Seite?"),
+      hilfe: t("form.internal_link.help", null, "🔗 = mit diesem Eintrag schon verbunden (steht oben). Leeres Suchfeld zeigt nur diese."),
+      quelle: source, einzeln: true, werte: function () { return []; },
+      setze: function (v) { picked = v[0]; },
+      gewaehlt: function () { setTimeout(function () { box.close(); }, 0); }
+    });
+    var body = F.el('<div class="internal-link-body"></div>'), input = field.querySelector("input");
+    body.appendChild(field);
+    box.appendChild(body);
+    box.addEventListener("close", function () {
+      box.remove();
+      if (aktiv !== state) return;
+      if (!picked) { ta.focus(); return; }
+      var hit = F.resources().filter(function (x) { return x.wert === picked; })[0];
+      // Liquid only works in the public text: the encrypted one is rendered in the browser, front matter isn't processed
+      var target = name === "text" ? "{{ '" + picked + "' | relative_url }}" : picked;
+      window.MarkdownBlocks.applyEdit(ta, window.MarkdownBlocks.link(ta.value, range.from, range.to, target, hit ? hit.name : picked));
+      var added = name !== "secret" && addLinked(state, picked);
+      status.textContent = "🔗 " + (added ? t("form.internal_link.added_linked", null, "Link eingefügt und bei „Verknüpft“ eingetragen.") : t("form.internal_link.added", null, "Link eingefügt."));
+    });
+    F.ladeIndex().then(function () {
+      if (!box.open) return;
+      connected = connectedUrls(state);
+      input.dispatchEvent(new Event("input"));
+    });
+    input.value = range.label;
+    box.showModal();
+    input.focus();
+    input.select(); // the term is a suggestion: typing replaces it
   }
   function onEditorKeydown(e, editor) {
     if (!(IS_MAC ? e.metaKey : e.ctrlKey) || e.altKey) return;
@@ -1649,7 +1724,10 @@ var NeuFormular = (function () {
     })[0];
     editors.push(editor);
     // "➕ Baustein": collapsible block, table, contents … (assets/js/markdown-blocks.js)
-    window.MarkdownBlocks.build(field.querySelector(".form-md-head"), function () { return editor.textarea; }, { name: f.name, encrypted: f.name === "secret" });
+    window.MarkdownBlocks.build(field.querySelector(".form-md-head"), function () { return editor.textarea; }, {
+      name: f.name, encrypted: f.name === "secret",
+      insertVideo: direct.canAttach() ? function (address, again) { return direct.addVideo(address, f.name, again); } : null
+    });
     var toggle = field.querySelector(".form-md-toggle");
     toggle.addEventListener("click", function () {
       var show = toggle.getAttribute("aria-pressed") !== "true";
@@ -2117,6 +2195,7 @@ var NeuFormular = (function () {
         if (slot.body === "secret" && isLocked(aktiv)) { direct.askUnlock(); return Promise.resolve(); }
         // public or encrypted, never both
         BODY_FIELDS.forEach(function (n) { if (n !== slot.body && aktiv.w[n]) replaceIn(n, withoutFile(aktiv.w[n], direct.url(p))); });
+        if (p.video) { direct.insertBlock(direct.videoLine(p), slot.body); return Promise.resolve(); } // links to YouTube, never in a gallery
         var line = "![" + p.alt.replace(/[\[\]]/g, "") + "](" + direct.url(p) + ")", t = String(aktiv.w[slot.body] || "").replace(/\s+$/, "");
         // directly under a gallery at the end of the text → same gallery, otherwise a new one
         t = /\n\{: \.gallery[^}]*\}$/.test(t) && /\)\n\{: \.gallery[^}]*\}$/.test(t) ? t.replace(/\n(\{: \.gallery[^}]*\})$/, "\n" + line + "\n$1") : t + (t ? "\n\n" : "") + line + "\n{: .gallery}";
@@ -2332,6 +2411,31 @@ var NeuFormular = (function () {
         }).catch(function (err) { direct.showError(err); });
       });
       input.click();
+    },
+    // ---------- YouTube ("➕ Baustein", assets/js/youtube.js) ----------
+    videoLine: function (p) { return window.YouTubeVideo.markdown(p.alt, direct.url(p), p.video); },
+    // The preview image becomes a photo of the page (uploaded with the pull request, also usable as social preview), the
+    // text gets a linked image. → Promise<message for the menu> ("" = inserted)
+    addVideo: function (address, name, again) {
+      var state = aktiv, folder = direct.folder();
+      return window.ladeSkripte(["youtube.js"]).then(function () {
+        var Y = window.YouTubeVideo, v = Y.parse(address);
+        if (!v) return t("form.blocks.youtube_invalid", null, "Das ist keine Adresse eines YouTube-Videos.");
+        if (!direct.active()) {
+          direct.connectDialog(again);
+          return t("form.blocks.youtube_connect", null, "Das Vorschaubild geht mit dem Pull Request hoch – dafür bitte zuerst mit GitHub verbinden.");
+        }
+        return Promise.all([Y.preview(v.id), Y.meta(v.id), direct.nextNumber(folder)]).then(function (r) {
+          if (aktiv !== state) return "";
+          if (!r[0]) return t("form.blocks.youtube_missing", null, "YouTube kennt dieses Video nicht (gelöscht oder privat?).");
+          var p = { folder: folder, name: F.zwei(r[2]) + ".jpg", full: r[0].full, thumb: r[0].thumb, alt: Y.description(r[1]), preview: URL.createObjectURL(r[0].full), video: v.url };
+          state.photos.push(p);
+          direct.insertBlock(direct.videoLine(p), name);
+          direct.showPhotos();
+          status.textContent = "▶ " + t("form.blocks.youtube_added", null, "Video eingefügt – die Beschreibung in [ ] gern anpassen. Das Vorschaubild geht mit dem Pull Request hoch.");
+          return "";
+        });
+      }).catch(function () { return t("form.blocks.youtube_failed", null, "YouTube war nicht erreichbar – bitte noch einmal versuchen (vielleicht blockiert eine Browser-Erweiterung die Anfrage)."); });
     },
     // ---------- attachments (📎) ----------
     fileFolder: function () { return direct.folder().replace(/^assets\/images\//, "assets/dateien/"); },
@@ -3207,6 +3311,8 @@ var NeuFormular = (function () {
   function withoutFile(text, url) {
     var target = "\\[([^\\]]*)\\]\\(" + url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\)";
     if (!new RegExp(target).test(text)) return text;
+    // a linked preview image (YouTube) goes with its link
+    text = text.replace(new RegExp("\\[!" + target + "\\]\\([^)\\s]*\\)", "g"), "![](" + url + ")");
     var ownLine = new RegExp("^\\s*(?:[-*+]\\s+|\\d+\\.\\s+)?!?" + target + "\\s*$"), inline = new RegExp("(!?)" + target, "g");
     var lines = text.split("\n").filter(function (l) { return !ownLine.test(l); })
       .map(function (l) { return l.replace(inline, function (all, image, label) { return image ? "" : label; }); });

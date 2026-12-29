@@ -601,6 +601,14 @@ form:
   new_files: Neue Dateien
   files_title: Dateien
   files_photos_title: Fotos und Dateien
+  internal_link:
+    button: "Seite dieser Website verlinken (mit Suche)"
+    title: "🔗 Seite dieser Website verlinken"
+    label: "Welche Seite?"
+    label_selected: "Wohin soll „{text}“ führen?"
+    help: "🔗 = mit diesem Eintrag schon verbunden (steht oben). Leeres Suchfeld zeigt nur diese."
+    added: "Link eingefügt."
+    added_linked: "Link eingefügt und bei „Verknüpft“ eingetragen."
   blocks:
     button: "➕ Baustein"
     button_title: "Aufklappbare Blöcke, Tabellen, Inhaltsverzeichnis … einfügen"
@@ -619,6 +627,17 @@ form:
     anchor: "Sprungmarke"
     anchor_help: "Gibt der Überschrift am Cursor einen Namen. Link dorthin: [Text](#name)"
     anchor_heading: "Überschrift"
+    youtube: "YouTube-Video"
+    youtube_help: "Link einfügen – Vorschaubild und Titel kommen automatisch dazu."
+    youtube_label: "Adresse des YouTube-Videos"
+    youtube_insert: "Einfügen"
+    youtube_privacy: "Holt Bild und Titel einmal von YouTube. Auf der Seite liegt dann nur das Bild, das Video ist verlinkt."
+    youtube_loading: "⏳ Hole Vorschaubild und Titel …"
+    youtube_invalid: "Das ist keine Adresse eines YouTube-Videos."
+    youtube_connect: "Das Vorschaubild geht mit dem Pull Request hoch – dafür bitte zuerst mit GitHub verbinden."
+    youtube_missing: "YouTube kennt dieses Video nicht (gelöscht oder privat?)."
+    youtube_failed: "YouTube war nicht erreichbar – bitte noch einmal versuchen (vielleicht blockiert eine Browser-Erweiterung die Anfrage)."
+    youtube_added: "Video eingefügt – die Beschreibung in [ ] gern anpassen. Das Vorschaubild geht mit dem Pull Request hoch."
     tip: "Tipp"
     tip_help: "Absatz mit Symbol und fettem Stichwort am Anfang."
     tip_body: "Was man sich merken sollte."
@@ -788,6 +807,7 @@ microdata:
   social_source_default: "Standardbild der Website – mit social_media_preview_image lässt sich ein eigenes wählen"
 
 files:
+  youtube: "▶ Video auf YouTube ansehen"
   title: "📎 Dateien"
 
 modell3d:

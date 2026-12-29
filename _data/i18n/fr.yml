@@ -594,6 +594,14 @@ form:
   new_files: Nouveaux fichiers
   files_title: Fichiers
   files_photos_title: Photos et fichiers
+  internal_link:
+    button: "Créer un lien vers une page du site (avec recherche)"
+    title: "🔗 Lien vers une page de ce site"
+    label: "Quelle page ?"
+    label_selected: "Où doit mener « {text} » ?"
+    help: "🔗 = déjà lié à cette entrée (en tête de liste). Une recherche vide n’affiche que ces pages."
+    added: "Lien inséré."
+    added_linked: "Lien inséré et ajouté sous « Verknüpft »."
   blocks:
     button: "➕ Bloc"
     button_title: "Insérer des blocs repliables, des tableaux, un sommaire …"
@@ -612,6 +620,17 @@ form:
     anchor: "Ancre"
     anchor_help: "Donne un nom au titre où se trouve le curseur. Lien : [Texte](#nom)"
     anchor_heading: "Titre"
+    youtube: "Vidéo YouTube"
+    youtube_help: "Collez un lien – l’image d’aperçu et le titre s’ajoutent tout seuls."
+    youtube_label: "Adresse de la vidéo YouTube"
+    youtube_insert: "Insérer"
+    youtube_privacy: "L’image et le titre sont demandés une seule fois à YouTube. La page ne contient ensuite que l’image, avec un lien vers la vidéo."
+    youtube_loading: "⏳ Récupération de l’image et du titre …"
+    youtube_invalid: "Ce n’est pas l’adresse d’une vidéo YouTube."
+    youtube_connect: "L’image d’aperçu est envoyée avec la pull request – connectez-vous d’abord à GitHub."
+    youtube_missing: "YouTube ne connaît pas cette vidéo (supprimée ou privée ?)."
+    youtube_failed: "YouTube est injoignable – veuillez réessayer (une extension du navigateur bloque peut-être la requête)."
+    youtube_added: "Vidéo insérée – n’hésitez pas à adapter la description entre [ ]. L’image d’aperçu est envoyée avec la pull request."
     tip: "Astuce"
     tip_help: "Un paragraphe qui commence par un symbole et un mot-clé en gras."
     tip_body: "Ce qu’il faut retenir."
@@ -780,6 +799,7 @@ microdata:
   social_source_default: "Image par défaut du site – social_media_preview_image permet d’en choisir une autre"
 
 files:
+  youtube: "▶ Voir la vidéo sur YouTube"
   title: "📎 Fichiers"
 
 modell3d:
