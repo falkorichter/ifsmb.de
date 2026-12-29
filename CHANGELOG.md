@@ -7,6 +7,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 ## [Unreleased]
 
 ### Hinzugefügt
+- **„🪞 Auch auf …“:** Teamprofile, Geräte und Partnerseiten mit `same_as` zeigen im Kopf einen Link zur selben Sache auf der anderen Website (`_includes/same-as-links.html`); bisher stand das nur in der Box „🤖 Maschinenlesbar“.
 - **Teilprojekte im Teamprofil verschachtelt:** Unter „Persönliche Projekte“ und „Projekte im Institut“ stehen Teilprojekte (`part_of`) als Liste im Kasten ihres übergeordneten Projekts, über mehrere Ebenen (`_includes/member-project-cards.html`, `_includes/sub-project-list.html`), statt als eigener Kasten.
 - **Teamprofile zum Auf- und Zuklappen:** Jeder Abschnitt (Projekte, Blog, Herausforderungen, Termine, Ausstattung …) lässt sich an der Überschrift öffnen und schließen und zeigt die Zahl der Einträge. Abschnitte mit mehr als 8 Einträgen sind anfangs zu; Links wie `/team/<name>/#persoenlicher-blog` öffnen den passenden Abschnitt (`_includes/profile-section-head.html`, `assets/js/profile-sections.js`).
 - **Verschlüsselte Dateien löschen:** Nach dem Entsperren listet das ✏️-Formular auch verschlüsselte Fotos und Dateien (🔒, mit echtem Namen). ✕ oder das Löschen der Zeile im Text entfernt die `.blob`-Datei und ihren Eintrag im selben Pull Request, „↩︎ Zurückholen“ macht es rückgängig. Der Pull Request nennt nur die Anzahl. In der Git-Historie bleibt die Datei, weiter verschlüsselt.

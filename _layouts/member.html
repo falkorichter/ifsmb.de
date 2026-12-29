@@ -12,6 +12,7 @@ layout: default
       <div>
         <h1>{{ page.title }}</h1>
         {% if page.role %}<p class="lead">{{ page.role }}</p>{% endif %}
+        {% include same-as-links.html of=page %}
         {% if page.photo and page.photo_credit %}<p class="photo-credit"><span data-i18n="team.photo_credit">{{ "team.photo_credit" | t }}</span> {{ page.photo_credit }}</p>{% endif %}
         {%- comment -%}links without a kind (GitHub, website …) are shown here; links with a `category` appear below in
           „Verbindungen“, in the group of their kind (_includes/verbindungen.html){%- endcomment -%}
