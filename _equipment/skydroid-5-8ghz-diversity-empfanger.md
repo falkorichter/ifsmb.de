@@ -24,4 +24,5 @@ Das Gerät wird an Opa Andi ausgeliehen.
 ![Anschlüsse unten (Micro USB)](/assets/images/ausstattung/skydroid-5-8ghz-diversity-empfanger/02.jpg)
 ![Verpackung](/assets/images/ausstattung/skydroid-5-8ghz-diversity-empfanger/03.jpg)
 ![Mit passendem Micro USB auf USB-C Kabel für den portablen Einsatz](/assets/images/ausstattung/skydroid-5-8ghz-diversity-empfanger/04.jpg)
+![Label unten](/assets/images/ausstattung/skydroid-5-8ghz-diversity-empfanger/05.jpg)
 {: .gallery}
