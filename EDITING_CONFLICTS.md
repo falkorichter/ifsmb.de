@@ -26,12 +26,14 @@ Umgesetzt mit PR #118 (Integrations-Branch `editing-polish`), jeweils mit End-to
 | K01, K02, K06 (veralteter Tab) | beim Senden neu nach offenen PRs zur Datei suchen → „In #N mitschicken“ / „Trotzdem eigener Pull Request“ | ✅ |
 | K25 | Fotonummern berücksichtigen Dateien in offenen PRs (`namesInOpenPulls`) | ✅ |
 | K26 | umziehende Fotos bekommen freie Nummern im neuen Ordner (`direct.relocate`) | ✅ |
+| K33 | PR hat die Datei umbenannt → das Formular arbeitet dort an der neuen Datei weiter (`direct.readFollowing`, `GitHubApi.findRenamed`) | ✅ |
+| K36 | auf `main` umbenannt → die Änderung landet in der neuen Datei; gelöscht → Senden stoppt mit Hinweis | ✅ (Löschen: nur Meldung) |
 | K37–K40 | Fehler mit Art (`err.kind`) und deutscher Meldung, „🔑 Neu verbinden“ | ☑️ (im Browser gegen eine Attrappe geprüft) |
 | K41 | PR anlegen scheitert nach dem Branch → nächstes Senden setzt fort (`finishPullRequest`), kein zweiter Branch | ✅ |
 | K42 | Antwort verloren → `finishPullRequest` findet den PR über den Branch | ☑️ |
 | K46 | neu verlinkte Fotos, die es nicht gibt → Senden stoppt mit Hinweis (`direct.checkMissingImages`) | ✅ |
 
-**Noch offen:** K13 (zwei Tabs), K20/K21 (Entwurf ohne Token / Verwerfen rückgängig), K22–K24 (neue Dateien: „dort weitermachen“), K30, K31 (PR-Branch hinter `main` aktualisieren), K32–K36 (mehrere PRs, Umbenennen/Löschen, Fork-Hinweis, Datei auf `main` gelöscht – teils mit Meldung abgedeckt), K43/K44 (Wiederaufnahme nach Neuladen: `pending` liegt nur im Speicher), K47/K48. Außerdem: Text wird zeilenweise statt absatzweise zusammengeführt (Nachbarzeilen = Konflikt, wie bei git).
+**Noch offen:** K13 (zwei Tabs), K20/K21 (Entwurf ohne Token / Verwerfen rückgängig), K22–K24 (neue Dateien: „dort weitermachen“), K30, K31 (PR-Branch hinter `main` aktualisieren), K32, K34, K35 (mehrere PRs, Löschen im PR, Fork-Hinweis – teils mit Meldung abgedeckt), K43/K44 (Wiederaufnahme nach Neuladen: `pending` liegt nur im Speicher), K47/K48. Außerdem: Text wird zeilenweise statt absatzweise zusammengeführt (Nachbarzeilen = Konflikt, wie bei git).
 
 ## Inhalt
 

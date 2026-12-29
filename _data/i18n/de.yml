@@ -643,6 +643,21 @@ form:
   recycle_confirm_new: "🚀 Eigenen neuen Pull Request"
   recycle_confirm_cancel: "Abbrechen"
   recycle_cancelled: "Nicht gesendet."
+  rename:
+    button: "🔀 Adresse ändern"
+    warning: "Die Seite bekommt eine neue Adresse. Die alte leitet weiter, und Verweise auf anderen Seiten werden im selben Pull Request angepasst."
+    label: "Neuer Name in der Adresse"
+    apply: "Übernehmen"
+    cancel: "Abbrechen"
+    undo: "↩︎ Rückgängig"
+    done_html: "🔀 Neue Adresse: {to} – {from} leitet dorthin weiter."
+    done_new_html: "🔀 Neue Adresse: {to}"
+    empty: "Bitte einen Namen eingeben."
+    same: "So heißt die Seite schon."
+    taken: "Die Datei {path} gibt es schon – bitte einen anderen Namen wählen."
+    no_index: "Die Liste der Verweise ließ sich nicht laden – bitte nochmal senden."
+    step: "Verweise auf die alte Adresse anpassen …"
+    moved_in_pr: "In #{number} heißt die Datei jetzt {path} – du bearbeitest sie dort."
   recycle_choose: Pull Request auswählen
   submit_pr_recycle: "♻️ An #{number} anhängen"
   fill_in: Bitte „{field}“ ausfüllen.

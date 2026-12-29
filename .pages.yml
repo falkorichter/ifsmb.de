@@ -267,6 +267,11 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: old_urls
+        label: Alte Adressen (optional)
+        description: Adressen, die diese Seite vor einer Umbenennung hatte, z. B. /projects/alter-name/ – sie leiten hierher weiter. Füllt „🔀 Adresse ändern“ im ✏️-Formular von selbst aus.
+        type: string
+        list: true
       - name: follow_up
         label: Wiedervorlage (optional)
         description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
@@ -364,6 +369,11 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: old_urls
+        label: Alte Adressen (optional)
+        description: Adressen, die diese Seite vor einer Umbenennung hatte, z. B. /projects/alter-name/ – sie leiten hierher weiter. Füllt „🔀 Adresse ändern“ im ✏️-Formular von selbst aus.
+        type: string
+        list: true
       - name: follow_up
         label: Wiedervorlage (optional)
         description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
@@ -617,6 +627,11 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: old_urls
+        label: Alte Adressen (optional)
+        description: Adressen, die diese Seite vor einer Umbenennung hatte, z. B. /projects/alter-name/ – sie leiten hierher weiter. Füllt „🔀 Adresse ändern“ im ✏️-Formular von selbst aus.
+        type: string
+        list: true
       - name: follow_up
         label: Wiedervorlage (optional)
         description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.
@@ -773,6 +788,11 @@ content:
         label: Kurzlink (optional)
         description: Die Seite ist zusätzlich unter /s/<code>/ erreichbar, z. B. ktg → /s/ktg/. Nur Buchstaben, Ziffern, - und _; jeder Code nur einmal.
         type: string
+      - name: old_urls
+        label: Alte Adressen (optional)
+        description: Adressen, die diese Seite vor einer Umbenennung hatte, z. B. /projects/alter-name/ – sie leiten hierher weiter. Füllt „🔀 Adresse ändern“ im ✏️-Formular von selbst aus.
+        type: string
+        list: true
       - name: follow_up
         label: Wiedervorlage (optional)
         description: Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Beim Bearbeiten im ✏️-Formular fragt die Website dann, ob es eine weitere Wiedervorlage gibt oder ob es sich erledigt hat.

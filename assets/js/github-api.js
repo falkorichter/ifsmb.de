@@ -244,9 +244,29 @@ var GitHubApi = (function () {
         return pr.files.some(function (f) { return f.filename === path || f.previous_filename === path; });
       }).map(function (pr) {
         var f = pr.files.filter(function (x) { return x.filename === path || x.previous_filename === path; })[0];
-        return { number: pr.number, title: pr.title, url: pr.url, branch: pr.branch, user: pr.user, sameRepo: pr.sameRepo, status: f.status };
+        return { number: pr.number, title: pr.title, url: pr.url, branch: pr.branch, user: pr.user, sameRepo: pr.sameRepo, status: f.status, path: f.filename };
       });
     });
+  }
+  // A file that is no longer there at ref (branch or commit): was it renamed? The newest commit that touched the path tells.
+  // GitHub only reports a rename if the content stayed similar – otherwise look for the page's uuid among the files the
+  // same commit added. → new path or null
+  function findRenamed(path, ref, uuid) {
+    var r = "/repos/" + repo(), folder = path.slice(0, path.lastIndexOf("/") + 1);
+    function step(now, left) {
+      return call("GET", r + "/commits?sha=" + encodeURIComponent(ref || baseBranch()) + "&path=" + encodeURIComponent(now) + "&per_page=1").then(function (list) {
+        return list && list[0] ? call("GET", r + "/commits/" + list[0].sha) : null;
+      }).then(function (commit) {
+        var files = (commit && commit.files) || [];
+        var hit = files.filter(function (f) { return f.status === "renamed" && f.previous_filename === now; })[0]
+          || (uuid && files.filter(function (f) { return f.status === "added" && f.filename.indexOf(folder) === 0 && String(f.patch || "").indexOf("+uuid: " + uuid) >= 0; })[0]);
+        if (!hit) return null;
+        if (left <= 0) return hit.filename;
+        // renamed again after that?
+        return readFile(hit.filename, ref).then(function (text) { return text != null ? hit.filename : step(hit.filename, left - 1); });
+      });
+    }
+    return step(path, 3).catch(function (e) { if (e.kind === "permission" || e.kind === "notfound") return null; throw e; });
   }
   // file names inside folder that open pull requests add (photo numbers must not collide with them)
   function namesInOpenPulls(folder) {
@@ -429,7 +449,7 @@ var GitHubApi = (function () {
   return {
     token: token, setToken: setToken, logout: logout, connected: connected, tokenUrl: tokenUrl, repo: repo,
     canPushKnown: canPushKnown, ensureFork: ensureFork, compareUrl: compareUrl,
-    whoAmI: whoAmI, readFile: readFile, readBinaryFile: readBinaryFile, listFolder: listFolder, openPullsForFile: openPullsForFile, openPulls: openPulls,
+    whoAmI: whoAmI, readFile: readFile, readBinaryFile: readBinaryFile, listFolder: listFolder, openPullsForFile: openPullsForFile, findRenamed: findRenamed, openPulls: openPulls,
     namesInOpenPulls: namesInOpenPulls, lastOwnPull: lastOwnPull, ownFormPulls: ownFormPulls, getPull: getPull, headSha: headSha, createPullRequest: createPullRequest,
     finishPullRequest: finishPullRequest, pullMergeState: pullMergeState, commitChecks: commitChecks, openIssues: openIssues,
     assignIssue: assignIssue

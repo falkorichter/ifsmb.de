@@ -350,6 +350,20 @@ Eine Seite mit `short_link` im Front Matter ist zusätzlich unter `/s/<code>/` e
 
 Jeder Code nur einmal (sonst Build-Fehler).
 
+## Umbenannte Seiten (alte Adressen)
+
+Der Dateiname bestimmt die Adresse. `old_urls` nennt die Adressen, die eine Seite vor einer Umbenennung hatte; `_plugins/alte_adressen.rb` leitet sie weiter, samt der deutschen Form (`/projekte/…`) und Kopien der Feeds.
+
+```
+ _projects/hikmicro-app-bauen.md
+   old_urls: [/projects/thermalmaster-app-bauen/]
+
+ /projects/thermalmaster-app-bauen/  ──►  /projects/hikmicro-app-bauen/
+ /projekte/thermalmaster-app-bauen/  ──►  /projects/hikmicro-app-bauen/
+```
+
+„🔀 Adresse ändern“ im ✏️-Formular (Beiträge, Projekte, Geräte, Herausforderungen) trägt das Feld ein und passt im selben Commit an, was den alten Namen nennt: `linked` und Links im Text, bei Projekten auch `part_of`, `related`, `projects`, die Todo-Dateien und – wenn `event_tag` gleich dem Dateinamen war – `tags` und `_data/tags.yml`. Welche Dateien das sind, steht in `/source/references.json` (`_plugins/reference_index.rb`). `_scripts/check_old_names.rb` meldet Verbindungen, die noch den alten Namen nutzen. Jede alte Adresse nur bei einer Seite (sonst Build-Fehler).
+
 ## Sichtbarkeit
 
 ```

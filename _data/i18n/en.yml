@@ -635,6 +635,21 @@ form:
   recycle_confirm_new: "🚀 Open a new pull request"
   recycle_confirm_cancel: "Cancel"
   recycle_cancelled: "Not sent."
+  rename:
+    button: "🔀 Change address"
+    warning: "The page gets a new address. The old one redirects to it, and references on other pages are updated in the same pull request."
+    label: "New name in the address"
+    apply: "Apply"
+    cancel: "Cancel"
+    undo: "↩︎ Undo"
+    done_html: "🔀 New address: {to} – {from} redirects there."
+    done_new_html: "🔀 New address: {to}"
+    empty: "Please enter a name."
+    same: "The page already has this name."
+    taken: "The file {path} already exists – please choose another name."
+    no_index: "Could not load the list of references – please send again."
+    step: "Updating references to the old address …"
+    moved_in_pr: "In #{number} the file is now called {path} – you are editing it there."
   recycle_choose: Choose pull request
   submit_pr_recycle: "♻️ Add to #{number}"
   fill_in: Please fill in “{field}”.

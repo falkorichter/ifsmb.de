@@ -13,6 +13,7 @@ const BEISPIEL_CHIPS = {
   stichworte: ["ktg", "3d-drucker"],
   seiten: ["/projects/3d-druck-ag-ktg/", "/calendar/"],
   partner: ["Kurt-Tucholsky-Grundschule", "35services e.V."],
+  ownUrls: ["/projects/alter-name/", "/equipment/noch-ein-name/"],
   urls: ["https://35services.ifsmb.de/team/falko-richter/", "https://example.org/pfad/?x=1"]
 };
 

@@ -35,6 +35,12 @@ jobs:
         run: ruby _scripts/uuids_ergaenzen.rb --pruefen
       - name: Formulare und Pages-CMS-Felder testen
         run: ruby _scripts/test_formulare.rb
+      - name: Verbindungen auf umbenannte Seiten prüfen
+        run: ruby _scripts/check_old_names.rb
+      - name: Umbenennen (Verweise anpassen, Weiterleitungen) testen
+        run: |
+          node --test _scripts/test_rename.js
+          ruby _scripts/test_old_urls.rb
       - name: Links zu verbundenen Instanzen (Föderation) testen
         run: ruby _scripts/test_federation_links.rb
       - name: Mehrere Instanzen (Überschreibungen, ifpage) testen

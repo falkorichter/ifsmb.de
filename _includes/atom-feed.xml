@@ -28,7 +28,9 @@
     <title>{{ po.title | xml_escape }}</title>
     <link href="{{ site.url }}{{ po.url }}"/>
     <updated>{{ po.date | date_to_xmlschema }}</updated>
-    <id>{{ site.url }}{{ po.id }}</id>
+    {%- comment -%} a renamed post keeps the id of its first address, or feed readers show it as new {%- endcomment -%}
+    {%- assign first_url = po.old_urls | first %}
+    <id>{{ site.url }}{% if first_url %}{{ first_url | append: "|" | remove: "/|" }}{% else %}{{ po.id }}{% endif %}</id>
     {%- assign au_slugs = po.author | join: "," | split: "," -%}
     {%- for s in au_slugs %}{% assign am = site.team | where: "slug", s | first %}
     <author><name>{{ am.title | default: s | xml_escape }}</name>{% if am %}<uri>{{ site.url }}{{ am.url }}</uri>{% endif %}</author>

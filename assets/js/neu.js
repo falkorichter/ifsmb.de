@@ -145,6 +145,12 @@ var NeuFormular = (function () {
   var wiedervorlage = function () {
     return datum("follow_up", "📅 Wiedervorlage", { mehr: true, hilfe: "Ein Datum, an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/. Leer = keine Wiedervorlage." });
   };
+  // addresses this page had before its file was renamed – they redirect here (_plugins/alte_adressen.rb). A type with this
+  // field can be renamed in the ✏️ form (direct.showRename)
+  var oldUrls = function () {
+    return chips("old_urls", "🔀 Alte Adressen (leiten hierher weiter)", "ownUrls", { mehr: true, platzhalter: "/projects/alter-name/",
+      hilfe: "Adressen vor einer Umbenennung – „🔀 Adresse ändern“ trägt sie von selbst ein." });
+  };
   var socialBild = function () { return text("social_media_preview_image", "Social-Media-Vorschaubild (1200×630 px)", { mehr: true, platzhalter: "/assets/images/og-….jpg – leer = erstes Bild oder Standard" }); };
 
   // ---------- values ----------
@@ -197,6 +203,7 @@ var NeuFormular = (function () {
       text("image", "Titelbild", { mehr: true, platzhalter: "/assets/images/projekte/<name>/01.jpg – ohne Metadaten" }),
       socialBild(),
       kurzlink(),
+      oldUrls(),
       wiedervorlage(),
       themeField()
     ];
@@ -220,6 +227,7 @@ var NeuFormular = (function () {
         text("original_site", "Original-Website", { mehr: true, platzhalter: "z. B. 35services.de" }),
         socialBild(),
         kurzlink(),
+        oldUrls(),
         wiedervorlage(),
         themeField()
       ]
@@ -291,6 +299,7 @@ var NeuFormular = (function () {
         gleicheSache(),
         socialBild(),
         kurzlink(),
+        oldUrls(),
         wiedervorlage(),
         themeField()
       ],
@@ -322,6 +331,7 @@ var NeuFormular = (function () {
         feld("langtext", "solution", "Lösung (Markdown)", { mehr: true, markdown: true, zeilen: 4 }),
         socialBild(),
         kurzlink(),
+        oldUrls(),
         wiedervorlage(),
         themeField()
       ]
@@ -437,7 +447,7 @@ var NeuFormular = (function () {
   var EDIT_HASH = /^#(bearbeiten|edit)$/; // <page>#bearbeiten opens the edit form directly (_includes/edit-buttons.html)
   var d = null, form, links, mehrBox, vorschau, socialBox, socialImg, socialTitel, socialBeschr, dateiInput, ordnerEl, status, hinweisEl, vorlageLink;
   var aktiv = null; // { typ, schema, w (values), beruehrt (edited by hand), schluessel, gesendet, felder, edit, path }
-  var stepsEl, discardBtn, submitBtn, githubBtn, fotosBtn, fotosEl, filesBtn, filesEl, recycleBox;
+  var stepsEl, discardBtn, submitBtn, githubBtn, fotosBtn, fotosEl, filesBtn, filesEl, recycleBox, renameEl;
 
   function alleFelder(schema) {
     return schema.felder.reduce(function (a, z) { return a.concat(z); }, []).concat([{ name: "datei", intern: true, folgt: schema.datei }]);
@@ -477,7 +487,7 @@ var NeuFormular = (function () {
         wDraft = Object.assign({}, aktiv.w, { encrypted: !!block, text: c.unreadable ? block : block ? composeBody(c.parts, aktiv.w.text, block) : publicText(aktiv) });
         delete wDraft.secret;
       }
-      localStorage.setItem(aktiv.schluessel, JSON.stringify({ w: wDraft, beruehrt: aktiv.beruehrt, source: aktiv.edit && aktiv.edit.source, pr: aktiv.prBase || null, savedAt: Date.now() }));
+      localStorage.setItem(aktiv.schluessel, JSON.stringify({ w: wDraft, beruehrt: aktiv.beruehrt, source: aktiv.edit && aktiv.edit.source, pr: aktiv.prBase || null, rename: aktiv.rename || null, savedAt: Date.now() }));
     } catch (e) { /* storage blocked */ }
   }
   function ladeEntwurf() {
@@ -1002,7 +1012,7 @@ var NeuFormular = (function () {
       '<form class="neu-form" autocomplete="off">'
       + '<div class="neu-spalten"><div class="neu-links"><p class="neu-hinweis muted small"></p><div class="neu-felder"></div>'
       + '<details class="neu-mehr"><summary>' + esc(t("form.more_fields", null, "Weitere Felder")) + '</summary><div class="neu-felder"></div></details></div>'
-      + '<aside class="neu-rechts"><label class="form-feld"><span></span><span class="neu-pfad"><code></code><input name="datei" type="text" required spellcheck="false"></span></label>'
+      + '<aside class="neu-rechts"><label class="form-feld"><span></span><span class="neu-pfad"><code></code><input name="datei" type="text" required spellcheck="false"></span></label><div class="form-rename small" data-rename-box hidden></div>'
       + '<pre class="neu-vorschau" aria-label="' + esc(t("form.file_preview", null, "Vorschau der Datei")) + '"></pre>'
       + '<details class="neu-social" open><summary>' + esc(t("form.social_preview", null, "Social-Media-Vorschau (WhatsApp, Signal, X …)")) + '</summary>'
       + '<div class="neu-social-karte"><img class="neu-social-bild" src="/assets/images/og-preview.jpg" alt="" loading="lazy">'
@@ -1057,6 +1067,11 @@ var NeuFormular = (function () {
       var x = e.target.closest("[data-existing-remove]"); if (x) direct.removeExisting(+x.getAttribute("data-existing-remove"));
       var u = e.target.closest("[data-existing-undo]"); if (u) direct.undoRemoveExisting(+u.getAttribute("data-existing-undo"));
     });
+    renameEl = d.querySelector("[data-rename-box]");
+    renameEl.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-rename]"); if (b) direct.renameAction(b.getAttribute("data-rename"));
+    });
+    renameEl.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.matches("[data-rename-name]")) direct.renameAction("apply"); });
     fotosEl.addEventListener("click", function (e) {
       var b = e.target.closest("[data-photo-remove]"); if (b) { direct.removePhoto(+b.getAttribute("data-photo-remove")); return; }
       var t = e.target.closest("[data-toggle]"); if (t) direct.toggle(+t.closest("[data-photo]").getAttribute("data-photo"), t.getAttribute("data-toggle"));
@@ -1086,6 +1101,7 @@ var NeuFormular = (function () {
         aktiv.w = JSON.parse(JSON.stringify(aktiv.edit.w0));
         aktiv.beruehrt = allTouched();
         aktiv.followUpAnswered = false;
+        aktiv.rename = null; aktiv.renameOpen = false;
         if (aktiv.crypto) {
           var before = aktiv.crypto;
           initCryptoState(aktiv, true);
@@ -1495,7 +1511,8 @@ var NeuFormular = (function () {
     if (frage) links.insertBefore(baueWiedervorlageFrage(), links.firstChild);
     mehrBox.hidden = !mehrFelder.children.length;
     mehrBox.open = aktiv.felder.some(function (f) { return f.mehr && !(frage && f.name === "follow_up") && !F.leer(aktiv.w[f.name]); });
-    dateiInput.value = aktiv.w.datei;
+    dateiInput.value = aktiv.rename ? aktiv.rename.path.split("/").pop() : aktiv.w.datei;
+    direct.showRename();
     aktiv.felder.forEach(function (f) { if (f.liste) fuelleListe(f.liste); });
     createMarkdownEditors();
     zeigeLogo();
@@ -1683,7 +1700,7 @@ var NeuFormular = (function () {
       vorschau.innerHTML = text.split("\n").map(function (line, i) { return marked[i] ? '<mark class="changed-line">' + esc(line || " ") + "</mark>" : esc(line); }).join("\n");
       // a change that only deletes lines marks nothing in the new text – compare the whole text
       // a new logo file under the same name changes no line of the YAML, but is a change (#574)
-      var changed = count > 0 || text !== aktiv.edit.source.replace(/\r\n/g, "\n") || !!direct.pendingLogo();
+      var changed = count > 0 || text !== aktiv.edit.source.replace(/\r\n/g, "\n") || !!direct.pendingLogo() || !!aktiv.rename;
       submitBtn.disabled = !changed;
       submitBtn.title = changed ? "" : t("form.unchanged_short", null, "Noch nichts geändert");
     } else vorschau.textContent = text;
@@ -1834,7 +1851,9 @@ var NeuFormular = (function () {
       box.onclick = function (e) {
         if (!e.target.closest("[data-pr-leave]")) return;
         // keep the form as it is; base stays the PR's state, so on submit only MY changes are merged onto main
-        aktiv.prBase = null; box.remove(); direct.update(); speichereEntwurf();
+        aktiv.prBase = null; aktiv.path = aktiv.mainPath; aktiv.w.datei = aktiv.path.split("/").pop(); // a rename in that PR stays there
+        dateiInput.value = (aktiv.rename ? aktiv.rename.path : aktiv.path).split("/").pop();
+        box.remove(); direct.update(); speichereEntwurf();
         status.textContent = "Ok – es wird ein eigener Pull Request nur mit deinen Änderungen.";
       };
       direct.update();
@@ -1845,11 +1864,15 @@ var NeuFormular = (function () {
       if (state.pickingUp || (state.prBase && state.prBase.number === pr.number)) return; // already (being) picked up
       state.pickingUp = true;
       status.textContent = "Lade den Stand aus #" + pr.number + " …";
-      Promise.all([GitHubApi.readFile(state.path, pr.branch), withMerge()]).then(function (res) {
-        var theirs = res[0];
+      Promise.all([direct.readFollowing(state.path, pr.branch, state.w.uuid), withMerge()]).then(function (res) {
+        var theirs = res[0].text, moved = res[0].path !== state.path;
         if (aktiv !== state) return;
         if (theirs == null) throw new Error("Die Datei gibt es im Branch von #" + pr.number + " nicht.");
         state.prBase = { number: pr.number, url: pr.url, branch: pr.branch };
+        if (moved) {
+          direct.followTo(state, res[0].path);
+          text = t("form.rename.moved_in_pr", { number: pr.number, path: state.path }, "In #" + pr.number + " heißt die Datei jetzt " + state.path + " – du bearbeitest sie dort.");
+        }
         var r = mergeSources(base, mine, theirs, secretChanged(state));
         if (r.conflicts.length) { direct.showConflicts(r, theirs, "#" + pr.number); direct.showPrMode(text); return; }
         direct.rebase(theirs, r.build());
@@ -2142,6 +2165,117 @@ var NeuFormular = (function () {
       direct.showPhotos();
       direct.showFiles();
       direct.showRecycling();
+      direct.showRename();
+    },
+    // ---------- 🔀 renaming: another file name = another address (assets/js/rename.js) ----------
+    // state.rename = { path (new), url (old address), newUrl, published (old address is live), before (old_urls, event_tag) }
+    // until it is sent; state.path stays the file as it is on the target branch. Photos stay in their folder.
+    canRename: function () { return !!(aktiv && aktiv.edit && aktiv.felder.some(function (f) { return f.name === "old_urls"; })); },
+    showRename: function (error) {
+      if (!renameEl) return;
+      renameEl.hidden = !direct.canRename();
+      if (renameEl.hidden) { renameEl.innerHTML = ""; return; }
+      var state = aktiv, rn = state.rename, typed = renameEl.querySelector("[data-rename-name]");
+      function button(action, text, cls) { return '<button type="button" class="btn btn-small' + (cls || "") + '" data-rename="' + action + '">' + esc(text) + "</button>"; }
+      if (rn) {
+        renameEl.innerHTML = "<p>" + (rn.published
+          ? t("form.rename.done_html", { from: "<code>" + esc(rn.url) + "</code>", to: "<code>" + esc(rn.newUrl) + "</code>" }, "🔀 Neue Adresse: <code>" + esc(rn.newUrl) + "</code> – <code>" + esc(rn.url) + "</code> leitet dorthin weiter.")
+          : t("form.rename.done_new_html", { to: "<code>" + esc(rn.newUrl) + "</code>" }, "🔀 Neue Adresse: <code>" + esc(rn.newUrl) + "</code>")) + "</p>"
+          + button("undo", t("form.rename.undo", null, "↩︎ Rückgängig"), " btn-ghost");
+        return;
+      }
+      if (!state.renameOpen) { renameEl.innerHTML = button("open", t("form.rename.button", null, "🔀 Adresse ändern"), " btn-ghost"); return; }
+      var value = typed ? typed.value : (state.path.split("/").pop().replace(/\.[a-z]+$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, ""));
+      renameEl.innerHTML = '<div class="note"><p>' + esc(t("form.rename.warning", null, "Die Seite bekommt eine neue Adresse. Die alte leitet weiter, und Verweise auf anderen Seiten werden im selben Pull Request angepasst.")) + "</p>"
+        + "<label>" + esc(t("form.rename.label", null, "Neuer Name in der Adresse")) + ' <input type="text" data-rename-name spellcheck="false" value="' + esc(value) + '"></label>'
+        + (error ? '<p role="alert">⚠️ ' + esc(error) + "</p>" : "")
+        + "<p>" + button("apply", t("form.rename.apply", null, "Übernehmen")) + " " + button("cancel", t("form.rename.cancel", null, "Abbrechen"), " btn-ghost") + "</p></div>";
+    },
+    renameAction: function (action) {
+      var state = aktiv;
+      if (!state) return;
+      if (action === "open") {
+        if (!direct.active()) { direct.connectDialog(); return; } // needs a commit that moves the file
+        state.renameOpen = true; direct.showRename();
+        var input = renameEl.querySelector("[data-rename-name]"); input.focus(); input.select();
+      } else if (action === "cancel") {
+        state.renameOpen = false; direct.showRename();
+      } else if (action === "undo") {
+        var before = state.rename.before;
+        state.w.old_urls = before.oldUrls;
+        if (before.tag != null) state.w.event_tag = before.tag;
+        state.rename = null; state.renameOpen = false;
+        baueFelder(); nachAenderung();
+      } else if (action === "apply") direct.applyRename(state);
+    },
+    applyRename: function (state) {
+      var slug = F.slugify(renameEl.querySelector("[data-rename-name]").value, "");
+      var apply = renameEl.querySelector('[data-rename="apply"]');
+      if (!slug) { direct.showRename(t("form.rename.empty", null, "Bitte einen Namen eingeben.")); return; }
+      apply.disabled = true;
+      window.ladeSkripte(["rename.js"]).then(function () {
+        var from = PageRename.split(state.path), path = PageRename.withSlug(state.path, slug);
+        if (path === state.path) throw new Error(t("form.rename.same", null, "So heißt die Seite schon."));
+        return Promise.all([GitHubApi.readFile(state.path), direct.nameTaken(state, path)]).then(function (res) {
+          if (aktiv !== state) return;
+          if (res[1]) throw new Error(res[1]);
+          var url = PageRename.address(state.path, (state.edit.w0.date || "").slice(0, 10), state.url);
+          var rn = { path: path, url: url, newUrl: PageRename.address(path, (state.w.date || "").slice(0, 10)), published: res[0] != null,
+            before: { oldUrls: state.w.old_urls.slice(), tag: null } };
+          // back to an earlier name: that address is the page again, not a redirect
+          state.w.old_urls = state.w.old_urls.filter(function (u) { return u !== rn.newUrl && u !== url; }).concat(rn.published ? [url] : []);
+          if (from.folder === "_projects" && state.w.event_tag === from.slug) { rn.before.tag = from.slug; state.w.event_tag = slug; }
+          state.rename = rn; state.renameOpen = false;
+          baueFelder(); nachAenderung();
+        });
+      }).catch(function (err) { if (aktiv === state) direct.showRename(err.message); });
+    },
+    // is there already a file with this name – on main, on the pull request's branch or in another open one? → message or null
+    nameTaken: function (state, path) {
+      // in a pull request that already renamed the file, its name on main is free again
+      var ownOldName = state.prBase && path === state.mainPath;
+      return Promise.all([ownOldName ? null : GitHubApi.readFile(path), state.prBase ? GitHubApi.readFile(path, state.prBase.branch) : null, GitHubApi.openPullsForFile(path)]).then(function (res) {
+        var pr = res[2].filter(function (x) { return x.path === path && x.status !== "removed" && !(state.prBase && x.number === state.prBase.number); })[0];
+        if (res[0] == null && res[1] == null && !pr) return null;
+        return t("form.rename.taken", { path: path }, "Die Datei " + path + " gibt es schon – bitte einen anderen Namen wählen.") + (pr ? " (#" + pr.number + ")" : "");
+      });
+    },
+    // the other files that mention the old name, as they are at commit head, with the new one → [{ path, text }]
+    renameReferences: function (state, head) {
+      var rn = state.rename, from = PageRename.split(state.path), to = PageRename.split(rn.path), project = from.folder === "_projects";
+      var change = { url: [rn.url, rn.newUrl], project: project ? [from.slug, to.slug] : null,
+        tag: project && state.edit.w0.event_tag === from.slug && state.w.event_tag === to.slug ? [from.slug, to.slug] : null };
+      return fetch("/source/references.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () {
+        throw new Error(t("form.rename.no_index", null, "Die Liste der Verweise ließ sich nicht laden – bitte nochmal senden."));
+      }).then(function (index) {
+        var paths = PageRename.candidates(index, change).filter(function (p) { return p !== state.path && p !== rn.path; }), out = [];
+        function next() { // a few at a time
+          var some = paths.splice(0, 6);
+          if (!some.length) return out;
+          return Promise.all(some.map(function (p) {
+            return GitHubApi.readFile(p, head).then(function (text) {
+              var changed = text == null ? null : PageRename.rewrite(p, text, change);
+              if (changed !== text) out.push({ path: p, text: changed });
+            });
+          })).then(next);
+        }
+        return next();
+      });
+    },
+    // The file at path on a branch or commit – or where it went, if it was renamed there (K33, K36). → { path, text | null }
+    readFollowing: function (path, ref, uuid) {
+      return GitHubApi.readFile(path, ref).then(function (text) {
+        if (text != null) return { path: path, text: text };
+        return GitHubApi.findRenamed(path, ref, uuid).then(function (now) {
+          if (!now) return { path: path, text: null };
+          return GitHubApi.readFile(now, ref).then(function (found) { return { path: found == null ? path : now, text: found }; });
+        });
+      });
+    },
+    // the form goes on with the file under its new name; a rename to exactly that name is done with it
+    followTo: function (state, path) {
+      state.path = path;
+      if (state.rename && state.rename.path === path) state.rename = null;
     },
     // ---------- ♻️ PR recycling: add this change to your newest open pull request instead of opening another ----------
     recycleOn: function () {
@@ -2646,15 +2780,15 @@ var NeuFormular = (function () {
     submit: function () {
       var newText = dateiInhalt(), path, title, u;
       // sent already and nothing changed since → no second pull request with the same content
-      if (aktiv.sent && aktiv.sent.text === newText) {
+      if (aktiv.sent && aktiv.sent.text === newText && !aktiv.rename) {
         var link = '<a href="' + esc(aktiv.sent.url) + '" target="_blank" rel="noopener">#' + aktiv.sent.number + "</a>";
         status.innerHTML = "✅ " + t("form.already_saved_html", { link: link }, "Alles ist schon in " + link + " gespeichert – seitdem nichts geändert.");
         return;
       }
       if (aktiv.edit) {
-        if (newText === aktiv.edit.source && !direct.pendingLogo()) { status.textContent = t("form.unchanged", null, "Noch nichts geändert."); return; }
+        if (newText === aktiv.edit.source && !direct.pendingLogo() && !aktiv.rename) { status.textContent = t("form.unchanged", null, "Noch nichts geändert."); return; }
         path = aktiv.path;
-        title = aktiv.schema.titel + " geändert: " + (aktiv.w.title || aktiv.w.name || path.split("/").pop());
+        title = aktiv.schema.titel + (aktiv.rename ? " umbenannt: " : " geändert: ") + (aktiv.w.title || aktiv.w.name || path.split("/").pop());
       } else {
         path = aktiv.schema.ordner + "/" + aktiv.w.datei.trim();
         title = "Neu: " + aktiv.schema.titel + " „" + (aktiv.w.title || aktiv.w.name || aktiv.w.medium || aktiv.w.datei) + "“";
@@ -2663,7 +2797,7 @@ var NeuFormular = (function () {
       var slots = direct.slots(), photos = aktiv.photos.filter(direct.used), unused = aktiv.photos.length - photos.length;
       var usage = photos.map(function (p) { return { p: p, isPublic: direct.isPublic(direct.url(p)) || slots.some(function (sl) { return sl.feld && !sl.social && direct.uses(p, sl); }),
         secret: linksTo(aktiv.w.secret, direct.url(p)) && !direct.isPublic(direct.url(p)), plain: slots.some(function (sl) { return !sl.social && direct.uses(p, sl); }), social: slots.some(function (sl) { return sl.social && direct.uses(p, sl); }) }; });
-      var folder = direct.folder(), files = [], parent = null, body = "";
+      var folder = direct.folder(), files = [], parent = null, body = "", movedFrom = null, references = [];
       var attachments = (aktiv.files || []).filter(direct.fileUsed);
       var logo = direct.pendingLogo();
       var removedFiles = direct.filesToDelete();
@@ -2825,6 +2959,19 @@ var NeuFormular = (function () {
           if (prep.stop) throw prep.stop;
           files[0].text = newText = prep.text;
           parent = prep.parent;
+          files[0].path = path = state.path; // someone may have renamed the file meanwhile
+          if (!state.rename) return;
+          step(t("form.rename.step", null, "Verweise auf die alte Adresse anpassen …"));
+          return window.ladeSkripte(["rename.js"]).then(function () {
+            return Promise.all([direct.renameReferences(state, parent), direct.nameTaken(state, state.rename.path)]);
+          }).then(function (res) {
+            if (res[1]) throw new Error(res[1]);
+            references = res[0];
+            movedFrom = path;
+            files[0].path = path = state.rename.path;
+            files.push({ path: movedFrom, delete: true });
+            files = files.concat(references);
+          });
         });
       }).then(function () {
         // names of encrypted files stay out of the public pull request
@@ -2832,6 +2979,8 @@ var NeuFormular = (function () {
         var shown = attachments.filter(function (f) { return !state.w.encrypted || direct.isPublic(direct.fileUrl(f)); });
         body = (state.edit ? "Änderung an `" + path + "`" : "Neue Datei `" + path + "`") + " – über das Formular auf " + siteHost() + " von @" + u.login
           + " ([Seite](" + location.origin + location.pathname + ")).\n\n"
+          + (movedFrom ? "**Umbenannt:** `" + movedFrom + "` → `" + path + "`. " + (state.rename.published ? "`" + state.rename.url + "` leitet auf `" + state.rename.newUrl + "` weiter (`old_urls`). " : "")
+            + (references.length ? "Angepasste Verweise: " + references.map(function (f) { return "`" + f.path + "`"; }).join(", ") + "." : "Keine Verweise auf anderen Seiten.") + "\n\n" : "")
           + (photos.length ? "**Fotos:** " + photos.length + " (im Browser vorbereitet: verkleinert auf max. 1600 px + 600w-Vorschau, ohne Metadaten/GPS)\n\n" : "")
           + (removedPublic.length ? "**Gelöschte Dateien:** " + removedPublic.map(function (f) { return "`" + f.name + "`"; }).join(", ") + "\n\n" : "")
           + (removedFiles.length > removedPublic.length ? "**Gelöschte verschlüsselte Dateien:** " + (removedFiles.length - removedPublic.length) + "\n\n" : "")
@@ -2878,6 +3027,10 @@ var NeuFormular = (function () {
       loescheEntwurf();
       state.recycled = false;
       state.gesendet = true; state.retries = 0;
+      if (state.rename) { // a fork's branch isn't read again (see below): there the file keeps its name for the next send
+        if (pr.fork) path = state.path; else state.path = path = state.rename.path;
+        state.rename = null; state.renameOpen = false;
+      }
       var savedPlain = state.crypto && state.crypto.unlocked && state.w.encrypted ? state.w.secret : null;
       var savedPw = state.crypto ? state.crypto.password : "";
       var savedAtts = savedPlain != null ? state.crypto.attachments.concat(collectEncryptedAttachments(state)) : [];
@@ -3009,8 +3162,12 @@ var NeuFormular = (function () {
         return GitHubApi.headSha(state.prBase ? state.prBase.branch : null);
       }).then(function (head) {
         if (!head) { var gone = new Error("gone"); gone.prGone = { number: state.prBase.number, url: state.prBase.url, state: "closed", branchGone: true }; throw gone; }
-        return GitHubApi.readFile(path, head).then(function (theirs) {
-          var mine = mineText, base = state.edit.source;
+        return direct.readFollowing(path, head, state.w.uuid).then(function (found) {
+          var mine = mineText, base = state.edit.source, theirs = found.text;
+          if (found.path !== path) {
+            direct.followTo(state, found.path);
+            if (!state.prBase) state.mainPath = found.path;
+          }
           if (theirs == null) return { stop: new Error("Die Datei " + path + " gibt es dort nicht mehr – sie wurde inzwischen gelöscht oder umbenannt.") };
           if (theirs === base) return { text: mine, parent: head };
           var r = mergeSources(base, mine, theirs, secretChanged(state));
@@ -3020,7 +3177,7 @@ var NeuFormular = (function () {
           }
           var combined = r.build(), merged = withRealBlocks(combined, mine, theirs);
           direct.rebase(theirs, combined); // the form now shows the combined state
-          if (merged === theirs) return { stop: Object.assign(new Error("Deine Änderungen sind dort schon enthalten – nichts zu senden."), { kind: "info" }) };
+          if (merged === theirs && !state.rename) return { stop: Object.assign(new Error("Deine Änderungen sind dort schon enthalten – nichts zu senden."), { kind: "info" }) };
           status.textContent = "ℹ️ Die Seite wurde inzwischen geändert – deine Änderung wird auf den neuen Stand übertragen.";
           return { text: merged, parent: head };
         });
@@ -3055,6 +3212,19 @@ var NeuFormular = (function () {
         // so the base becomes main as it is now – the form values stay as they are (K10/K11)
         var state = aktiv;
         GitHubApi.readFile(state.path).then(function (mainText) {
+          if (mainText != null || state.path === state.mainPath) return mainText;
+          // closed without merging, but it renamed the file: main still has the old name → rename it again
+          return GitHubApi.readFile(state.mainPath).then(function (oldText) {
+            if (oldText == null) return null;
+            return window.ladeSkripte(["rename.js"]).then(function () {
+              var url = PageRename.address(state.mainPath, (state.w.date || "").slice(0, 10), state.url), old = readSource(state.schema, oldText, state.mainPath);
+              state.rename = { path: state.path, url: url, newUrl: PageRename.address(state.path, (state.w.date || "").slice(0, 10)), published: true,
+                before: { oldUrls: (old && old.w0.old_urls) || [], tag: (old && old.w0.event_tag) || null } };
+              state.path = state.mainPath;
+              return oldText;
+            });
+          });
+        }).then(function (mainText) {
           if (aktiv !== state) return;
           if (mainText != null) { var loaded = readSource(state.schema, mainText, state.path); if (loaded) state.edit = loaded; }
           state.prBase = null; state.sent = null; box.remove(); direct.update(); zeigeVorschau(); speichereEntwurf();
@@ -3281,11 +3451,12 @@ var NeuFormular = (function () {
       if (!loaded) throw new Error("no front matter");
       if (!d) baueDialog();
       var folder = data.path.split("/").slice(0, -1).join("/");
-      aktiv = { typ: data.type, schema: schema, felder: alleFelder(schema), gesendet: false, photos: [], files: [], edit: loaded, path: data.path,
+      aktiv = { typ: data.type, schema: schema, felder: alleFelder(schema), gesendet: false, photos: [], files: [], edit: loaded, path: data.path, mainPath: data.path,
         url: data.url || (typeof location !== "undefined" ? location.pathname : ""), schluessel: "ifsmb-edit:" + data.path };
       aktiv.beruehrt = allTouched(); // nothing is derived while editing (file name, event_tag, end …)
       var draft = ladeEntwurf(), draftFits = draft && draft.source === source && !draft.pr;
       aktiv.w = draftFits ? draftValues(loaded, draft.w) : JSON.parse(JSON.stringify(loaded.w0));
+      if (draft && draft.rename && draft.rename.path !== data.path) aktiv.rename = draft.rename;
       initCryptoState(aktiv, true);
       // a draft that no longer fits (the page changed since, or it belongs to an open PR) is never thrown away: it is
       // carried over onto the current state below (direct.restoreDraft), with a conflict box if both changed the same thing
