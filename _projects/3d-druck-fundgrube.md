@@ -49,3 +49,8 @@ Dazu gibt es schon eigene Seiten, vor allem für den [Snapmaker U1]({{ '/equipme
 - [Mehrfarbdruck auf dem U1 schneller machen]({{ '/projects/u1-mehrfarbdruck-schneller/' | relative_url }})
 - [RFID-Tags für den U1 selbst beschreiben]({{ '/projects/rfid-tags-fuer-den-snapmaker-u1/' | relative_url }})
 - [Non-Planar 3D Druck]({{ '/projects/nonplanarer-druck/' | relative_url }}) – mit dem Werkzeug Impasto
+
+## non planar
+
+- [github.com/zimengxiong/pancakeslicer](https://github.com/zimengxiong/pancakeslicer)
+- [unlayered3d.com/slicer/non-planar/](https://unlayered3d.com/slicer/non-planar/)
