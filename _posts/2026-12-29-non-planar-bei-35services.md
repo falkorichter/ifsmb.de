@@ -17,7 +17,7 @@ Falko und Holger haben sich zusammengesetzt und gequatscht, wie wir mal bei 35se
    - https://www.printables.com/model/288938-non-planar-vase-3
    - [https://35services.de/2026/3d-druck-experimente/](https://35services.de/2026/3d-druck-experimente/) bzw [https://ifsmb.de/news/2026/03/16/3d-druck-experimente/](https://ifsmb.de/news/2026/03/16/3d-druck-experimente/)
 ### **Schritt 2 claywoven**
-- claywoven fertigen GCode
+- claywoven fertigen GCode (siehe in den links)
 
 ### **Schritt 3 eigene tools**
 
