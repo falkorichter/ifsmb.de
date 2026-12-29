@@ -108,7 +108,7 @@ Ein Link wie `[Snapmaker U1](https://35services.ifsmb.de/equipment/snapmaker-u1/
    einmal; ein geänderter Name erscheint mit dem „Scramble“-Effekt der Startseite.
 3. **„Verbindungen“** unten auf jeder Seite sortiert `linked`-Einträge auf andere Instanzen **in die Gruppe ihres Typs**:
    Ein Gerät von 35services erscheint auf ifsmb.de unter „Ausstattung“, eine Person unter „Beteiligt“, ein Projekt unter
-   den Projekten – jeweils mit Symbol, aktuellem Namen und „🌐 35services.ifsmb.de“. Nur Seiten ohne bekannten Typ, nicht
+   „Projekte auf anderen Instanzen“ – jeweils mit Symbol, aktuellem Namen und „🌐 35services.ifsmb.de“. Nur Seiten ohne bekannten Typ, nicht
    erreichbare oder nicht mehr vorhandene bleiben in der Gruppe „Verbundene Instanzen“. (Liquid-Filter
    `federation_resolve` in `_plugins/federation_links.rb`, Eintrag: `_includes/federation-item.html`.)
 

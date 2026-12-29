@@ -306,6 +306,7 @@ connections:
   posts_challenge: Beiträge zur Herausforderung
   posts_related: Verwandte Beiträge
   projects_with: Projekte mit {name}
+  projects_instances: Projekte auf anderen Instanzen
   projects_device: Projekte mit diesem Gerät
   events_with: Termine mit {name}
   events_related: Verwandte Termine

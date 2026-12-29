@@ -303,6 +303,7 @@ connections:
   posts_challenge: Posts about this challenge
   posts_related: Related posts
   projects_with: Projects with {name}
+  projects_instances: Projects on other instances
   projects_device: Projects using this device
   events_with: Events with {name}
   events_related: Related events

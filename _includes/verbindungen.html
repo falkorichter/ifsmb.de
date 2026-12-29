@@ -179,6 +179,8 @@
 {%- assign fed_projects = "" | split: "" -%}{%- assign fed_events = "" | split: "" -%}{%- assign fed_posts = "" | split: "" -%}
 {%- assign fed_challenges = "" | split: "" -%}{%- assign fed_people = "" | split: "" -%}{%- assign fed_partners = "" | split: "" -%}
 {%- assign fed_press = "" | split: "" -%}
+{%- comment -%}projects on connected instances get their own heading; fed_projects = external project links{%- endcomment -%}
+{%- assign inst_projects = "" | split: "" -%}
 {%- assign fed_equipment = "" | split: "" -%}{%- assign fed_other = "" | split: "" -%}
 {%- comment -%}external links with title and kind: `links: [{ title, url, category }]` (filter external_link). On team
   profiles, links without a kind (GitHub, website …) stay in the profile itself (_layouts/member.html).{%- endcomment -%}
@@ -194,6 +196,7 @@
 {%- endif -%}{%- endfor -%}
 {%- for fi in g_resolved -%}
   {%- if fi.status == "missing" or fi.type == nil -%}{%- assign fed_other = fed_other | push: fi -%}
+  {%- elsif fi.type == "project" and fi.status != "external" -%}{%- assign inst_projects = inst_projects | push: fi -%}
   {%- elsif fi.type == "project" -%}{%- assign fed_projects = fed_projects | push: fi -%}
   {%- elsif fi.type == "event" -%}{%- assign fed_events = fed_events | push: fi -%}
   {%- elsif fi.type == "post" -%}{%- assign fed_posts = fed_posts | push: fi -%}
@@ -234,7 +237,7 @@
   {%- assign g_events = none -%}{%- assign fed_events = none -%}{%- assign g_equipment = none -%}{%- assign fed_equipment = none -%}
   {%- assign g_challenges = none -%}{%- assign fed_challenges = none -%}
   {%- assign g_federated = none -%}
-  {%- assign g_resolved = fed_projects | concat: fed_posts | concat: fed_people | concat: fed_partners | concat: fed_press | concat: fed_other -%}
+  {%- assign g_resolved = fed_projects | concat: inst_projects | concat: fed_posts | concat: fed_people | concat: fed_partners | concat: fed_press | concat: fed_other -%}
 {%- endif -%}
 
 {%- comment -%}--- headings: say what a group lists; `who` = the person or partner this page is about ---{%- endcomment -%}
@@ -270,6 +273,12 @@
   <ul class="link-list link-list-connections">
     {% for x in g_projects %}<li><a href="{{ x.url | relative_url }}"{% if x.personal %} title="{{ 'connections.personal_project' | t }}" data-i18n-attr="title:connections.personal_project"{% endif %}><span aria-hidden="true">🔧</span> {{ x.title }}{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
     {% for f in fed_projects %}{% include federation-item.html f=f %}{% endfor %}
+  </ul>
+  {%- endif %}
+  {%- if inst_projects.size > 0 %}
+  {% include connection-heading.html key="connections.projects_instances" %}
+  <ul class="link-list link-list-connections">
+    {% for f in inst_projects %}{% include federation-item.html f=f %}{% endfor %}
   </ul>
   {%- endif %}
   {%- if g_events.size > 0 or fed_events.size > 0 %}
