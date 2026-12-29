@@ -29,7 +29,7 @@ test("Teamprofil: langer Abschnitt ist zu, Klick öffnet ihn, #anker öffnet ihn
   await alice.page.evaluate((id) => document.getElementById(id).click(), CLOSED.id);
   assert.equal(await isOpen(), false);
   await alice.page.evaluate((id) => { location.hash = id; }, CLOSED.id);
-  await alice.page.waitFor((id) => document.getElementById(id).closest("details").open, CLOSED.id);
+  await alice.page.waitFor((id) => document.getElementById(id).closest("details").open, [CLOSED.id]);
 });
 
 test("Teamprofil: Termine, Ausstattung und Herausforderungen stehen nur einmal da", { skip: !PROFILES.length && "keine Teamprofile" }, () => {
