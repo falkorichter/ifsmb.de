@@ -656,6 +656,7 @@ form:
   use_secret: "🔒 Gallery, encrypted"
   use_secret_help: "in the encrypted text, only visible with the password"
   photos_hint: "– tap a use on the photo"
+  social_missing: "The social media preview image {file} is no longer there (e.g. after reloading the page). Please tap “📣 Social-Media-Vorschau” on the photo again or clear the field."
   file_use_public: "🌍 Public"
   file_use_secret: "🔒 Encrypted"
   file_added: "inserted – feel free to change the description in [ ]. It is uploaded with the pull request."
@@ -666,6 +667,7 @@ form:
   discarded: Changes discarded.
   restarted: Started over.
   draft_restored: Draft restored.
+  photos_restored: "Draft restored, with {n} photo(s)."
   submit_new: 📋 Create on GitHub
   submit_edit: 📋 Save on GitHub
   submit_pr_new: 🚀 Create as pull request

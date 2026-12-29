@@ -317,6 +317,40 @@ test("K46 Text verweist auf ein Foto, das nicht (mehr) da ist → Senden stoppt 
   assert.equal(apiCalls("POST", /\/git\/blobs$/).length, 0);
 });
 
+test("K46 Seite neu geladen, Foto neu hinzugefügt: ohne neuen Ausschnitt fehlt NN-social.jpg → Senden stoppt, ein Tipp erstellt es neu", async () => {
+  const alice = await env.person("token-alice");
+  await alice.openNew("/news/", "beitrag");
+  await alice.fill({ title: "E2E neu geladen", text: "Mit Foto.\n" });
+  const png = env.makePng("k46.png", { width: 1800, height: 1200 });
+  const socialSet = () => /01-social\.jpg$/.test(document.querySelector('#neu-dialog [name="social_media_preview_image"]').value);
+  await alice.addPhotos([png], ["Testfoto vor dem Neuladen"]);
+  await alice.page.waitForSelector('#neu-dialog [data-photo="0"]');
+  await alice.toggleUse(0, "gallery");
+  await alice.toggleUse(0, "social");
+  await alice.acceptPhoto(null);
+  await alice.page.waitFor(socialSet);
+
+  // reload, and the browser has lost the stored photos (photo-drafts.js): the draft only has the text and the field
+  await alice.open("/news/");
+  await alice.page.evaluate(() => new Promise((ok, fail) => { const r = indexedDB.deleteDatabase("form-drafts"); r.onsuccess = () => ok(true); r.onerror = () => fail(r.error); }));
+  await alice.openNew(null, "beitrag");
+  await alice.page.waitFor(socialSet);
+  await alice.addPhotos([png], ["Testfoto vor dem Neuladen"]);
+  await alice.page.waitForSelector('#neu-dialog [data-photo="0"]');
+  await alice.submit();
+  await alice.waitStatus(/Social-Media-Vorschaubild 01-social\.jpg ist nicht mehr da/);
+  assert.equal(env.control.state().pulls.length, 0);
+  assert.equal(apiCalls("POST", /\/git\/blobs$/).length, 0);
+
+  await alice.toggleUse(0, "social"); // one tap: the editor opens again
+  await alice.acceptPhoto(null);
+  await alice.page.waitForSelector('#neu-dialog [data-photo="0"] [data-toggle="social"][aria-pressed="true"]');
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 20000 });
+  const names = env.control.state().pulls[0].files.map((f) => f.filename.split("/").pop());
+  ["01.jpg", "01-600w.jpg", "01-social.jpg"].forEach((n) => assert.ok(names.includes(n), n + " fehlt: " + names.join(", ")));
+});
+
 test("K26 neuer Titel nach dem Foto: Foto zieht um und bekommt eine freie Nummer (nichts wird überschrieben)", async () => {
   const alice = await env.person("token-alice");
   await alice.openNew("/news/", "beitrag");
