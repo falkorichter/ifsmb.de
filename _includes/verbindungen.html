@@ -88,6 +88,8 @@
 {%- assign g_posts = "" | split: "" -%}
 {%- for x in site.posts -%}
   {%- if x.url == P.url %}{% continue %}{% endif -%}
+  {%- comment -%}already listed under „Stand / Updates“ on project and device pages{%- endcomment -%}
+  {%- if kind == "projects" or kind == "equipment" %}{% if x.linked contains P.url %}{% continue %}{% endif %}{% endif -%}
   {%- if kind == "team" and x.personal and x.author contains P.slug %}{% continue %}{% endif -%}
   {%- assign x_links = x.linked | join: "," | split: "," -%}
   {%- assign x_tags = x.tags | join: "," | split: "," -%}
@@ -235,6 +237,22 @@
   {%- assign g_resolved = fed_projects | concat: fed_posts | concat: fed_people | concat: fed_partners | concat: fed_press | concat: fed_other -%}
 {%- endif -%}
 
+{%- comment -%}--- headings: say what a group lists; `who` = the person or partner this page is about ---{%- endcomment -%}
+{%- assign who = nil -%}
+{%- assign h_posts = "connections.posts" -%}{%- assign h_projects = "connections.projects" -%}{%- assign h_events = "calendar.events" -%}
+{%- assign h_challenges = "challenge.heading" -%}{%- assign h_equipment = "equipment.heading" -%}
+{%- assign h_pages = "connections.pages" -%}{%- assign h_press = "connections.press" -%}
+{%- case kind -%}
+  {%- when "team", "partner" -%}
+    {%- if kind == "team" %}{% assign who = P.short_name | default: P.title %}{% else %}{% assign who = include.partner %}{% endif -%}
+    {%- assign h_posts = "connections.posts_with" -%}{%- assign h_projects = "connections.projects_with" -%}{%- assign h_events = "connections.events_with" -%}
+    {%- assign h_pages = "connections.pages_about" -%}{%- assign h_press = "connections.press_about" -%}
+  {%- when "events" -%}{%- assign h_posts = "connections.posts_event" -%}{%- assign h_events = "connections.events_related" -%}
+  {%- when "challenges" -%}{%- assign h_posts = "connections.posts_challenge" -%}{%- assign h_challenges = "connections.challenges_related" -%}
+  {%- when "equipment" -%}{%- assign h_posts = "connections.posts_related" -%}{%- assign h_projects = "connections.projects_device" -%}{%- assign h_equipment = "connections.equipment_related" -%}
+  {%- when "posts", "projects" -%}{%- assign h_posts = "connections.posts_related" -%}
+{%- endcase -%}
+
 {%- comment -%}--- output ---{%- endcomment -%}
 {%- assign has_owner = false -%}{%- if o_partners.size > 0 or o_team.size > 0 or o_names.size > 0 %}{% assign has_owner = true %}{% endif -%}
 {%- comment -%}`location` is free text on events and projects too – the "Standort" group is only for equipment{%- endcomment -%}
@@ -248,7 +266,7 @@
   </ul>
   {%- endif %}
   {%- if g_projects.size > 0 or fed_projects.size > 0 %}
-  {% if kind == "projects" %}<h2 data-i18n="connections.related_projects">{{ "connections.related_projects" | t }}</h2>{% elsif kind == "events" %}<h2 data-i18n="connections.event_belongs_to">{{ "connections.event_belongs_to" | t }}</h2>{% else %}<h2 data-i18n="connections.projects">{{ "connections.projects" | t }}</h2>{% endif %}
+  {% if kind == "projects" %}<h2 data-i18n="connections.related_projects">{{ "connections.related_projects" | t }}</h2>{% elsif kind == "events" %}<h2 data-i18n="connections.event_belongs_to">{{ "connections.event_belongs_to" | t }}</h2>{% else %}{% include connection-heading.html key=h_projects name=who %}{% endif %}
   <ul class="link-list link-list-connections">
     {% for x in g_projects %}<li><a href="{{ x.url | relative_url }}"{% if x.personal %} title="{{ 'connections.personal_project' | t }}" data-i18n-attr="title:connections.personal_project"{% endif %}><span aria-hidden="true">🔧</span> {{ x.title }}{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
     {% for f in fed_projects %}{% include federation-item.html f=f %}{% endfor %}
@@ -258,25 +276,25 @@
   {%- if kind == "partner" %}
   {%- assign ics_url = me_url | split: "/" | join: "/" | append: ".ics" %}
   <div class="cal-heading-abo">
-    <h2 data-i18n="calendar.events">{{ "calendar.events" | t }}</h2>
+    {% include connection-heading.html key=h_events name=who %}
     {% include kalender-abo.html ics=ics_url title_key="calendar.title_events_with" title_name=include.partner %}
   </div>
   {%- else %}
-  <h2 data-i18n="calendar.events">{{ "calendar.events" | t }}</h2>
+  {% include connection-heading.html key=h_events name=who %}
   {%- endif %}
   <ul class="link-list link-list-connections">
     {{ ev_items }}
   </ul>
   {%- endif %}
   {%- if g_posts.size > 0 or fed_posts.size > 0 %}
-  <h2 data-i18n="connections.posts">{{ "connections.posts" | t }}</h2>
+  {% include connection-heading.html key=h_posts name=who %}
   <ul class="link-list link-list-connections">
     {% for x in g_posts %}<li><a href="{{ x.url | relative_url }}"><span aria-hidden="true">📰</span> {{ x.title }} <span class="link-meta">{{ x.date | i18n_date }}</span>{% if x.personal %} <span class="link-private" data-i18n="connections.personal">{{ "connections.personal" | t }}</span>{% endif %}</a></li>{% endfor %}
     {% for f in fed_posts %}{% include federation-item.html f=f %}{% endfor %}
   </ul>
   {%- endif %}
   {%- if g_challenges.size > 0 or fed_challenges.size > 0 %}
-  <h2 data-i18n="challenge.heading">{{ "challenge.heading" | t }}</h2>
+  {% include connection-heading.html key=h_challenges %}
   <ul class="link-list link-list-connections">
     {{ ch_items }}
   </ul>
@@ -312,19 +330,19 @@
   </ul>
   {%- endif %}
   {%- if g_pages.size > 0 %}
-  <h2 data-i18n="connections.pages">{{ "connections.pages" | t }}</h2>
+  {% include connection-heading.html key=h_pages name=who %}
   <ul class="link-list link-list-connections">
     {% for x in g_pages %}<li><a href="{{ x.url | relative_url }}"><span aria-hidden="true">📄</span> {{ x.title }}</a></li>{% endfor %}
   </ul>
   {%- endif %}
   {%- if g_equipment.size > 0 or fed_equipment.size > 0 %}
-  <h2 data-i18n="equipment.heading">{{ "equipment.heading" | t }}</h2>
+  {% include connection-heading.html key=h_equipment %}
   <ul class="link-list link-list-connections">
     {{ eq_items }}
   </ul>
   {%- endif %}
   {%- if fed_press.size > 0 %}
-  <h2 data-i18n="connections.press">{{ "connections.press" | t }}</h2>
+  {% include connection-heading.html key=h_press name=who %}
   <ul class="link-list link-list-connections">
     {% for f in fed_press %}{% include federation-item.html f=f %}{% endfor %}
   </ul>

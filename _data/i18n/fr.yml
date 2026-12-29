@@ -299,6 +299,18 @@ connections:
   event_belongs_to: Ce rendez-vous appartient à
   projects: Projets
   posts: Articles
+  posts_with: Articles avec {name}
+  posts_event: Articles sur cet événement
+  posts_challenge: Articles sur ce défi
+  posts_related: Articles liés
+  projects_with: Projets avec {name}
+  projects_device: Projets avec cet appareil
+  events_with: Événements avec {name}
+  events_related: Événements liés
+  challenges_related: Défis liés
+  equipment_related: Équipement lié
+  pages_about: Pages sur {name}
+  press_about: Presse sur {name}
   press: Presse
   personal: personnel
   personal_project: Projet personnel

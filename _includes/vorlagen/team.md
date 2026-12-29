@@ -3,6 +3,7 @@
 {%- endcomment -%}
 ---
 title: Vorname Nachname   # Anzeigename – der Dateiname (vorname-nachname) ist das Team-Kürzel für team/author/owner_team
+short_name:   # optional: Rufname für Überschriften wie „Beiträge mit …“, leer = Anzeigename
 role: Rolle im Makespace   # erscheint unter dem Namen, z. B. „hilft in der KTG-AG“
 order: 50   # Reihenfolge auf /team/, kleiner = weiter vorne
 not_in_team: false   # true = eigene Seite unter /team/<kürzel>/ und überall verlinkbar (team, author, owner_team, verlinkt), aber nicht auf /team/ gelistet

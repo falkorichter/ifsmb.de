@@ -301,6 +301,18 @@ connections:
   event_belongs_to: Dieser Termin gehört zu
   projects: Projekte
   posts: Beiträge
+  posts_with: Beiträge mit {name}
+  posts_event: Beiträge zum Termin
+  posts_challenge: Beiträge zur Herausforderung
+  posts_related: Verwandte Beiträge
+  projects_with: Projekte mit {name}
+  projects_device: Projekte mit diesem Gerät
+  events_with: Termine mit {name}
+  events_related: Verwandte Termine
+  challenges_related: Verwandte Herausforderungen
+  equipment_related: Verwandte Geräte
+  pages_about: Seiten zu {name}
+  press_about: Presse über {name}
   press: Presse
   personal: persönlich
   personal_project: Persönliches Projekt

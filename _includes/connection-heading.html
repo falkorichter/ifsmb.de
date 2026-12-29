@@ -1,0 +1,6 @@
+{%- comment -%}
+  Heading of a group in _includes/verbindungen.html. It says what the group lists („Beiträge mit Falko“) instead of
+  only the type („Beiträge“). Parameters: key (i18n key), name (optional: person or partner for {name} in the text)
+{%- endcomment -%}
+{%- if include.name -%}<h2 data-i18n="{{ include.key }}" data-i18n-params="{{ "name" | i18n_params: include.name }}">{{ include.key | t: "name", include.name }}</h2>
+{%- else -%}<h2 data-i18n="{{ include.key }}">{{ include.key | t }}</h2>{%- endif -%}
