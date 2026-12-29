@@ -610,9 +610,11 @@ a.fed-missing { text-decoration: line-through; opacity: .7; }
 }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
-.gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; border: 2px solid var(--ink); }
-.gallery img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform .2s; }
-.gallery a:hover img { transform: scale(1.05); }
+.gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; border: 2px solid var(--ink); cursor: zoom-in; }
+/* display: block – an inline image leaves a strip of background below it */
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform .2s; }
+.gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
 .gallery-single { grid-template-columns: 1fr; }
 .gallery-item { margin: 0; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
 .gallery-item figcaption { font-size: .85rem; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
