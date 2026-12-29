@@ -13,6 +13,7 @@ Falko und Holger haben sich zusammengesetzt und gequatscht, wie wir mal bei 35se
 ## Grober Plan
 
 [instagram.com/nozzleboss/](https://www.instagram.com/nozzleboss/) anschauen?
+[nozzleboss auf youtube](https://www.youtube.com/watch?v=aoM8-Xdh9w8)
 
 ### **Schritt 1** fertigen GCode Drucken 
 -  https://www.printables.com/model/506570-vase-mode-non-planar#preview.file.rbOq
