@@ -1377,6 +1377,7 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .form-block strong { font-size: .88rem; }
 .form-block small { font-size: .76rem; line-height: 1.35; font-weight: 400; color: var(--ink-soft); }
 .form-blocks > p { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 640px) { .form-md-head > span:first-child { flex-basis: 100%; } } /* both buttons in one row below the label */
 .form-md-toggle { padding: .15rem .55rem; font-size: .78rem; }
 .form-md-toggle[aria-pressed=true] { background: var(--accent); }
 .form-md-editor { border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--paper); }

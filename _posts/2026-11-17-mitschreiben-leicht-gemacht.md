@@ -7,6 +7,8 @@ linked: [/news/, /calendar/, /projects/, /challenges/, /impressum/, /partners/za
 uuid: 545b983e-f39f-440d-9f92-f773987d53fc
 ---
 
+**UPDATE 29.12.2026: Bausteine für den Text.** Aufklappbare Blöcke, Tabellen, ein Inhaltsverzeichnis und mehr fügst du jetzt mit einem Klick ein. [Mehr zum Update ↓](#update-2026-12-29)
+
 > **Update vom 18. November 2026:** Jetzt geht es noch einen großen Schritt weiter – mit GitHub verbunden, legen die Formulare den Vorschlag **selbst als Pull Request an, mit Fotos**. Kein Kopieren mehr. → [Zum Update](#direkt)
 
 Auf ifsmb.de sollen nicht nur die erzählen, die sich mit GitHub auskennen. In den AGs, an den Schulen und in den Makespaces unserer Partner passiert jede Woche etwas, das es wert ist, aufgeschrieben zu werden – ein erster Druck, ein kaputtes Teil, ein Ausflug. Deshalb haben wir das Schreiben auf der Website deutlich einfacher gemacht: **Neue Beiträge, Termine und Projekte und Änderungen an bestehenden Seiten gehen jetzt direkt im Browser, in einem Formular mit richtigem Texteditor.**
@@ -101,3 +103,31 @@ Der Editor ist [OverType](https://github.com/panphora/overtype) in der **Version
 Für die direkten Pull Requests gilt dasselbe: Das Token bleibt in deinem Browser – nur so lange der Tab offen ist, außer du wählst „Auf diesem Gerät merken“ – und geht ausschließlich an GitHub. Erst wenn du dich verbindest, spricht deine Seite überhaupt mit GitHub; Besucher*innen ohne Verbindung schicken nichts dorthin. Fotos werden in deinem Browser bearbeitet, bevor sie hochgeladen werden. Details stehen im [Impressum](/impressum/) unter Datenschutz.
 
 Wir sind gespannt auf eure Beiträge!
+
+## Update 29.12.2026: Bausteine für den Text {#update-2026-12-29}
+
+Über dem Textfeld steht jetzt **➕ Baustein**. Der Knopf öffnet ein kleines Menü mit allem, wofür es in der Werkzeugleiste keinen eigenen Knopf gibt. Cursor an die passende Stelle setzen, Baustein antippen, fertig – was du als Nächstes ausfüllen solltest, ist schon markiert. Neue Blöcke landen unter dem Absatz, in dem der Cursor steht.
+
+| Baustein | Was er macht |
+|---|---|
+| **Aufklappbarer Block** | Zeigt nur den Titel, ein Klick öffnet den Rest. Text, den du vorher markierst, kommt hinein. Es gibt ihn auch **anfangs offen**. |
+| **Tabelle** | Drei Spalten und zwei leere Zeilen; weitere Zeilen schreibst du einfach darunter. |
+| **Inhaltsverzeichnis** | Eine Zeile mit Links zu allen Überschriften 2. Kommt später eine dazu, bringt ein zweiter Klick die Zeile auf den neuesten Stand. |
+| **Sprungmarke** | Gibt der Überschrift am Cursor einen Namen, damit du mit `[Text](#name)` direkt dorthin verlinken kannst. |
+| **Tipp** | Ein Absatz mit Symbol und fettem Stichwort am Anfang. |
+| **Noch offen** | Markiert eine Stelle, an der noch etwas fehlt. |
+
+So sieht das auf der Seite aus:
+
+<details class="collapsible" markdown="1">
+<summary>Ein aufklappbarer Block – klick mich an</summary>
+
+Hier ist Platz für alles, was nicht jede*r sofort lesen muss: Details, lange Listen, Antworten auf Fragen.
+
+</details>
+
+**💡 Tipp:** Verklickt? <kbd>⌘</kbd> <kbd>Z</kbd> bzw. <kbd>Strg</kbd> <kbd>Z</kbd> macht auch einen Baustein rückgängig.
+
+Und so eine offene Stelle: <span class="todo">Foto vom ersten Druck ergänzen</span>
+
+Im verschlüsselten Text fehlen der aufklappbare Block und „Noch offen“ im Menü, weil verschlüsselte Seiten sie noch nicht anzeigen können.
