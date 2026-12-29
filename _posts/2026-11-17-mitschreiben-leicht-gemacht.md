@@ -114,6 +114,7 @@ Wir sind gespannt auf eure Beiträge!
 | **Tabelle** | Drei Spalten und zwei leere Zeilen; weitere Zeilen schreibst du einfach darunter. |
 | **Inhaltsverzeichnis** | Eine Zeile mit Links zu allen Überschriften 2. Kommt später eine dazu, bringt ein zweiter Klick die Zeile auf den neuesten Stand. |
 | **Sprungmarke** | Gibt der Überschrift am Cursor einen Namen, damit du mit `[Text](#name)` direkt dorthin verlinken kannst. |
+| **YouTube-Video** | Link einfügen – Vorschaubild und Titel holt dein Browser von YouTube. Das Bild landet bei den Fotos der Seite, das Video ist verlinkt. Dafür musst du mit GitHub verbunden sein. |
 | **Tipp** | Ein Absatz mit Symbol und fettem Stichwort am Anfang. |
 | **Noch offen** | Markiert eine Stelle, an der noch etwas fehlt. |
 
@@ -127,6 +128,8 @@ Hier ist Platz für alles, was nicht jede*r sofort lesen muss: Details, lange Li
 </details>
 
 **💡 Tipp:** Verklickt? <kbd>⌘</kbd> <kbd>Z</kbd> bzw. <kbd>Strg</kbd> <kbd>Z</kbd> macht auch einen Baustein rückgängig.
+
+**Andere Seiten verlinken:** In der Werkzeugleiste steht neben dem Link-Knopf jetzt einer mit Haus und Lupe. Text markieren, Knopf antippen – die Suche startet mit dem markierten Wort, du kannst es aber einfach überschreiben. Seiten, die mit deinem Eintrag schon verbunden sind, stehen oben. Die ausgewählte Seite wird verlinkt und auch bei „Verknüpft“ eingetragen, damit sie unten bei den Verbindungen erscheint (nicht bei Links im verschlüsselten Text).
 
 Und so eine offene Stelle: <span class="todo">Foto vom ersten Druck ergänzen</span>
 

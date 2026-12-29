@@ -129,13 +129,34 @@
     return { value: value.slice(0, from) + OPEN + body + "</span>" + value.slice(to), from: from + OPEN.length, to: from + OPEN.length + body.length };
   }
 
+  // ---------- link inside the site ("Seite dieser Website verlinken" in the toolbar, neu.js) ----------
+  // What a link would replace: the selection without the spaces around it – and if the selection (or the cursor) is in an
+  // existing link, the whole link. → { from, to, label }
+  function linkRange(value, from, to) {
+    var re = /(!?)\[([^\[\]\n]*)\]\((?:\{\{[^}\n]*\}\}|[^()\n])*\)/g, m;
+    while ((m = re.exec(value)) && m.index <= from) {
+      if (!m[1] && to <= m.index + m[0].length && (from < to || (from > m.index && to < m.index + m[0].length))) return { from: m.index, to: m.index + m[0].length, label: m[2] };
+    }
+    var text = value.slice(from, to), start = from + /^\s*/.exec(text)[0].length;
+    text = text.trim();
+    return { from: text ? start : from, to: text ? start + text.length : to, label: text };
+  }
+  // name: the resource, used as text if nothing is selected
+  function link(value, from, to, target, name) {
+    var r = linkRange(value, from, to), label = r.label || String(name).replace(/[\[\]]/g, "").replace(/\s*\|+\s*/g, " – ");
+    var text = "[" + label + "](" + target + ")", end = r.from + text.length;
+    return { value: value.slice(0, r.from) + text + value.slice(r.to), from: end, to: end };
+  }
+
   // html: true → the encrypted text can't show it (safe-markdown.js escapes HTML)
+  // video: true → asks for an address first, then options.insertVideo (neu.js) does the rest
   var BLOCKS = [
     { name: "collapsible", icon: "▸", html: true, apply: collapsible(false), title: "Aufklappbarer Block", help: "Zeigt nur den Titel, ein Klick öffnet den Rest. Markierter Text kommt hinein." },
     { name: "collapsible_open", icon: "▾", html: true, apply: collapsible(true), title: "Aufklappbar, anfangs offen", help: "Derselbe Block, aber schon geöffnet." },
     { name: "table", icon: "▦", apply: table, title: "Tabelle", help: "Drei Spalten, zwei Zeilen – weitere Zeilen einfach darunter schreiben." },
     { name: "contents", icon: "☰", apply: contents, title: "Inhaltsverzeichnis", help: "Eine Zeile mit Links zu allen Überschriften 2 (##). Noch einmal klicken aktualisiert sie." },
     { name: "anchor", icon: "#", apply: anchor, title: "Sprungmarke", help: "Gibt der Überschrift am Cursor einen Namen. Link dorthin: [Text](#name)" },
+    { name: "youtube", icon: "▶", video: true, title: "YouTube-Video", help: "Link einfügen – Vorschaubild und Titel kommen automatisch dazu." },
     { name: "tip", icon: "💡", apply: tip, title: "Tipp", help: "Absatz mit Symbol und fettem Stichwort am Anfang." },
     { name: "todo", icon: "✎", html: true, apply: todo, title: "Noch offen", help: "Markiert eine Stelle, an der noch etwas fehlt." }
   ];
@@ -159,6 +180,7 @@
   }
 
   // Button and panel for one editor: head = the row above the text field, getTextarea = its current textarea
+  // options.insertVideo(address, again) → Promise<message> ("" = inserted); again() repeats it once GitHub is connected
   function build(head, getTextarea, options) {
     var esc = window.Formular.esc, id = "form-blocks-" + (options.name || "text");
     var button = document.createElement("button"), panel = document.createElement("div");
@@ -171,15 +193,31 @@
     panel.className = "form-blocks";
     panel.id = id;
     panel.hidden = true;
-    var blocks = BLOCKS.filter(function (b) { return !(b.html && options.encrypted); });
+    var blocks = BLOCKS.filter(function (b) { return !(b.html && options.encrypted) && !(b.video && !options.insertVideo); });
     panel.innerHTML = blocks.map(function (b) {
       return '<button type="button" class="form-block" data-block="' + b.name + '"><span class="form-block-icon" aria-hidden="true">' + b.icon + "</span><span><strong>"
         + esc(t(b.name, b.title)) + "</strong><small>" + esc(t(b.name + "_help", b.help)) + "</small></span></button>";
-    }).join("") + '<p class="form-hilfe" role="status" hidden></p>';
+    }).join("") + '<div class="form-block-video" hidden><input type="text" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" aria-label="'
+      + esc(t("youtube_label", "Adresse des YouTube-Videos")) + '"><button type="button" class="btn btn-small">' + esc(t("youtube_insert", "Einfügen")) + "</button><small>"
+      + esc(t("youtube_privacy", "Holt Bild und Titel einmal von YouTube. Auf der Seite liegt dann nur das Bild, das Video ist verlinkt.")) + '</small></div><p class="form-hilfe" role="status" hidden></p>';
     var note = panel.querySelector("[role=status]");
+    var video = panel.querySelector(".form-block-video"), address = video.querySelector("input"), insert = video.querySelector("button");
+    function say(text) { note.textContent = text; note.hidden = !text; }
+    function insertVideo() {
+      if (insert.disabled) return;
+      insert.disabled = true;
+      say(t("youtube_loading", "⏳ Hole Vorschaubild und Titel …"));
+      options.insertVideo(address.value, insertVideo).then(function (message) {
+        insert.disabled = false;
+        say(message);
+        if (!message) { address.value = ""; show(false); }
+      });
+    }
+    insert.addEventListener("click", insertVideo);
+    address.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); insertVideo(); } });
     function show(open) {
       panel.hidden = !open;
-      note.hidden = true;
+      note.hidden = video.hidden = true;
       button.setAttribute("aria-expanded", String(open));
     }
     button.addEventListener("click", function () { show(panel.hidden); });
@@ -187,10 +225,11 @@
       var item = e.target.closest("[data-block]"), ta = getTextarea();
       if (!item || !ta) return;
       var block = blocks.filter(function (b) { return b.name === item.getAttribute("data-block"); })[0];
+      if (block.video) { say(""); video.hidden = false; address.focus(); return; }
+      video.hidden = true;
       var next = block.apply(ta.value, ta.selectionStart, ta.selectionEnd);
       if (!next) {
-        note.textContent = t("contents_empty", "Dafür braucht der Text mindestens eine Überschrift 2 (## Überschrift).");
-        note.hidden = false;
+        say(t("contents_empty", "Dafür braucht der Text mindestens eine Überschrift 2 (## Überschrift)."));
         return;
       }
       show(false);
@@ -208,5 +247,5 @@
     head.insertAdjacentElement("afterend", panel);
   }
 
-  return { build: build, blocks: BLOCKS, headings: headings, slug: slug };
+  return { build: build, applyEdit: applyEdit, link: link, linkRange: linkRange, blocks: BLOCKS, headings: headings, slug: slug };
 });
