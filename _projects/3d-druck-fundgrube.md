@@ -52,13 +52,5 @@ Dazu gibt es schon eigene Seiten, vor allem für den [Snapmaker U1]({{ '/equipme
 
 ## non planar
 
-- step 1: fertigen GCode Drucken
-   -  https://www.printables.com/model/506570-vase-mode-non-planar#preview.file.rbOq
-   - https://www.printables.com/model/288938-non-planar-vase-3
-   - [https://35services.de/2026/3d-druck-experimente/](https://35services.de/2026/3d-druck-experimente/) bzw [https://ifsmb.de/news/2026/03/16/3d-druck-experimente/](https://ifsmb.de/news/2026/03/16/3d-druck-experimente/)
-- step 2 claywoven fertigen GCode
-- step 3 blender oder andere Tool ausprobieren
-
-
 - [github.com/zimengxiong/pancakeslicer](https://github.com/zimengxiong/pancakeslicer)
 - [unlayered3d.com/slicer/non-planar/](https://unlayered3d.com/slicer/non-planar/)
