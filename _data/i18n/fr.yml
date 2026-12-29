@@ -657,6 +657,7 @@ form:
   use_secret: "🔒 Galerie chiffrée"
   use_secret_help: "dans le texte chiffré, visible uniquement avec le mot de passe"
   photos_hint: "– touchez une utilisation sur la photo"
+  social_missing: "L’image d’aperçu {file} pour les réseaux sociaux n’est plus là (par ex. après un rechargement de la page). Touchez à nouveau « 📣 Social-Media-Vorschau » sur la photo ou videz le champ."
   file_use_public: "🌍 Public"
   file_use_secret: "🔒 Chiffré"
   file_added: "inséré – vous pouvez adapter la description entre [ ]. Il est envoyé avec la pull request."

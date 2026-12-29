@@ -29,7 +29,7 @@ Umgesetzt mit PR #118 (Integrations-Branch `editing-polish`), jeweils mit End-to
 | K37–K40 | Fehler mit Art (`err.kind`) und deutscher Meldung, „🔑 Neu verbinden“ | ☑️ (im Browser gegen eine Attrappe geprüft) |
 | K41 | PR anlegen scheitert nach dem Branch → nächstes Senden setzt fort (`finishPullRequest`), kein zweiter Branch | ✅ |
 | K42 | Antwort verloren → `finishPullRequest` findet den PR über den Branch | ☑️ |
-| K46 | neu verlinkte Fotos, die es nicht gibt → Senden stoppt mit Hinweis (`direct.checkMissingImages`) | ✅ |
+| K46 | neu verlinkte Fotos, die es nicht gibt → Senden stoppt mit Hinweis (`direct.checkMissingImages`); auch `NN-social.jpg`, wenn das Foto nach dem Neuladen neu hinzugefügt wurde, der Ausschnitt aber fehlt (#332) | ✅ |
 
 **Noch offen:** K13 (zwei Tabs), K20/K21 (Entwurf ohne Token / Verwerfen rückgängig), K22–K24 (neue Dateien: „dort weitermachen“), K30, K31 (PR-Branch hinter `main` aktualisieren), K32–K36 (mehrere PRs, Umbenennen/Löschen, Fork-Hinweis, Datei auf `main` gelöscht – teils mit Meldung abgedeckt), K43/K44 (Wiederaufnahme nach Neuladen: `pending` liegt nur im Speicher), K47/K48. Außerdem: Text wird zeilenweise statt absatzweise zusammengeführt (Nachbarzeilen = Konflikt, wie bei git).
 

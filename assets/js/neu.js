@@ -2174,7 +2174,9 @@ var NeuFormular = (function () {
     },
     uses: function (p, slot) {
       if (slot.body) return linksTo(slot.body === "secret" ? aktiv.w.secret : publicText(aktiv), direct.url(p));
-      return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "");
+      // after a reload the draft still names NN-social.jpg, but the crop is gone: not in use until it is made again,
+      // so one tap on the button opens the editor
+      return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "") && (!slot.social || !!p.social);
     },
     // a photo or file in the public text of a page with an encrypted part: goes up as it is, not as .blob
     isPublic: function (url) { return !!aktiv.w.encrypted && linksTo(publicText(aktiv), url); },
@@ -3092,7 +3094,8 @@ var NeuFormular = (function () {
       var before = parts ? parts.before + parts.after : state.edit ? state.edit.source : "";
       var re = /\/(assets\/(?:images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif)|dateien\/[^\s)"'\]#?]+))/gi, m, refs = {};
       while ((m = re.exec(text))) if (before.indexOf(m[1]) < 0) refs[m[1]] = true;
-      (photos || []).forEach(function (p) { ["", "-600w", "-social"].forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
+      // -social.jpg only counts if its crop was made: a photo added again after a reload has none yet (#332)
+      (photos || []).forEach(function (p) { ["", "-600w"].concat(p.social ? ["-social"] : []).forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
       (attachments || []).forEach(function (f) { delete refs[direct.fileUrl(f).slice(1)]; });
       if (state.logo) delete refs[state.logo.path]; // the logo comes with this pull request
       var onlyEncrypted = [];
@@ -3118,6 +3121,11 @@ var NeuFormular = (function () {
         if (onlyEncrypted.length) {
           throw Object.assign(new Error(t("crypto.only_encrypted", { files: onlyEncrypted.join(", ") }, "Nur verschlüsselt gespeichert und deshalb im öffentlichen Text nicht sichtbar: " + onlyEncrypted.join(", ")
             + ". Bitte dort neu hinzufügen oder die Zeilen entfernen.")), { kind: "missing" });
+        }
+        var social = state.w.social_media_preview_image;
+        if (missing.length === 1 && social === "/" + missing[0]) {
+          var name = social.split("/").pop();
+          throw Object.assign(new Error(t("form.social_missing", { file: name }, "Das Social-Media-Vorschaubild " + name + " ist nicht mehr da (z. B. nach dem Neuladen der Seite). Bitte beim Foto nochmal „📣 Social-Media-Vorschau“ antippen oder das Feld leeren.")), { kind: "missing" });
         }
         if (missing.length) throw Object.assign(new Error((missing.some(function (x) { return /^assets\/dateien\//.test(x); }) ? "Diese Dateien" : "Diese Fotos") + " stehen im Text, sind aber nicht mehr da (z. B. nach dem Neuladen der Seite): "
           + missing.map(function (x) { return x.split("/").pop(); }).join(", ") + ". Bitte neu hinzufügen oder die Zeilen entfernen."), { kind: "missing" });
