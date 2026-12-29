@@ -3,7 +3,7 @@
  * Filled shapes of the chosen fill colours are merged into the body; every separate outline is an island.
  * Connectors (own part, second colour, half height) join loose islands; a hanging loop ("hook") is its own part.
  * Export: 3MF with one part per colour region – body → filament 1, connectors → filament 2, hook → 1/2/3.
- * Slicer hand-off: the 3MF can be uploaded to Prusa and opened in EasyPrint or PrusaSlicer (only after a click).
+ * Slicer hand-off: the 3MF can be uploaded to Prusa and opened in EasyPrint, PrusaSlicer, Snapmaker Orca or Orca Slicer (only after a click).
  * Project files (.ornament.json, optionally inside the 3MF) store all settings, but never the SVG itself.
  *
  * Port of editor.html from the repo falkorichter/2d (keep geometry, 3MF format and project format in sync with it
@@ -1067,16 +1067,29 @@
     try { await export3mf(); } catch (e) { setStatus([[msg('exportFailed', { error: e.message }), 'oe-bad']], 'export-status'); } finally { idle(); }
   };
 
-  // ---------- open in EasyPrint / PrusaSlicer ----------
+  // ---------- open in EasyPrint / PrusaSlicer / Snapmaker Orca / Orca Slicer ----------
   // https://slicer.printables.com/developers/import (flow B, JSON mode): POST the file, get one link per app back.
   // Nothing is sent before a click. The upload never contains the editor project or the SVG.
+  // Prusa has ready-made links for its own apps only; the Orca links are built from file_url. Both apps take
+  // <scheme>://open?file=<encoded URL> and name the download after the end of the URL (Downloader.cpp in their sources).
   const SLICERS = {
     easyprint: { app: 'EasyPrint', field: 'easyprint_url', prefix: 'https://www.printables.com/' },
     prusaslicer: { app: 'PrusaSlicer', field: 'prusaslicer_url', prefix: 'prusaslicer://' },
+    snapmakerorca: { app: 'Snapmaker Orca', field: 'file_url', scheme: 'snapmaker-orca' },
+    orcaslicer: { app: 'Orca Slicer', field: 'file_url', scheme: 'orcaslicer' },
   };
-  // PrusaSlicer exists for Windows, macOS and Linux only; an iPad may report itself as a Mac
+  function slicerLink({ field, prefix, scheme }, json) {   // '' if the answer holds no usable link
+    const value = String(json[field] || '');
+    if (!scheme) return value.startsWith(prefix) ? value : '';
+    let url; try { url = new URL(value); } catch (e) { return ''; }
+    const ok = url.origin === new URL(root.dataset.slicerImport).origin && url.protocol === 'https:' && !url.username && !url.password && /\.3mf$/i.test(url.pathname) && !url.search && !url.hash;
+    return ok ? scheme + '://open?file=' + encodeURIComponent(url.href) : '';
+  }
+  // desktop apps, for Windows, macOS and Linux only; an iPad may report itself as a Mac
   const onMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  $('prusaslicer').hidden = onMobile;
+  $('prusaslicer').hidden = $('orcaslicer').hidden = onMobile;
+  // Snapmaker Orca does not register its link type on Linux (2.4.3)
+  $('snapmakerorca').hidden = onMobile || /Linux|CrOS/i.test(navigator.userAgent);
   $('new-tab').checked = newTab;
   $('new-tab').onchange = (ev) => { newTab = ev.target.checked; saveSettings(); };
 
@@ -1105,7 +1118,7 @@
   }
   async function openInSlicer(target) {
     if (!S) return;
-    const { app, field, prefix } = SLICERS[target], dialog = $('upload'), abort = new AbortController();
+    const slicer = SLICERS[target], { app, field } = slicer, dialog = $('upload'), abort = new AbortController();
     const progress = (p) => { $('upload-bar').value = p; $('upload-percent').textContent = Math.round(p) + ' %'; };
     try {
       await busy(msg('busyExport'));
@@ -1116,8 +1129,8 @@
       dialog.oncancel = (ev) => { ev.preventDefault(); abort.abort(); };   // Esc
       dialog.showModal();
       let json; try { json = await uploadForSlicer(blob, name, abort.signal, progress); } finally { dialog.close(); }
-      const url = String(json[field] || '');
-      if (!url.startsWith(prefix)) throw new Error(msg('slicerServer', { error: field }));
+      const url = slicerLink(slicer, json);
+      if (!url) throw new Error(msg('slicerServer', { error: field }));
       const inTab = target === 'easyprint' && newTab;
       const link = document.createElement('a');
       link.href = url; link.textContent = msg('slicerLink', { app });
@@ -1131,8 +1144,7 @@
       setStatus([e.name === 'AbortError' ? [msg('slicerCancelled')] : [msg('slicerFailed', { app, error: e.message }), 'oe-bad']], 'slicer-status');
     }
   }
-  $('easyprint').onclick = () => openInSlicer('easyprint');
-  $('prusaslicer').onclick = () => openInSlicer('prusaslicer');
+  for (const target of Object.keys(SLICERS)) $(target).onclick = () => openInSlicer(target);
 
   // ---------- loading ----------
   async function load(text, name, proj = null) {

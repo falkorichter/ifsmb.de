@@ -1,4 +1,4 @@
-// /ornament-macher/ → "Drucken mit EasyPrint" / "In PrusaSlicer öffnen" (assets/js/ornament-editor.js).
+// /ornament-macher/ → "Drucken mit EasyPrint" / "In PrusaSlicer, Snapmaker Orca, Orca Slicer öffnen" (assets/js/ornament-editor.js).
 // Nothing leaves the machine: XMLHttpRequest, window.open and link clicks are replaced inside the page.
 "use strict";
 const { test, before, after, afterEach } = require("node:test");
@@ -12,13 +12,16 @@ before(async () => { env = await startEnv(); });
 after(() => env.close());
 afterEach(async (t) => { if (!t.passed) env.logs().forEach((l) => console.log(l)); await env.closePeople(); });
 
-// mode: "ok" | "hang" | "network" | HTTP status; popup: does window.open succeed?; ua: user agent to report
-async function openEditor({ mode = "ok", popup = true, ua = null } = {}) {
+// mode: "ok" | "hang" | "network" | HTTP status; popup: does window.open succeed?; ua: user agent to report;
+// fileUrl: file_url in the answer
+const FILE_URL = "https://slicer.printables.com/import/temp/1/a%20b_ornament.3mf";
+const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", LINUX = "Mozilla/5.0 (X11; Linux x86_64)";
+async function openEditor({ mode = "ok", popup = true, ua = null, fileUrl = FILE_URL } = {}) {
   const p = await env.person(null);
   if (ua) await p.page.addInitScript("Object.defineProperty(navigator, 'userAgent', { get: () => " + JSON.stringify(ua) + " });");
   await p.open(URL_PATH);
   await p.page.waitFor(() => /60,0/.test(document.querySelector('[data-oe="status"]').textContent) && !document.querySelector(".oe-busy-on"));
-  await p.page.evaluate((mode, popup) => {
+  await p.page.evaluate((mode, popup, fileUrl) => {
     window.T = { sent: [], opened: [], clicked: [], aborted: 0 };
     window.XMLHttpRequest = class {
       constructor() { this.upload = {}; this.headers = {}; }
@@ -33,7 +36,7 @@ async function openEditor({ mode = "ok", popup = true, ua = null } = {}) {
           if (mode === "network") return this.onerror();
           this.status = mode === "ok" ? 200 : mode;
           this.responseText = JSON.stringify(mode === "ok"
-            ? { easyprint_url: "https://www.printables.com/slice?file_url=x", prusaslicer_url: "prusaslicer://open?file=x" }
+            ? { easyprint_url: "https://www.printables.com/slice?file_url=x", prusaslicer_url: "prusaslicer://open?file=x", file_url: fileUrl }
             : { error: "upload-failed" });
           this.onload();
         }, 20);
@@ -41,7 +44,7 @@ async function openEditor({ mode = "ok", popup = true, ua = null } = {}) {
     };
     window.open = (url) => { window.T.opened.push(url); return popup ? {} : null; };
     HTMLAnchorElement.prototype.click = function () { window.T.clicked.push(this.href); };
-  }, mode, popup);
+  }, mode, popup, fileUrl);
   return p;
 }
 const status = (p) => p.page.text('[data-oe="slicer-status"]');
@@ -90,6 +93,37 @@ test("PrusaSlicer: startet die App über prusaslicer://", { skip }, async () => 
   assert.deepEqual(await p.page.evaluate(() => [window.T.opened, window.T.clicked]), [[], ["prusaslicer://open?file=x"]]);
 });
 
+for (const [target, app, scheme] of [["snapmakerorca", "Snapmaker Orca", "snapmaker-orca"], ["orcaslicer", "Orca Slicer", "orcaslicer"]]) {
+  test(app + ": startet die App über " + scheme + ":// mit der Adresse aus file_url", { skip }, async () => {
+    const p = await openEditor({ ua: MAC });
+    await p.page.click('[data-oe="embed"]');
+    await p.page.click('[data-oe="embed-svg"]');
+    await p.page.click('[data-oe="' + target + '"]');
+    await waitStatus(p, app + " geöffnet");
+    const r = await p.page.evaluate(async () => ({ opened: window.T.opened, clicked: window.T.clicked, sent: window.T.sent.length,
+      entries: Object.keys((await window.JSZip.loadAsync(window.T.sent[0].form.get("file"))).files) }));
+    const expected = scheme + "://open?file=" + encodeURIComponent(FILE_URL);
+    assert.deepEqual([r.opened, r.clicked, r.sent], [[], [expected], 1]);
+    assert.equal(await link(p), expected);
+    assert.ok(!r.entries.some((e) => /ornament_editor/.test(e)), "Projekt oder SVG in der hochgeladenen Datei: " + r.entries);
+  });
+}
+
+test("Unbrauchbare file_url: Meldung, keine App wird gestartet", { skip }, async () => {
+  const p = await openEditor({ ua: MAC });
+  for (const bad of [undefined, "kaputt", "http://slicer.printables.com/import/temp/1/a.3mf", "https://example.org/a.3mf", "https://slicer.printables.com.example.org/a.3mf",
+    "https://x@slicer.printables.com/a.3mf", "https://slicer.printables.com/import/temp/1/a.stl", "https://slicer.printables.com/a?x=.3mf", "javascript:alert(1)//.3mf"]) {
+    await p.page.evaluate((url) => {
+      document.querySelector('[data-oe="slicer-status"]').textContent = "";
+      window.XMLHttpRequest.prototype.send = function () { setTimeout(() => { this.status = 200; this.responseText = JSON.stringify({ file_url: url }); this.onload(); }, 5); };
+    }, bad);
+    await p.page.click('[data-oe="orcaslicer"]');
+    await waitStatus(p, "Orca Slicer hat nicht geklappt");
+    assert.match(await status(p), /file_url/, String(bad));
+    assert.deepEqual(await p.page.evaluate(() => [window.T.opened, window.T.clicked]), [[], []], String(bad));
+  }
+});
+
 test("Blockierter Tab: der Link bleibt stehen", { skip }, async () => {
   const p = await openEditor({ popup: false });
   await p.page.click('[data-oe="easyprint"]');
@@ -117,7 +151,15 @@ for (const [mode, re] of [["network", "nicht erreichbar"], [500, "upload-failed"
   });
 }
 
-test("Handy: nur EasyPrint, kein PrusaSlicer", { skip }, async () => {
-  const p = await openEditor({ ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" });
-  assert.deepEqual(await p.page.evaluate(() => ["easyprint", "prusaslicer"].map((n) => document.querySelector('[data-oe="' + n + '"]').hidden)), [false, true]);
-});
+for (const [name, ua, expected] of [
+  ["iPhone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)", ["easyprint"]],
+  ["Android", "Mozilla/5.0 (Linux; Android 15; Pixel 9) Mobile", ["easyprint"]],
+  ["Linux", LINUX, ["easyprint", "prusaslicer", "orcaslicer"]],
+  ["Windows", WINDOWS, ["easyprint", "prusaslicer", "snapmakerorca", "orcaslicer"]],
+  ["macOS", MAC, ["easyprint", "prusaslicer", "snapmakerorca", "orcaslicer"]],
+]) {
+  test("Knöpfe auf " + name + ": " + expected.join(", "), { skip }, async () => {
+    const p = await openEditor({ ua });
+    assert.deepEqual(await p.page.evaluate(() => [...document.querySelectorAll(".oe-slicer")].filter((b) => b.offsetParent).map((b) => b.dataset.oe)), expected);
+  });
+}
