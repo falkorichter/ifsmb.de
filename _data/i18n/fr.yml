@@ -580,6 +580,7 @@ form:
   add_photos: 📷 Ajouter des photos
   add_files: "📎 Fichier"
   add_files_title: "Insérer un STL, 3MF, G-code, MP4 ou MP3 à la position du curseur"
+  more_actions: Autres actions
   logo_upload: "🏷️ Téléverser le logo"
   logo_remove: "✕ Pas de logo"
   logo_light: "Fond clair"

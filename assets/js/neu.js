@@ -992,6 +992,15 @@ var NeuFormular = (function () {
   }
 
   // ---------- dialog ----------
+  // "📷 Add photos" → icon and label in separate elements: on a phone the bar shows only the icon (the label stays for screen readers)
+  function iconLabel(text) {
+    var i = text.indexOf(" ");
+    return i < 0 ? esc(text) : esc(text.slice(0, i)) + ' <span class="form-bar-label">' + esc(text.slice(i + 1)) + "</span>";
+  }
+  function toggleMore(open) {
+    d.querySelector(".form-more").classList.toggle("is-open", open);
+    d.querySelector("[data-more]").setAttribute("aria-expanded", String(open));
+  }
   function baueDialog() {
     d = F.dialog({ id: "neu-dialog", klasse: "neu-dialog", kopf: '<a class="neu-vorlage small" data-vorlage target="_blank" rel="noopener"></a>' });
     // Working in a pull request: images that are only in the PR (not on the site yet) can't load from the site – an
@@ -1010,11 +1019,13 @@ var NeuFormular = (function () {
       + '<div class="form-photos" aria-label="' + esc(t("form.new_photos", null, "Neue Fotos")) + '"></div>'
       + '<div class="form-files" aria-label="' + esc(t("form.new_files", null, "Neue Dateien")) + '"></div>'
       + '<ol class="neu-schritte small"></ol></aside></div>'
-      + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
+      // .form-more: on a phone a menu behind "⋯", on wide screens its buttons sit in the bar as before (CSS)
+      + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost form-more-btn" data-more aria-expanded="false" aria-controls="form-more" aria-label="' + esc(t("form.more_actions", null, "Weitere Aktionen")) + '">⋯</button>'
+      + '<div class="form-more" id="form-more"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-github>' + esc(t("github.connect", null, "🔑 GitHub verbinden")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + esc(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + esc(t("form.add_files", null, "📎 Datei")) + '</button>'
-      + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label>'
+      + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label></div>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + iconLabel(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + iconLabel(t("form.add_files", null, "📎 Datei")) + '</button>'
       + '<span class="muted small" data-status aria-live="polite"></span>'
       + '<button type="submit" class="btn" data-submit></button></div></form>');
     form = d.querySelector("form");
@@ -1048,6 +1059,16 @@ var NeuFormular = (function () {
       direct.update();
     });
     filesEl = d.querySelector(".form-files");
+    d.addEventListener("click", function (e) {
+      var open = d.querySelector(".form-more").classList.contains("is-open");
+      if (e.target.closest("[data-more]")) toggleMore(!open);
+      else if (open && !e.target.closest(".form-recycle")) toggleMore(false); // a choice in the menu or a tap outside
+    });
+    // Escape closes the menu first, not the whole form
+    d.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !d.querySelector(".form-more").classList.contains("is-open")) return;
+      e.preventDefault(); toggleMore(false); d.querySelector("[data-more]").focus();
+    });
     githubBtn.addEventListener("click", function () { direct.connectDialog(); });
     fotosBtn.addEventListener("click", function () { direct.addPhotos(); });
     filesBtn.addEventListener("click", function () { direct.addFiles(); });
@@ -2927,7 +2948,7 @@ var NeuFormular = (function () {
       syncEditAfterSave();
       baueFelder(); zeigeVorschau();
       direct.showPrMode("Gespeichert in #" + pr.number + ".");
-      status.innerHTML = '✅ <a href="' + esc(pr.url) + '" target="_blank" rel="noopener">Pull Request #' + pr.number + "</a> ist " + (pr.updated ? "ergänzt" : "angelegt") + " – danke! Weitere Änderungen landen im selben Pull Request.";
+      status.innerHTML = '✅ <a href="' + esc(pr.url) + '" target="_blank" rel="noopener">Pull Request #' + pr.number + "</a> ist " + (pr.updated ? "ergänzt" : "angelegt") + '<span class="form-bar-extra"> – danke! Weitere Änderungen landen im selben Pull Request.</span>';
     },
     // photos whose folder changed (new file renamed after adding them): free numbers in the new folder → [{ from, to }]
     relocate: function (photos, folder) {
@@ -3213,6 +3234,7 @@ var NeuFormular = (function () {
     discardBtn.textContent = editing ? t("form.discard", null, "↩️ Änderungen verwerfen") : t("form.restart", null, "🗑️ Neu anfangen");
     submitBtn.textContent = editing ? t("form.submit_edit", null, "📋 Auf GitHub speichern") : t("form.submit_new", null, "📋 Auf GitHub anlegen");
     submitBtn.disabled = false; submitBtn.title = "";
+    toggleMore(false);
     direct.update();
     dateiInput.readOnly = !!editing;
     d.querySelector(".neu-pfad").previousElementSibling.textContent = editing ? t("form.file", null, "Datei") : t("form.new_file", null, "Neue Datei");
