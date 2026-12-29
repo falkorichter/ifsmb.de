@@ -12,6 +12,8 @@ Falko und Holger haben sich zusammengesetzt und gequatscht, wie wir mal bei 35se
 
 ## Grober Plan
 
+https://www.instagram.com/nozzleboss/ anschauen?
+
 ### **Schritt 1** fertigen GCode Drucken 
 -  https://www.printables.com/model/506570-vase-mode-non-planar#preview.file.rbOq
    - https://www.printables.com/model/288938-non-planar-vase-3
@@ -23,7 +25,7 @@ Falko und Holger haben sich zusammengesetzt und gequatscht, wie wir mal bei 35se
 
 Wir tauschen uns aus über Tools und Experimente um eigene Objekte zu erzeugen
 
-- Blender
-- [pancakeslicer](https://github.com/zimengxiong/pancakeslicer) siehe auch [pancake.cooking/](https://pancake.cooking/) und die Vorstellung auf [Youtube](https://www.youtube.com/watch?v=cRSoVq_reGQ&t=1s)
-- [unlayered3d.com/slicer/non-planar/](https://unlayered3d.com/slicer/non-planar/)
+- Blender mit [github.com/Heinz-Loepmeier/nozzleboss](https://github.com/Heinz-Loepmeier/nozzleboss) plugin?
+- [pancakeslicer](https://github.com/zimengxiong/pancakeslicer) siehe auch [pancake.cooking/](https://pancake.cooking/) und die Vorstellung auf [Youtube](https://www.youtube.com/watch?v=cRSoVq_reGQ&t=1s)?
+- [unlayered3d.com/slicer/non-planar/](https://unlayered3d.com/slicer/non-planar/)?
 - ...
