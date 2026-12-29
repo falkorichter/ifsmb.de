@@ -52,3 +52,20 @@ test("Tipp und „Noch offen“", () => {
   assert.equal(put("tip", "Text", 4).value, "Text\n\n**💡 Tipp:** Was man sich merken sollte.\n");
   assert.deepEqual(put("todo", "Am Montag da", 3, 9), { value: 'Am <span class="todo">Montag</span> da', selected: "Montag" });
 });
+
+test("Link auf eine Seite der Website: Markierung wird zum Text, Leerzeichen bleiben draußen, sonst der Name", () => {
+  const link = (v, from, to, name = "Falko Richter") => MB.link(v, from, to, "/team/falko-richter/", name).value;
+  assert.equal(link("Mit Falko gebaut", 4, 10), "Mit [Falko](/team/falko-richter/) gebaut");
+  assert.equal(link("Mit ", 4, 4), "Mit [Falko Richter](/team/falko-richter/)");
+  assert.equal(link("", 0, 0, "Teil 1 | [DE]"), "[Teil 1 – DE](/team/falko-richter/)");
+});
+
+test("Link auf eine Seite der Website: ein vorhandener Link wird ersetzt, nicht verschachtelt; Bilder bleiben", () => {
+  const v = "Von [35services e. V.]({{ '/partners/35services/' | relative_url }}) hier", i = v.indexOf("35services");
+  const want = "Von [35services e. V.](/x/) hier";
+  assert.equal(MB.linkRange(v, i, i + 5).label, "35services e. V.");
+  assert.equal(MB.link(v, i, i + 5, "/x/", "X").value, want);
+  assert.equal(MB.link(v, i + 3, i + 3, "/x/", "X").value, want);
+  assert.equal(MB.link("[a](/a/) b", 9, 10, "/b/", "B").value, "[a](/a/) [b](/b/)");
+  assert.equal(MB.linkRange("![Bild](/a.jpg)", 3, 5).label, "il");
+});

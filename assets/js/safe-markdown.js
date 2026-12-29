@@ -142,6 +142,15 @@
     return '<figure class="post-audio"><audio controls preload="metadata" src="' + u + '"' + (alt.trim() ? ' aria-label="' + a + '"' : "") + "></audio>" + cap + "</figure>";
   }
 
+  // Preview image linked to a YouTube video, on its own line → like _plugins/galerie.rb on normal pages
+  var YOUTUBE_RE = /^\[!\[([^\]]*)\]\(([^)\s]+)\)\]\((https:\/\/(?:www\.youtube\.com\/watch\?|youtu\.be\/)[^)\s]+)\)$/;
+  function youtubeBlock(m, attachments) {
+    var src = resolveAttachment(m[2], attachments);
+    if (!/^(https?:\/\/|blob:|\/)/.test(src)) return "";
+    return '<a class="video-link" href="' + escapeHtml(m[3]) + '" target="_blank" rel="noopener"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(m[1])
+      + '" loading="lazy"><span class="video-play" data-i18n="files.youtube">▶ Video auf YouTube ansehen</span></a>';
+  }
+
   // "📎 Dateien" at the end: every /assets/dateien/ file the text points to, as a download (like on normal pages)
   function downloads(md, attachments) {
     var re = /\]\((\/assets\/dateien\/[^)\s]+)\)/g, m, seen = {}, items = [];
@@ -299,6 +308,12 @@
       if (media) {
         var block = mediaBlock(media[1], media[2], attachments);
         if (block) { closeList(); html.push(block); continue; }
+      }
+
+      var youtube = trimmed.match(YOUTUBE_RE);
+      if (youtube) {
+        var videoLink = youtubeBlock(youtube, attachments);
+        if (videoLink) { closeList(); html.push(videoLink); continue; }
       }
 
       // Paragraph

@@ -292,6 +292,21 @@ test("SafeMarkdown and _plugins/galerie.rb: links to G-code get ⚙️⚙️⚙�
   assert.deepEqual(JSON.parse(ruby), [...Object.values(cases).map((c) => '<a href="' + url + '">' + c + "</a>"), '<a href="/news/">G-Code erklärt</a>']);
 });
 
+test("SafeMarkdown and _plugins/galerie.rb: a preview image linked to YouTube becomes the same .video-link", () => {
+  const img = "/assets/images/news/x/01.jpg", url = "https://www.youtube.com/watch?v=_ab-cdefg_1&t=5s", alt = "Video „A &amp; B“";
+  const html = SafeMarkdown.render("Vorher\n\n[![Video „A & B“](" + img + ")](" + url + ")\n\nNachher", { [img]: "blob:x" });
+  const want = (src) => '<a class="video-link" href="' + url.replace("&", "&amp;") + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + alt
+    + '" loading="lazy"><span class="video-play" data-i18n="files.youtube">▶ Video auf YouTube ansehen</span></a>';
+  assert.ok(html.includes("<p>Vorher</p>\n" + want("blob:x") + "\n<p>Nachher</p>"), html);
+  assert.ok(!SafeMarkdown.render("[![a](" + img + ")](https://example.org/)").includes("video-link"));
+  const p = (href) => '<p><a href="' + href + '"><img src="' + img + '" alt="' + alt + '" /></a></p>';
+  const ruby = require("child_process").execFileSync("ruby", ["-Ku", "-rjson", "-e",
+    'module Jekyll; module Hooks; def self.register(*); end; end; end; module IfsmbI18n; def self.lookup(*); "▶ Video auf YouTube ansehen"; end; end; Encoding.default_external = "UTF-8"; load ARGV[0]; '
+    + 'Doc = Struct.new(:output, :output_ext, :site); puts JSON.generate(JSON.parse(ARGV[1]).map { |h| d = Doc.new(h, ".html", nil); Galerie.process(d); d.output })',
+    require("path").join(__dirname, "../_plugins/galerie.rb"), JSON.stringify([p(url.replace("&", "&amp;")), p("https://example.org/")])], { encoding: "utf8" });
+  assert.deepEqual(JSON.parse(ruby), [want(img), p("https://example.org/")]);
+});
+
 test("SafeMarkdown: ```text``` on one line is inline code and doesn't swallow the rest of the page", () => {
   const html = SafeMarkdown.render("Vorher\n\n```kommt wieder```\n\n## Danach\n\n```js\nlet a = `x`;\n```\n\nEnde `kurz`");
   assert.match(html, /<p><code>kommt wieder<\/code><\/p>/);

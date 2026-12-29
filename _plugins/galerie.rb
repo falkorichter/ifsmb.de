@@ -22,6 +22,9 @@ require 'cgi'
 # - Every image needs an alt text, otherwise the build stops.
 # - Videos: a Markdown image pointing to .mp4/.webm becomes <video class="post-video">, with "<name>.jpg" as poster if
 #   that file exists.
+# - YouTube: an image that links to a YouTube video, in its own paragraph – [![alt](/assets/images/…)](https://www.youtube.com/watch?v=…) –
+#   becomes <a class="video-link"> with "▶ Video auf YouTube ansehen" (same in assets/js/safe-markdown.js). Nothing is
+#   loaded from YouTube; "➕ Baustein" in the forms stores the preview image (assets/js/youtube.js).
 # - Audio: .mp3/.m4a/.ogg/.wav in its own paragraph becomes <figure class="post-audio"> with <audio controls>.
 # - 3D models: .stl/.3mf in its own paragraph becomes <figure class="modell-3d"> – assets/js/model3d.js shows it
 #   (WebGL, no library; small files load when visible, big ones on a tap). The alt text is the caption.
@@ -33,6 +36,7 @@ module Galerie
   ATTR_RE = /([a-zA-Z-]+)="([^"]*)"/.freeze
   GALLERY_RE = %r{<p class="(gallery(?:\s[^"]*)?)">(.*?)</p>}m.freeze
   VIDEO_RE = %r{<p>\s*(<img\b[^>]*?src="[^"]+\.(?:mp4|webm|mov|m4v)"[^>]*?/?>)\s*</p>}mi.freeze
+  YOUTUBE_RE = %r{<p>\s*<a\b[^>]*?href="(https://(?:www\.youtube\.com/watch\?|youtu\.be/)[^"]+)"[^>]*>\s*(<img\b[^>]*?/?>)\s*</a>\s*</p>}mi.freeze
   AUDIO_RE = %r{<p>\s*(<img\b[^>]*?src="[^"]+\.(?:mp3|m4a|ogg|wav)"[^>]*?/?>)\s*</p>}mi.freeze
   MODEL_RE = %r{<p>\s*(<img\b[^>]*?src="[^"]+\.(?:stl|3mf)"[^>]*?/?>)\s*</p>}mi.freeze
   FILES_DIR = '/assets/dateien/'
@@ -98,6 +102,16 @@ module Galerie
     poster_attr = exists?(site, poster) ? %( poster="#{poster}") : ''
     label = a['alt'].to_s.strip.empty? ? '' : %( aria-label="#{a['alt']}")
     %(<video class="post-video" controls preload="#{poster_attr.empty? ? 'metadata' : 'none'}" playsinline#{poster_attr} src="#{src}"#{label}></video>)
+  end
+
+  def youtube(site, doc, href, img_tag)
+    a = attrs(img_tag)
+    if a['alt'].to_s.strip.empty?
+      raise Jekyll::Errors::FatalException, "YouTube-Video: Vorschaubild ohne Alt-Text in #{doc.relative_path}: #{a['src']}"
+    end
+    label = IfsmbI18n.lookup(site, 'de', 'files.youtube') || '▶ YouTube'
+    %(<a class="video-link" href="#{href}" target="_blank" rel="noopener"><img src="#{a['src']}" alt="#{a['alt']}" loading="lazy">) +
+      %(<span class="video-play" data-i18n="files.youtube">#{esc(label)}</span></a>)
   end
 
   def caption(alt)
@@ -166,6 +180,7 @@ module Galerie
       gallery(site, doc, Regexp.last_match(1), Regexp.last_match(2)) || Regexp.last_match(0)
     end
     out = out.gsub(VIDEO_RE) { video(site, Regexp.last_match(1)) }
+    out = out.gsub(YOUTUBE_RE) { youtube(site, doc, Regexp.last_match(1), Regexp.last_match(2)) }
     out = out.gsub(AUDIO_RE) { audio(Regexp.last_match(1)) }
     out = out.gsub(MODEL_RE) { model(site, Regexp.last_match(1)) }
     doc.output = out

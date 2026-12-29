@@ -14,7 +14,8 @@
 # from the post's Markdown (![alt](/assets/images/…)) and its title image (`image`), without -social/-600w; the alt
 # text is the caption.
 module Diashow
-  IMG_RE = %r{!\[([^\]]*)\]\((/assets/images/[^)\s]+\.(?:jpe?g|png|webp|gif))\)}i.freeze
+  # not [![…](…)](…): the linked preview image of a YouTube video is no photo
+  IMG_RE = %r{(?<!\[)!\[([^\]]*)\]\((/assets/images/[^)\s]+\.(?:jpe?g|png|webp|gif))\)}i.freeze
   COLLECTIONS = %w[projects events equipment team challenges press].freeze
 
   module_function
