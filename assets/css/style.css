@@ -262,6 +262,9 @@ img { max-width: 100%; height: auto; }
   transition: transform .1s, box-shadow .1s;
 }
 
+.sub-projects-title { margin-top: .8rem; font-size: .85rem; font-weight: 700; }
+.sub-projects { margin: .25rem 0 0; padding-left: 1.1rem; font-size: .95rem; }
+.sub-projects a { position: relative; z-index: 1; }
 .card-link:hover { color: inherit; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--shadow-color); }
 /* card with a stretched title link, so inner links (activity icons) stay clickable */
 .card-stretch { position: relative; }

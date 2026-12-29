@@ -56,13 +56,21 @@ layout: default
     {% assign member_posts = site.posts | where: "author", page.slug | where: "personal", true %}
     {% if member_personal.size > 0 %}
     {% include profile-section-head.html id="persoenliche-projekte" key="team.personal_projects" count=member_personal.size %}
+    {%- comment -%}Sub-projects appear inside the box of their parent, if the parent is one of this person's personal projects too.{%- endcomment -%}
+    {%- assign personal_slugs = member_personal | map: "slug" %}
     <div class="grid-2">
       {% for p in member_personal %}
-      <a class="card card-link" href="{{ p.url | relative_url }}">
+      {%- assign nested = false -%}{%- assign parents = p.part_of | join: "," | split: "," -%}
+      {%- for q in parents %}{% if personal_slugs contains q %}{% assign nested = true %}{% endif %}{% endfor -%}
+      {%- if nested %}{% continue %}{% endif -%}
+      {%- capture subs %}{% include sub-project-list.html parent=p.slug projects=member_personal %}{% endcapture %}
+      <div class="card card-link card-stretch">
         <p class="meta"><span class="badge badge-personal" data-i18n="badge.personal">{{ "badge.personal" | t }}</span>{% if p.period %} · {{ p.period }}{% endif %}{% capture lu %}{% include projekt-letztes-update.html project=p %}{% endcapture %}{% if lu != "" %} · <span data-i18n="project.update_short">{{ "project.update_short" | t }}</span> {{ lu }}{% endif %}</p>
-        <h3>{{ p.title }}</h3>
+        <h3><a class="card-main-link" href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
         {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
-      </a>
+        {% if subs != "" %}<p class="sub-projects-title" data-i18n="project.subprojects">{{ "project.subprojects" | t }}</p>
+        {{ subs }}{% endif %}
+      </div>
       {% endfor %}
     </div>
     </details>
