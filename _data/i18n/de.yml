@@ -587,6 +587,7 @@ form:
   add_photos: 📷 Fotos hinzufügen
   add_files: "📎 Datei"
   add_files_title: "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen"
+  more_actions: Weitere Aktionen
   logo_upload: "🏷️ Logo hochladen"
   logo_remove: "✕ Kein Logo"
   logo_light: "Heller Hintergrund"
