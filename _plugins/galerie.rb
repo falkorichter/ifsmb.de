@@ -16,6 +16,7 @@ require 'cgi'
 #   <div class="gallery"><a class="lightbox" href="01.jpg"><img src="01-600w.jpg" alt="…" loading="lazy"></a>…</div>
 #
 # - Thumbnail: "<name>-600w.<ext>" next to the image is used if it exists, otherwise the image itself.
+#   gallery-single shows its photos at full width and therefore always loads the full image.
 # - Each photo shows its alt text below it (<figure class="gallery-item">, not in gallery-small, not for "...").
 # - A gallery with a single image gets "gallery-single" (unless another size class like gallery-small is set).
 # - Every image needs an alt text, otherwise the build stops.
@@ -72,13 +73,14 @@ module Galerie
 
     classes = classes.split
     classes << 'gallery-single' if images.size == 1 && (classes & SIZE_CLASSES).empty?
+    single = classes.include?('gallery-single')
     links = images.map do |a|
       src = a['src']
       alt = a['alt'].to_s
       if alt.strip.empty?
         raise Jekyll::Errors::FatalException, "Galerie: Bild ohne Alt-Text in #{doc.relative_path}: #{src}"
       end
-      link = %(<a class="lightbox" href="#{src}"><img src="#{thumb_for(site, src)}" alt="#{alt}" loading="lazy"></a>)
+      link = %(<a class="lightbox" href="#{src}"><img src="#{single ? src : thumb_for(site, src)}" alt="#{alt}" loading="lazy"></a>)
       # the alt text below the photo – not for tiny previews (gallery-small) or placeholders like "..."
       if classes.include?('gallery-small') || !caption?(alt)
         %(  #{link})

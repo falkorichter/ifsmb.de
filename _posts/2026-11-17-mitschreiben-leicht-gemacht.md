@@ -7,6 +7,8 @@ linked: [/news/, /calendar/, /projects/, /challenges/, /impressum/, /partners/za
 uuid: 545b983e-f39f-440d-9f92-f773987d53fc
 ---
 
+**UPDATE 29.12.2026: Bausteine für den Text.** Aufklappbare Blöcke, Tabellen, ein Inhaltsverzeichnis und mehr fügst du jetzt mit einem Klick ein. [Mehr zum Update ↓](#update-2026-12-29)
+
 > **Update vom 18. November 2026:** Jetzt geht es noch einen großen Schritt weiter – mit GitHub verbunden, legen die Formulare den Vorschlag **selbst als Pull Request an, mit Fotos**. Kein Kopieren mehr. → [Zum Update](#direkt)
 
 Auf ifsmb.de sollen nicht nur die erzählen, die sich mit GitHub auskennen. In den AGs, an den Schulen und in den Makespaces unserer Partner passiert jede Woche etwas, das es wert ist, aufgeschrieben zu werden – ein erster Druck, ein kaputtes Teil, ein Ausflug. Deshalb haben wir das Schreiben auf der Website deutlich einfacher gemacht: **Neue Beiträge, Termine und Projekte und Änderungen an bestehenden Seiten gehen jetzt direkt im Browser, in einem Formular mit richtigem Texteditor.**
@@ -20,7 +22,7 @@ Am Ende jeder Seite steht eine Zeile mit Knöpfen:
 - **➕ …** legt etwas Neues an, zum Beispiel einen Beitrag zu einem Projekt oder eine weitere Herausforderung. Die Verbindung zur Seite, auf der du gerade bist, ist dann schon eingetragen.
 
 ![Die Zeile unten auf einer Seite: ein gelber Knopf mit Stift zum Bearbeiten, daneben das GitHub-Logo mit dem Dateinamen und zwei Knöpfe zum Anlegen von „Beitrag dazu“ und „Weitere Herausforderung“](/assets/images/news/mitschreiben-leicht-gemacht/03.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 Beim Bearbeiten wird nur das geändert, was du wirklich änderst. Alles andere in der Datei – Fotogalerien, Links, Kommentare – bleibt genau so, wie es war. Rechts im Formular siehst du immer die fertige Datei; geänderte Zeilen sind gelb markiert. Fürs Ausfüllen gibt es Auswahllisten und Vorschläge: Wer ein paar Buchstaben eines Namens, Projekts oder Stichworts tippt, bekommt passende Einträge angeboten.
 
@@ -29,12 +31,12 @@ Beim Bearbeiten wird nur das geändert, was du wirklich änderst. Alles andere i
 Der Text einer Seite ist [Markdown](https://de.wikipedia.org/wiki/Markdown) – einfache Zeichen wie Sternchen und Rauten für Fett und Überschriften. Damit man sich die nicht merken muss, ist das Textfeld jetzt ein Editor mit **Werkzeugleiste**: Fett, Kursiv, Durchgestrichen, Unterstrichen, Code, Link, Überschriften, Listen, Aufgabenlisten, Ein- und Ausrücken, Zitat und eine Vorschau. Text markieren, Knopf drücken, fertig. Die Formatierung siehst du schon beim Schreiben: Überschriften und Fettes sind hervorgehoben, Links und Code farbig.
 
 ![Das Formular „Beitrag“ mit dem neuen Editor: oben die Werkzeugleiste mit Knöpfen für Fett, Kursiv, Durchgestrichen, Unterstrichen, Code, Link, Überschriften, Listen, Zitat und Vorschau, darunter ein Beispieltext mit hervorgehobener Überschrift, fettem, durchgestrichenem und unterstrichenem Text, einer Liste und einem Link; rechts die fertige Datei und die Social-Media-Vorschau](/assets/images/news/mitschreiben-leicht-gemacht/01.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 **Auf dem Handy** ist der Platz knapp. Deshalb ist die Werkzeugleiste dort anfangs ausgeblendet, und du hast mehr Fläche zum Schreiben. Mit **🛠️ Werkzeugleiste** über dem Textfeld blendest du sie ein oder aus – dein Browser merkt sich die Wahl.
 
 ![Das Formular auf dem Handy: über dem Textfeld der Knopf „Werkzeugleiste“, die Leiste selbst ist ausgeblendet, darunter der Beispieltext mit Hervorhebungen und die fertige Datei](/assets/images/news/mitschreiben-leicht-gemacht/02.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 ### Tastenkürzel
 
@@ -78,12 +80,12 @@ Seit dem 18. November geht es ohne Kopieren und Einfügen. Unten im Formular ste
 **📷 Fotos hinzufügen** öffnet einen Foto-Editor direkt im Browser. Dort kannst du das Foto drehen, zuschneiden und **Bereiche unkenntlich machen** – Gesichter von Kindern, Autokennzeichen, Namen oder Zugangscodes werden grob verpixelt. In manchen Browsern schlägt der Editor QR-Codes und Gesichter sogar selbst vor; nachschauen musst du trotzdem. Eine kurze Beschreibung, was auf dem Foto zu sehen ist, ist Pflicht. Beim Speichern wird das Foto verkleinert und **ohne Standortdaten und andere Metadaten** neu gespeichert.
 
 ![Der Foto-Editor: oben Knöpfe zum Drehen, Zuschneiden, Unkenntlichmachen und für die automatische Suche, in der Mitte ein Foto aus der Werkstatt mit einem verpixelten Bereich, rechts das Feld für die Bildbeschreibung und eine Liste, worauf vor dem Hochladen zu achten ist](/assets/images/news/mitschreiben-leicht-gemacht/04.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 Danach liegt das Foto in einer kleinen Ablage im Formular. Per Antippen oder Ziehen entscheidest du, **wofür es gebraucht wird** – je nach Seite als Galerie im Text, als Titelbild oder Foto des Geräts, als Profilfoto, als Bild auf der Partnerkarte oder als **Vorschaubild für WhatsApp, Signal & Co.** (dafür wählst du einen eigenen Ausschnitt im Querformat). Ein Foto darf mehrere Aufgaben haben; hochgeladen wird nur, was auch verwendet wird.
 
 ![Das Formular mit der Foto-Ablage: oben die Verwendungen „Galerie im Text“ und „Social-Media-Vorschau“ mit kleinen Vorschaubildern, darunter zwei Fotos mit Knöpfen, die anzeigen, wofür sie verwendet werden](/assets/images/news/mitschreiben-leicht-gemacht/05.jpg)
-{: .gallery}
+{: .gallery .gallery-small}
 
 Noch zwei Kleinigkeiten, die beim gemeinsamen Schreiben helfen:
 
@@ -101,3 +103,31 @@ Der Editor ist [OverType](https://github.com/panphora/overtype) in der **Version
 Für die direkten Pull Requests gilt dasselbe: Das Token bleibt in deinem Browser – nur so lange der Tab offen ist, außer du wählst „Auf diesem Gerät merken“ – und geht ausschließlich an GitHub. Erst wenn du dich verbindest, spricht deine Seite überhaupt mit GitHub; Besucher*innen ohne Verbindung schicken nichts dorthin. Fotos werden in deinem Browser bearbeitet, bevor sie hochgeladen werden. Details stehen im [Impressum](/impressum/) unter Datenschutz.
 
 Wir sind gespannt auf eure Beiträge!
+
+## Update 29.12.2026: Bausteine für den Text {#update-2026-12-29}
+
+Über dem Textfeld steht jetzt **➕ Baustein**. Der Knopf öffnet ein kleines Menü mit allem, wofür es in der Werkzeugleiste keinen eigenen Knopf gibt. Cursor an die passende Stelle setzen, Baustein antippen, fertig – was du als Nächstes ausfüllen solltest, ist schon markiert. Neue Blöcke landen unter dem Absatz, in dem der Cursor steht.
+
+| Baustein | Was er macht |
+|---|---|
+| **Aufklappbarer Block** | Zeigt nur den Titel, ein Klick öffnet den Rest. Text, den du vorher markierst, kommt hinein. Es gibt ihn auch **anfangs offen**. |
+| **Tabelle** | Drei Spalten und zwei leere Zeilen; weitere Zeilen schreibst du einfach darunter. |
+| **Inhaltsverzeichnis** | Eine Zeile mit Links zu allen Überschriften 2. Kommt später eine dazu, bringt ein zweiter Klick die Zeile auf den neuesten Stand. |
+| **Sprungmarke** | Gibt der Überschrift am Cursor einen Namen, damit du mit `[Text](#name)` direkt dorthin verlinken kannst. |
+| **Tipp** | Ein Absatz mit Symbol und fettem Stichwort am Anfang. |
+| **Noch offen** | Markiert eine Stelle, an der noch etwas fehlt. |
+
+So sieht das auf der Seite aus:
+
+<details class="collapsible" markdown="1">
+<summary>Ein aufklappbarer Block – klick mich an</summary>
+
+Hier ist Platz für alles, was nicht jede*r sofort lesen muss: Details, lange Listen, Antworten auf Fragen.
+
+</details>
+
+**💡 Tipp:** Verklickt? <kbd>⌘</kbd> <kbd>Z</kbd> bzw. <kbd>Strg</kbd> <kbd>Z</kbd> macht auch einen Baustein rückgängig.
+
+Und so eine offene Stelle: <span class="todo">Foto vom ersten Druck ergänzen</span>
+
+Im verschlüsselten Text fehlen der aufklappbare Block und „Noch offen“ im Menü, weil verschlüsselte Seiten sie noch nicht anzeigen können.

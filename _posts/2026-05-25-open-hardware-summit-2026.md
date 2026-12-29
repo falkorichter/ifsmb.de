@@ -5,10 +5,11 @@ author: falko-richter
 original_url: https://35services.de/2026/open-hardware-summit-2026/
 original_site: 35services.de
 tags: [35services]
+linked: [/partners/offene-werkstaetten/]
 uuid: f339708f-6e57-4fa0-be24-4753ce14ccb2
 ---
 
-Wir haben die Ankündigung für dieses Event vorbeifliegen sehen. Falko und Anton waren dort und haben erst so richtig vor Ort gemerkt wie prominent das Event ist. Letztes Jahr noch in Edinburgh, vorher Toronto. Der Open Hardware Summit ist jedes Jahr in einem anderen Land und war jetzt direkt nebenan im Mathegebäude der TU Berlin.
+Wir haben die Ankündigung für dieses Event vorbeifliegen sehen. Falko war dort und hat erst so richtig vor Ort gemerkt wie prominent das Event ist. Letztes Jahr noch in Edinburgh, vorher Toronto. Der Open Hardware Summit ist jedes Jahr in einem anderen Land und war jetzt direkt nebenan im Mathegebäude der TU Berlin. Falko hat hier Axel und Sara vom VOW getroffen <3
 
 <a class="video-link" href="https://www.youtube.com/watch?v=9H0Zhv0ZLKw" target="_blank" rel="noopener">
   <img src="/assets/images/news/open-hardware-summit-2026/youtube-9H0Zhv0ZLKw.jpg" alt="Vorschaubild: Open Hardware Summit 2026 - a quick overview" loading="lazy">

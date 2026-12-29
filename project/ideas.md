@@ -146,7 +146,7 @@ Wollt ihr eins davon mit uns bauen? Schaut bei unseren [Projekten]({{ '/projects
 - **3D-Scanner mit Drehteller** fürs Smartphone ([Thingiverse](https://www.thingiverse.com/thing:1762299), [Drehteller-Video](https://www.youtube.com/watch?v=UGwlAmcAsJ4), [30-$-Scanner zusammenbauen](https://www.youtube.com/watch?v=zzcjlBCsNWY)) – siehe auch unsere Idee [Einen OpenScan bauen?]({{ '/projects/openscan-bauen/' | relative_url }})
 - **Löt-Helfer („Soldering fingers“)** ([Thingiverse](https://www.thingiverse.com/thing:1725308))
 - **Schraubstock** ([Thingiverse](https://www.thingiverse.com/thing:2064269))
-- **Schleifpapier-Halter** ([Thingiverse](https://www.thingiverse.com/thing:2404850))
+- ✅ **Schleifpapier-Halter** ([Thingiverse](https://www.thingiverse.com/thing:2404850)) – von Opa Andi [schon gebaut]({{ '/projects/schleifpapier-halter-opa-andi/' | relative_url }})
 - **Filamentführung** für den Prusa MK4 ([Video](https://www.youtube.com/watch?v=EtNKQZsVzmw)) und ein [PTFE-Adapter dafür](https://www.youtube.com/watch?v=S_doXKG_Bow)
 - **Filamentbox selber bauen** – die ursprüngliche Anleitung bei anybot3d ist leider nicht mehr erreichbar <span class="todo">[neuen Link suchen]</span>
 - **Pico MMU** – kleine Multi-Material-Einheit für Klipper-Drucker: ein Schrittmotor und ein Servo wechseln zwischen 4 Filamenten, Wechsel in etwa 20 Sekunden ([Wiki auf GitHub](https://github.com/lhndo/LH-Stinger/wiki/Pico-MMU)) – braucht Klipper/Kalico und einen Filamentsensor am Druckkopf
