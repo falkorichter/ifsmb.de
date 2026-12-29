@@ -634,6 +634,7 @@ form:
   file_encrypted: "verschlüsselt"
   file_will_delete: "🗑️ wird mit dem Pull Request gelöscht"
   file_unlinked: "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)"
+  file_locked: "nicht mehr eingebunden (Datei bleibt – zum Löschen erst den verschlüsselten Text entsperren)"
   file_delete: Datei entfernen
   file_undo: "↩︎ Zurückholen"
   file_type: "nur STL, 3MF, G-Code, MP4 (oder MOV), MP3 oder M4A"

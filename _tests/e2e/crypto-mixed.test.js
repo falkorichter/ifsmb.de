@@ -166,6 +166,55 @@ test("➕ Fotos und Dateien: öffentlich oder verschlüsselt wählbar, G-Code nu
   assert.match(await secretOf(md), /Eingeweihte[^]*Geheimes Foto[^]*teil\.gcode/);
 });
 
+test("➕ 🔒 bei Fotos und Dateien erst, wenn es verschlüsselten Text gibt", { skip: !NEW_PROJECT && "keine Seite mit ➕ Projekt" }, async () => {
+  const alice = await env.person("token-alice");
+  const offered = () => alice.page.evaluate(() => [...document.querySelectorAll('#neu-dialog [data-toggle="gallery"], #neu-dialog [data-toggle="secret"], #neu-dialog [data-file-move]')].map((e) => e.dataset.toggle || e.dataset.fileMove));
+  await alice.openNew(NEW_PROJECT.url, "projekt");
+  await alice.fill({ title: "E2E Nur öffentlich", text: "Für alle.\n" });
+  await alice.addPhotos([env.makePng("a.png")], ["Offenes Foto"]);
+  await alice.page.waitForSelector('#neu-dialog [data-photo="0"]');
+  const stl = path.join(env.tmp, "teil.stl");
+  fs.writeFileSync(stl, "solid x\nendsolid x\n");
+  alice.page.queueFiles([stl]);
+  await alice.page.click("#neu-dialog [data-files]");
+  await alice.page.waitForSelector("#neu-dialog [data-file-remove]");
+  assert.deepEqual(await offered(), ["gallery"], "kein verschlüsselter Text: nur öffentlich");
+  await alice.fill({ secret: "Geheim." });
+  assert.deepEqual((await offered()).sort(), ["gallery", "secret", "secret", "text"]);
+  await alice.fill({ secret: "" });
+  assert.deepEqual(await offered(), ["gallery"], "verschlüsselter Text wieder leer");
+  await alice.toggleUse(0, "gallery");
+  assert.match(await alice.value("text"), /Offenes Foto/);
+});
+
+test("📎 gesperrte Seite: öffentliche Dateien ohne Passwort gelistet, gelöscht wird erst entsperrt", { skip: NO_PROJECT }, () => {
+  const dir = "assets/images/projekte/" + PLAIN_PROJECT.path.replace(/^_projects\/|\.md$/g, "") + "/";
+  const jpg = { base64: Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 0xff, 0xd9]).toString("base64") };
+  return withMixedPage(async ({ page, block }) => {
+    const alice = await env.person("token-alice");
+    await alice.openEdit(page.url);
+    assert.match(await fileRow(alice, "97.jpg"), /schon auf der Seite/, "ohne Passwort gelistet");
+    await fileButton(alice, "97.jpg");
+    assert.doesNotMatch(await alice.value("text"), /97\.jpg/);
+    assert.match(await fileRow(alice, "97.jpg"), /Datei bleibt.*entsperren/);
+    await fileButton(alice, "97.jpg"); // ↩︎
+    assert.match(await alice.value("text"), /97\.jpg/);
+    await fileButton(alice, "97.jpg");
+    const pr = await send(alice);
+    assert.ok(savedFile(page).includes(block), "verschlüsselter Block verändert");
+    assert.deepEqual(pr.files.filter((f) => f.status === "removed"), [], "gesperrt darf nichts gelöscht werden");
+    // unlocked, the form knows that nothing needs it any more
+    env.reset();
+    env.control.seed({ files: { [page.path]: fs.readFileSync(path.join(ROOT, "_site/source", page.path), "utf8"), [dir + "97.jpg"]: jpg } });
+    const bob = await env.person("token-alice");
+    await bob.openEdit(page.url);
+    await unlock(bob);
+    await fileButton(bob, "97.jpg");
+    assert.match(await fileRow(bob, "97.jpg"), /wird mit dem Pull Request gelöscht/);
+    assert.deepEqual((await send(bob)).files.filter((f) => f.status === "removed").map((f) => f.filename), [dir + "97.jpg"]);
+  }, { body: (block) => "\nÖffentlich.\n\n![Offen](/" + dir + "97.jpg)\n{: .gallery}\n\n" + block + "\n", files: { [dir + "97.jpg"]: jpg } });
+});
+
 test("⚠️ ✏️ mehrere verschlüsselte Blöcke: Warnung statt Editoren, neuer Titel lässt den Text Byte für Byte stehen", { skip: NO_PROJECT }, () => withMixedPage(async ({ page, body }) => {
   const alice = await env.person("token-alice");
   await alice.openEdit(page.url);
