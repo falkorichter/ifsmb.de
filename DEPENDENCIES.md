@@ -2,7 +2,7 @@
 
 Alles, worauf ifsmb.de angewiesen ist – im Browser, beim Bauen, in den Tests und in lokalen Skripten. Regeln in `CLAUDE.md` unter „Abhängigkeiten“: **Was hier nicht steht, wird nicht benutzt.** Neue, aktualisierte und entfernte Einträge kommen mit genauer Version auch ins `CHANGELOG.md` und in die PR-Beschreibung.
 
-Stand: 17.12.2026
+Stand: 28.12.2026
 
 ## 1. Im Browser (wird an Besucher*innen ausgeliefert)
 
@@ -77,6 +77,22 @@ Stand: 17.12.2026
 | Änderungen | keine – unveränderte Kopie |
 | Aktualisieren | gleiche Version des Pakets mit `npm pack` in einen leeren Ordner holen, Datei ersetzen, wieder auf externe Adressen prüfen. Danach auf `/ornament-macher/` das Beispiel laden, einen Verbinder verschieben, 3MF herunterladen und mit `python3 check_3mf.py` (Repo `falkorichter/2d`) prüfen: 0 offene Kanten. Version und SHA-256 hier und in der README daneben, `CHANGELOG.md` |
 | Entfernen | Ordner löschen – dann kann der Ornament-Macher keine 3MF-Datei mehr speichern |
+
+### Prusa-Import – Ornament in EasyPrint oder PrusaSlicer öffnen (Dienst)
+
+| | |
+|---|---|
+| Zweck | „Drucken mit EasyPrint“ und „In PrusaSlicer öffnen“ im Ornament-Macher: 3MF hochladen, Link für die App zurückbekommen. Ohne den Dienst bleibt „3MF herunterladen“ |
+| Version | keine – Prusa nennt keine; Stand der Anleitung: 28.12.2026 |
+| Herkunft | https://slicer.printables.com/developers/import (Weg B, JSON-Antwort): `POST https://slicer.printables.com/import` mit `file`, `file_name`, `file_source_name`, `file_source_url` → `easyprint_url`, `prusaslicer_url` |
+| Liegt in | Adresse in `ornament-macher/index.html` (`data-slicer-import`), Logos für die Knöpfe in `assets/ornament/easyprint.svg` und `prusaslicer.svg` (aus der Anleitung, dort zum Kopieren angeboten; Marken von Prusa) |
+| SHA-256 | `c84c6f1b850fd15445ed6b544f6692aa8fbff2b344d43c1cb27b5a039be74b56` (`easyprint.svg`), `8c89585967b4e221c36fc3985b5685314d9960b90eb03bb9d938182f84b5b144` (`prusaslicer.svg`) |
+| Benutzt von | `assets/js/ornament-editor.js` (`openInSlicer`, `uploadForSlicer`) |
+| Wann geladen | nie von selbst – Anfrage erst nach einem Klick auf einen der beiden Knöpfe |
+| Geprüft | kein Skript von Prusa auf der Seite, keine Cookies; Links aus der Antwort werden nur mit `https://www.printables.com/` bzw. `prusaslicer://` geöffnet; Datei ohne Projekt und SVG; Grenzen laut Anleitung: 100 MB, Link 30 Minuten gültig |
+| Änderungen | an den Logos nur Klassen und Leerraum entfernt |
+| Aktualisieren | Anleitung neu lesen, `_tests/e2e/ornament-slicer.test.js` laufen lassen (gegen eine nachgemachte Antwort) und beide Knöpfe einmal von Hand mit dem Beispiel testen |
+| Entfernen | Abschnitt „Direkt im Slicer öffnen“ und `<dialog>` in `ornament-macher/index.html`, den Block „open in EasyPrint / PrusaSlicer“ in `ornament-editor.js`, `.oe-slicer`/`.oe-upload` im CSS, die beiden Logos, den Test und den Satz im Impressum löschen |
 
 ### Pagefind – Volltextsuche (`/search/`)
 

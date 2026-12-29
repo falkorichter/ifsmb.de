@@ -3,6 +3,7 @@
  * Filled shapes of the chosen fill colours are merged into the body; every separate outline is an island.
  * Connectors (own part, second colour, half height) join loose islands; a hanging loop ("hook") is its own part.
  * Export: 3MF with one part per colour region – body → filament 1, connectors → filament 2, hook → 1/2/3.
+ * Slicer hand-off: the 3MF can be uploaded to Prusa and opened in EasyPrint or PrusaSlicer (only after a click).
  * Project files (.ornament.json, optionally inside the 3MF) store all settings, but never the SVG itself.
  *
  * Port of editor.html from the repo falkorichter/2d (keep geometry, 3MF format and project format in sync with it
@@ -33,10 +34,11 @@
   const COLORS = { cb: '#1d3b2f', cc: '#a52345', ch: '#c9a227' };
   // global settings (kept when another file is loaded)
   const params = { w: 1.4, l: 1.5, ds: 0, de: 0, t: 3, h: 1.5, hod: 8, hid: 4.4, fit: 60, hf: '1', hlow: false, embed: false, embedSvg: false, ...COLORS };
-  const SETTINGS_KEY = 'ifsmb-ornament-editor:settings';   // browser-wide settings: { fit }
-  try { const st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); if (st.fit >= 0) params.fit = +st.fit; } catch (e) { /* storage unavailable */ }
+  const SETTINGS_KEY = 'ifsmb-ornament-editor:settings';   // browser-wide settings: { fit, newTab }
+  let newTab = true;       // open EasyPrint in a new tab, so the editor stays open
+  try { const st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); if (st.fit >= 0) params.fit = +st.fit; if (st.newTab === false) newTab = false; } catch (e) { /* storage unavailable */ }
   function saveSettings() {
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fit: params.fit })); } catch (e) { /* storage unavailable */ }
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ fit: params.fit, newTab })); } catch (e) { /* storage unavailable */ }
   }
   // per-file settings: k = scale (mm per SVG mm), colors = fill colours that form the body, speck = min island mm², hk = hook on
   const FILE_KEYS = ['k', 'colors', 'speck', 'hk', 'keep'];   // keep = one part + filament per original colour
@@ -1007,7 +1009,7 @@
     return new Promise(res => cv.toBlob(res, 'image/png'));
   }
   const xmlEscape = (s) => s.replace(/[<>&"']/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[ch]));
-  async function export3mf() {
+  async function build3mf(embed) {                  // embed: put the editor project inside (if params.embed is set)
     recompute();
     if (!S.islands.length) throw new Error(msg('noColour'));
     // one part per island (and per original colour if kept): filaments 1…n, connectors n + 1, hook its own choice
@@ -1039,17 +1041,21 @@
     zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/><Relationship Target="/Metadata/thumbnail.png" Id="rel1" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/></Relationships>');
     zip.file('3D/3dmodel.model', model);
     zip.file('Metadata/model_settings.config', settings);
-    if (params.embed) {                            // editor project for reopening, the SVG only if asked for
+    if (embed && params.embed) {                   // editor project for reopening, the SVG only if asked for
       zip.file(PROJECT_PATH, JSON.stringify(project(!!params.embedSvg)));
       if (params.embedSvg) zip.file(LOGO_PATH, S.text);
     }
     try { zip.file('Metadata/thumbnail.png', await thumbnail(parts, bb)); } catch (e) { /* thumbnail is optional */ }
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
-    root.dispatchEvent(new CustomEvent('ornament-export', { detail: { blob, name: name + '.3mf' } }));   // hook for tests
-    download(blob, name + '.3mf');
+    return { blob, name: name + '.3mf', parts, meshes, nf };
+  }
+  async function export3mf() {
+    const { blob, name, parts, meshes, nf } = await build3mf(true);
+    root.dispatchEvent(new CustomEvent('ornament-export', { detail: { blob, name } }));   // hook for tests
+    download(blob, name);
     const bad = meshes.reduce((s, m) => s + m.bad, 0);
     setStatus([
-      [msg('saved', { name: name + '.3mf', parts: [
+      [msg('saved', { name, parts: [
         msg('partSaved', { part: msg('partBodyParts', { part: msg('partBody'), n: parts.filter(p => p.name.startsWith('body')).length }), z: num(params.t), f: nf > 1 ? '1–' + nf : 1 }),
         ...parts.filter(p => !p.name.startsWith('body')).map(p => msg('partSaved', { part: msg(partNames[p.name]), z: num(p.z), f: p.ext }))].join(', ') })],
       bad ? [msg('meshWarning', { n: bad }), 'oe-bad'] : [msg('watertight'), 'oe-ok'],
@@ -1060,6 +1066,73 @@
     await busy(msg('busyExport'));
     try { await export3mf(); } catch (e) { setStatus([[msg('exportFailed', { error: e.message }), 'oe-bad']], 'export-status'); } finally { idle(); }
   };
+
+  // ---------- open in EasyPrint / PrusaSlicer ----------
+  // https://slicer.printables.com/developers/import (flow B, JSON mode): POST the file, get one link per app back.
+  // Nothing is sent before a click. The upload never contains the editor project or the SVG.
+  const SLICERS = {
+    easyprint: { app: 'EasyPrint', field: 'easyprint_url', prefix: 'https://www.printables.com/' },
+    prusaslicer: { app: 'PrusaSlicer', field: 'prusaslicer_url', prefix: 'prusaslicer://' },
+  };
+  // PrusaSlicer exists for Windows, macOS and Linux only; an iPad may report itself as a Mac
+  const onMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  $('prusaslicer').hidden = onMobile;
+  $('new-tab').checked = newTab;
+  $('new-tab').onchange = (ev) => { newTab = ev.target.checked; saveSettings(); };
+
+  function uploadForSlicer(blob, name, signal, onProgress) {
+    const form = new FormData();
+    form.append('file', new File([blob], name, { type: 'model/3mf' }));
+    form.append('file_name', name);
+    form.append('file_source_name', root.dataset.sourceName);
+    form.append('file_source_url', root.dataset.sourceUrl);
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();             // fetch has no upload progress
+      xhr.open('POST', root.dataset.slicerImport);
+      xhr.setRequestHeader('Accept', 'application/json');
+      xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) onProgress(100 * ev.loaded / ev.total); };
+      xhr.onload = () => {
+        let json = null; try { json = JSON.parse(xhr.responseText); } catch (e) { /* not JSON */ }
+        if (xhr.status >= 200 && xhr.status < 300 && json) return resolve(json);
+        const code = (json && json.error) || 'HTTP ' + xhr.status;
+        reject(new Error(xhr.status === 413 || code === 'file-too-large' ? msg('slicerTooLarge') : msg('slicerServer', { error: code })));
+      };
+      xhr.onerror = () => reject(new Error(msg('slicerNetwork')));
+      xhr.onabort = () => reject(new DOMException('Aborted', 'AbortError'));
+      signal.addEventListener('abort', () => xhr.abort(), { once: true });
+      xhr.send(form);
+    });
+  }
+  async function openInSlicer(target) {
+    if (!S) return;
+    const { app, field, prefix } = SLICERS[target], dialog = $('upload'), abort = new AbortController();
+    const progress = (p) => { $('upload-bar').value = p; $('upload-percent').textContent = Math.round(p) + ' %'; };
+    try {
+      await busy(msg('busyExport'));
+      let file; try { file = await build3mf(false); } finally { idle(); }
+      const { blob, name } = file;
+      $('upload-title').textContent = msg('slicerUploading', { name, app }); progress(0);
+      $('upload-cancel').onclick = () => abort.abort();
+      dialog.oncancel = (ev) => { ev.preventDefault(); abort.abort(); };   // Esc
+      dialog.showModal();
+      let json; try { json = await uploadForSlicer(blob, name, abort.signal, progress); } finally { dialog.close(); }
+      const url = String(json[field] || '');
+      if (!url.startsWith(prefix)) throw new Error(msg('slicerServer', { error: field }));
+      const inTab = target === 'easyprint' && newTab;
+      const link = document.createElement('a');
+      link.href = url; link.textContent = msg('slicerLink', { app });
+      if (inTab) { link.target = '_blank'; link.rel = 'noopener'; }
+      let blocked = false;
+      if (inTab) { const tab = window.open(url, '_blank'); if (tab) tab.opener = null; else blocked = true; }
+      setStatus([[msg(blocked ? 'slicerBlocked' : 'slicerDone', { name, app }), blocked ? 'oe-bad' : '']], 'slicer-status');
+      $('slicer-status').append(' ', link);         // stays as a fallback (blocked tab, app not started)
+      if (!inTab) link.click();
+    } catch (e) {
+      setStatus([e.name === 'AbortError' ? [msg('slicerCancelled')] : [msg('slicerFailed', { app, error: e.message }), 'oe-bad']], 'slicer-status');
+    }
+  }
+  $('easyprint').onclick = () => openInSlicer('easyprint');
+  $('prusaslicer').onclick = () => openInSlicer('prusaslicer');
 
   // ---------- loading ----------
   async function load(text, name, proj = null) {
