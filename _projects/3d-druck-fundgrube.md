@@ -52,5 +52,5 @@ Dazu gibt es schon eigene Seiten, vor allem für den [Snapmaker U1]({{ '/equipme
 
 ## non planar
 
-- [github.com/zimengxiong/pancakeslicer](https://github.com/zimengxiong/pancakeslicer)
+- [pancakeslicer](https://github.com/zimengxiong/pancakeslicer) siehe auch [pancake.cooking/](https://pancake.cooking/) und die Vorstellung auf [Youtube](https://www.youtube.com/watch?v=cRSoVq_reGQ&t=1s)
 - [unlayered3d.com/slicer/non-planar/](https://unlayered3d.com/slicer/non-planar/)
