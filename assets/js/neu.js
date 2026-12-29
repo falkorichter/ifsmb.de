@@ -1975,7 +1975,8 @@ var NeuFormular = (function () {
       var has = function (n) { return aktiv.felder.some(function (f) { return f.name === n; }) && !(aktiv.edit && aktiv.edit.rawFields[n]); };
       var s = [];
       if (!aktiv.schema.format && has("text") && aktiv.felder.some(function (f) { return f.name === "text" && f.markdown; })) {
-        var both = hasBothEditors(aktiv);
+        // the encrypted text is only offered once there is something in it (or it is still locked)
+        var both = hasBothEditors(aktiv) && !!aktiv.w.encrypted;
         if (!aktiv.crypto || !aktiv.crypto.unreadable) s.push({
           id: "gallery", body: "text",
           label: both ? t("form.use_public", null, "🌍 Galerie, öffentlich") : "🖼️ Galerie im Text",
@@ -2463,7 +2464,9 @@ var NeuFormular = (function () {
     // Photos too: every image under /assets/images/ in the loaded text (kind "photo"); it counts as used while the
     // file still points to it anywhere (text or a field like image:), and deleting takes NN.jpg, -600w and -social.
     existingFiles: function () {
-      if (!aktiv || !aktiv.edit || isLocked(aktiv)) return []; // locked: the secret text may still show them
+      if (!aktiv || !aktiv.edit || (aktiv.crypto && aktiv.crypto.unreadable)) return [];
+      // locked: the files of the public text are listed, but none is deleted – the secret text may show them too
+      var locked = isLocked(aktiv);
       var src = String(aktiv.edit.source || ""), text = publicText(aktiv) + "\n" + (aktiv.w.secret || ""), whole = dateiInhalt() + "\n" + (aktiv.w.secret || ""), seen = {}, out = [];
       var ownFiles = "/" + direct.fileFolder(), ownPhotos = "/" + direct.folder();
       var re = /!?\[[^\]]*\]\((\/assets\/(?:dateien\/[^)\s]+|images\/[^)\s]+\.(?:jpe?g|png|webp|gif)))\)/gi, m;
@@ -2475,7 +2478,7 @@ var NeuFormular = (function () {
         var line = src.split("\n").filter(function (l) { return l.indexOf("(" + url + ")") >= 0; })[0] || m[0];
         if (withoutFile(line, url).trim()) line = m[0];
         out.push({ url: url, name: url.split("/").pop(), kind: photo ? "photo" : "file", own: url.indexOf(photo ? ownPhotos : ownFiles) === 0,
-          used: (photo ? whole : text).indexOf(url) >= 0, line: line.trim() });
+          used: (photo ? whole : text).indexOf(url) >= 0, locked: locked, line: line.trim() });
       }
       return out.concat(encryptedFiles(aktiv).filter(function (f) { return !seen[f.url]; }));
     },
@@ -2490,7 +2493,7 @@ var NeuFormular = (function () {
         .filter(function (p) { return whole.indexOf("/" + p) < 0; });
     },
     // existing own attachments whose embed is gone → deleted with the pull request
-    filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used; }); },
+    filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used && !f.locked; }); },
     removeExisting: function (i) {
       var f = direct.existingFiles()[i]; if (!f) return;
       if (f.encrypted && !targetsOf(publicText(aktiv) + "\n" + aktiv.w.secret, f.url).length) { direct.drop(f, true); return; }
@@ -2524,7 +2527,7 @@ var NeuFormular = (function () {
         + (hasPhotos ? direct.galleryHelp() : "") + "<ul class=\"media-files\">"
         + existing.map(function (f, i) {
           var label = f.used ? '<span class="muted small">' + esc(f.encrypted && !f.linked ? t("form.file_orphan", null, "steht nicht im Text") : t("form.file_existing", null, "schon auf der Seite")) + "</span>"
-            : '<strong class="small">' + esc(f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
+            : '<strong class="small">' + esc(f.own && f.locked ? t("form.file_locked", null, "nicht mehr eingebunden (Datei bleibt – zum Löschen erst den verschlüsselten Text entsperren)") : f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
           return '<li class="media-file' + (f.used ? "" : " media-unused") + '" data-existing-file="' + esc(f.name) + '">'
             + (f.encrypted ? '<span title="' + esc(t("form.file_encrypted", null, "verschlüsselt")) + '">🔒</span> ' : f.kind === "photo" ? '<img class="media-file-thumb" src="' + esc(f.url) + '" alt="" loading="lazy">' : "")
             + "<code>" + esc(f.name) + "</code> " + label
@@ -2538,7 +2541,7 @@ var NeuFormular = (function () {
           return '<li class="media-file' + (used ? "" : " media-unused") + '"><code>' + esc(f.name) + "</code> <span class=\"muted small\">"
             + (f.size / 1048576).toFixed(1).replace(".", ",") + " MB" + (f.shrunk ? " · neu aufgenommen aus " + esc(f.original) : "") + "</span>"
             + (f.asIs ? ' <span class="small" title="' + esc(f.asIs) + '">⚠️ Original, nicht verkleinert</span>' : "")
-            + (hasBothEditors(aktiv) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].map(function (x) {
+            + (hasBothEditors(aktiv) && (aktiv.w.encrypted || !used) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].slice(0, aktiv.w.encrypted ? 2 : 1).map(function (x) {
               return '<button type="button" class="media-chip" data-file-move="' + x[0] + '" data-file-index="' + i + '" aria-pressed="' + x[1] + '">' + esc(x[2]) + "</button>";
             }).join("") + "</span>" : "")
             + (used ? "" : ' <strong class="small">Nicht mehr im Text – wird nicht hochgeladen</strong>')
@@ -2708,7 +2711,7 @@ var NeuFormular = (function () {
           newText = dateiInhalt();
           files[0].text = newText;
           var key = state.crypto && state.crypto.lastKey;
-          if (!key) return;
+          if (!key) return deleteRemoved(); // unlocked, but the encrypted text is unchanged: nothing to encrypt
           return withCrypto().then(function (CP) {
             var newPhotoUrls = {}, keptSocialRel = state.w.social_media_preview_image ? state.w.social_media_preview_image.replace(/^\//, "") : "";
             var newPhotoPromises = usage.map(function (u) {

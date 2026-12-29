@@ -602,6 +602,7 @@ form:
   file_encrypted: "encrypted"
   file_will_delete: "🗑️ will be deleted with the pull request"
   file_unlinked: "no longer embedded (the file stays – it isn't in this page's folder)"
+  file_locked: "no longer embedded (the file stays – unlock the encrypted text to delete it)"
   file_delete: Remove file
   file_undo: "↩︎ Undo"
   file_type: "only STL, 3MF, G-code, MP4 (or MOV), MP3 or M4A"
