@@ -37,6 +37,7 @@ Die Tests laufen unverändert auch auf anderen Instanzen aus demselben Code (z. 
 | `baseline.test.js` | Grundszenarien (neuer Beitrag, Bearbeiten, Fotos, offener PR, doppelt senden, ohne Token) |
 | `i18n.test.js` | Sprachen der Bedienung: Erkennung aus den Browsersprachen, Umschalter (bleibt nach dem Neuladen), `?lang=`, Inhalte bleiben deutsch, ➕-Formular |
 | `fake-github.test.js` | Tests für das Fake selbst (Statuscodes, Merges, Konflikte, Fehler einschleusen) |
+| `markdown-blocks.test.js` | „➕ Baustein“ im Texteditor: Einfügen, Rückgängig, Escape, Auswahl im verschlüsselten Text |
 | `follow-up.test.js` | Wiedervorlage (#425): Frage im ✏️-Formular (fällig → erst antworten, „Erledigt“ entfernt `follow_up`, „+1 Woche“), Feld im ➕-Formular, Filter auf `/wiedervorlage/` |
 | `ornament-slicer.test.js` | Ornament-Macher → EasyPrint/PrusaSlicer mit nachgemachter Antwort von Prusa: gesendete Felder, 3MF ohne Projekt, neuer Tab, blockierter Tab, Abbrechen, Fehler, Handy ohne PrusaSlicer |
 | `open-work.test.js` | Übersicht „Offen“ (`/mitmachen/offen/`): PRs nach Checks/Konflikt gruppiert, Issues übernehmbar/in Arbeit, „Übernehmen“, Cache, Fehler, ohne Token keine Anfrage |

@@ -607,9 +607,11 @@ a.fed-missing { text-decoration: line-through; opacity: .7; }
 }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
-.gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; border: 2px solid var(--ink); }
-.gallery img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform .2s; }
-.gallery a:hover img { transform: scale(1.05); }
+.gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 10px; border: 2px solid var(--ink); cursor: zoom-in; }
+/* display: block – an inline image leaves a strip of background below it */
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; transition: transform .2s; }
+.gallery a:hover img, .gallery a:focus-visible img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }
 .gallery-single { grid-template-columns: 1fr; }
 .gallery-item { margin: 0; display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
 .gallery-item figcaption { font-size: .85rem; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1360,6 +1362,22 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 
 /* Markdown-Editor in den Formularen (OverType, assets/js/third-party/overtype/; assets/js/neu.js) */
 .form-md-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.form-md-head > span:first-child { margin-right: auto; }
+.form-md-head { flex-wrap: wrap; }
+.form-md-head .btn { white-space: nowrap; flex-shrink: 0; }
+.form-blocks-toggle { padding: .15rem .55rem; font-size: .78rem; }
+.form-blocks-toggle[aria-expanded=true] { background: var(--accent); }
+.form-blocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: .4rem; padding: .5rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); }
+.form-blocks[hidden] { display: none; }
+.form-block { display: flex; align-items: flex-start; gap: .55rem; padding: .45rem .55rem; border: 1.5px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.form-block:hover { border-color: var(--ink); }
+.form-block:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.form-block-icon { flex: 0 0 1.4rem; text-align: center; font-weight: 700; }
+.form-block strong, .form-block small { display: block; }
+.form-block strong { font-size: .88rem; }
+.form-block small { font-size: .76rem; line-height: 1.35; font-weight: 400; color: var(--ink-soft); }
+.form-blocks > p { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 640px) { .form-md-head > span:first-child { flex-basis: 100%; } } /* both buttons in one row below the label */
 .form-md-toggle { padding: .15rem .55rem; font-size: .78rem; }
 .form-md-toggle[aria-pressed=true] { background: var(--accent); }
 .form-md-editor { border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--paper); }
