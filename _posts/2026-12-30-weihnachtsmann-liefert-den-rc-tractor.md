@@ -4,7 +4,7 @@ date: 2026-12-30 14:00:00 +0100
 author: falko-richter
 personal: true
 tags: [rc-tractor-professorboots, mogster, rc-modellbau]
-linked: [/projects/rc-tractor-professorboots/, /projects/3dsets-mogster-bauen/, /news/2026/12/02/elektronik-fuer-den-rc-tractor-bestellt/]
+linked: [/projects/rc-tractor-professorboots/, /projects/3dsets-mogster-bauen/, /news/2026/12/02/elektronik-fuer-den-rc-tractor-bestellt/, /team/opa-andi/]
 social_media_preview_image: /assets/images/news/weihnachtsmann-liefert-den-rc-tractor/01-social.jpg
 uuid: af0a085b-fa45-4d2d-8273-c773c5fd8e41
 ---
