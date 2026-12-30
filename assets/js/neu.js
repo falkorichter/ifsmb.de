@@ -468,6 +468,8 @@ var NeuFormular = (function () {
     }).map(function (f) { return f.name; });
   }
   function speichereEntwurf() {
+    // encrypted text added or removed: photos are only kept for pages without (direct.savePhotos)
+    if (aktiv.photosFor !== undefined && aktiv.photosFor !== !!aktiv.w.encrypted) direct.savePhotos(aktiv);
     try {
       var wDraft = aktiv.w, c = aktiv.crypto;
       if (c && hasCrypto(aktiv)) {
@@ -484,7 +486,10 @@ var NeuFormular = (function () {
     try { return JSON.parse(localStorage.getItem(aktiv.schluessel) || "null"); } catch (e) { return null; }
   }
   function draftValues(loaded, w) { return Object.assign(JSON.parse(JSON.stringify(loaded.w0)), w); }
-  function loescheEntwurf() { try { localStorage.removeItem(aktiv.schluessel); } catch (e) { /* storage blocked */ } }
+  function loescheEntwurf() {
+    try { localStorage.removeItem(aktiv.schluessel); } catch (e) { /* storage blocked */ }
+    if (window.PhotoDrafts) window.PhotoDrafts.remove(aktiv.schluessel);
+  }
 
   // ---------- client-side encryption in the form (assets/js/crypto-page.js) ----------
   function withCrypto() {
@@ -992,6 +997,15 @@ var NeuFormular = (function () {
   }
 
   // ---------- dialog ----------
+  // "📷 Add photos" → icon and label in separate elements: on a phone the bar shows only the icon (the label stays for screen readers)
+  function iconLabel(text) {
+    var i = text.indexOf(" ");
+    return i < 0 ? esc(text) : esc(text.slice(0, i)) + ' <span class="form-bar-label">' + esc(text.slice(i + 1)) + "</span>";
+  }
+  function toggleMore(open) {
+    d.querySelector(".form-more").classList.toggle("is-open", open);
+    d.querySelector("[data-more]").setAttribute("aria-expanded", String(open));
+  }
   function baueDialog() {
     d = F.dialog({ id: "neu-dialog", klasse: "neu-dialog", kopf: '<a class="neu-vorlage small" data-vorlage target="_blank" rel="noopener"></a>' });
     // Working in a pull request: images that are only in the PR (not on the site yet) can't load from the site – an
@@ -1010,11 +1024,13 @@ var NeuFormular = (function () {
       + '<div class="form-photos" aria-label="' + esc(t("form.new_photos", null, "Neue Fotos")) + '"></div>'
       + '<div class="form-files" aria-label="' + esc(t("form.new_files", null, "Neue Dateien")) + '"></div>'
       + '<ol class="neu-schritte small"></ol></aside></div>'
-      + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
+      // .form-more: on a phone a menu behind "⋯", on wide screens its buttons sit in the bar as before (CSS)
+      + '<div class="form-fuss"><button type="button" class="btn btn-small btn-ghost form-more-btn" data-more aria-expanded="false" aria-controls="form-more" aria-label="' + esc(t("form.more_actions", null, "Weitere Aktionen")) + '">⋯</button>'
+      + '<div class="form-more" id="form-more"><button type="button" class="btn btn-small btn-ghost" data-verwerfen></button>'
       + '<button type="button" class="btn btn-small btn-ghost" data-github>' + esc(t("github.connect", null, "🔑 GitHub verbinden")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + esc(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
-      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + esc(t("form.add_files", null, "📎 Datei")) + '</button>'
-      + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label>'
+      + '<label class="form-recycle small" hidden><input type="checkbox" data-recycle> ' + esc(t("form.recycle", null, "♻️ PR")) + ' <span class="muted" data-recycle-target></span></label></div>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-photos hidden>' + iconLabel(t("form.add_photos", null, "📷 Fotos hinzufügen")) + '</button>'
+      + '<button type="button" class="btn btn-small btn-ghost" data-files hidden title="' + esc(t("form.add_files_title", null, "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen")) + '">' + iconLabel(t("form.add_files", null, "📎 Datei")) + '</button>'
       + '<span class="muted small" data-status aria-live="polite"></span>'
       + '<button type="submit" class="btn" data-submit></button></div></form>');
     form = d.querySelector("form");
@@ -1048,6 +1064,16 @@ var NeuFormular = (function () {
       direct.update();
     });
     filesEl = d.querySelector(".form-files");
+    d.addEventListener("click", function (e) {
+      var open = d.querySelector(".form-more").classList.contains("is-open");
+      if (e.target.closest("[data-more]")) toggleMore(!open);
+      else if (open && !e.target.closest(".form-recycle")) toggleMore(false); // a choice in the menu or a tap outside
+    });
+    // Escape closes the menu first, not the whole form
+    d.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !d.querySelector(".form-more").classList.contains("is-open")) return;
+      e.preventDefault(); toggleMore(false); d.querySelector("[data-more]").focus();
+    });
     githubBtn.addEventListener("click", function () { direct.connectDialog(); });
     fotosBtn.addEventListener("click", function () { direct.addPhotos(); });
     filesBtn.addEventListener("click", function () { direct.addFiles(); });
@@ -1098,6 +1124,11 @@ var NeuFormular = (function () {
       }
       folge(); baueFelder(); zeigeVorschau();
       status.textContent = aktiv.edit ? t("form.discarded", null, "Änderungen verworfen.") : t("form.restarted", null, "Neu angefangen.");
+    });
+    // a reload would lose something that is not in the draft (see direct.unsaved): the browser asks first
+    window.addEventListener("beforeunload", function (e) {
+      if (!d.open || !direct.unsaved()) return;
+      e.preventDefault(); e.returnValue = "";
     });
     // "close" fires a moment after close(); if the dialog was opened again meanwhile, leave the new form alone
     d.addEventListener("close", function () {
@@ -1566,11 +1597,86 @@ var NeuFormular = (function () {
         direct.addFiles(ta.name);
       }
     };
+    var internal = {
+      name: "internalLink", actionId: "insertInternalLink", title: t("form.internal_link.button", null, "Seite dieser Website verlinken (mit Suche)"),
+      icon: '<svg viewBox="0 0 18 18"><path ' + STROKE + ' d="M2.5,8.5L9,3l6.5,5.5M4.5,7.5V15h4"></path><circle ' + STROKE + ' cx="12" cy="12" r="2.3"></circle><line ' + STROKE + ' x1="13.8" x2="16" y1="13.8" y2="16"></line></svg>',
+      action: function (o) { openLinkSearch(o.editor.textarea); }
+    };
     var i = buttons.indexOf(T.italic);
     buttons.splice(i < 0 ? 2 : i + 1, 0, T.strikethrough, underline);
-    if (T.link) { var li = buttons.indexOf(T.link); buttons.splice(li < 0 ? buttons.length : li + 1, 0, attach); }
-    else buttons.push(attach);
+    if (T.link) { var li = buttons.indexOf(T.link); buttons.splice(li < 0 ? buttons.length : li + 1, 0, internal, attach); }
+    else buttons.push(internal, attach);
     return buttons;
+  }
+  // ---------- link inside the site: search, pick, done ----------
+  // Addresses of everything the form already connects this entry with: its fields and the links in the text
+  function connectedUrls(state) {
+    var out = [], all = F.resources(), add = function (u) { if (u && out.indexOf(u) < 0) out.push(u); };
+    state.felder.forEach(function (f) {
+      if (f.typ !== "chips" || f.name === "same_as") return;
+      [].concat(state.w[f.name] || []).forEach(function (v) { add(f.quelle === "seiten" ? v : F.QUELLEN[f.quelle].beschreibe(v).url); });
+    });
+    var tags = [].concat(state.w.tags || [], state.w.event_tag || []);
+    F.I("projekte").forEach(function (p) { if (p.tag && tags.indexOf(p.tag) >= 0) add(p.url); });
+    BODY_FIELDS.forEach(function (n) {
+      String(state.w[n] || "").replace(/\]\((?:\{\{\s*['"]([^'"]+)['"]\s*\|\s*relative_url\s*\}\}|(\/[^)\s#?]*))/g, function (_, liquid, path) { add(liquid || path); return ""; });
+    });
+    return out.filter(function (u) { return all.some(function (x) { return x.wert === u; }); });
+  }
+  // Connections are public, so a link in the encrypted text is never added. /network/ connects everything anyway.
+  function addLinked(state, url) {
+    var f = state.felder.filter(function (x) { return x.name === "linked"; })[0];
+    if (!f || url === "/network/" || ownAddresses(state.url).indexOf(url) >= 0 || (state.edit && state.edit.rawFields.linked)) return false;
+    if (connectedUrls(Object.assign({}, state, { w: Object.assign({}, state.w, { text: "", secret: "" }) })).indexOf(url) >= 0) return false;
+    state.w.linked = (state.w.linked || []).concat([url]);
+    state.beruehrt.linked = true;
+    form.querySelectorAll(".form-chips-feld").forEach(function (x) { x.aktualisiere(); });
+    nachAenderung();
+    return true;
+  }
+  function openLinkSearch(ta) {
+    var state = aktiv, name = ta.name, range = window.MarkdownBlocks.linkRange(ta.value, ta.selectionStart, ta.selectionEnd), picked = null;
+    var box = F.dialog({ id: "internal-link", klasse: "internal-link", titel: t("form.internal_link.title", null, "🔗 Seite dieser Website verlinken") });
+    var connected = [];
+    var source = {
+      leer: true, pagefind: true,
+      treffer: function (nq) {
+        return F.resources().filter(function (x) { return (nq || connected.indexOf(x.wert) >= 0) && F.passt(nq, x.name, x.wert); }).map(function (x) {
+          return connected.indexOf(x.wert) < 0 ? x : Object.assign({}, x, { first: true, typ: "🔗 " + x.typ });
+        });
+      },
+      beschreibe: function (v) { return { name: v }; }
+    };
+    var field = F.chipFeld({
+      label: range.label ? t("form.internal_link.label_selected", { text: range.label }, "Wohin soll „" + range.label + "“ führen?") : t("form.internal_link.label", null, "Welche Seite?"),
+      hilfe: t("form.internal_link.help", null, "🔗 = mit diesem Eintrag schon verbunden (steht oben). Leeres Suchfeld zeigt nur diese."),
+      quelle: source, einzeln: true, werte: function () { return []; },
+      setze: function (v) { picked = v[0]; },
+      gewaehlt: function () { setTimeout(function () { box.close(); }, 0); }
+    });
+    var body = F.el('<div class="internal-link-body"></div>'), input = field.querySelector("input");
+    body.appendChild(field);
+    box.appendChild(body);
+    box.addEventListener("close", function () {
+      box.remove();
+      if (aktiv !== state) return;
+      if (!picked) { ta.focus(); return; }
+      var hit = F.resources().filter(function (x) { return x.wert === picked; })[0];
+      // Liquid only works in the public text: the encrypted one is rendered in the browser, front matter isn't processed
+      var target = name === "text" ? "{{ '" + picked + "' | relative_url }}" : picked;
+      window.MarkdownBlocks.applyEdit(ta, window.MarkdownBlocks.link(ta.value, range.from, range.to, target, hit ? hit.name : picked));
+      var added = name !== "secret" && addLinked(state, picked);
+      status.textContent = "🔗 " + (added ? t("form.internal_link.added_linked", null, "Link eingefügt und bei „Verknüpft“ eingetragen.") : t("form.internal_link.added", null, "Link eingefügt."));
+    });
+    F.ladeIndex().then(function () {
+      if (!box.open) return;
+      connected = connectedUrls(state);
+      input.dispatchEvent(new Event("input"));
+    });
+    input.value = range.label;
+    box.showModal();
+    input.focus();
+    input.select(); // the term is a suggestion: typing replaces it
   }
   function onEditorKeydown(e, editor) {
     if (!(IS_MAC ? e.metaKey : e.ctrlKey) || e.altKey) return;
@@ -1628,7 +1734,10 @@ var NeuFormular = (function () {
     })[0];
     editors.push(editor);
     // "➕ Baustein": collapsible block, table, contents … (assets/js/markdown-blocks.js)
-    window.MarkdownBlocks.build(field.querySelector(".form-md-head"), function () { return editor.textarea; }, { name: f.name, encrypted: f.name === "secret" });
+    window.MarkdownBlocks.build(field.querySelector(".form-md-head"), function () { return editor.textarea; }, {
+      name: f.name, encrypted: f.name === "secret",
+      insertVideo: direct.canAttach() ? function (address, again) { return direct.addVideo(address, f.name, again); } : null
+    });
     var toggle = field.querySelector(".form-md-toggle");
     toggle.addEventListener("click", function () {
       var show = toggle.getAttribute("aria-pressed") !== "true";
@@ -1977,7 +2086,8 @@ var NeuFormular = (function () {
       var has = function (n) { return aktiv.felder.some(function (f) { return f.name === n; }) && !(aktiv.edit && aktiv.edit.rawFields[n]); };
       var s = [];
       if (!aktiv.schema.format && has("text") && aktiv.felder.some(function (f) { return f.name === "text" && f.markdown; })) {
-        var both = hasBothEditors(aktiv);
+        // the encrypted text is only offered once there is something in it (or it is still locked)
+        var both = hasBothEditors(aktiv) && !!aktiv.w.encrypted;
         if (!aktiv.crypto || !aktiv.crypto.unreadable) s.push({
           id: "gallery", body: "text",
           label: both ? t("form.use_public", null, "🌍 Galerie, öffentlich") : "🖼️ Galerie im Text",
@@ -2074,7 +2184,9 @@ var NeuFormular = (function () {
     },
     uses: function (p, slot) {
       if (slot.body) return linksTo(slot.body === "secret" ? aktiv.w.secret : publicText(aktiv), direct.url(p));
-      return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "");
+      // after a reload the draft still names NN-social.jpg, but the crop is gone: not in use until it is made again,
+      // so one tap on the button opens the editor
+      return aktiv.w[slot.feld] === direct.url(p, slot.social ? "-social" : "") && (!slot.social || !!p.social);
     },
     // a photo or file in the public text of a page with an encrypted part: goes up as it is, not as .blob
     isPublic: function (url) { return !!aktiv.w.encrypted && linksTo(publicText(aktiv), url); },
@@ -2095,6 +2207,7 @@ var NeuFormular = (function () {
         if (slot.body === "secret" && isLocked(aktiv)) { direct.askUnlock(); return Promise.resolve(); }
         // public or encrypted, never both
         BODY_FIELDS.forEach(function (n) { if (n !== slot.body && aktiv.w[n]) replaceIn(n, withoutFile(aktiv.w[n], direct.url(p))); });
+        if (p.video) { direct.insertBlock(direct.videoLine(p), slot.body); return Promise.resolve(); } // links to YouTube, never in a gallery
         var line = "![" + p.alt.replace(/[\[\]]/g, "") + "](" + direct.url(p) + ")", t = String(aktiv.w[slot.body] || "").replace(/\s+$/, "");
         // directly under a gallery at the end of the text → same gallery, otherwise a new one
         t = /\n\{: \.gallery[^}]*\}$/.test(t) && /\)\n\{: \.gallery[^}]*\}$/.test(t) ? t.replace(/\n(\{: \.gallery[^}]*\})$/, "\n" + line + "\n$1") : t + (t ? "\n\n" : "") + line + "\n{: .gallery}";
@@ -2230,6 +2343,7 @@ var NeuFormular = (function () {
     // Above: the uses of this form with what is in them right now (also images already in the file).
     showPhotos: function () {
       var photos = aktiv.photos || [], slots = direct.slots();
+      direct.savePhotos(aktiv);
       if (!photos.length) { fotosEl.innerHTML = ""; return; }
       function thumbFor(v) {
         var p = photos.filter(function (x) { return v && (v === direct.url(x) || v === direct.url(x, "-social")); })[0];
@@ -2259,9 +2373,82 @@ var NeuFormular = (function () {
     },
     clearPhotos: function () {
       (aktiv && aktiv.photos || []).forEach(function (p) { URL.revokeObjectURL(p.preview); if (p.social) URL.revokeObjectURL(p.social.preview); });
-      if (aktiv) aktiv.photos = []; if (fotosEl) fotosEl.innerHTML = "";
+      if (aktiv) { aktiv.photos = []; aktiv.photosReady = null; aktiv.photosSaved = true; } if (fotosEl) fotosEl.innerHTML = "";
       if (aktiv) aktiv.files = []; if (filesEl) filesEl.innerHTML = "";
       if (aktiv && aktiv.logo) { URL.revokeObjectURL(aktiv.logo.preview); aktiv.logo = null; }
+    },
+    // ---------- photos in the draft (assets/js/photo-drafts.js, #129) ----------
+    // Keep the prepared photos in IndexedDB until they are sent. Never for a page with encrypted text: there the draft
+    // is only the text. → Promise<true if a reload brings them back>
+    savePhotos: function (state) {
+      var secret = !!state.w.encrypted, list = secret ? [] : state.photos.map(function (p) {
+        return { folder: p.folder, name: p.name, alt: p.alt, video: p.video || null, full: p.full, thumb: p.thumb, social: p.social ? p.social.full : null };
+      });
+      // still loading the stored ones: don't overwrite them, loadPhotos saves when it is done
+      if (state.photosReady) return state.photosReady.then(function () { return direct.savePhotos(state); });
+      state.photosFor = secret;
+      state.photosSaved = !state.photos.length;
+      if (!window.PhotoDrafts) return Promise.resolve(false);
+      var turn = state.photosTurn = (state.photosTurn || 0) + 1;
+      return window.PhotoDrafts.save(state.schluessel, list).then(function (ok) {
+        if (turn === state.photosTurn) state.photosSaved = !state.photos.length || (ok && !secret);
+        return ok && !secret;
+      });
+    },
+    // when a form opens: bring back the photos of the last time
+    loadPhotos: function () {
+      var state = aktiv;
+      if (!window.ladeSkripte) return;
+      var ready = state.photosReady = window.ladeSkripte(["photo-drafts.js"]).then(function () {
+        window.PhotoDrafts.cleanUp();
+        return window.PhotoDrafts.load(state.schluessel);
+      }).catch(function () { return []; }).then(function (list) {
+        if (state.photosReady !== ready) return; // discarded or sent meanwhile
+        state.photosReady = null;
+        if (aktiv !== state || !list.length || state.w.encrypted) return;
+        state.photos = list.map(function (p) {
+          return { folder: p.folder, name: p.name, alt: p.alt, video: p.video || undefined, full: p.full, thumb: p.thumb, preview: URL.createObjectURL(p.thumb || p.full),
+            social: p.social ? { full: p.social, preview: URL.createObjectURL(p.social) } : undefined, restored: true };
+        }).concat(state.photos);
+        direct.showPhotos(); zeigeVorschau();
+        // a more important message (conflicts, open pull request) stays
+        if (!status.textContent || status.textContent === t("form.draft_restored", null, "Entwurf wiederhergestellt.")) {
+          status.textContent = t("form.photos_restored", { n: list.length }, "Entwurf wiederhergestellt, mit " + list.length + " Foto(s).");
+        }
+      });
+    },
+    // would a reload lose something? Photos that could not be stored, files (📎) and a new logo
+    unsaved: function () {
+      return !!(aktiv && ((aktiv.photos.length && !aktiv.photosSaved) || (aktiv.files || []).some(direct.fileUsed) || direct.pendingLogo()));
+    },
+    // A draft can be days old: if someone else used the number of a restored photo since, it gets a free one – above all
+    // numbers in use, so no two photos swap names. Lines and fields that were in the page already stay as they are.
+    renumberRestored: function (state) {
+      var folder = direct.folder(), list = state.photos.filter(function (p) { return p.restored && p.folder === folder; });
+      function done() { state.photos.forEach(function (p) { delete p.restored; }); }
+      if (!list.length) { done(); return Promise.resolve(); }
+      return Promise.all([GitHubApi.listFolder(folder, state.prBase && state.prBase.branch), GitHubApi.namesInOpenPulls(folder)]).then(function (res) {
+        if (aktiv !== state) return;
+        var taken = res[0].concat(res[1]).map(function (n) { return parseInt(n, 10); }).filter(function (n) { return n > 0; });
+        var next = Math.max.apply(null, [0].concat(taken, state.photos.map(function (p) { return parseInt(p.name, 10) || 0; })));
+        var before = state.edit ? state.edit.source.split("\n") : [], w0 = state.edit ? state.edit.w0 : {}, changed = false;
+        list.forEach(function (p) {
+          if (taken.indexOf(parseInt(p.name, 10)) < 0) return;
+          var from = ["", "-600w", "-social"].map(function (v) { return direct.url(p, v); });
+          p.name = F.zwei(++next) + ".jpg";
+          var to = ["", "-600w", "-social"].map(function (v) { return direct.url(p, v); });
+          Object.keys(state.w).forEach(function (n) {
+            if (typeof state.w[n] !== "string") return;
+            if (BODY_FIELDS.indexOf(n) < 0 && state.w[n] === w0[n]) return;
+            state.w[n] = state.w[n].split("\n").map(function (line) {
+              return before.indexOf(line) >= 0 ? line : from.reduce(function (l, f, i) { return l.split(f).join(to[i]); }, line);
+            }).join("\n");
+          });
+          changed = true;
+        });
+        done();
+        if (changed) { baueFelder(); direct.showPhotos(); zeigeVorschau(); speichereEntwurf(); }
+      });
     },
     removePhoto: function (i) {
       var p = aktiv.photos[i];
@@ -2272,8 +2459,8 @@ var NeuFormular = (function () {
     },
     // next free number NN in the folder: existing files on GitHub (incl. .blob) + photos added in this form
     nextNumber: function (folder) {
-      var taken = (aktiv.photos || []).map(function (p) { return parseInt(p.name, 10); });
-      return Promise.all([GitHubApi.listFolder(folder, aktiv.prBase && aktiv.prBase.branch), GitHubApi.namesInOpenPulls(folder)]).then(function (res) {
+      return Promise.all([GitHubApi.listFolder(folder, aktiv.prBase && aktiv.prBase.branch), GitHubApi.namesInOpenPulls(folder), aktiv.photosReady]).then(function (res) {
+        var taken = (aktiv.photos || []).map(function (p) { return parseInt(p.name, 10); });
         res[0].concat(res[1]).forEach(function (n) { var m = n.match(/^(\d+)(-\w+)?\.(jpe?g|png|webp)(\.blob)?$/i); if (m) taken.push(+m[1]); });
         return taken.reduce(function (a, b) { return Math.max(a, b); }, 0) + 1;
       });
@@ -2294,6 +2481,7 @@ var NeuFormular = (function () {
                 return direct.nextNumber(folder).then(function (nr) {
                   var photo = { folder: folder, name: F.zwei(nr) + ".jpg", full: r.full, thumb: r.thumb, alt: r.alt, preview: r.preview };
                   aktiv.photos.push(photo); added.push(photo);
+                  direct.savePhotos(aktiv);
                 });
               }, function (err) { status.textContent = "⚠️ " + file.name + ": " + err.message; });
             });
@@ -2305,11 +2493,40 @@ var NeuFormular = (function () {
           var chain = slots.length === 1 ? added.reduce(function (pr, p) { return pr.then(function () { return direct.assign(p, slots[0]); }); }, Promise.resolve()) : Promise.resolve();
           return chain.then(function () {
             direct.showPhotos();
-            status.textContent = added.length + " Foto(s) vorbereitet – " + (slots.length === 1 ? "eingefügt" : "jetzt eine Verwendung wählen") + ". Hochgeladen wird mit dem Pull Request (nicht im Entwurf gespeichert).";
+            var text = added.length + " Foto(s) vorbereitet – " + (slots.length === 1 ? "eingefügt" : "jetzt eine Verwendung wählen") + ". Hochgeladen wird mit dem Pull Request", state = aktiv;
+            status.textContent = text + ".";
+            return direct.savePhotos(state).then(function (ok) {
+              if (aktiv === state && status.textContent === text + ".") status.textContent = text + (ok ? " (bis dahin im Entwurf auf diesem Gerät gespeichert)." : " (nicht im Entwurf gespeichert).");
+            });
           });
         }).catch(function (err) { direct.showError(err); });
       });
       input.click();
+    },
+    // ---------- YouTube ("➕ Baustein", assets/js/youtube.js) ----------
+    videoLine: function (p) { return window.YouTubeVideo.markdown(p.alt, direct.url(p), p.video); },
+    // The preview image becomes a photo of the page (uploaded with the pull request, also usable as social preview), the
+    // text gets a linked image. → Promise<message for the menu> ("" = inserted)
+    addVideo: function (address, name, again) {
+      var state = aktiv, folder = direct.folder();
+      return window.ladeSkripte(["youtube.js"]).then(function () {
+        var Y = window.YouTubeVideo, v = Y.parse(address);
+        if (!v) return t("form.blocks.youtube_invalid", null, "Das ist keine Adresse eines YouTube-Videos.");
+        if (!direct.active()) {
+          direct.connectDialog(again);
+          return t("form.blocks.youtube_connect", null, "Das Vorschaubild geht mit dem Pull Request hoch – dafür bitte zuerst mit GitHub verbinden.");
+        }
+        return Promise.all([Y.preview(v.id), Y.meta(v.id), direct.nextNumber(folder)]).then(function (r) {
+          if (aktiv !== state) return "";
+          if (!r[0]) return t("form.blocks.youtube_missing", null, "YouTube kennt dieses Video nicht (gelöscht oder privat?).");
+          var p = { folder: folder, name: F.zwei(r[2]) + ".jpg", full: r[0].full, thumb: r[0].thumb, alt: Y.description(r[1]), preview: URL.createObjectURL(r[0].full), video: v.url };
+          state.photos.push(p);
+          direct.insertBlock(direct.videoLine(p), name);
+          direct.showPhotos();
+          status.textContent = "▶ " + t("form.blocks.youtube_added", null, "Video eingefügt – die Beschreibung in [ ] gern anpassen. Das Vorschaubild geht mit dem Pull Request hoch.");
+          return "";
+        });
+      }).catch(function () { return t("form.blocks.youtube_failed", null, "YouTube war nicht erreichbar – bitte noch einmal versuchen (vielleicht blockiert eine Browser-Erweiterung die Anfrage)."); });
     },
     // ---------- attachments (📎) ----------
     fileFolder: function () { return direct.folder().replace(/^assets\/images\//, "assets/dateien/"); },
@@ -2465,7 +2682,9 @@ var NeuFormular = (function () {
     // Photos too: every image under /assets/images/ in the loaded text (kind "photo"); it counts as used while the
     // file still points to it anywhere (text or a field like image:), and deleting takes NN.jpg, -600w and -social.
     existingFiles: function () {
-      if (!aktiv || !aktiv.edit || isLocked(aktiv)) return []; // locked: the secret text may still show them
+      if (!aktiv || !aktiv.edit || (aktiv.crypto && aktiv.crypto.unreadable)) return [];
+      // locked: the files of the public text are listed, but none is deleted – the secret text may show them too
+      var locked = isLocked(aktiv);
       var src = String(aktiv.edit.source || ""), text = publicText(aktiv) + "\n" + (aktiv.w.secret || ""), whole = dateiInhalt() + "\n" + (aktiv.w.secret || ""), seen = {}, out = [];
       var ownFiles = "/" + direct.fileFolder(), ownPhotos = "/" + direct.folder();
       var re = /!?\[[^\]]*\]\((\/assets\/(?:dateien\/[^)\s]+|images\/[^)\s]+\.(?:jpe?g|png|webp|gif)))\)/gi, m;
@@ -2477,7 +2696,7 @@ var NeuFormular = (function () {
         var line = src.split("\n").filter(function (l) { return l.indexOf("(" + url + ")") >= 0; })[0] || m[0];
         if (withoutFile(line, url).trim()) line = m[0];
         out.push({ url: url, name: url.split("/").pop(), kind: photo ? "photo" : "file", own: url.indexOf(photo ? ownPhotos : ownFiles) === 0,
-          used: (photo ? whole : text).indexOf(url) >= 0, line: line.trim() });
+          used: (photo ? whole : text).indexOf(url) >= 0, locked: locked, line: line.trim() });
       }
       return out.concat(encryptedFiles(aktiv).filter(function (f) { return !seen[f.url]; }));
     },
@@ -2492,7 +2711,7 @@ var NeuFormular = (function () {
         .filter(function (p) { return whole.indexOf("/" + p) < 0; });
     },
     // existing own attachments whose embed is gone → deleted with the pull request
-    filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used; }); },
+    filesToDelete: function () { return direct.existingFiles().filter(function (f) { return f.own && !f.used && !f.locked; }); },
     removeExisting: function (i) {
       var f = direct.existingFiles()[i]; if (!f) return;
       if (f.encrypted && !targetsOf(publicText(aktiv) + "\n" + aktiv.w.secret, f.url).length) { direct.drop(f, true); return; }
@@ -2526,7 +2745,7 @@ var NeuFormular = (function () {
         + (hasPhotos ? direct.galleryHelp() : "") + "<ul class=\"media-files\">"
         + existing.map(function (f, i) {
           var label = f.used ? '<span class="muted small">' + esc(f.encrypted && !f.linked ? t("form.file_orphan", null, "steht nicht im Text") : t("form.file_existing", null, "schon auf der Seite")) + "</span>"
-            : '<strong class="small">' + esc(f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
+            : '<strong class="small">' + esc(f.own && f.locked ? t("form.file_locked", null, "nicht mehr eingebunden (Datei bleibt – zum Löschen erst den verschlüsselten Text entsperren)") : f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";
           return '<li class="media-file' + (f.used ? "" : " media-unused") + '" data-existing-file="' + esc(f.name) + '">'
             + (f.encrypted ? '<span title="' + esc(t("form.file_encrypted", null, "verschlüsselt")) + '">🔒</span> ' : f.kind === "photo" ? '<img class="media-file-thumb" src="' + esc(f.url) + '" alt="" loading="lazy">' : "")
             + "<code>" + esc(f.name) + "</code> " + label
@@ -2540,7 +2759,7 @@ var NeuFormular = (function () {
           return '<li class="media-file' + (used ? "" : " media-unused") + '"><code>' + esc(f.name) + "</code> <span class=\"muted small\">"
             + (f.size / 1048576).toFixed(1).replace(".", ",") + " MB" + (f.shrunk ? " · neu aufgenommen aus " + esc(f.original) : "") + "</span>"
             + (f.asIs ? ' <span class="small" title="' + esc(f.asIs) + '">⚠️ Original, nicht verkleinert</span>' : "")
-            + (hasBothEditors(aktiv) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].map(function (x) {
+            + (hasBothEditors(aktiv) && (aktiv.w.encrypted || !used) ? ' <span class="media-uses">' + [["text", linksTo(publicText(aktiv), direct.fileUrl(f)), t("form.file_use_public", null, "🌍 Öffentlich")], ["secret", linksTo(aktiv.w.secret, direct.fileUrl(f)), t("form.file_use_secret", null, "🔒 Verschlüsselt")]].slice(0, aktiv.w.encrypted ? 2 : 1).map(function (x) {
               return '<button type="button" class="media-chip" data-file-move="' + x[0] + '" data-file-index="' + i + '" aria-pressed="' + x[1] + '">' + esc(x[2]) + "</button>";
             }).join("") + "</span>" : "")
             + (used ? "" : ' <strong class="small">Nicht mehr im Text – wird nicht hochgeladen</strong>')
@@ -2646,6 +2865,17 @@ var NeuFormular = (function () {
       }).catch(function () { return null; });
     },
     submit: function () {
+      // the photos of the draft are still loading, or may need new numbers: that first
+      if (aktiv.photosReady || aktiv.photos.some(function (p) { return p.restored; })) {
+        var waiting = aktiv;
+        submitBtn.disabled = true;
+        Promise.resolve(waiting.photosReady).then(function () { return aktiv === waiting && direct.renumberRestored(waiting); }).then(function () {
+          if (aktiv !== waiting) return;
+          submitBtn.disabled = false;
+          direct.submit();
+        }, function (err) { if (aktiv === waiting) { submitBtn.disabled = false; direct.showError(err); } });
+        return;
+      }
       var newText = dateiInhalt(), path, title, u;
       // sent already and nothing changed since → no second pull request with the same content
       if (aktiv.sent && aktiv.sent.text === newText) {
@@ -2710,7 +2940,7 @@ var NeuFormular = (function () {
           newText = dateiInhalt();
           files[0].text = newText;
           var key = state.crypto && state.crypto.lastKey;
-          if (!key) return;
+          if (!key) return deleteRemoved(); // unlocked, but the encrypted text is unchanged: nothing to encrypt
           return withCrypto().then(function (CP) {
             var newPhotoUrls = {}, keptSocialRel = state.w.social_media_preview_image ? state.w.social_media_preview_image.replace(/^\//, "") : "";
             var newPhotoPromises = usage.map(function (u) {
@@ -2924,7 +3154,7 @@ var NeuFormular = (function () {
       syncEditAfterSave();
       baueFelder(); zeigeVorschau();
       direct.showPrMode("Gespeichert in #" + pr.number + ".");
-      status.innerHTML = '✅ <a href="' + esc(pr.url) + '" target="_blank" rel="noopener">Pull Request #' + pr.number + "</a> ist " + (pr.updated ? "ergänzt" : "angelegt") + " – danke! Weitere Änderungen landen im selben Pull Request.";
+      status.innerHTML = '✅ <a href="' + esc(pr.url) + '" target="_blank" rel="noopener">Pull Request #' + pr.number + "</a> ist " + (pr.updated ? "ergänzt" : "angelegt") + '<span class="form-bar-extra"> – danke! Weitere Änderungen landen im selben Pull Request.</span>';
     },
     // photos whose folder changed (new file renamed after adding them): free numbers in the new folder → [{ from, to }]
     relocate: function (photos, folder) {
@@ -2964,7 +3194,8 @@ var NeuFormular = (function () {
       var before = parts ? parts.before + parts.after : state.edit ? state.edit.source : "";
       var re = /\/(assets\/(?:images\/[^\s)"'\]]+\.(?:jpe?g|png|webp|gif)|dateien\/[^\s)"'\]#?]+))/gi, m, refs = {};
       while ((m = re.exec(text))) if (before.indexOf(m[1]) < 0) refs[m[1]] = true;
-      (photos || []).forEach(function (p) { ["", "-600w", "-social"].forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
+      // -social.jpg only counts if its crop was made: a photo added again after a reload has none yet (#332)
+      (photos || []).forEach(function (p) { ["", "-600w"].concat(p.social ? ["-social"] : []).forEach(function (v) { delete refs[direct.url(p, v).slice(1)]; }); });
       (attachments || []).forEach(function (f) { delete refs[direct.fileUrl(f).slice(1)]; });
       if (state.logo) delete refs[state.logo.path]; // the logo comes with this pull request
       var onlyEncrypted = [];
@@ -2990,6 +3221,11 @@ var NeuFormular = (function () {
         if (onlyEncrypted.length) {
           throw Object.assign(new Error(t("crypto.only_encrypted", { files: onlyEncrypted.join(", ") }, "Nur verschlüsselt gespeichert und deshalb im öffentlichen Text nicht sichtbar: " + onlyEncrypted.join(", ")
             + ". Bitte dort neu hinzufügen oder die Zeilen entfernen.")), { kind: "missing" });
+        }
+        var social = state.w.social_media_preview_image;
+        if (missing.length === 1 && social === "/" + missing[0]) {
+          var name = social.split("/").pop();
+          throw Object.assign(new Error(t("form.social_missing", { file: name }, "Das Social-Media-Vorschaubild " + name + " ist nicht mehr da (z. B. nach dem Neuladen der Seite). Bitte beim Foto nochmal „📣 Social-Media-Vorschau“ antippen oder das Feld leeren.")), { kind: "missing" });
         }
         if (missing.length) throw Object.assign(new Error((missing.some(function (x) { return /^assets\/dateien\//.test(x); }) ? "Diese Dateien" : "Diese Fotos") + " stehen im Text, sind aber nicht mehr da (z. B. nach dem Neuladen der Seite): "
           + missing.map(function (x) { return x.split("/").pop(); }).join(", ") + ". Bitte neu hinzufügen oder die Zeilen entfernen."), { kind: "missing" });
@@ -3183,6 +3419,8 @@ var NeuFormular = (function () {
   function withoutFile(text, url) {
     var target = "\\[([^\\]]*)\\]\\(" + url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\)";
     if (!new RegExp(target).test(text)) return text;
+    // a linked preview image (YouTube) goes with its link
+    text = text.replace(new RegExp("\\[!" + target + "\\]\\([^)\\s]*\\)", "g"), "![](" + url + ")");
     var ownLine = new RegExp("^\\s*(?:[-*+]\\s+|\\d+\\.\\s+)?!?" + target + "\\s*$"), inline = new RegExp("(!?)" + target, "g");
     var lines = text.split("\n").filter(function (l) { return !ownLine.test(l); })
       .map(function (l) { return l.replace(inline, function (all, image, label) { return image ? "" : label; }); });
@@ -3210,6 +3448,7 @@ var NeuFormular = (function () {
     discardBtn.textContent = editing ? t("form.discard", null, "↩️ Änderungen verwerfen") : t("form.restart", null, "🗑️ Neu anfangen");
     submitBtn.textContent = editing ? t("form.submit_edit", null, "📋 Auf GitHub speichern") : t("form.submit_new", null, "📋 Auf GitHub anlegen");
     submitBtn.disabled = false; submitBtn.title = "";
+    toggleMore(false);
     direct.update();
     dateiInput.readOnly = !!editing;
     d.querySelector(".neu-pfad").previousElementSibling.textContent = editing ? t("form.file", null, "Datei") : t("form.new_file", null, "Neue Datei");
@@ -3243,6 +3482,7 @@ var NeuFormular = (function () {
     baueFelder();
     zeigeVorschau();
     status.textContent = entwurf ? t("form.draft_restored", null, "Entwurf wiederhergestellt.") : "";
+    direct.loadPhotos();
     if (!d.open) d.showModal();
     var erstes = form.querySelector(".neu-links input:not([type=checkbox]), .neu-links textarea");
     if (erstes) erstes.focus();
@@ -3308,6 +3548,7 @@ var NeuFormular = (function () {
         }).catch(function () {});
       }
       status.textContent = draftFits ? t("form.draft_restored", null, "Entwurf wiederhergestellt.") : "";
+      direct.loadPhotos();
       if (!d.open) d.showModal();
       F.ladeIndex();
       if (pr) { // from /mitmachen/offen/: straight into that pull request (no hash – the page is the overview)

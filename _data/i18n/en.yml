@@ -594,6 +594,7 @@ form:
   add_photos: 📷 Add photos
   add_files: "📎 File"
   add_files_title: "Insert an STL, 3MF, G-code, MP4 or MP3 at the cursor"
+  more_actions: More actions
   logo_upload: "🏷️ Upload logo"
   logo_remove: "✕ No logo"
   logo_light: "Light background"
@@ -607,6 +608,14 @@ form:
   new_files: New files
   files_title: Files
   files_photos_title: Photos and files
+  internal_link:
+    button: "Link to a page on this site (with search)"
+    title: "🔗 Link to a page on this site"
+    label: "Which page?"
+    label_selected: "Where should “{text}” lead?"
+    help: "🔗 = already connected with this entry (listed first). An empty search shows only these."
+    added: "Link added."
+    added_linked: "Link added and entered under “Verknüpft”."
   blocks:
     button: "➕ Block"
     button_title: "Insert collapsible blocks, tables, a table of contents …"
@@ -625,6 +634,17 @@ form:
     anchor: "Jump mark"
     anchor_help: "Gives the heading at the cursor a name. Link to it: [Text](#name)"
     anchor_heading: "Heading"
+    youtube: "YouTube video"
+    youtube_help: "Paste a link – preview image and title are added for you."
+    youtube_label: "Address of the YouTube video"
+    youtube_insert: "Insert"
+    youtube_privacy: "Fetches image and title from YouTube once. The page then only holds the image and links to the video."
+    youtube_loading: "⏳ Fetching preview image and title …"
+    youtube_invalid: "That is not the address of a YouTube video."
+    youtube_connect: "The preview image is uploaded with the pull request – please connect to GitHub first."
+    youtube_missing: "YouTube doesn't know this video (deleted or private?)."
+    youtube_failed: "Couldn't reach YouTube – please try again (a browser extension may be blocking the request)."
+    youtube_added: "Video added – feel free to adjust the description in [ ]. The preview image is uploaded with the pull request."
     tip: "Tip"
     tip_help: "A paragraph that starts with a symbol and a bold keyword."
     tip_body: "What to remember."
@@ -641,6 +661,7 @@ form:
   file_encrypted: "encrypted"
   file_will_delete: "🗑️ will be deleted with the pull request"
   file_unlinked: "no longer embedded (the file stays – it isn't in this page's folder)"
+  file_locked: "no longer embedded (the file stays – unlock the encrypted text to delete it)"
   file_delete: Remove file
   file_undo: "↩︎ Undo"
   file_type: "only STL, 3MF, G-code, MP4 (or MOV), MP3 or M4A"
@@ -650,6 +671,7 @@ form:
   use_secret: "🔒 Gallery, encrypted"
   use_secret_help: "in the encrypted text, only visible with the password"
   photos_hint: "– tap a use on the photo"
+  social_missing: "The social media preview image {file} is no longer there (e.g. after reloading the page). Please tap “📣 Social-Media-Vorschau” on the photo again or clear the field."
   file_use_public: "🌍 Public"
   file_use_secret: "🔒 Encrypted"
   file_added: "inserted – feel free to change the description in [ ]. It is uploaded with the pull request."
@@ -660,6 +682,7 @@ form:
   discarded: Changes discarded.
   restarted: Started over.
   draft_restored: Draft restored.
+  photos_restored: "Draft restored, with {n} photo(s)."
   submit_new: 📋 Create on GitHub
   submit_edit: 📋 Save on GitHub
   submit_pr_new: 🚀 Create as pull request
@@ -792,6 +815,7 @@ microdata:
   social_source_default: "The site’s default image – set social_media_preview_image to choose your own"
 
 files:
+  youtube: "▶ Watch the video on YouTube"
   title: "📎 Files"
 
 modell3d:

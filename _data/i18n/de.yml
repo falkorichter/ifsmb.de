@@ -602,6 +602,7 @@ form:
   add_photos: 📷 Fotos hinzufügen
   add_files: "📎 Datei"
   add_files_title: "STL, 3MF, G-Code, MP4 oder MP3 an der Cursor-Position einfügen"
+  more_actions: Weitere Aktionen
   logo_upload: "🏷️ Logo hochladen"
   logo_remove: "✕ Kein Logo"
   logo_light: "Heller Hintergrund"
@@ -615,6 +616,14 @@ form:
   new_files: Neue Dateien
   files_title: Dateien
   files_photos_title: Fotos und Dateien
+  internal_link:
+    button: "Seite dieser Website verlinken (mit Suche)"
+    title: "🔗 Seite dieser Website verlinken"
+    label: "Welche Seite?"
+    label_selected: "Wohin soll „{text}“ führen?"
+    help: "🔗 = mit diesem Eintrag schon verbunden (steht oben). Leeres Suchfeld zeigt nur diese."
+    added: "Link eingefügt."
+    added_linked: "Link eingefügt und bei „Verknüpft“ eingetragen."
   blocks:
     button: "➕ Baustein"
     button_title: "Aufklappbare Blöcke, Tabellen, Inhaltsverzeichnis … einfügen"
@@ -633,6 +642,17 @@ form:
     anchor: "Sprungmarke"
     anchor_help: "Gibt der Überschrift am Cursor einen Namen. Link dorthin: [Text](#name)"
     anchor_heading: "Überschrift"
+    youtube: "YouTube-Video"
+    youtube_help: "Link einfügen – Vorschaubild und Titel kommen automatisch dazu."
+    youtube_label: "Adresse des YouTube-Videos"
+    youtube_insert: "Einfügen"
+    youtube_privacy: "Holt Bild und Titel einmal von YouTube. Auf der Seite liegt dann nur das Bild, das Video ist verlinkt."
+    youtube_loading: "⏳ Hole Vorschaubild und Titel …"
+    youtube_invalid: "Das ist keine Adresse eines YouTube-Videos."
+    youtube_connect: "Das Vorschaubild geht mit dem Pull Request hoch – dafür bitte zuerst mit GitHub verbinden."
+    youtube_missing: "YouTube kennt dieses Video nicht (gelöscht oder privat?)."
+    youtube_failed: "YouTube war nicht erreichbar – bitte noch einmal versuchen (vielleicht blockiert eine Browser-Erweiterung die Anfrage)."
+    youtube_added: "Video eingefügt – die Beschreibung in [ ] gern anpassen. Das Vorschaubild geht mit dem Pull Request hoch."
     tip: "Tipp"
     tip_help: "Absatz mit Symbol und fettem Stichwort am Anfang."
     tip_body: "Was man sich merken sollte."
@@ -649,6 +669,7 @@ form:
   file_encrypted: "verschlüsselt"
   file_will_delete: "🗑️ wird mit dem Pull Request gelöscht"
   file_unlinked: "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)"
+  file_locked: "nicht mehr eingebunden (Datei bleibt – zum Löschen erst den verschlüsselten Text entsperren)"
   file_delete: Datei entfernen
   file_undo: "↩︎ Zurückholen"
   file_type: "nur STL, 3MF, G-Code, MP4 (oder MOV), MP3 oder M4A"
@@ -658,6 +679,7 @@ form:
   use_secret: "🔒 Galerie, verschlüsselt"
   use_secret_help: "im verschlüsselten Text, nur mit Passwort sichtbar"
   photos_hint: "– Verwendung beim Foto antippen"
+  social_missing: "Das Social-Media-Vorschaubild {file} ist nicht mehr da (z. B. nach dem Neuladen der Seite). Bitte beim Foto nochmal „📣 Social-Media-Vorschau“ antippen oder das Feld leeren."
   file_use_public: "🌍 Öffentlich"
   file_use_secret: "🔒 Verschlüsselt"
   file_added: "eingefügt – Beschreibung in [ ] gern anpassen. Hochgeladen wird mit dem Pull Request."
@@ -668,6 +690,7 @@ form:
   discarded: Änderungen verworfen.
   restarted: Neu angefangen.
   draft_restored: Entwurf wiederhergestellt.
+  photos_restored: "Entwurf wiederhergestellt, mit {n} Foto(s)."
   submit_new: 📋 Auf GitHub anlegen
   submit_edit: 📋 Auf GitHub speichern
   submit_pr_new: 🚀 Als Pull Request anlegen
@@ -801,6 +824,7 @@ microdata:
   social_source_default: "Standardbild der Website – mit social_media_preview_image lässt sich ein eigenes wählen"
 
 files:
+  youtube: "▶ Video auf YouTube ansehen"
   title: "📎 Dateien"
 
 modell3d:

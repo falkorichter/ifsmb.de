@@ -1251,6 +1251,11 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .neu-social-beschr { color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .neu-schritte { margin: 0; padding-left: 1.2rem; color: var(--ink-soft); }
 .neu-form > .form-fuss { margin: 0; padding: .6rem 1rem; border-top: 2px solid var(--ink); background: var(--paper); }
+.form-more { display: contents; }
+.form-more-btn { display: none; }
+.neu-form .form-recycle { order: 1; }
+.neu-form > .form-fuss > [data-status] { order: 2; }
+.neu-form > .form-fuss > [data-submit] { order: 3; }
 .form-recycle { display: inline-flex; align-items: center; gap: .3rem; cursor: pointer; max-width: 24rem; white-space: nowrap; min-width: 0; }
 .form-fuss .form-recycle .muted { flex: 0 1 auto; }
 .form-recycle[hidden] { display: none; }
@@ -1271,6 +1276,17 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
   .neu-links, .neu-rechts { overflow: visible; }
   .neu-rechts { border-left: 0; border-top: 2px solid var(--ink); }
   .neu-vorlage { display: none; }
+  /* compact bar: one row "⋯ 📷 📎 [save]", the status line above it only when there is something to say */
+  .neu-form > .form-fuss { position: relative; gap: 0 .5rem; padding: .45rem .75rem .6rem; }
+  .neu-form > .form-fuss > .btn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: .3rem .6rem; font-size: .85rem; box-shadow: 2px 2px 0 var(--shadow-color); }
+  .neu-form > .form-fuss > .btn:not([data-submit]) { min-width: 2.6rem; }
+  .neu-form > .form-fuss > [data-submit] { flex: 1; min-width: 0; line-height: 1.15; }
+  .neu-form > .form-fuss > [data-status] { order: -1; flex: 0 0 100%; max-height: 6rem; overflow: auto; }
+  .neu-form > .form-fuss > [data-status]:not(:empty) { margin-bottom: .4rem; }
+  .form-bar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .form-bar-extra { display: none; }
+  .form-more { display: none; position: absolute; left: .75rem; bottom: calc(100% + .4rem); z-index: 5; max-width: calc(100% - 1.5rem); flex-direction: column; align-items: stretch; gap: .6rem; padding: .75rem; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 4px 4px 0 var(--shadow-color); }
+  .form-more.is-open { display: flex; }
 }
 @media (max-width: 560px) {
   .todos-grid { grid-template-columns: 1fr; }
@@ -1396,6 +1412,16 @@ body.todos-ziehen, body.todos-ziehen * { cursor: grabbing !important; user-selec
 .form-block strong, .form-block small { display: block; }
 .form-block strong { font-size: .88rem; }
 .form-block small { font-size: .76rem; line-height: 1.35; font-weight: 400; color: var(--ink-soft); }
+/* link inside the site: the hits belong to the dialog instead of floating over it */
+.internal-link { width: min(640px, 96vw); }
+.internal-link-body { padding: 1rem; overflow: auto; }
+.internal-link .form-chips { display: block; }
+.internal-link .form-ac-input { width: 100%; }
+.internal-link .form-ac-liste { position: static; margin-top: .4rem; box-shadow: none; }
+.form-block-video { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.form-block-video[hidden] { display: none; }
+.form-block-video input { flex: 1 1 14rem; min-width: 0; }
+.form-block-video small { flex: 1 0 100%; font-size: .76rem; font-weight: 400; color: var(--ink-soft); }
 .form-blocks > p { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 640px) { .form-md-head > span:first-child { flex-basis: 100%; } } /* both buttons in one row below the label */
 .form-md-toggle { padding: .15rem .55rem; font-size: .78rem; }

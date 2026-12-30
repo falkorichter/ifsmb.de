@@ -68,18 +68,28 @@ Use the [contact page on claywoven.com](https://claywoven.com/contact-us/) if yo
     "salt": "kp+alpcdjMoW4FEGjcRZ/w==",
     "iterations": 600000
   },
-  "iv": "VgvDm2haGFmfMbS8",
-  "data": "C79hxucqXNyPJ6PxSFkO4PC24ANcjLlInvtBKq5bRKH8wRlFnCoZXWDrT/dR1L6JRxikuzCHctirw+rq7AvVuzmwwXGKuQej/5JAUlbpS1KRhatdRHam2zPv1qRiY51+r5L9qYT6XJnQxqhj75/LNymoVPd/Cz1yyw4Yj1ZZ/NzR3p5DCDRV1Mkq81x3VQFeba6kpe99nEIRCkYOFy/KDTO8LMRVmlyva4N6DYbQ0vsThNspBanZ2EChIMseLe8rxTCKPc0XrCuGV9nO0V498ZBFCcwslKqNp4tYFZBvJhVRxHyv6eTXSF7R+1VNgiVIJKM4jGRgKsZkQeENQb2f+pGc/rUK5nvAaJbxYXIpI/2r/J625kqpouBYfYCtbDgYgoB7cT3WehAQHz88p/Q9033llzX06EpfwBTUcaublOp4KQXV",
+  "iv": "Q1I5stwBh9pyjpX3",
+  "data": "X0Tw/bM3uedtH/FdpIUf3aGbHFtJZiaOQD8rJdS1mbIwr+UaVnY389Ype3WCsi3fo5f/3jaGAgt/BLvNSMPokveCtkB8NWOuopDN/Q7C4BAnfuMnsKxDdawy5vaRrdWlzrNbPNn4DcN9OOEl80rC0iGmXTL7OB6Cqv1t32Ae7pQh+SAtunbcODS1iu7SmGVTFDnbTpujd3zYj7Hhs852bqx6fUm9h08/iM4scOvDbiobG00s+wqpABEE3pD+l4vxlGdF2GBz0Jpi2+rGuSRX4t13ZxFOIXCrLE2RVWrJnvFC5StBF/sphEn09qUnQa0UpstwwG3mLhzueSd6RYDPfUSmpiPQ8TVNJ4nBAugXkqyKHZszc5Bfh6I98Fe4OGHeQeaXb0UMRO7W48rEKbGTtQv9OxmbNHgWUGjKodGHmlxPBBnn5Wrzn5IDqNN+jAT4LNQAC+35F5vEekDTMx0jLhcFcbxYsgXKzWeUPYfDBC+6/RTPKvApoYew8lNt0qKqOSdOrOhguhpVmTByIMG3iYXZ54c5h9G983Fg0h8DPwojsg5CooWGqamZVA8aYUk4buEYT/4Ag0VCgURy3UZE57ptlSkcb0X8Pa3o5ZzX9QTeg8NdpxU0zqrfx95Otl4FBM/SEqaGnPrEi87XCje7Lk1ALy7RkJ7+ZJEQUoUq0VJxnLWoxnlwk57TlUvs78GdJU7cE8vSBfoEz6mf33L9s9/LhvAzYl9jorDfb0xAVYQxaKw1YO7g9Ma+Tv8JM8ivj5/5ZeyQ5qAJGAy+TcU/q8EFG0/NICyPhbhyCOM23fwiR5RMXEMk0oPHY2+kZ3GoHb7Qtxka7Yf4N9QtCBoQbaahGUGJzQ==",
   "attachments": [
     {
       "name": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg",
       "blob": "/assets/images/news/claywoven-datei-verschlusselt/01.jpg.blob",
       "mime": "image/jpeg"
+    },
+    {
+      "name": "/assets/images/news/claywoven-com-angefragt/03.jpg",
+      "blob": "/assets/images/news/claywoven-com-angefragt/03.jpg.blob",
+      "mime": "image/jpeg"
+    },
+    {
+      "name": "/assets/images/news/claywoven-com-angefragt/04.jpg",
+      "blob": "/assets/images/news/claywoven-com-angefragt/04.jpg.blob",
+      "mime": "image/jpeg"
     }
   ],
   "files": {
-    "iv": "HQlVAchZZlW7ER6q",
-    "data": "ULPknjN93zeO0r7tFBkSC3SdvmWDphtl1f2bXyHT+OswrujEeWMTjMmVEuJnR0vs9fDWJyw83Gbd4qEQl4ay1kBhAD3TTZVuqiAikniOCMwJroYdHv8Yx2I47vjQim4PDptYWG48QVe7w0FaA839D5ElrSpa5KXlafvY9qpw3qeLI6HbzsM3s8zsgsFPRBX3lt2J19c0hdPqkoiMCvSUSUol4YeD8xFTz6kdO3i308EA57TAeL8xN37rcvANzLeZO0nCmaA+vL6sUDY09mUW6uMyQaYWFZM2DhkSn3Rr8yCHtcNL2nhDkHUb"
+    "iv": "E8T37dX/ZNvmeIqQ",
+    "data": "95g35ScVkKzeLOi37Q84fb52PrrkUY4jN48nteGgyLN0YlgwYpOTzIgMBbxVUwzJZBFnuGJyNkhU60VsEsZ7knLF5nnht78MlsXOgDc3x5zEe2ZoWka+bqjI+Bb/1VE3z/IatnhcFPZQRCdNMyaeATWEnQC7IR02rDeTOHV+0pplNHZilMwrKkz5aLnqJwSulaZDP7Cm4utO2l9pK5C3aQoOfLicqV0yD/WKM0SIds1J7mC3ZRje2JNpxugDMbjiXhlH6UPiMwXeFHAaTDBJdZ6zwbbBe6K9+1UclKck2PWpPVcuMh+MB3QbFAEgsD0v2c/c4vzIibkV+O5bkrw3IVf005JCOEbsyBHjjz+jfC99l6Cm9qcR1qJ0/v++t8zyt0nNrQIxiPuMZDhaD+Q7WUsa+bTKZ/PhS95U9lwewp7mQnkrsdI4x2nlcj05jmrDwRaxYTinj7RkNDTh5nMO6WY3nY9HrjtlHaaqYOnzAqX+/eCveYA2h2aSBaJxfkYVNuwF6k4KIF68p0JTOpz/NLnVnQP/1IFQagqXY/KmmPTRPXkhGAlmNZ9MP6fLE+i3CaC84F9gbEq0mQ=="
   }
 }
 </script>
