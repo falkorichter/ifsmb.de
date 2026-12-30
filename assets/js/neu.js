@@ -2337,8 +2337,7 @@ var NeuFormular = (function () {
           var url = PageRename.address(state.path, (state.edit.w0.date || "").slice(0, 10), state.url);
           var rn = { path: path, url: url, newUrl: PageRename.address(path, (state.w.date || "").slice(0, 10)), published: res[0] != null,
             before: { oldUrls: state.w.old_urls.slice(), tag: null } };
-          // back to an earlier name: that address is the page again, not a redirect
-          state.w.old_urls = state.w.old_urls.filter(function (u) { return u !== rn.newUrl && u !== url; }).concat(rn.published ? [url] : []);
+          state.w.old_urls = PageRename.oldUrls(state.w.old_urls, path, rn.published ? url : null, rn.newUrl);
           if (from.folder === "_projects" && state.w.event_tag === from.slug) { rn.before.tag = from.slug; state.w.event_tag = slug; }
           state.rename = rn; state.renameOpen = false;
           baueFelder(); nachAenderung();
@@ -2363,7 +2362,8 @@ var NeuFormular = (function () {
       return fetch("/source/references.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () {
         throw new Error(t("form.rename.no_index", null, "Die Liste der Verweise ließ sich nicht laden – bitte nochmal senden."));
       }).then(function (index) {
-        var paths = PageRename.candidates(index, change).filter(function (p) { return p !== state.path && p !== rn.path; }), out = [];
+        var former = state.w.old_urls.concat(state.mainPath ? [PageRename.address(state.mainPath, (state.edit.w0.date || "").slice(0, 10), state.url)] : []);
+        var paths = PageRename.candidates(index, change, former).filter(function (p) { return p !== state.path && p !== rn.path; }), out = [];
         function next() { // a few at a time
           var some = paths.splice(0, 6);
           if (!some.length) return out;

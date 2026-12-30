@@ -362,6 +362,8 @@ Der Dateiname bestimmt die Adresse. `old_urls` nennt die Adressen, die eine Seit
  /projekte/thermalmaster-app-bauen/  ──►  /projects/hikmicro-app-bauen/
 ```
 
+Mehrmals umbenannt: `old_urls` ist eine Liste, jede weitere Umbenennung hängt die bisherige Adresse an – `[/projects/erster-name/, /projects/zweiter-name/]`, beide leiten direkt auf die aktuelle Seite. Namen, die nie veröffentlicht waren (zweimal im selben Pull Request umbenannt), kommen nicht hinein. Bei Beiträgen bleibt die erste Adresse immer vorn, auch wenn der Beitrag wieder so heißt: Sie ist die ID im Feed.
+
 „🔀 Adresse ändern“ im ✏️-Formular (Beiträge, Projekte, Geräte, Herausforderungen) trägt das Feld ein und passt im selben Commit an, was den alten Namen nennt: `linked` und Links im Text, bei Projekten auch `part_of`, `related`, `projects`, die Todo-Dateien und – wenn `event_tag` gleich dem Dateinamen war – `tags` und `_data/tags.yml`. Welche Dateien das sind, steht in `/source/references.json` (`_plugins/reference_index.rb`). `_scripts/check_old_names.rb` meldet Verbindungen, die noch den alten Namen nutzen. Jede alte Adresse nur bei einer Seite (sonst Build-Fehler).
 
 ## Sichtbarkeit

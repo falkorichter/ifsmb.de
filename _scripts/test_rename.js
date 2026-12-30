@@ -41,6 +41,23 @@ test("Todo-Dateien und Anzeigenamen", () => {
   assert.equal(R.rewrite("_data/tags.yml", "alt: Altes\nneu: Neues\n", change), "alt: Altes\nneu: Neues\n", "vorhandener Name bleibt");
 });
 
+test("old_urls bei mehreren Umbenennungen", () => {
+  const p = "_projects/x.md", n = "_posts/2026-01-01-x.md";
+  assert.deepEqual(R.oldUrls([], p, "/projects/a/", "/projects/b/"), ["/projects/a/"]);
+  assert.deepEqual(R.oldUrls(["/projects/a/"], p, "/projects/b/", "/projects/c/"), ["/projects/a/", "/projects/b/"]);
+  assert.deepEqual(R.oldUrls(["/projects/a/"], p, null, "/projects/c/"), ["/projects/a/"], "Zwischenname war nie veröffentlicht");
+  assert.deepEqual(R.oldUrls(["/projects/a/"], p, "/projects/b/", "/projects/a/"), ["/projects/b/"], "zurück zum ersten Namen");
+  assert.deepEqual(R.oldUrls(["/news/a/"], n, "/news/b/", "/news/a/"), ["/news/a/", "/news/b/"], "Beitrag: erste Adresse bleibt vorn (Feed-ID)");
+  assert.deepEqual(R.oldUrls(["/news/a/"], n, null, "/news/a/"), []);
+});
+
+test("Kandidaten auch unter früheren Namen", () => {
+  const index = { projects: { a: ["1"], b: ["2"] }, tags: { a: ["3"], b: ["1"] }, urls: { "/projects/a/": ["4"] } };
+  const c = { url: ["/projects/b/", "/projects/c/"], project: ["b", "c"], tag: ["b", "c"] };
+  assert.deepEqual(R.candidates(index, c, ["/projects/a/"]).sort(), ["1", "2", "3", "4"]);
+  assert.deepEqual(R.candidates(index, { ...c, tag: null, project: null }, ["/projects/a/"]), ["4"]);
+});
+
 test("Kandidaten aus dem Verzeichnis, jede Datei einmal", () => {
   const index = { projects: { alt: ["a", "b"] }, tags: { alt: ["b", "c"] }, urls: { "/projects/alt/": ["d"] } };
   assert.deepEqual(R.candidates(index, change), ["a", "b", "c", "d"]);

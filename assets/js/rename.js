@@ -65,8 +65,25 @@ var PageRename = (function () {
     if (change.tag) head = replaceInKeys(head, ["tags"], change.tag[0], change.tag[1]);
     return head + rest;
   }
-  // files to look at, from /source/references.json (_plugins/reference_index.rb)
-  function candidates(index, change) {
+  // old_urls after a rename: the address so far comes last, the others keep their order (a post's feed id is its first
+  // address). Back to an earlier name: that address is the page again, not a redirect – only a post keeps it, for the id.
+  function oldUrls(list, path, url, newUrl) {
+    var out = list.filter(function (u) { return u !== newUrl || split(path).folder === "_posts"; });
+    if (url && out.indexOf(url) < 0) out.push(url);
+    return out.length === 1 && out[0] === newUrl ? [] : out;
+  }
+  // Files to look at, from /source/references.json (_plugins/reference_index.rb). That index is the one of the live
+  // website: after several renames other files may be listed there under an earlier name → former = earlier addresses.
+  function candidates(index, change, former) {
+    var changes = [change].concat((former || []).map(function (url) {
+      var slug = url.replace(/\/$/, "").split("/").pop();
+      return { url: [url], project: change.project && [slug], tag: change.tag && [slug] };
+    }));
+    return changes.reduce(function (all, c) {
+      return all.concat(lookUp(index, c).filter(function (p) { return all.indexOf(p) < 0; }));
+    }, []);
+  }
+  function lookUp(index, change) {
     var own = Object.prototype.hasOwnProperty, out = [];
     [["projects", change.project], ["tags", change.tag], ["urls", change.url]].forEach(function (x) {
       var map = index[x[0]] || {}, from = x[1] && x[1][0];
@@ -74,6 +91,6 @@ var PageRename = (function () {
     });
     return out;
   }
-  return { split: split, withSlug: withSlug, address: address, rewrite: rewrite, candidates: candidates };
+  return { split: split, withSlug: withSlug, address: address, rewrite: rewrite, oldUrls: oldUrls, candidates: candidates };
 })();
 if (typeof module !== "undefined") module.exports = PageRename;

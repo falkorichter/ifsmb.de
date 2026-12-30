@@ -137,6 +137,48 @@ test("PR mit Umbenennung geschlossen → neuer PR benennt wieder um", { skip }, 
   assert.ok(pr.files.length > 1, "Verweise wieder angepasst");
 });
 
+const tagsOf = (ref, f) => env.control.readFile({ ref, path: f }).text.match(/^tags:.*(?:\n\s*- .*)*/m)[0];
+const taggedPosts = () => index.tags[slugOf(project.path)].filter((f) => f !== project.path && /^_/.test(f) && f.endsWith(".md"));
+const oldUrlsLine = (ref, f) => (env.control.readFile({ ref, path: f }).text.match(/^old_urls:.*$/m) || [""])[0];
+
+test("zweimal im selben PR umbenannt → Verweise nennen den letzten Namen, alte Adresse bleibt", { skip }, async () => {
+  seed(project);
+  const alice = await env.person("token-alice");
+  await alice.openEdit(project.url);
+  await rename(alice, NEW); await applied(alice);
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 30000 });
+  await rename(alice, NEW + "-2"); await applied(alice);
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #1.*ergänzt/, { timeout: 30000 });
+  const ref = env.control.state().pulls[0].head.ref, last = "_projects/" + NEW + "-2.md";
+  // the name in between was never on the website: no redirect needed
+  assert.equal(oldUrlsLine(ref, last), "old_urls: [" + project.url + "]");
+  assert.equal(env.control.readFile({ ref, path: "_projects/" + NEW + ".md" }), null);
+  for (const f of taggedPosts()) assert.ok(tagsOf(ref, f).includes(NEW + "-2"), f + ": " + tagsOf(ref, f));
+});
+
+test("nach dem Mergen nochmal umbenannt → beide alten Adressen in old_urls, Verweise angepasst", { skip }, async () => {
+  seed(project);
+  const alice = await env.person("token-alice");
+  await alice.openEdit(project.url);
+  await rename(alice, NEW); await applied(alice);
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #1.*angelegt/, { timeout: 30000 });
+  env.control.mergePull({ number: 1 });
+  await alice.fill({ title: "E2E nochmal" });
+  await alice.submit();
+  await alice.page.waitFor(() => !!document.querySelector("#neu-dialog [data-pr-new]"));
+  await alice.page.click("#neu-dialog [data-pr-new]");
+  await alice.waitStatus(/neuer Pull Request/);
+  await rename(alice, NEW + "-2"); await applied(alice);
+  await alice.submit();
+  await alice.waitStatus(/Pull Request #2.*angelegt/, { timeout: 30000 });
+  const ref = env.control.state().pulls.find((p) => p.number === 2).head.ref;
+  assert.equal(oldUrlsLine(ref, "_projects/" + NEW + "-2.md"), "old_urls: [" + project.url + ", /projects/" + NEW + "/]");
+  for (const f of taggedPosts()) assert.ok(tagsOf(ref, f).includes(NEW + "-2"), f + ": " + tagsOf(ref, f));
+});
+
 test("ohne Verbindung fragt 🔀 nach GitHub", { skip }, async () => {
   const guest = await env.person(null);
   await guest.openEdit(project.url);

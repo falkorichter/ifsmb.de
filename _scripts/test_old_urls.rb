@@ -56,6 +56,13 @@ class OldUrlsTest < Minitest::Test
     end
   end
 
+  def test_renamed_back_the_page_stays_at_its_address
+    build("_projects/a.md" => project("old_urls: [/projects/a/, /projects/b/]")) do |read|
+      assert_includes read["projects/a/index.html"], "Text"
+      assert_equal "to:/projects/a/", read["projects/b/index.html"]
+    end
+  end
+
   def test_reference_index
     files = {
       "_projects/a.md" => project("title: A"),
@@ -82,6 +89,10 @@ class OldUrlsTest < Minitest::Test
         refute status.success?, front
         assert_includes out, "_posts/2026-01-01-x.md"
       end
+      # renamed back: the first address is the current one again
+      File.write("#{dir}/_posts/2026-01-01-x.md", project("old_urls: [/news/2026/01/01/x/, /news/2026/01/01/y/]"))
+      File.write("#{dir}/_posts/2026-01-02-z.md", project("linked: [/news/2026/01/01/x/]"))
+      assert Open3.capture2e("ruby", script, dir).last.success?
     end
   end
 end

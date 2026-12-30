@@ -23,6 +23,9 @@ old_urls = {}
 old_names = {}
 pages.each do |file, data|
   Array(data["old_urls"]).each do |url|
+    # renamed back to an earlier name: a post keeps that address in the list (feed id), it is the current one again
+    next if url.end_with?("/#{File.basename(file, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")}/")
+
     old_urls[url] = file
     old = url[%r{\A/projects/([\w-]+)/\z}, 1]
     old_names[old] = file if old && !names.include?(old)
