@@ -11,6 +11,7 @@ layout: default
       <p class="meta">{% if page.status == "in-aussicht" %}<span class="badge badge-inquiry" data-i18n="badge.prospect">{{ "badge.prospect" | t }}</span> · {% elsif page.status == "in-reparatur" %}<span class="badge badge-inquiry" data-i18n="badge.in_repair">{{ "badge.in_repair" | t }}</span> · {% elsif page.status == "im-test" %}<span class="badge badge-inquiry" data-i18n="badge.testing">{{ "badge.testing" | t }}</span> · {% endif %}{% if page.category %}{{ page.category }} · {% endif %}{% include besitz.html item=page %}{% if eq_last %} · <span data-i18n="project.last_update">{{ "project.last_update" | t }}</span> <a href="#updates">{{ eq_last.date | i18n_date }}</a>{% endif %}{% include comment-count.html inline=true before=" · " %}</p>
       <h1>{{ page.title }}</h1>
       {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+      {% include same-as-links.html of=page %}
       {% if page.location or sp %}
       <p class="equipment-location">📍 <span data-i18n="equipment.location">{{ "equipment.location" | t }}</span> {% if sp %}{% ifpage /partners/ %}<a href="{{ '/partners/' | relative_url }}#{{ sp.name | slugify }}">{{ page.location | default: sp.name }}</a>{% endifpage %}{% unlesspage /partners/ %}{{ page.location | default: sp.name }}{% endunlesspage %}{% else %}{{ page.location }}{% endif %}</p>
       {% endif %}

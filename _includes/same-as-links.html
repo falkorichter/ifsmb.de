@@ -1,0 +1,8 @@
+{%- comment -%}
+  „🪞 Auch auf <host>“ in the header of a person, device or partner page: links to the same thing on another
+  instance or website (`same_as`, _plugins/same_as.rb). Prints nothing when not set. Param: of (the page)
+{%- endcomment -%}
+{%- assign sa_urls = include.of | same_as -%}
+{%- if sa_urls.size > 0 %}
+<p class="same-as"><span aria-hidden="true">🪞</span> <span data-i18n="common.also_on">{{ "common.also_on" | t }}</span> {% for u in sa_urls %}<a href="{{ u | escape }}"><span>{{ u | remove: "https://" | split: "/" | first | escape }}</span></a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+{%- endif -%}

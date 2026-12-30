@@ -4,6 +4,7 @@ site:
   description: We build Makespaces – spontaneously, together and right where children and young people learn.
 
 common:
+  also_on: Also on
   and: and
   by: by
   close: Close
@@ -289,6 +290,7 @@ feed:
   help: “Open in feed reader” hands the feed to the feed app on your device (e.g. NetNewsWire, Reeder, Thunderbird). Feedly and Inoreader are feed readers in the browser. Any other feed reader takes the address above – just copy it and add it there as a new feed.
 
 connections:
+  also_linked: Also linked
   links: "Links"
   federated: "Connected instances"
   project_part_of: This project is part of
@@ -297,6 +299,19 @@ connections:
   event_belongs_to: This event belongs to
   projects: Projects
   posts: Posts
+  posts_with: Posts with {name}
+  posts_event: Posts about this event
+  posts_challenge: Posts about this challenge
+  posts_related: Related posts
+  projects_with: Projects with {name}
+  projects_instances: Projects on other instances
+  projects_device: Projects using this device
+  events_with: Events with {name}
+  events_related: Related events
+  challenges_related: Related challenges
+  equipment_related: Related equipment
+  pages_about: Pages about {name}
+  press_about: Press about {name}
   press: Press
   personal: personal
   personal_project: Personal project

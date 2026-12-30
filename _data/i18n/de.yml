@@ -7,6 +7,7 @@ site:
   description: Wir bauen Makespaces – spontan, gemeinsam und dort, wo Kinder und Jugendliche lernen.
 
 common:
+  also_on: Auch auf
   and: und
   by: von
   close: Schließen
@@ -292,6 +293,7 @@ feed:
   help: „Im Feed-Reader öffnen“ übergibt den Feed an das Feed-Programm auf dem Gerät (z. B. NetNewsWire, Reeder, Thunderbird). Feedly und Inoreader sind Feed-Reader im Browser. Jeder andere Feed-Reader nimmt die Adresse oben – einfach kopieren und dort als neuen Feed eintragen.
 
 connections:
+  also_linked: Auch verknüpft
   links: "Links"
   federated: "Verbundene Instanzen"
   project_part_of: Dieses Projekt ist ein Teil von
@@ -300,6 +302,19 @@ connections:
   event_belongs_to: Dieser Termin gehört zu
   projects: Projekte
   posts: Beiträge
+  posts_with: Beiträge mit {name}
+  posts_event: Beiträge zum Termin
+  posts_challenge: Beiträge zur Herausforderung
+  posts_related: Verwandte Beiträge
+  projects_with: Projekte mit {name}
+  projects_instances: Projekte auf anderen Instanzen
+  projects_device: Projekte mit diesem Gerät
+  events_with: Termine mit {name}
+  events_related: Verwandte Termine
+  challenges_related: Verwandte Herausforderungen
+  equipment_related: Verwandte Geräte
+  pages_about: Seiten zu {name}
+  press_about: Presse über {name}
   press: Presse
   personal: persönlich
   personal_project: Persönliches Projekt
