@@ -11,7 +11,8 @@ layout: default
 {% endcapture -%}
     {%- assign erster = site.data.slogans | first -%}
     {%- assign zeilen = erster.text | strip | split: nl %}
-    <h1 class="slogan" data-slogans="{{ site.data.slogans | map: 'text' | jsonify | escape }}">
+    <h1>Makespaces für Schulen in Berlin</h1>
+    <h1 class="slogan" role="paragraph" style="font-size: 1.5rem; line-height: 1.25;" data-slogans="{{ site.data.slogans | map: 'text' | jsonify | escape }}">
       {%- for zeile in zeilen -%}
         {%- unless forloop.first %}<br>{% endunless -%}
         {{- zeile | strip | slogan_line -}}
@@ -26,7 +27,7 @@ layout: default
     <div class="hero-actions">
       <a class="btn" href="{{ '/projects/' | relative_url }}" data-i18n="home.our_projects">{{ "home.our_projects" | t }}</a>
       <a class="btn btn-ghost" href="{{ '/team/' | relative_url }}" data-i18n="home.who_we_are">{{ "home.who_we_are" | t }}</a>
-      <a class="btn" href="{{ '/angebot/' | relative_url }}" data-i18n="home.an_institute">{{ "home.an_institute" | t }}</a>
+      <a class="btn" href="{{ '/angebot/' | relative_url }}" data-i18n="nav.offer">{{ "nav.offer" | t }}</a>
     </div>
   </div>
 </section>
