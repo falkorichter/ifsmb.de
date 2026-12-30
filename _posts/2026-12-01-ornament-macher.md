@@ -2,8 +2,8 @@
 title: "Der Ornament-Macher: Anhänger aus jeder Grafik"
 date: 2026-12-01 18:00:00 +0100
 author: falko-richter
-tags: [ornament-macher, u1, mehrfarbdruck, rosalind-franklin-gym, ifsmb-tools]
-linked: [/news/2026/12/01/ornament-maker/, /ornament-macher/, /equipment/snapmaker-u1-falko/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /equipment/drucker-rosalind-franklin-gymnasium/]
+tags: [ornament-macher, u1, mehrfarbdruck, ifsmb-tools]
+linked: [/news/2026/12/01/ornament-maker/, /ornament-macher/, /equipment/snapmaker-u1-falko/, /equipment/drucker-rosalind-franklin-gymnasium/]
 links:
   - title: "falkorichter/2d (noch privat)"
     url: https://github.com/falkorichter/2d

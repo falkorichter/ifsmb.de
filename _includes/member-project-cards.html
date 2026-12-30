@@ -1,0 +1,20 @@
+{%- comment -%}
+  Project boxes of a team profile. Sub-projects appear as a nested list inside the box of their parent, if the parent
+  is in `projects` too. Parameter: projects (list, already sorted)
+{%- endcomment -%}
+{%- assign own_slugs = include.projects | map: "slug" %}
+<div class="grid-2">
+  {% for p in include.projects %}
+  {%- assign nested = false -%}{%- assign parents = p.part_of | join: "," | split: "," -%}
+  {%- for q in parents %}{% if own_slugs contains q %}{% assign nested = true %}{% endif %}{% endfor -%}
+  {%- if nested %}{% continue %}{% endif -%}
+  {%- capture subs %}{% include sub-project-list.html parent=p.slug projects=include.projects %}{% endcapture %}
+  <div class="card card-link card-stretch">
+    <p class="meta">{% if p.personal %}<span class="badge badge-personal" data-i18n="badge.personal">{{ "badge.personal" | t }}</span>{% elsif p.status == 'abgeschlossen' %}<span class="badge badge-past" data-i18n="badge.completed">{{ "badge.completed" | t }}</span>{% elsif p.status == 'idee' %}<span class="badge badge-idea" data-i18n="badge.idea">{{ "badge.idea" | t }}</span>{% elsif p.status == 'anfrage' %}<span class="badge badge-inquiry" data-i18n="badge.inquiry">{{ "badge.inquiry" | t }}</span>{% else %}<span class="badge badge-active" data-i18n="badge.active">{{ "badge.active" | t }}</span>{% endif %}{% if p.period %} · {{ p.period }}{% endif %}{% capture lu %}{% include projekt-letztes-update.html project=p %}{% endcapture %}{% if lu != "" %} · <span data-i18n="project.update_short">{{ "project.update_short" | t }}</span> {{ lu }}{% endif %}</p>
+    <h3><a class="card-main-link" href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {% if p.summary %}<p>{{ p.summary }}</p>{% endif %}
+    {% if subs != "" %}<p class="sub-projects-title" data-i18n="project.subprojects">{{ "project.subprojects" | t }}</p>
+    {{ subs }}{% endif %}
+  </div>
+  {% endfor %}
+</div>

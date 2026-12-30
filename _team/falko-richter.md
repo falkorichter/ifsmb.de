@@ -1,5 +1,6 @@
 ---
 title: Falko Richter
+short_name: Falko
 role: Gründer/AG-Leiter/Netzwerker
 order: 1
 photo: /assets/images/team/falko-richter-480w.jpg

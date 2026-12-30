@@ -6,6 +6,7 @@ layout: default
     {%- comment -%}Overview pages may name UI strings for title and lead (i18n_title / i18n_lead, _data/i18n/*.yml) – content pages stay German.{%- endcomment %}
     <h1{% if page.i18n_title %} data-i18n="{{ page.i18n_title }}"{% endif %}>{{ page.title }}</h1>
     {% if page.lead %}<p class="lead"{% if page.i18n_lead %} data-i18n="{{ page.i18n_lead }}"{% endif %}>{{ page.lead }}</p>{% endif %}
+    {% include same-as-links.html of=page %}
   </header>
   {% include diashow-knopf.html %}
   {% include comment-count.html %}

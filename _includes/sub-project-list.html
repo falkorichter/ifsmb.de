@@ -1,0 +1,19 @@
+{%- comment -%}
+  Nested list of the sub-projects (`part_of`) of a project, recursive. Prints nothing if there are none.
+  Parameters: parent (slug), projects (only these are listed, e.g. the projects of one person), depth (internal;
+  stops after 5 levels, so projects that are part of each other do not loop)
+{%- endcomment -%}
+{%- assign sp_depth = include.depth | default: 1 -%}
+{%- assign sp_children = "" | split: "" -%}
+{%- for x in include.projects -%}
+  {%- assign sp_parents = x.part_of | join: "," | split: "," -%}
+  {%- if sp_parents contains include.parent %}{% assign sp_children = sp_children | push: x %}{% endif -%}
+{%- endfor -%}
+{%- if sp_children.size > 0 and sp_depth <= 5 -%}
+{%- assign sp_next = sp_depth | plus: 1 -%}
+<ul class="sub-projects">
+  {%- for child in sp_children %}
+  <li><a href="{{ child.url | relative_url }}">{{ child.title }}</a>{% include sub-project-list.html parent=child.slug projects=include.projects depth=sp_next %}</li>
+  {%- endfor %}
+</ul>
+{%- endif -%}

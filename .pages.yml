@@ -441,6 +441,10 @@ content:
         label: Name
         type: string
         required: true
+      - name: short_name
+        label: Rufname
+        type: string
+        description: "optional: für Überschriften wie „Beiträge mit …“, leer = Anzeigename"
       - name: role
         label: Rolle
         type: string

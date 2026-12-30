@@ -1,0 +1,9 @@
+{%- comment -%}
+  Opens a collapsible section of a team profile; the layout closes it with </details>.
+  Long lists (more than 8 entries) start closed. assets/js/profile-sections.js opens a section when the
+  address points into it (e.g. /team/<name>/#persoenlicher-blog).
+  Parameters: id, key (i18n key of the heading), count (optional: number of entries, shown next to the heading)
+{%- endcomment -%}
+{%- assign ps_count = include.count | default: 0 -%}
+<details class="profile-section"{% unless ps_count > 8 %} open{% endunless %}>
+<summary><h2 id="{{ include.id }}" data-i18n="{{ include.key }}">{{ include.key | t }}</h2>{% if ps_count > 0 %} <span class="profile-section-count">{{ ps_count }}</span>{% endif %}</summary>
