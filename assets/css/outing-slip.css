@@ -1,0 +1,67 @@
+/* Outing slip (/muttizettel/). The form follows the theme variables from style.css; the paper itself is always black on
+   white and looks the same in every theme. */
+.outing-slip { margin: 1.5rem 0 2rem; }
+.outing-slip-box { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.outing-slip-box > summary { font-weight: 700; cursor: pointer; }
+.outing-slip-box[open] > summary { margin-bottom: .6rem; }
+.outing-slip-fields { display: grid; gap: .9rem 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.outing-slip-fields .is-wide { grid-column: 1 / -1; }
+.outing-slip fieldset { border: 0; min-width: 0; }
+.outing-slip [data-label], .outing-slip legend { display: block; font-weight: 700; margin-bottom: .25rem; }
+.outing-slip-hint { display: block; color: var(--muted); font-size: .88rem; }
+.outing-slip input:not([type="checkbox"]), .outing-slip select, .outing-slip textarea {
+  width: 100%; padding: .45rem .6rem; font: inherit;
+  border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink);
+}
+.outing-slip-check { display: flex; gap: .5rem; align-items: baseline; }
+.outing-slip .outing-slip-check [data-label] { font-weight: 400; margin: 0; }
+.outing-slip-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin: 1rem 0 0; }
+.outing-slip-actions select { width: auto; }
+.outing-slip-actions + .outing-slip-hint { margin-top: .8rem; }
+.outing-slip .btn { font-family: inherit; cursor: pointer; }
+.outing-slip .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.outing-slip-problems { margin: 1rem 0 0; padding: .7rem 1rem .7rem 2rem; border-left: 4px solid var(--accent-2); background: var(--paper); }
+.outing-slip-problems[hidden] { display: none; }
+.outing-slip-preview { overflow: hidden; }
+.outing-slip-preview .slip { transform-origin: 0 0; outline: 1px solid #999; outline-offset: -1px; }
+
+/* --- the slip: A5 landscape, half a millimetre short so rounding never starts a second page --- */
+.slip {
+  width: 210mm; height: 147.5mm; padding: 8mm 11mm; overflow: hidden;
+  display: flex; flex-direction: column;
+  background: #fff; color: #000; font: 11pt/1.3 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+.slip > * { flex: none; }
+.slip p { margin: 0; }
+.slip-head { display: flex; align-items: center; gap: 5mm; margin-bottom: 1.5mm; }
+.slip-logo {
+  flex: none; font: 800 13pt/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: #16161d; background: #fc0;
+  border: .6mm solid #16161d; border-radius: 2.2mm; padding: 1mm 2.5mm; box-shadow: 1mm 1mm 0 #16161d; transform: rotate(-3deg);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.slip-title { font-size: 14pt; font-weight: 800; line-height: 1.15; }
+.slip-group { font-size: 10pt; }
+.slip-when { font-weight: 700; }
+.slip-small { font-size: 9pt; }
+.slip-line { display: flex; gap: 2mm; align-items: flex-end; margin-top: 5mm !important; }
+.slip-line i { flex: 1; border-bottom: .3mm solid #000; min-width: 15mm; }
+.slip-line .is-short { flex: 0 0 25mm; }
+.slip-ways { list-style: none; margin: 1mm 0 0; padding: 0; }
+.slip-ways li { display: flex; gap: 2.5mm; align-items: center; margin-top: .8mm; }
+.slip-ways li::before { content: ""; flex: none; width: 3.6mm; height: 3.6mm; border: .35mm solid #000; }
+.slip-allow { margin-top: 1.5mm !important; }
+.slip-organizer { margin-top: 2mm !important; }
+.slip-cut { display: flex; align-items: center; gap: 3mm; margin: auto -11mm 2mm; font-size: 8.5pt; }
+.slip-cut::before, .slip-cut::after { content: ""; flex: 1; border-top: .3mm dashed #000; }
+
+/* --- printing: only the sheet, nothing else of the page (@page comes from outing-slip-tool.js) --- */
+.outing-slip-print { display: none; }
+@media print {
+  html, body { background: #fff; }
+  body { display: block; min-height: 0; }
+  body > *:not(.outing-slip-print) { display: none !important; }
+  .outing-slip-print { display: block; color: #000; }
+  .outing-slip-print.is-a4 .slip + .slip { margin-top: 1mm; }
+  .outing-slip-print.is-a4 .slip + .slip::before { content: ""; position: absolute; left: 0; right: 0; margin-top: -8.5mm; border-top: .2mm dotted #777; }
+}

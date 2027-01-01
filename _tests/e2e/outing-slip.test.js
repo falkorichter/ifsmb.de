@@ -1,0 +1,109 @@
+// /muttizettel/ – outing slip: fill in, keep the draft, print (assets/js/outing-slip-tool.js)
+"use strict";
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { test, before, after, afterEach } = require("node:test");
+const assert = require("node:assert/strict");
+const { startEnv, hasPage } = require("./lib/helpers.js");
+
+const URL_PATH = "/muttizettel/";
+const skip = !hasPage(URL_PATH) && "kein Muttizettel auf dieser Instanz";
+const CONFIG = { version: 1, organizer: "Alex Beispiel", organizer_note: "Testverein", phone: "000 000", group_name: "Test-AG", default_meeting_point: "Raum 1", info_link: "example.org/s/x/" };
+const YEAR = new Date().getFullYear() + 1;
+let env, tmp;
+before(async () => { env = await startEnv(); tmp = fs.mkdtempSync(path.join(os.tmpdir(), "outing-slip-")); });
+after(async () => { await env.close(); fs.rmSync(tmp, { recursive: true, force: true }); });
+afterEach(async (t) => { if (!t.passed) env.logs().forEach((l) => console.log(l)); await env.closePeople(); });
+
+const field = (name) => `#outing-slip [name="${name}"]`;
+async function openFilled() {
+  const p = await env.person(null);
+  await p.open(URL_PATH);
+  const file = path.join(tmp, "config.json");
+  fs.writeFileSync(file, JSON.stringify(CONFIG));
+  p.page.queueFiles([file]);
+  await p.page.click("[data-import]");
+  await p.page.waitFor(() => document.querySelector('#outing-slip [name="phone"]').value === "000 000");
+  const values = { title: "Ausflug ins Museum", destination: "Museum", date: YEAR + "-03-15", start_time: "15:00", end_time: "18:00", meeting_time: "14:45", supervisors: "Alex" };
+  for (const [name, value] of Object.entries(values)) await p.page.fill(field(name), value);
+  return p;
+}
+const disabled = (page) => page.evaluate(() => document.querySelector("[data-print]").disabled);
+// pages of the PDF Chrome would print and the size of the first one in points
+async function pdf(page) {
+  const r = await page.send("Page.printToPDF", { preferCSSPageSize: true });
+  const raw = Buffer.from(r.data, "base64").toString("latin1");
+  return { pages: (raw.match(/\/Type\s*\/Page\b(?!s)/g) || []).length, box: raw.match(/\/MediaBox\s*\[([^\]]+)\]/)[1].trim().split(/\s+/).map(Number).slice(2).map(Math.round) };
+}
+
+test("ausfüllen, Vorschau, neu laden, leeren und private Angaben löschen", { skip }, async () => {
+  const p = await env.person(null);
+  await p.open(URL_PATH);
+  assert.equal(await disabled(p.page), true, "leerer Zettel lässt sich nicht drucken");
+  const { page } = await openFilled();
+  assert.equal(await disabled(page), false, await page.text("[data-problems]"));
+  const dates = await page.evaluate(() => [...document.querySelectorAll('[data-preview] [data-slot="date"]')].map((e) => e.textContent));
+  assert.equal(dates.length, 2);
+  assert.equal(dates[0], dates[1]);
+  assert.match(dates[0], new RegExp("^\\S+tag, 15\\.03\\." + YEAR + "$|^Mittwoch, 15\\.03\\." + YEAR + "$"));
+  assert.match(await page.text("[data-preview]"), /Raum 1/);
+
+  await page.evaluate(() => { location.reload(); });
+  await page.waitFor(() => document.querySelector("[data-print]")?.disabled === false && document.querySelector('[name="destination"]').value === "Museum");
+
+  await page.click("[data-clear-config]");
+  assert.equal(await page.evaluate(() => localStorage.getItem("ifsmb-outing-slip-config")), null);
+  assert.equal(await disabled(page), true);
+  await page.click("[data-clear-slip]");
+  assert.equal(await page.evaluate(() => localStorage.getItem("ifsmb-outing-slip-draft")), null);
+  assert.doesNotMatch(await page.text("[data-preview]"), /Museum|000 000/);
+});
+
+test("Druck: eine Seite A4 mit zwei Zetteln oder A5 quer mit einem", { skip }, async () => {
+  const { page } = await openFilled();
+  assert.deepEqual(await pdf(page), { pages: 1, box: [595, 842] });
+  assert.equal(await page.evaluate(() => document.querySelectorAll(".outing-slip-print .slip").length), 2);
+  await page.fill("[data-paper]", "a5");
+  assert.deepEqual(await pdf(page), { pages: 1, box: [595, 420] });
+  await page.send("Emulation.setEmulatedMedia", { media: "print" });
+  const visible = await page.evaluate(() => [...document.body.children].filter((e) => getComputedStyle(e).display !== "none").map((e) => e.className));
+  assert.deepEqual(visible, ["outing-slip-print"]);
+});
+
+test("zu langer Text sperrt das Drucken, statt den Streifen abzuschneiden", { skip }, async () => {
+  const { page } = await openFilled();
+  await page.fill(field("ways_extra"), Array.from({ length: 12 }, (_, i) => "Weg " + i).join("\n"));
+  assert.equal(await disabled(page), true);
+  assert.equal(await page.evaluate(() => document.querySelectorAll(".outing-slip-print .slip").length), 0);
+});
+
+test("HTML bleibt Text, fremde Dateien werden abgelehnt, nichts geht hinaus", { skip }, async () => {
+  const { page } = await openFilled();
+  const requests = [];
+  await page.send("Network.enable");
+  page.on("Network.requestWillBeSent", (r) => { if (!/^(blob|data):/.test(r.request.url)) requests.push(r.request.url); });
+  await page.fill(field("destination"), '<img src="/x.png" onerror="window.hacked=1">');
+  assert.equal(await page.evaluate(() => document.querySelectorAll("[data-preview] img").length), 0);
+  const file = path.join(tmp, "other.json");
+  fs.writeFileSync(file, '{"version":99,"phone":"1"}');
+  page.queueFiles([file]);
+  await page.click("[data-import]");
+  await page.waitFor(() => document.querySelector("[data-config-status]").textContent === document.getElementById("outing-slip").dataset.msgImportFailed);
+  assert.equal(await page.evaluate(() => document.querySelector('[name="phone"]').value), "000 000");
+  assert.deepEqual(requests, []);
+});
+
+test("Termin auswählen: Titel kommt mit, ein offenes Datum bleibt leer", { skip }, async (t) => {
+  const { page } = await openFilled();
+  const events = await page.evaluate(() => OutingSlip.upcoming(JSON.parse(document.querySelector("[data-events]").textContent), new Date().toISOString().slice(0, 10)));
+  if (!events.length) return t.skip("keine kommenden Termine auf dieser Instanz");
+  const picks = new Set([0, events.findIndex((e) => e.date_label), events.findIndex((e) => !e.date_label && !e.all_day)].filter((i) => i >= 0));
+  for (const i of picks) {
+    await page.fill("[data-event]", String(i));
+    const got = await page.evaluate(() => Object.fromEntries(["title", "date"].map((n) => [n, document.querySelector(`#outing-slip [name="${n}"]`).value])));
+    const open = !!events[i].date_label || events[i].end_date !== events[i].date;
+    assert.deepEqual(got, { title: events[i].title.trim(), date: open ? "" : events[i].date });
+    assert.equal(await page.evaluate(() => document.querySelector("[data-event-hint]").hidden), !open);
+  }
+});
