@@ -17,6 +17,11 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** 
 
 *Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
 
+## farm management 
+
+- [bambuddy für bambulab](https://github.com/maziggy/bambuddy)
+
+
 ## Tools im Browser
 {: #tools}
 
