@@ -1,8 +1,8 @@
-# Muttizettel – Anforderungen und Bestandsaufnahme
+# Muttizettel – Anforderungen und Software-Plan
 
-Stand: 01.01.2027 · Status: **Informationen sammeln** – hier steht noch keine Lösung und keine Entscheidung für eine Technik.
+Stand: 01.01.2027 · Status: **geplant, noch nicht gebaut** · Technik-Entscheidung: [ADR 0001](adr/0001-outing-slip-in-the-browser.md) · Aufgaben: [Issue #640](https://github.com/falkorichter/ifsmb.de/issues/640)
 
-„Muttizettel“ ist der Arbeitstitel für die Zettel, mit denen Eltern einem AG-Ausflug zustimmen. Oben unterschreiben die Eltern und das Kind bringt den Abschnitt zurück; unten bleibt ein Streifen zu Hause, der an den Ausflug erinnert.
+„Muttizettel“ ist der Arbeitstitel, leicht ironisch gemeint und natürlich für alle Eltern. Es geht um die Zettel, mit denen Eltern einem AG-Ausflug zustimmen. Oben unterschreiben die Eltern und das Kind bringt den Abschnitt zurück; unten bleibt ein Streifen zu Hause, der an den Ausflug erinnert.
 
 ## Problem
 
@@ -12,8 +12,9 @@ Für jeden Ausflug wird ein altes Google-Doc kopiert und von Hand angepasst. Dab
 
 1. Ein neuer Zettel entsteht aus wenigen Angaben, jede nur einmal eingetragen.
 2. Der Streifen für zu Hause ist immer dabei und passt immer zum oberen Teil.
-3. Namen und Liste der Kinder lassen sich einfach einfügen.
-4. Später: fertige Zettel auf verschlüsselten Seiten ablegen und abhaken, wer unterschrieben zurückgegeben hat.
+3. Falko und Gregor können ihn ohne Installation selbst machen.
+
+Die Regel dahinter bleibt: **Kein Zettel, kein Ausflug.** Das Papier ist der Nachweis, eine digitale Liste braucht es dafür nicht.
 
 ## Was es schon gibt
 
@@ -76,56 +77,173 @@ Ankreuzfelder bisher: Kind kommt mit · darf vom Ziel direkt nach Hause (einmal 
 
 ### Soll
 
-- Die Vorlage ist Text (Markdown wäre schön, LaTeX ist auch willkommen).
 - Angaben, die schon im Termin auf der Website stehen (Datum, Ort, Team), werden nicht noch einmal getippt.
 - Auch für andere Anlässe (Helfen, Workshop) und andere AGs brauchbar.
 - Gregor und andere können ebenfalls einen Zettel machen.
 
 ### Später
 
-- Zettel auf einer verschlüsselten Seite ablegen.
-- Liste pro Ausflug: wer hat abgegeben, wer darf allein nach Hause, wer wird abgeholt, Notfallnummer.
+- Namensliste für andere Anlässe und die Fotoerlaubnis: eigenes Issue, nicht Teil von Version 1.
 
 ### Nicht geplant
 
 - Digitale Unterschrift oder Online-Zustimmung der Eltern.
+- Namen der Kinder im Werkzeug.
+- Zettel oder Listen auf verschlüsselten Seiten.
+- Ein Feld „kommt nicht mit“: Viele Zettel kommen erst am Tag selbst, dann sagt es nichts aus.
+- QR-Code: Ein Kurzlink reicht.
 
 ## Was die Website schon kann – und was nicht
 
 - **Termine** (`_events/`) haben Datum, Ort, Team und `project_only: true` für interne Ausflüge. Es fehlen Treffpunkt, Treffzeit, Mitbringen, Rückweg und Ankreuzfelder.
 - **Verschlüsselte Seiten** entschlüsseln Text und Anhänge im Browser mit einem Passwort. Aufgabenlisten (`- [x]`) werden angezeigt, lassen sich auf der Seite aber nicht anklicken; Abhaken hieße heute: Seite bearbeiten.
 - **Druckansicht:** nur der Spenden-Button wird ausgeblendet, sonst gibt es keine Druck-Stile.
-- **QR-Codes** erzeugt der Code der Website bisher nicht.
-- **Auf Falkos Mac:** XeLaTeX und LuaLaTeX sind installiert, das LaTeX-Paket `qrcode`, Pandoc und Typst nicht.
+- **Kurzlinks** gibt es schon: `short_link: ktg` ergibt `ifsmb.de/s/ktg/`.
+- **Werkzeuge im Browser:** Laser-BMP-Konverter und Ornament-Macher arbeiten ohne Server; ihr Aufbau ist das Vorbild.
+
+## Entscheidungen
+
+| Thema | Entscheidung |
+| --- | --- |
+| Technik | Seite im Browser, kein Server ([ADR 0001](adr/0001-outing-slip-in-the-browser.md)) |
+| Veranstalter | Falko Richter, namentlich auf dem Zettel; dazu das Logo des Instituts |
+| Kein Zettel dabei | Kind kommt nicht mit |
+| Telefonnummer | Falkos private Nummer auf dem Streifen, aus den privaten Angaben im Browser |
+| Format | A5 quer, nur Deutsch |
+| Link | Kurzlink statt QR-Code |
+
+Vorschläge, die beim Bauen gelten, solange niemand widerspricht:
+
+- Die Unterschrift bedeutet „darf mitkommen“. Darunter kreuzen die Eltern genau einen Heimweg an.
+- Gedruckt werden zwei gleiche Zettel auf ein A4-Blatt, wahlweise einer auf A5.
+- Fotos unterschriebener Zettel kommen nie auf die Website oder ins Repository. Papier und Fotos werden zwei Wochen nach dem Ausflug vernichtet, außer die Schule verlangt etwas anderes.
+
+## Software-Plan
+
+### So läuft es
+
+1. `/muttizettel/` öffnen. Beim ersten Mal die privaten Angaben eintragen oder die Datei von Falko importieren.
+2. Einen kommenden Termin wählen oder ohne Termin beginnen. Titel, Datum, Ort und Team sind ausgefüllt.
+3. Treffpunkt, Treffzeit, Mitbringen und Heimwege ergänzen. Die Vorschau zeigt sofort beide Teile.
+4. „Drucken“.
+
+### Der Zettel
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ [IfsMB]  AG-Ausflug · 3D-Druck AG                            │
+│ Ziel: Werkstatt von Max, Stephanstraße                       │
+│ Montag, 18.01.2027, 15:00–18:00 Uhr                          │
+│ Bitte für jeden Ausflug einen eigenen Zettel ausfüllen!      │
+│                                                              │
+│ Mein Kind ____________________________  Klasse ______        │
+│ darf mitkommen. Danach (bitte genau eins ankreuzen):         │
+│ ☐ darf vom Ziel direkt nach Hause                            │
+│ ☐ geht von der Schule allein nach Hause                      │
+│ ☐ wird an der Schule abgeholt                                │
+│                                                              │
+│ Notfallnummer am Ausflugstag ____________________            │
+│ Datum, Unterschrift Erziehungsberechtigte ________________   │
+│ Veranstalter: Falko Richter (<Zusatz aus den Angaben>)       │
+├ ✂ ─ ─ ─ ─ ─ ─ ─ ─  bleibt zu Hause  ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┤
+│ Montag, 18.01.2027 · Treffpunkt 14:45 Uhr, Mathe-Labor       │
+│ Ziel: Werkstatt von Max · zurück gegen 18:00 Uhr             │
+│ Mitbringen: Ranzen und Jacke                                 │
+│ Ohne Erlaubnis der Eltern darfst du nicht mitkommen!         │
+│ Falko Richter, Tel. <private Angabe> · ifsmb.de/s/ktg/       │
+└──────────────────────────────────────────────────────────────┘
+```
+
+Uhrzeiten und Treffpunkt sind hier Beispiele, auch der 18.01.2027 ist noch nicht mit Max abgesprochen.
+
+### Dateien
+
+| Datei | Aufgabe |
+| --- | --- |
+| `muttizettel/index.html` | Seite mit `layout: page`, `tool: true`, `edit_form: false`, eigener uuid; alle sichtbaren Texte, Vorlage des Zettels, Termine als JSON |
+| `assets/js/outing-slip.js` | Logik ohne DOM, auch in Node nutzbar: Termin übernehmen, prüfen, Datum formatieren, Zettel-Modell bauen, private Angaben lesen und schreiben |
+| `assets/js/outing-slip-tool.js` | Formular, Vorschau, Speichern, Import/Export, Drucken |
+| `assets/css/outing-slip.css` | Formular, Vorschau und Druck (`@page`, `@media print`), nur auf dieser Seite geladen |
+| `_scripts/test_outing_slip.js` | Tests der Logik mit `node --test`, in `pruefen.yml` aufgenommen |
+| `_tests/e2e/outing-slip.test.js` | Ablauf in Headless-Chrome |
+
+Dazu `short_link: ktg` beim Projekt `3d-druck-ag-ktg` (der Code ist frei; einmal gedruckt, bleibt er), ein Satz im Impressum unter „Werkzeuge im Browser“ und ein Eintrag im `CHANGELOG.md`. Auf `/news/` erscheint das Werkzeug durch `tool: true` von selbst.
+
+### Daten
+
+**Ausflug** (`ifsmb-outing-slip-draft` in `localStorage`, damit ein Neuladen nichts löscht):
+
+| Feld | Pflicht | Herkunft |
+| --- | --- | --- |
+| `title`, `destination` | ja | Termin, änderbar |
+| `date` | ja | Termin, aber siehe unten |
+| `start_time`, `end_time` | ja | Termin, wenn er Uhrzeiten hat |
+| `meeting_point`, `meeting_time` | ja | getippt |
+| `access_note`, `bring` | nein | getippt |
+| `supervisors` | ja | Team des Termins, änderbar |
+| `ways_home` | ja, mindestens einer | drei Vorgaben, abwählbar und ergänzbar |
+
+**Private Angaben** (`ifsmb-outing-slip-config`, als `muttizettel-angaben.json` exportierbar): `version`, `group_name`, `organizer`, `organizer_note`, `phone`, `default_meeting_point`, `info_link`. Das Logo kommt aus `short_title` in `_config.yml`.
+
+**Termine:** Die Seite enthält die Termine als JSON, ohne `personal: true` und ohne verschlüsselte. Vergangene blendet das Skript aus. `project_only`-Termine sind dabei: Genau das sind die Ausflüge, und ihre Seiten sind ohnehin öffentlich.
+
+### Regeln, die Fehler verhindern
+
+- **Vorläufiges Datum nie übernehmen.** Hat ein Termin `date_label`, bleibt das Datum leer. Der Termin bei Max steht zurzeit mit dem Platzhalter 04.01.2027 im Kalender; das ist ein Montag und sähe auf dem Zettel richtig aus.
+- **Ganztägige Termine** liefern keine Uhrzeit, auch nicht 00:00. Bei mehrtägigen bleibt das Datum leer.
+- **Wochentag** wird aus dem Datum berechnet und lässt sich nicht tippen. Gerechnet wird mit Jahr, Monat, Tag, ohne Zeitzone.
+- **Drucken ist gesperrt,** solange Pflichtfelder fehlen, das Datum vergangen ist, das Ende vor dem Beginn oder die Treffzeit nach dem Beginn liegt. Die Seite nennt den Grund.
+- **Zu viel Text:** Passt der Inhalt nicht auf A5, kommt ein Hinweis statt eines abgeschnittenen Zettels.
+- **Eingaben, Termine und importierte Dateien** landen nur als Text auf der Seite, nie als HTML. Ein Import mit unbekannter `version` wird abgelehnt.
+
+### Druck
+
+- A4 hoch mit zwei gleichen A5-Zetteln und Schnittlinie, oder A5 quer. Die Auswahl setzt `@page`.
+- Im Druck ist nur der Zettel zu sehen, ohne Menü, Footer und Spenden-Button.
+- Innenabstand mindestens 8 mm, weil viele Drucker nicht bis zum Rand drucken.
+- Der Zettel sieht in jedem Theme gleich aus: schwarz auf weiß, nur das Logo hat eine Farbe (`print-color-adjust: exact`).
+
+### Tests
+
+- **Logik:** Termin mit `date_label`, ganztägig, mehrtägig und mit Uhrzeit; Wochentag an Jahreswechsel und Schalttag; jede Druck-Sperre; Export und Import ergeben dasselbe; Datum und Ziel sind in beiden Teilen gleich.
+- **Browser:** Termin wählen, ausfüllen, neu laden, private Angaben löschen; PDF aus Chrome hat eine Seite im richtigen Format; HTML in einem Feld bleibt Text; es geht keine Anfrage mit den Eingaben hinaus. Ohne passende Termine wird übersprungen, damit die Tests auf jeder Instanz laufen.
+- **Von Hand:** Probedruck in Schwarz-Weiß aus Chrome und Safari, schneiden, ausfüllen. Gregor macht einen Zettel ohne Hilfe.
+
+### Reihenfolge
+
+| Schritt | Inhalt | Fertig, wenn |
+| --- | --- | --- |
+| 1 | Logik und ihre Tests | `node --test _scripts/test_outing_slip.js` ist grün |
+| 2 | Seite mit Formular, Vorschau und Druck | Probedruck stimmt |
+| 3 | Terminauswahl, private Angaben mit Import/Export | Gregor kann die Datei nutzen |
+| 4 | Kurzlink, Impressum, Changelog, Browser-Tests | Checks grün, gemergt |
+
+Alles kommt in einen Pull Request, getrennt von diesem Plan.
+
+**Zeitplan für Max (Ziel Montag, 18.01.2027):** Tag und Uhrzeit möglichst bis 04.01. mit Max klären · Werkzeug bis 10.01. · Zettel am 11.01. austeilen · Ausflug am 18.01. Ist das Werkzeug am 10.01. nicht so weit, reichen Schritt 1 und 2. Fehlt auch das, nehmen wir einmal noch das alte Google-Doc und prüfen das Datum auf dem Streifen.
 
 ## Datenschutz
 
-Es geht um Kinder, deshalb vor dem Bauen klären:
-
-- Verschlüsselte Dateien in einem öffentlichen Repository bleiben in der Git-Historie, auch nach dem Löschen. Jede Person kann sie kopieren und Passwörter in Ruhe durchprobieren. Ein später bekanntes Passwort öffnet auch alte Stände.
-- Der leere Zettel enthält nur die Telefonnummer der AG-Leitung. Die Liste mit Namen, Notfallnummern und Heimweg ist viel heikler. Beides muss nicht am selben Ort liegen.
-- Die Google-Docs der alten Zettel lassen sich ohne Anmeldung öffnen, wenn man den Link kennt. Sie enthalten eine Telefonnummer, deshalb sind sie hier nicht verlinkt.
+- Die Seite schickt nichts ab. Private Angaben und Entwurf bleiben im Browser, bis man sie löscht.
+- Die Telefonnummer steht auf Papier bei den Eltern, aber weder im Repository noch in Tests, Screenshots oder Pull Requests. Beispiele nutzen erkennbar erfundene Werte.
+- Ausgefüllte Zettel enthalten Namen, Notfallnummern und Heimwege von Kindern. Sie bleiben auf Papier bei der AG-Leitung.
+- Die Google-Docs der alten Zettel lassen sich ohne Anmeldung öffnen, wenn man den Link kennt. Sie enthalten eine Telefonnummer, deshalb sind sie hier nicht verlinkt. Die Freigabe sollte beendet werden.
 
 ## Offene Fragen
 
-1. **Namen:** Sollen sie vorgedruckt werden (ein Zettel pro Kind) oder nur in die Liste zum Abhaken?
-2. **Liste der Kinder:** Wo steht sie heute, und wer darf sie sehen?
-3. **Abhaken:** Wo passiert das – am Handy in der AG, am Rechner oder auf Papier?
-4. **Ablage der Liste:** Reicht eine verschlüsselte Seite im öffentlichen Repository, oder soll sie nur lokal oder in der schul.cloud liegen?
-5. **Aufbewahrung:** Wie lange bleiben Zettel und Liste nach dem Ausflug? Hat die Schule eine Vorgabe oder ein eigenes Formular?
-6. **„Kommt nicht mit“:** Soll es dafür ein Feld geben?
-7. **Druck:** Zwei Zettel auf ein A4-Blatt und schneiden, oder direkt A5?
-8. **Streifen:** Reicht er so, oder soll mehr darauf (Rückkehr, Ziel, Kalender-QR-Code)?
-9. **Sprachen:** Brauchen manche Eltern den Zettel in einer anderen Sprache?
-10. **Wer macht Zettel:** nur Falko oder auch Gregor und andere AGs?
+1. **Max:** Passt der 18.01.2027, und um wie viel Uhr?
+2. **Schule:** Wohin geht ein Kind ohne Zettel, nach Hause oder in die Betreuung, und wer muss davon wissen? Bis das klar ist, sagt der Zettel dazu nichts.
+3. **Versicherung:** Deckt Falkos Haftpflicht die Ausflüge ab, wenn er selbst der Veranstalter ist?
+4. **Aufbewahrung:** Hat die Schule eine Vorgabe, wie lange Zettel aufgehoben werden?
 
 ## Nächste Ausflüge
 
-- [Max in der Stephanstraße](https://ifsmb.de/calendar/2027-01-04-besuch-bei-max-2027/) – Januar 2027, genauer Tag offen. In den Todos steht dazu schon „handout bauen und ausdrucken“.
+- [Max in der Stephanstraße](https://ifsmb.de/calendar/2027-01-04-besuch-bei-max-2027/) – Ziel ist Montag, 18.01.2027, noch nicht abgesprochen. In den Todos steht dazu schon „handout bauen und ausdrucken“.
 - [Firma von Nima am Südkreuz](https://ifsmb.de/calendar/2027-03-01-besuch-bei-der-firma-von-nima-am-suedkreuz/) – März 2027, genauer Tag offen.
 
 ## Fertig, wenn
 
 - ein neuer Zettel in wenigen Minuten druckfertig ist,
 - Datum und Uhrzeiten auf beiden Teilen nicht mehr auseinanderlaufen können,
+- Gregor ohne Hilfe einen Zettel machen kann,
 - und vor dem Losgehen klar ist, welches Kind mitdarf und wie es nach Hause kommt.
