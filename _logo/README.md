@@ -5,7 +5,7 @@ Originale, unbearbeitete Logo-Dateien. Ausgeliefert werden nur die Kopien in `as
 | Datei | Herkunft |
 |---|---|
 | `partner/kurt-tucholsky-grundschule.png` | kurt-tucholsky-grundschule.de (Header-Logo, abgerufen 06.11.2026) |
-| `partner/35services.png` | 35services.de (Header-Logo, invertiert/transparent → braucht dunklen Hintergrund) |
+| `partner/35services.png` | Logo-Paket von 35 services e. V. (Google Drive des Vereins, `35services_4c_eps (1).png`, 13567 × 4800, abgerufen 01.01.2027): Farbversion auf Weiß, für die Website nur auf 900 px Breite verkleinert und mit 36 px weißem Rand versehen. Laut Nutzungsbestimmungen darf das Logo nicht verändert werden – deshalb nicht freistellen oder umfärben; der weiße Hintergrund hält es auch in den dunklen Themes lesbar |
 | `partner/rosalind-franklin-gymnasium.png` | rosalind-franklin-gymnasium.de (Logo-RFG-Schwarz-4x, für die Website auf 600 px Breite verkleinert) |
 | `partner/jugendhackt.svg` | jugendhackt.org (JH_Logo_RGB.svg) |
 | `partner/pc-spende.svg` | pc-spende.das-macht-schule.net (Header-Logo pcspende_logo.svg, abgerufen 06.11.2026) |

@@ -8,7 +8,7 @@ uuid: 08515cfe-c14b-4488-b136-cf67dfaae236
 ---
 <div class="prose" markdown="1">
 
-<p class="partner-page-logo partner-page-logo-dark"><a href="https://35services.de/" target="_blank" rel="noopener"><img src="/assets/images/partner/35services.png" alt="Logo 35 services e. V."></a></p>
+<p class="partner-page-logo"><a href="https://35services.de/" target="_blank" rel="noopener"><img src="/assets/images/partner/35services.png" alt="Logo 35 services e. V."></a></p>
 
 [35services e.V.](https://35services.de/) ist eine Nachbarschaftswerkstatt in Moabit und Mitglied im [Verbund Offener Werkstätten]({{ '/partners/offene-werkstaetten/' | relative_url }}). Der Verein unterstützt die [3D-Druck AG an der KTG]({{ '/projects/3d-druck-ag-ktg/' | relative_url }}) bei der Organisation, und viele Geräte aus unserer [Ausstattung]({{ '/equipment/' | relative_url }}) gehören dem Verein.
 
