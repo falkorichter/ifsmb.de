@@ -6,6 +6,7 @@ start: 2023-01-01
 period: seit 2023
 location: Kurt-Tucholsky-Grundschule, Moabit
 event_tag: ktg
+short_link: ktg
 team:
   - falko-richter
   - gregor-dill

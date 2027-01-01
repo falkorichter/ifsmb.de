@@ -1,0 +1,195 @@
+---
+edit_form: false   # page is mostly a tool – ✏️ stays with the GitHub editor
+layout: page
+tool: true         # listed under the tools on /news/
+tool_icon: "📝"
+title: Muttizettel
+lead: Der Zettel, mit dem Eltern einem AG-Ausflug zustimmen – natürlich für alle Eltern. Einmal ausfüllen, der Streifen für zu Hause passt automatisch dazu.
+linked: [/projects/3d-druck-ag-ktg/]
+uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
+---
+{%- comment -%}
+  Outing slip (assets/js/outing-slip.js = logic, assets/js/outing-slip-tool.js = page glue). Nothing leaves the browser.
+  All visible text lives here: labels, the slip itself (<template>) and messages (data-msg-*, placeholders in {…}).
+  Events: only what their public pages show anyway. Meeting point and time of a group of children are typed in here and
+  must not become fields of an event.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ '/assets/css/outing-slip.css' | relative_url }}">
+
+<div class="note">
+  <p><strong>Alles bleibt in deinem Browser.</strong> Was du einträgst, merkt er sich sofort auf diesem Gerät, hochgeladen wird nichts. Name, Klasse und Notfallnummer der Kinder werden erst auf dem Papier eingetragen.</p>
+</div>
+
+<div class="outing-slip" id="outing-slip"
+     data-config-file="muttizettel-angaben.json"
+     data-slip-file="muttizettel"
+     data-msg-missing="Es fehlt noch: {fields}."
+     data-msg-no-way-home="Wähle mindestens einen Heimweg aus."
+     data-msg-bad-date="Das Datum gibt es nicht."
+     data-msg-past="Das Datum ist schon vorbei."
+     data-msg-end-before-start="Das Ende liegt nicht nach dem Beginn."
+     data-msg-meeting-after-start="Die Treffzeit liegt nach dem Beginn."
+     data-msg-too-long="Der Text passt nicht auf den Zettel. Bitte kürzen."
+     data-msg-date-open="Im Kalender steht kein fester Tag ({label}). Bitte trage das Datum selbst ein oder prüfe, ob es stimmt."
+     data-msg-event-overwrites="Du hast schon etwas eingetragen. Der Termin würde ersetzen: {fields}."
+     data-msg-imported="Datei übernommen."
+     data-msg-import-failed="Diese Datei passt hier nicht. Angaben und Zettel sind zwei verschiedene Dateien."
+     data-msg-config-cleared="Angaben auf diesem Gerät gelöscht.">
+  <noscript><p class="note">Der Muttizettel braucht JavaScript.</p></noscript>
+
+  <details class="outing-slip-box" data-config-box open>
+    <summary>Deine Angaben (einmal pro Gerät)</summary>
+    <form data-config-form autocomplete="off">
+      <div class="outing-slip-fields">
+        <label><span data-label>Veranstalter*in</span><input name="organizer" maxlength="300">
+          <span class="outing-slip-hint">Die Person, die für den Ausflug verantwortlich ist.</span></label>
+        <label><span data-label>Zusatz</span><input name="organizer_note" maxlength="300" value="{{ site.title | escape }}">
+          <span class="outing-slip-hint">Steht in Klammern hinter dem Namen.</span></label>
+        <label><span data-label>Telefonnummer</span><input name="phone" type="tel" maxlength="300">
+          <span class="outing-slip-hint">Steht auf dem Streifen für zu Hause.</span></label>
+        <label><span data-label>Name der AG</span><input name="group_name" maxlength="300"></label>
+        <label><span data-label>Üblicher Treffpunkt</span><input name="default_meeting_point" maxlength="300"></label>
+        <label><span data-label>Link auf dem Streifen</span><input name="info_link" maxlength="300" list="outing-slip-links">
+          <span class="outing-slip-hint">Am besten ein Kurzlink, den man abtippen kann.</span></label>
+        <label class="is-wide"><span data-label>Heimwege zum Ankreuzen (einer pro Zeile)</span>
+          <textarea name="ways_home" rows="3" maxlength="1500">darf vom Ziel direkt nach Hause
+geht von der Schule allein nach Hause
+wird an der Schule abgeholt</textarea>
+          <span class="outing-slip-hint">Stehen auf jedem neuen Zettel zur Auswahl.</span></label>
+        <datalist id="outing-slip-links">
+          {%- for p in site.projects %}{% if p.short_link %}
+          <option value="{{ '/s/' | append: p.short_link | append: '/' | absolute_url | remove: 'https://' | remove: 'http://' }}">{{ p.title | escape }}</option>
+          {%- endif %}{% endfor %}
+        </datalist>
+      </div>
+      <div class="outing-slip-actions">
+        <button type="button" class="btn btn-small btn-ghost" data-export>Angaben als Datei speichern</button>
+        <button type="button" class="btn btn-small btn-ghost" data-import>Angaben laden</button>
+        <button type="button" class="btn btn-small btn-ghost" data-clear-config>Auf diesem Gerät löschen</button>
+        <span data-config-status role="status"></span>
+      </div>
+      <p class="outing-slip-hint">Die Datei enthält die Telefonnummer unverschlüsselt. Schick sie nur an Leute, die auch Zettel machen.</p>
+      <input type="file" accept=".json,application/json" data-import-file hidden>
+    </form>
+  </details>
+
+  <form class="outing-slip-box" id="outing-slip-form" data-slip-form autocomplete="off">
+    <div class="outing-slip-fields">
+      <label class="is-wide" data-event-row hidden><span data-label>Termin aus dem Kalender</span>
+        <select data-event><option value="">Ohne Termin</option></select>
+        <span class="outing-slip-hint" data-event-hint role="status" hidden></span></label>
+      <div class="is-wide outing-slip-warning" data-event-warning role="alert" hidden>
+        <p>⚠️ <span data-event-warning-text></span></p>
+        <div class="outing-slip-actions">
+          <button type="button" class="btn btn-small" data-event-fill>Nur leere Felder füllen</button>
+          <button type="button" class="btn btn-small btn-ghost" data-event-overwrite>Überschreiben</button>
+          <button type="button" class="btn btn-small btn-ghost" data-event-cancel>Abbrechen</button>
+        </div>
+      </div>
+      <label><span data-label>Titel</span><input name="title" maxlength="300" value="AG-Ausflug"></label>
+      <label><span data-label>Ziel</span><input name="destination" maxlength="300"></label>
+      <label><span data-label>Hinweis zum Ziel</span><input name="access_note" maxlength="300">
+        <span class="outing-slip-hint">Zum Beispiel, wo der Eingang ist.</span></label>
+      <label><span data-label>Datum</span><input name="date" type="date">
+        <span class="outing-slip-hint" data-weekday></span></label>
+      <label><span data-label>Beginn am Ziel</span><input name="start_time" type="time"></label>
+      <label><span data-label>Ende</span><input name="end_time" type="time"></label>
+      <label><span data-label>Treffpunkt</span><input name="meeting_point" maxlength="300"></label>
+      <label><span data-label>Treffzeit</span><input name="meeting_time" type="time"></label>
+      <label><span data-label>Mitbringen</span><input name="bring" maxlength="300"></label>
+      <label><span data-label>Betreuung</span><input name="supervisors" maxlength="300"></label>
+      <fieldset class="is-wide">
+        <legend>Heimwege zum Ankreuzen</legend>
+        <div data-ways-box></div>
+        <span class="outing-slip-hint">Die Liste änderst du oben unter „Deine Angaben“.</span>
+      </fieldset>
+      <label class="is-wide"><span data-label>Weitere Heimwege, nur für diesen Zettel (einer pro Zeile)</span><textarea name="ways_extra" rows="2" maxlength="300"></textarea></label>
+      <label class="is-wide"><span data-label>Freitext</span><textarea name="free_text" rows="3" maxlength="1500"></textarea>
+        <span class="outing-slip-hint">Steht auf dem Zettel unter den Heimwegen. Markdown geht: **fett**, *kursiv*, „- “ für Listen, „- [ ] “ für Kästchen zum Ankreuzen.</span></label>
+    </div>
+    <div class="outing-slip-actions">
+      <button type="button" class="btn btn-small btn-ghost" data-export-slip>Zettel als Datei speichern</button>
+      <button type="button" class="btn btn-small btn-ghost" data-import-slip>Zettel laden</button>
+      <button type="button" class="btn btn-small btn-ghost" data-clear-slip>Zettel leeren</button>
+      <span data-slip-status role="status"></span>
+    </div>
+    <p class="outing-slip-hint">In der Datei stehen Treffpunkt und Treffzeit, aber keine Telefonnummer. „Zettel laden“ ersetzt, was hier gerade steht.</p>
+    <input type="file" accept=".json,application/json" data-import-slip-file hidden>
+  </form>
+
+  <h2 id="vorschau">Vorschau</h2>
+  <div class="outing-slip-preview" data-preview></div>
+  <ul class="outing-slip-problems" data-problems role="status" hidden></ul>
+  <div class="outing-slip-actions">
+    <button type="button" class="btn" data-print disabled>🖨️ Drucken</button>
+    <label><span class="outing-slip-hint">Papier</span>
+      <select data-paper name="paper" form="outing-slip-form"><option value="a4">A4, zwei Zettel</option><option value="a5">A5 quer, ein Zettel</option></select></label>
+  </div>
+
+  <template data-way-template>
+    <label class="outing-slip-check"><input type="checkbox"> <span data-label></span></label>
+  </template>
+
+  <template data-slip-template>
+    <article class="slip">
+      <div class="slip-head">
+        <span class="slip-logo">{{ site.short_title | default: site.title }}</span>
+        <div>
+          <p class="slip-title" data-slot="title"></p>
+          <p class="slip-group" data-if="group_name" data-slot="group_name"></p>
+        </div>
+      </div>
+      <p>Ziel: <span data-slot="destination"></span><span data-if="access_note"> (<span data-slot="access_note"></span>)</span></p>
+      <p class="slip-when"><span data-slot="date"></span>, <span data-slot="start_time"></span> bis <span data-slot="end_time"></span> Uhr</p>
+      <p class="slip-small">Bitte für jeden Ausflug einen eigenen Zettel ausfüllen!</p>
+      <p class="slip-line">Mein Kind <i></i> Klasse <i class="is-short"></i></p>
+      <p class="slip-allow"><strong>darf mitkommen.</strong> Danach (bitte genau eins ankreuzen):</p>
+      <ul class="slip-ways" data-ways></ul>
+      <div class="slip-free" data-if="free_text" data-free-text></div>
+      <p class="slip-line">Telefon für Notfälle am Ausflugstag <i></i></p>
+      <p class="slip-line">Datum, Unterschrift Erziehungsberechtigte <i></i></p>
+      <p class="slip-small slip-organizer">Veranstalter*in: <span data-slot="organizer"></span><span data-if="organizer_note"> (<span data-slot="organizer_note"></span>)</span></p>
+      <div class="slip-cut">✂ hier abschneiden, dieser Teil bleibt zu Hause</div>
+      <p><strong><span data-slot="date"></span> · Treffpunkt <span data-slot="meeting_time"></span> Uhr, <span data-slot="meeting_point"></span></strong></p>
+      <p>Ziel: <span data-slot="destination"></span> · Ende: <span data-slot="end_time"></span> Uhr</p>
+      <p data-if="bring">Mitbringen: <span data-slot="bring"></span></p>
+      <p><strong>Ohne Erlaubnis der Eltern darfst du nicht mitkommen!</strong></p>
+      <p class="slip-small">Betreuung: <span data-slot="supervisors"></span> · Kontakt: <span data-slot="organizer"></span>, Tel. <span data-slot="phone"></span><span data-if="info_link"> · <span data-slot="info_link"></span></span></p>
+    </article>
+  </template>
+
+  {%- assign today = site.time | date: "%Y-%m-%d" -%}
+  {%- assign sep = "" %}
+  <script type="application/json" data-events>[
+  {%- for e in site.events -%}
+    {%- if e.personal or e.encrypted -%}{%- continue -%}{%- endif -%}
+    {%- assign last_day = e.end | default: e.start | date: "%Y-%m-%d" -%}
+    {%- if last_day < today -%}{%- continue -%}{%- endif -%}
+    {%- assign names = "" | split: "" -%}
+    {%- for slug in e.team -%}{%- assign member = site.team | where: "slug", slug | first -%}{%- if member -%}{%- assign names = names | push: member.title -%}{%- endif -%}{%- endfor -%}
+    {{ sep }}{"title":{{ e.title | jsonify }},"location":{{ e.location | jsonify }},"date":{{ e.start | date: "%Y-%m-%d" | jsonify }},"end_date":{{ last_day | jsonify }},"all_day":{{ e.all_day | default: false | jsonify }},"start_time":{{ e.start | date: "%H:%M" | jsonify }},"end_time":{% if e.end %}{{ e.end | date: "%H:%M" | jsonify }}{% else %}null{% endif %},"date_label":{{ e.date_label | jsonify }},"supervisors":{{ names | join: ", " | jsonify }}}
+    {%- assign sep = "," -%}
+  {%- endfor -%}
+  ]</script>
+</div>
+
+<h2 id="so-gehts">So geht's</h2>
+<ol>
+  <li>Beim ersten Mal deine Angaben eintragen oder die Datei laden, die du bekommen hast. Dein Browser merkt sie sich, jedes Gerät und jede Adresse für sich.</li>
+  <li>Termin auswählen oder alles selbst eintragen. Treffpunkt und Treffzeit stehen absichtlich nicht im Kalender, denn der ist öffentlich.</li>
+  <li>Drucken: Größe 100 %, Ränder „Keine“, Kopf- und Fußzeilen aus. Statt zu drucken, kannst du auch als PDF speichern.</li>
+  <li>A4-Blätter in der Mitte durchschneiden. Den Streifen für zu Hause schneiden die Eltern ab.</li>
+  <li>Nach dem Ausflug bekommt die Schule die unterschriebenen Zettel.</li>
+</ol>
+
+<h2 id="offene-fragen">Offene Fragen</h2>
+<ul>
+  <li><strong>Was passiert mit einem Kind ohne unterschriebenen Zettel?</strong> Es kommt nicht mit, das steht fest. Aber wohin geht es? Einfach früher nach Hause schicken ist heikel, denn die Eltern glauben, dass ihr Kind bis zum Ende betreut wird. Unser Vorschlag: Es geht in die Betreuung der Schule, und nach Hause nur, wenn wir vorher die Eltern erreicht haben. Mit der Schule müssen wir das noch absprechen.</li>
+  <li><strong>Wer haftet, wenn unterwegs etwas passiert?</strong> Das hängt davon ab, ob die Schule oder eine Privatperson den Ausflug veranstaltet. Klärt das vorher mit der Schule und der eigenen Haftpflichtversicherung.</li>
+  <li><strong>Was heißt „wird an der Schule abgeholt“ für uns?</strong> Damit sagen wir indirekt zu, dass wir mit dem Kind warten, bis jemand kommt. Wie lange warten wir, und was passiert, wenn niemand kommt? Denkbar wäre eine feste Uhrzeit auf dem Zettel, bis zu der das Kind abgeholt sein muss, oder die Übergabe an die Betreuung der Schule.</li>
+  <li><strong>Brauchen wir auch eine Namensliste und eine Fotoerlaubnis?</strong> Manche Ausflugsziele wollen vorher wissen, wer kommt. Beides kann dieses Werkzeug noch nicht.</li>
+</ul>
+
+<script src="{{ '/assets/js/safe-markdown.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/outing-slip.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/outing-slip-tool.js' | relative_url }}"></script>
