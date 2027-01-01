@@ -35,6 +35,17 @@ test("ganztägiger Termin füllt das Datum, aber keine Uhrzeit 00:00", () => {
   assert.deepEqual([r.date, r.start_time, r.end_time, r.destination], ["2027-03-01", "", "", ""]);
 });
 
+test("Termin über Eingetipptem: nur Eingetipptes zählt als Konflikt, Leeres überschreibt nie", () => {
+  const values = { title: "Besuch", destination: "Werkstatt", date: "", supervisors: "A" };
+  const slip = { title: "AG-Ausflug", destination: "Museum", date: "2027-01-18", supervisors: "" };
+  const untouched = { title: "AG-Ausflug" };
+  assert.deepEqual(S.mergeEvent(slip, values, untouched, true), { conflicts: ["destination"], merged: { title: "Besuch", destination: "Werkstatt", date: "2027-01-18", supervisors: "A" } });
+  assert.equal(S.mergeEvent(slip, values, untouched, false).merged.destination, "Museum");
+  // switching from one event to the next: nothing typed, so no conflict, and its date goes
+  const other = { title: "Anderer", destination: "Ort", date: "2027-02-01", supervisors: "B" };
+  assert.deepEqual(S.mergeEvent(other, values, other, true), { conflicts: [], merged: values });
+});
+
 test("nur kommende Termine, heutige und laufende eingeschlossen, nach Datum", () => {
   const e = (date, end_date) => ({ date, end_date });
   const r = S.upcoming([e("2027-02-01"), e("2026-12-31"), e("2027-01-01"), e("2026-12-30", "2027-01-02")], TODAY);

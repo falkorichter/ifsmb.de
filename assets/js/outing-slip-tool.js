@@ -12,7 +12,7 @@
   const DRAFT_KEY = "ifsmb-outing-slip-draft", CONFIG_KEY = "ifsmb-outing-slip-config";
   const q = (sel) => root.querySelector(sel);
   const slipForm = q("[data-slip-form]"), configForm = q("[data-config-form]");
-  const eventSelect = q("[data-event]"), eventHint = q("[data-event-hint]"), configBox = q("[data-config-box]");
+  const eventSelect = q("[data-event]"), eventHint = q("[data-event-hint]"), eventWarning = q("[data-event-warning]"), configBox = q("[data-config-box]");
   const preview = q("[data-preview]"), problemBox = q("[data-problems]"), printButton = q("[data-print]");
   const configStatus = q("[data-config-status]"), slipStatus = q("[data-slip-status]"), paper = q("[data-paper]"), waysBox = q("[data-ways-box]");
   const wayTemplate = q("[data-way-template]"), template = q("[data-slip-template]");
@@ -150,19 +150,35 @@
   });
   q("[data-event-row]").hidden = !events.length;
 
-  eventSelect.addEventListener("change", () => {
-    const event = events[eventSelect.value];
-    eventHint.hidden = true;
-    if (!event) return;
-    const values = OutingSlip.fromEvent(event);
-    write(slipForm, values);
-    if (!values.date) {
-      eventHint.textContent = message("msgDateOpen", { label: event.date_label || OutingSlip.formatDate(event.date) + " – " + OutingSlip.formatDate(event.end_date) });
-      eventHint.hidden = false;
-    }
+  // what nobody typed: the defaults of the form, later the values of the chosen event
+  const defaults = () => ({ title: slipForm.elements.title.defaultValue });
+  let untouched = defaults(), chosen = "";
+
+  function closeWarning() { eventWarning.hidden = true; eventSelect.value = chosen; }
+  function forgetEvent() { untouched = defaults(); chosen = ""; closeWarning(); eventHint.hidden = true; }
+
+  function useEvent(overwrite) {
+    const event = events[eventSelect.value], values = OutingSlip.fromEvent(event);
+    write(slipForm, OutingSlip.mergeEvent(readSlip(), values, untouched, overwrite).merged);
+    untouched = values; chosen = eventSelect.value;
+    eventWarning.hidden = true;
+    eventHint.hidden = !!values.date;
+    if (!values.date) eventHint.textContent = message("msgDateOpen", { label: event.date_label || OutingSlip.formatDate(event.date) + " – " + OutingSlip.formatDate(event.end_date) });
     save(DRAFT_KEY, readSlip());
     update();
+  }
+
+  eventSelect.addEventListener("change", () => {
+    const event = events[eventSelect.value];
+    if (!event) { chosen = ""; eventWarning.hidden = true; eventHint.hidden = true; return; }
+    const { conflicts } = OutingSlip.mergeEvent(readSlip(), OutingSlip.fromEvent(event), untouched, true);
+    if (!conflicts.length) { useEvent(true); return; }
+    q("[data-event-warning-text]").textContent = message("msgEventOverwrites", { fields: conflicts.map(labelOf).join(", ") });
+    eventWarning.hidden = false;
   });
+  q("[data-event-overwrite]").addEventListener("click", () => useEvent(true));
+  q("[data-event-fill]").addEventListener("click", () => useEvent(false));
+  q("[data-event-cancel]").addEventListener("click", closeWarning);
 
   // --- form, draft and private settings ---
   slipForm.addEventListener("input", () => { save(DRAFT_KEY, readSlip()); slipStatus.textContent = ""; update(); });
@@ -172,7 +188,7 @@
   paper.addEventListener("change", () => { save(DRAFT_KEY, readSlip()); update(); });
 
   q("[data-clear-slip]").addEventListener("click", () => {
-    slipForm.reset(); eventSelect.value = ""; eventHint.hidden = true; slipStatus.textContent = "";
+    slipForm.reset(); forgetEvent(); slipStatus.textContent = "";
     drawWays([]); remove(DRAFT_KEY); update();
   });
   q("[data-clear-config]").addEventListener("click", () => {
@@ -213,7 +229,7 @@
   onFile("[data-import-slip]", "[data-import-slip-file]", slipStatus, (json) => {
     const slip = OutingSlip.importSlip(json, read(configForm));
     write(slipForm, slip); drawWays(slip.ways_off);
-    eventSelect.value = ""; eventHint.hidden = true;
+    forgetEvent();
     save(DRAFT_KEY, readSlip());
   });
 

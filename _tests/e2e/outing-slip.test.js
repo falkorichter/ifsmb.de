@@ -155,16 +155,39 @@ test("HTML bleibt Text, fremde Dateien werden abgelehnt, nichts geht hinaus", { 
   assert.deepEqual(requests, []);
 });
 
-test("Termin auswählen: Titel kommt mit, ein offenes Datum bleibt leer", { skip }, async (t) => {
+const upcomingEvents = (page) => page.evaluate(() => OutingSlip.upcoming(JSON.parse(document.querySelector("[data-events]").textContent), new Date().toISOString().slice(0, 10)));
+const valueOf = (page, name) => page.evaluate((n) => document.querySelector(`#outing-slip [name="${n}"]`).value, name);
+const warning = (page) => page.evaluate(() => document.querySelector("[data-event-warning]").hidden ? null : document.querySelector("[data-event-warning-text]").textContent);
+
+test("Termin auswählen: Titel kommt mit, ein offenes Datum bleibt leer, ohne Eingetipptes keine Warnung", { skip }, async (t) => {
   const { page } = await openFilled();
-  const events = await page.evaluate(() => OutingSlip.upcoming(JSON.parse(document.querySelector("[data-events]").textContent), new Date().toISOString().slice(0, 10)));
+  await page.click("[data-clear-slip]");
+  const events = await upcomingEvents(page);
   if (!events.length) return t.skip("keine kommenden Termine auf dieser Instanz");
   const picks = new Set([0, events.findIndex((e) => e.date_label), events.findIndex((e) => !e.date_label && !e.all_day)].filter((i) => i >= 0));
   for (const i of picks) {
     await page.fill("[data-event]", String(i));
-    const got = await page.evaluate(() => Object.fromEntries(["title", "date"].map((n) => [n, document.querySelector(`#outing-slip [name="${n}"]`).value])));
+    assert.equal(await warning(page), null);
     const open = !!events[i].date_label || events[i].end_date !== events[i].date;
-    assert.deepEqual(got, { title: events[i].title.trim(), date: open ? "" : events[i].date });
+    assert.deepEqual([await valueOf(page, "title"), await valueOf(page, "date")], [events[i].title.trim(), open ? "" : events[i].date]);
     assert.equal(await page.evaluate(() => document.querySelector("[data-event-hint]").hidden), !open);
   }
+});
+
+test("Termin über schon Eingetipptem: Warnung mit Abbrechen, nur Leeres füllen, Überschreiben", { skip }, async (t) => {
+  const { page } = await openFilled();
+  const events = await upcomingEvents(page);
+  if (!events.length) return t.skip("keine kommenden Termine auf dieser Instanz");
+  await page.fill("[data-event]", "0");
+  assert.match(await warning(page), /Titel/);
+  assert.equal(await valueOf(page, "title"), "Ausflug ins Museum", "vor der Entscheidung ändert sich nichts");
+  await page.click("[data-event-cancel]");
+  assert.deepEqual([await warning(page), await valueOf(page, "title"), await page.evaluate(() => document.querySelector("[data-event]").value)], [null, "Ausflug ins Museum", ""]);
+  await page.fill("[data-event]", "0");
+  await page.click("[data-event-fill]");
+  assert.deepEqual([await warning(page), await valueOf(page, "title")], [null, "Ausflug ins Museum"]);
+  await page.fill("[data-event]", "");
+  await page.fill("[data-event]", "0");
+  await page.click("[data-event-overwrite]");
+  assert.deepEqual([await warning(page), await valueOf(page, "title")], [null, events[0].title.trim()]);
 });

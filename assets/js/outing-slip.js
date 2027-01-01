@@ -64,6 +64,21 @@
     };
   }
 
+  /**
+   * Brings the values of an event into a slip that may already hold typed ones. `untouched` = values nobody typed (the
+   * defaults, or what the last event filled in): those are replaced silently, even by nothing. Typed values are only
+   * replaced with `overwrite`, and never by an empty one. conflicts = typed fields the event has another value for.
+   */
+  function mergeEvent(slip, values, untouched, overwrite) {
+    const merged = {}, conflicts = [];
+    Object.keys(values).forEach((f) => {
+      const current = text(slip[f]), typed = current && current !== text(untouched[f]);
+      if (typed && values[f] && values[f] !== current) conflicts.push(f);
+      merged[f] = typed && !(overwrite && values[f]) ? current : values[f];
+    });
+    return { merged, conflicts };
+  }
+
   const meetingPoint = (slip, config) => text(slip.meeting_point) || text(config.default_meeting_point);
 
   const freeText = (slip) => text(slip.free_text).slice(0, MAX_FREE_TEXT); // Markdown, keeps its line breaks
@@ -150,7 +165,7 @@
 
   const slipFileName = (base, slip) => base + (parseDate(slip.date) ? "-" + text(slip.date) : "") + ".json";
 
-  const api = { list, parseDate, formatDate, upcoming, fromEvent, waysHome, validate, buildModel, cleanConfig, exportConfig, importConfig, exportSlip, importSlip, slipFileName };
+  const api = { list, parseDate, formatDate, upcoming, fromEvent, mergeEvent, waysHome, validate, buildModel, cleanConfig, exportConfig, importConfig, exportSlip, importSlip, slipFileName };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.OutingSlip = api;
 })(typeof self !== "undefined" ? self : this);

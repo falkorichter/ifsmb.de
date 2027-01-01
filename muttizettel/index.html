@@ -30,7 +30,8 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
      data-msg-end-before-start="Das Ende liegt nicht nach dem Beginn."
      data-msg-meeting-after-start="Die Treffzeit liegt nach dem Beginn."
      data-msg-too-long="Der Text passt nicht auf den Zettel. Bitte kürzen."
-     data-msg-date-open="Im Kalender steht kein fester Tag ({label}). Bitte trage das Datum selbst ein."
+     data-msg-date-open="Im Kalender steht kein fester Tag ({label}). Bitte trage das Datum selbst ein oder prüfe, ob es stimmt."
+     data-msg-event-overwrites="Du hast schon etwas eingetragen. Der Termin würde ersetzen: {fields}."
      data-msg-imported="Datei übernommen."
      data-msg-import-failed="Diese Datei passt hier nicht. Angaben und Zettel sind zwei verschiedene Dateien."
      data-msg-config-cleared="Angaben auf diesem Gerät gelöscht.">
@@ -77,6 +78,14 @@ wird an der Schule abgeholt</textarea>
       <label class="is-wide" data-event-row hidden><span data-label>Termin aus dem Kalender</span>
         <select data-event><option value="">Ohne Termin</option></select>
         <span class="outing-slip-hint" data-event-hint role="status" hidden></span></label>
+      <div class="is-wide outing-slip-warning" data-event-warning role="alert" hidden>
+        <p>⚠️ <span data-event-warning-text></span></p>
+        <div class="outing-slip-actions">
+          <button type="button" class="btn btn-small" data-event-fill>Nur leere Felder füllen</button>
+          <button type="button" class="btn btn-small btn-ghost" data-event-overwrite>Überschreiben</button>
+          <button type="button" class="btn btn-small btn-ghost" data-event-cancel>Abbrechen</button>
+        </div>
+      </div>
       <label><span data-label>Titel</span><input name="title" maxlength="300" value="AG-Ausflug"></label>
       <label><span data-label>Ziel</span><input name="destination" maxlength="300"></label>
       <label><span data-label>Hinweis zum Ziel</span><input name="access_note" maxlength="300">

@@ -21,6 +21,8 @@
 .outing-slip .btn { font-family: inherit; cursor: pointer; }
 .outing-slip .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
 .outing-slip-problems { margin: 1rem 0 0; padding: .7rem 1rem .7rem 2rem; border-left: 4px solid var(--accent-2); background: var(--paper); }
+.outing-slip-warning { padding: .7rem 1rem; border-left: 4px solid var(--accent-2); background: var(--bg); }
+.outing-slip-warning[hidden] { display: none; }
 .outing-slip-problems[hidden] { display: none; }
 .outing-slip-preview { overflow: hidden; }
 .outing-slip-preview .slip { transform-origin: 0 0; outline: 1px solid #999; outline-offset: -1px; }
