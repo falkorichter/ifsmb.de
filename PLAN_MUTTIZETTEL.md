@@ -181,9 +181,12 @@ Dazu `short_link: ktg` beim Projekt `3d-druck-ag-ktg` (der Code ist frei; einmal
 | `meeting_point`, `meeting_time` | ja | getippt |
 | `access_note`, `bring` | nein | getippt |
 | `supervisors` | ja | Team des Termins, änderbar |
-| `ways_home` | ja, mindestens einer | drei Vorgaben, abwählbar und ergänzbar |
+| `ways_home` | ja, mindestens einer | Liste aus den privaten Angaben, pro Zettel abwählbar und ergänzbar |
+| `paper` | ja | A4 mit zwei Zetteln oder A5 |
 
-**Private Angaben** (`ifsmb-outing-slip-config`, als `muttizettel-angaben.json` exportierbar): `version`, `group_name`, `organizer`, `organizer_note`, `phone`, `default_meeting_point`, `info_link`. Das Logo kommt aus `short_title` in `_config.yml`.
+Der Zettel lässt sich als `muttizettel-<Datum>.json` speichern und laden. Treffpunkt und Heimwege sind darin ausgeschrieben, damit er bei anderen gleich aussieht. Telefonnummer und Veranstalter stehen nicht darin.
+
+**Private Angaben** (`ifsmb-outing-slip-config`, als `muttizettel-angaben.json` exportierbar): `version`, `group_name`, `organizer`, `organizer_note`, `phone`, `default_meeting_point`, `info_link`, `ways_home` (drei Heimwege als Vorgabe). Das Logo kommt aus `short_title` in `_config.yml`.
 
 **Termine:** Die Seite enthält die Termine als JSON, ohne `personal: true` und ohne verschlüsselte. Vergangene blendet das Skript aus. `project_only`-Termine sind dabei: Genau das sind die Ausflüge, und ihre Seiten sind ohnehin öffentlich.
 
