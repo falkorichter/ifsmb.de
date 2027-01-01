@@ -182,6 +182,7 @@ Dazu `short_link: ktg` beim Projekt `3d-druck-ag-ktg` (der Code ist frei; einmal
 | `access_note`, `bring` | nein | getippt |
 | `supervisors` | ja | Team des Termins, änderbar |
 | `ways_home` | ja, mindestens einer | Liste aus den privaten Angaben, pro Zettel abwählbar und ergänzbar |
+| `free_text` | nein | getippt, Markdown (nur Textformatierung, keine Bilder), steht unter den Heimwegen |
 | `paper` | ja | A4 mit zwei Zetteln oder A5 |
 
 Der Zettel lässt sich als `muttizettel-<Datum>.json` speichern und laden. Treffpunkt und Heimwege sind darin ausgeschrieben, damit er bei anderen gleich aussieht. Telefonnummer und Veranstalter stehen nicht darin.
@@ -196,7 +197,7 @@ Der Zettel lässt sich als `muttizettel-<Datum>.json` speichern und laden. Treff
 - **Ganztägige Termine** liefern keine Uhrzeit, auch nicht 00:00. Bei mehrtägigen bleibt das Datum leer.
 - **Wochentag** wird aus dem Datum berechnet und lässt sich nicht tippen. Gerechnet wird mit Jahr, Monat, Tag, ohne Zeitzone.
 - **Drucken ist gesperrt,** solange Pflichtfelder fehlen, das Datum vergangen ist, das Ende vor dem Beginn oder die Treffzeit nach dem Beginn liegt. Die Seite nennt den Grund.
-- **Zu viel Text:** Passt der Inhalt nicht auf A5, kommt ein Hinweis statt eines abgeschnittenen Zettels.
+- **Zu viel Text:** Ein voller Zettel bekommt erst kleinere Schrift und engere Abstände. Passt der Inhalt auch dann nicht auf A5, kommt ein Hinweis statt eines abgeschnittenen Zettels.
 - **Eingaben, Termine und importierte Dateien** landen nur als Text auf der Seite, nie als HTML. Ein Import mit unbekannter `version` wird abgelehnt.
 
 ### Druck
