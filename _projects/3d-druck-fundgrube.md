@@ -19,7 +19,7 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** 
 
 ## farm management 
 
-- [bambuddy für bambulab](https://github.com/maziggy/bambuddy)
+- [bambuddy für bambulab](https://github.com/maziggy/bambuddy) [bambuddy.cool](https://bambuddy.cool/)
 
 
 ## Tools im Browser
