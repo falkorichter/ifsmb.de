@@ -81,12 +81,13 @@ test("private Angaben: Export und Import ergeben dasselbe, Fremdes wird abgelehn
 });
 
 test("Zettel-Datei: vollständig, ohne Telefonnummer, gleicher Zettel auch mit anderen Angaben", () => {
-  const slip = { ...SLIP, ways_off: ["allein"], ways_extra: "mit Oma", paper: "a5" };
+  const slip = { ...SLIP, ways_off: ["allein"], ways_extra: "mit Oma", paper: "a5", free_text: "**Geld:** 5 Euro\n\n- [ ] isst vegetarisch\n" };
   const json = S.exportSlip(slip, CONFIG);
   assert.ok(!json.includes(CONFIG.phone) && !json.includes(CONFIG.organizer));
   const other = { ...CONFIG, default_meeting_point: "Tor", ways_home: ["mit Oma", "zu Fuß"] };
   for (const config of [CONFIG, other]) {
     const m = S.buildModel(S.importSlip(json, config), config);
+    assert.equal(m.free_text, "**Geld:** 5 Euro\n\n- [ ] isst vegetarisch");
     assert.deepEqual([m.meeting_point, m.paper, m.date, [...m.ways].sort()], ["Raum 1", "a5", "Montag, 18.01.2027", ["abgeholt", "mit Oma"]]);
   }
   for (const bad of ["{}", S.exportConfig(CONFIG)]) assert.throws(() => S.importSlip(bad, CONFIG));

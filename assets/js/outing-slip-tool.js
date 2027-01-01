@@ -1,12 +1,13 @@
 /*
  * Page glue for /muttizettel/: form, live preview, local storage, import/export and printing. Logic: OutingSlip
  * (assets/js/outing-slip.js). Sends nothing anywhere. Contains no visible text: it comes from the page (labels, template,
- * data-msg-* attributes). Values only ever reach the page through textContent/value, never as HTML.
+ * data-msg-* attributes). Values reach the page through textContent/value, never as HTML; only the free text is
+ * Markdown, reduced to plain text formatting (formatted()).
  */
 (function () {
   "use strict";
   const root = document.getElementById("outing-slip");
-  if (!root || !window.OutingSlip) return;
+  if (!root || !window.OutingSlip || !window.SafeMarkdown) return;
 
   const DRAFT_KEY = "ifsmb-outing-slip-draft", CONFIG_KEY = "ifsmb-outing-slip-config";
   const q = (sel) => root.querySelector(sel);
@@ -67,12 +68,35 @@
     return el ? el.closest("label").querySelector("[data-label]").textContent : field;
   };
 
+  const TEXT_TAGS = new Set(["P", "STRONG", "EM", "DEL", "CODE", "PRE", "UL", "OL", "LI", "H1", "H2", "H3", "H4", "H5", "H6", "BR", "HR",
+    "BLOCKQUOTE", "TABLE", "THEAD", "TBODY", "TR", "TH", "TD", "INPUT"]);
+
+  /**
+   * Markdown → text formatting only. Built in a <template>, which loads nothing, then everything else goes: a slip file
+   * from someone else must not fetch images from a foreign server. Links become "text (address)" – it is for paper.
+   */
+  function formatted(markdown) {
+    const box = document.createElement("template");
+    box.innerHTML = SafeMarkdown.render(markdown);
+    box.content.querySelectorAll(".post-dateien").forEach((el) => el.remove());
+    box.content.querySelectorAll("*").forEach((el) => {
+      if (el.tagName === "A") {
+        const label = el.textContent, address = (el.getAttribute("href") || "").replace(/^(https?:\/\/|mailto:)/, "");
+        el.replaceWith(label === address || el.getAttribute("href") === label || !address ? label : label + " (" + address + ")");
+      } else if (!TEXT_TAGS.has(el.tagName)) el.replaceWith(el.getAttribute("alt") || el.textContent);
+      else [...el.attributes].forEach((a) => { if (!["type", "checked", "disabled"].includes(a.name)) el.removeAttribute(a.name); });
+    });
+    return box.content;
+  }
+
   // one slip from the template: [data-slot] gets the value, [data-if] disappears without one
   function makeSlip(model) {
     const slip = template.content.firstElementChild.cloneNode(true);
     slip.querySelectorAll("[data-slot]").forEach((el) => { el.textContent = model[el.dataset.slot]; });
     slip.querySelectorAll("[data-if]").forEach((el) => { if (!model[el.dataset.if]) el.remove(); });
     slip.querySelector("[data-ways]").replaceChildren(...model.ways.map((way) => { const li = document.createElement("li"); li.textContent = way; return li; }));
+    const free = slip.querySelector("[data-free-text]");
+    if (free) free.replaceChildren(formatted(model.free_text));
     return slip;
   }
 
@@ -91,6 +115,10 @@
 
     const sheet = makeSlip(model);
     preview.replaceChildren(sheet);
+    // a full slip first gets smaller type and spacing; only what still does not fit is refused below
+    const overflows = () => sheet.scrollHeight > sheet.clientHeight + 1 || sheet.scrollWidth > sheet.clientWidth + 1;
+    const compact = overflows();
+    sheet.classList.toggle("is-compact", compact);
     scalePreview();
 
     const problems = OutingSlip.validate(slip, config, today());
@@ -98,7 +126,7 @@
     const missing = problems.filter((p) => p.code === "missing").map((p) => labelOf(p.field));
     if (missing.length) lines.unshift(message("msgMissing", { fields: missing.join(", ") }));
     // the strip sits below the top half and must never be pushed off the paper
-    if (sheet.scrollHeight > sheet.clientHeight + 1 || sheet.scrollWidth > sheet.clientWidth + 1) lines.push(message("msgTooLong"));
+    if (overflows()) lines.push(message("msgTooLong"));
 
     problemBox.replaceChildren(...lines.map((line) => { const li = document.createElement("li"); li.textContent = line; return li; }));
     problemBox.hidden = !lines.length;
@@ -109,8 +137,9 @@
     pageRule.textContent = "@page { size: " + (a4 ? "A4 portrait" : "A5 landscape") + "; margin: 0; }";
     printArea.classList.toggle("is-a4", a4);
     if (lines.length) { printArea.textContent = lines.join(" "); return; }
-    printArea.replaceChildren(makeSlip(model));
-    if (a4) printArea.append(makeSlip(model));
+    printArea.replaceChildren(sheet.cloneNode(true));
+    if (a4) printArea.append(sheet.cloneNode(true));
+    printArea.querySelectorAll(".slip").forEach((el) => el.removeAttribute("style")); // the preview is scaled
   }
 
   // --- events ---

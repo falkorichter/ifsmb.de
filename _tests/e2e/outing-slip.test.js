@@ -97,6 +97,25 @@ test("Zettel als Datei speichern, leeren und wieder laden", { skip }, async () =
   assert.equal(await page.text("[data-preview]"), before);
 });
 
+test("Freitext: Markdown unter den Heimwegen, ohne Bilder, Links als Text", { skip }, async () => {
+  const { page } = await openFilled();
+  assert.equal(await page.evaluate(() => document.querySelectorAll("[data-preview] [data-free-text]").length), 0, "ohne Text kein leerer Block");
+  const requests = [];
+  await page.send("Network.enable");
+  page.on("Network.requestWillBeSent", (r) => requests.push(r.request.url));
+  await page.fill(field("free_text"), "**Geld:** 5 Euro\n\n- [ ] isst vegetarisch\n\n![Plan](https://example.org/x.png) [Museum](https://example.org/m) <b onclick=1>x</b>");
+  const free = await page.evaluate(() => {
+    const el = document.querySelector("[data-preview] [data-free-text]");
+    return { text: el.textContent, bold: el.querySelector("strong").textContent, boxes: el.querySelectorAll("input").length,
+      other: el.querySelectorAll("img, a, b").length, below: el.previousElementSibling.matches("[data-ways]") };
+  });
+  assert.deepEqual({ ...free, text: undefined }, { text: undefined, bold: "Geld:", boxes: 1, other: 0, below: true });
+  assert.match(free.text, /Plan Museum \(example\.org\/m\) <b onclick=1>x<\/b>/);
+  assert.equal(await disabled(page), false);
+  assert.deepEqual(await pdf(page), { pages: 1, box: [595, 842] });
+  assert.deepEqual(requests.filter((u) => u.includes("example.org")), []);
+});
+
 test("Druck: eine Seite A4 mit zwei Zetteln oder A5 quer mit einem", { skip }, async () => {
   const { page } = await openFilled();
   assert.deepEqual(await pdf(page), { pages: 1, box: [595, 842] });
@@ -110,6 +129,11 @@ test("Druck: eine Seite A4 mit zwei Zetteln oder A5 quer mit einem", { skip }, a
 
 test("zu langer Text sperrt das Drucken, statt den Streifen abzuschneiden", { skip }, async () => {
   const { page } = await openFilled();
+  // some more text only makes the type smaller, on paper too
+  await page.fill(field("free_text"), "Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5");
+  assert.equal(await disabled(page), false);
+  assert.equal(await page.evaluate(() => document.querySelectorAll(".outing-slip-print .slip.is-compact:not([style])").length), 2);
+  assert.deepEqual(await pdf(page), { pages: 1, box: [595, 842] });
   await page.fill(field("ways_extra"), Array.from({ length: 12 }, (_, i) => "Weg " + i).join("\n"));
   assert.equal(await disabled(page), true);
   assert.equal(await page.evaluate(() => document.querySelectorAll(".outing-slip-print .slip").length), 0);

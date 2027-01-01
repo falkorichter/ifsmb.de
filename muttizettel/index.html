@@ -95,6 +95,8 @@ wird an der Schule abgeholt</textarea>
         <span class="outing-slip-hint">Die Liste änderst du oben unter „Deine Angaben“.</span>
       </fieldset>
       <label class="is-wide"><span data-label>Weitere Heimwege, nur für diesen Zettel (einer pro Zeile)</span><textarea name="ways_extra" rows="2" maxlength="300"></textarea></label>
+      <label class="is-wide"><span data-label>Freitext</span><textarea name="free_text" rows="3" maxlength="1500"></textarea>
+        <span class="outing-slip-hint">Steht auf dem Zettel unter den Heimwegen. Markdown geht: **fett**, *kursiv*, „- “ für Listen, „- [ ] “ für Kästchen zum Ankreuzen.</span></label>
     </div>
     <div class="outing-slip-actions">
       <button type="button" class="btn btn-small btn-ghost" data-export-slip>Zettel als Datei speichern</button>
@@ -134,6 +136,7 @@ wird an der Schule abgeholt</textarea>
       <p class="slip-line">Mein Kind <i></i> Klasse <i class="is-short"></i></p>
       <p class="slip-allow"><strong>darf mitkommen.</strong> Danach (bitte genau eins ankreuzen):</p>
       <ul class="slip-ways" data-ways></ul>
+      <div class="slip-free" data-if="free_text" data-free-text></div>
       <p class="slip-line">Telefon für Notfälle am Ausflugstag <i></i></p>
       <p class="slip-line">Datum, Unterschrift Erziehungsberechtigte <i></i></p>
       <p class="slip-small slip-organizer">Veranstalter*in: <span data-slot="organizer"></span><span data-if="organizer_note"> (<span data-slot="organizer_note"></span>)</span></p>
@@ -177,5 +180,6 @@ wird an der Schule abgeholt</textarea>
   <li><strong>Brauchen wir auch eine Namensliste und eine Fotoerlaubnis?</strong> Manche Ausflugsziele wollen vorher wissen, wer kommt. Beides kann dieses Werkzeug noch nicht.</li>
 </ul>
 
+<script src="{{ '/assets/js/safe-markdown.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/outing-slip.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/outing-slip-tool.js' | relative_url }}"></script>

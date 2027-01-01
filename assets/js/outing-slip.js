@@ -9,7 +9,7 @@
 
   const VERSION = 1;
   const CONFIG_KIND = "outing-slip-config", SLIP_KIND = "outing-slip";
-  const MAX_LENGTH = 300, MAX_LINES = 20;
+  const MAX_LENGTH = 300, MAX_LINES = 20, MAX_FREE_TEXT = 1500;
   const CONFIG_FIELDS = ["group_name", "organizer", "organizer_note", "phone", "default_meeting_point", "info_link"];
   const SLIP_FIELDS = ["title", "destination", "access_note", "date", "start_time", "end_time", "meeting_point", "meeting_time",
     "bring", "supervisors", "paper"];
@@ -66,6 +66,8 @@
 
   const meetingPoint = (slip, config) => text(slip.meeting_point) || text(config.default_meeting_point);
 
+  const freeText = (slip) => text(slip.free_text).slice(0, MAX_FREE_TEXT); // Markdown, keeps its line breaks
+
   /**
    * The ways home on this slip: those from the settings except the unticked ones (ways_off), then the extra ones.
    * Storing what is off – not what is on – keeps a way that is added or reworded in the settings ticked.
@@ -98,6 +100,7 @@
     model.meeting_point = meetingPoint(slip, config);
     model.date = formatDate(slip.date);
     model.ways = waysHome(slip, config);
+    model.free_text = freeText(slip);
     return model;
   }
 
@@ -132,7 +135,7 @@
    * with other settings. It holds nothing else from the settings, in particular no phone number.
    */
   function exportSlip(slip, config) {
-    return toFile(SLIP_KIND, Object.assign(pick(SLIP_FIELDS, slip), { meeting_point: meetingPoint(slip, config), ways_home: waysHome(slip, config) }));
+    return toFile(SLIP_KIND, Object.assign(pick(SLIP_FIELDS, slip), { meeting_point: meetingPoint(slip, config), ways_home: waysHome(slip, config), free_text: freeText(slip) }));
   }
 
   /** Splits the ways home of the file again into those of the own settings (on/off) and extra ones. */
@@ -140,7 +143,8 @@
     const data = fromFile(SLIP_KIND, json), ways = list(data.ways_home), own = list(config.ways_home);
     return Object.assign(pick(SLIP_FIELDS, data), {
       ways_off: own.filter((w) => !ways.includes(w)),
-      ways_extra: ways.filter((w) => !own.includes(w))
+      ways_extra: ways.filter((w) => !own.includes(w)),
+      free_text: freeText(data)
     });
   }
 
