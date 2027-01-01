@@ -15,6 +15,7 @@ partners:
   - Kurt-Tucholsky-Grundschule
   - 35 services e. V.
 linked: [https://35services.ifsmb.de/equipment/snapmaker-u1/]
+short_link: ktg
 uuid: 25935665-0ecf-425f-b139-831203fb98a9
 ---
 
