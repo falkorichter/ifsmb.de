@@ -17,11 +17,12 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
 <link rel="stylesheet" href="{{ '/assets/css/outing-slip.css' | relative_url }}">
 
 <div class="note">
-  <p><strong>Alles bleibt in deinem Browser.</strong> Nichts wird hochgeladen. Name, Klasse und Notfallnummer der Kinder werden erst auf dem Papier eingetragen.</p>
+  <p><strong>Alles bleibt in deinem Browser.</strong> Was du einträgst, merkt er sich sofort auf diesem Gerät, hochgeladen wird nichts. Name, Klasse und Notfallnummer der Kinder werden erst auf dem Papier eingetragen.</p>
 </div>
 
 <div class="outing-slip" id="outing-slip"
-     data-export-name="muttizettel-angaben.json"
+     data-config-file="muttizettel-angaben.json"
+     data-slip-file="muttizettel"
      data-msg-missing="Es fehlt noch: {fields}."
      data-msg-no-way-home="Wähle mindestens einen Heimweg aus."
      data-msg-bad-date="Das Datum gibt es nicht."
@@ -30,8 +31,8 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
      data-msg-meeting-after-start="Die Treffzeit liegt nach dem Beginn."
      data-msg-too-long="Der Text passt nicht auf den Zettel. Bitte kürzen."
      data-msg-date-open="Im Kalender steht kein fester Tag ({label}). Bitte trage das Datum selbst ein."
-     data-msg-imported="Angaben übernommen."
-     data-msg-import-failed="Das ist keine Datei mit Angaben für den Muttizettel."
+     data-msg-imported="Datei übernommen."
+     data-msg-import-failed="Diese Datei passt hier nicht. Angaben und Zettel sind zwei verschiedene Dateien."
      data-msg-config-cleared="Angaben auf diesem Gerät gelöscht.">
   <noscript><p class="note">Der Muttizettel braucht JavaScript.</p></noscript>
 
@@ -49,6 +50,11 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
         <label><span data-label>Üblicher Treffpunkt</span><input name="default_meeting_point" maxlength="300"></label>
         <label><span data-label>Link auf dem Streifen</span><input name="info_link" maxlength="300" list="outing-slip-links">
           <span class="outing-slip-hint">Am besten ein Kurzlink, den man abtippen kann.</span></label>
+        <label class="is-wide"><span data-label>Heimwege zum Ankreuzen (einer pro Zeile)</span>
+          <textarea name="ways_home" rows="3" maxlength="1500">darf vom Ziel direkt nach Hause
+geht von der Schule allein nach Hause
+wird an der Schule abgeholt</textarea>
+          <span class="outing-slip-hint">Stehen auf jedem neuen Zettel zur Auswahl.</span></label>
         <datalist id="outing-slip-links">
           {%- for p in site.projects %}{% if p.short_link %}
           <option value="{{ '/s/' | append: p.short_link | append: '/' | absolute_url | remove: 'https://' | remove: 'http://' }}">{{ p.title | escape }}</option>
@@ -56,8 +62,8 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
         </datalist>
       </div>
       <div class="outing-slip-actions">
-        <button type="button" class="btn btn-small btn-ghost" data-export>Als Datei speichern</button>
-        <button type="button" class="btn btn-small btn-ghost" data-import>Datei laden</button>
+        <button type="button" class="btn btn-small btn-ghost" data-export>Angaben als Datei speichern</button>
+        <button type="button" class="btn btn-small btn-ghost" data-import>Angaben laden</button>
         <button type="button" class="btn btn-small btn-ghost" data-clear-config>Auf diesem Gerät löschen</button>
         <span data-config-status role="status"></span>
       </div>
@@ -66,7 +72,7 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
     </form>
   </details>
 
-  <form class="outing-slip-box" data-slip-form autocomplete="off">
+  <form class="outing-slip-box" id="outing-slip-form" data-slip-form autocomplete="off">
     <div class="outing-slip-fields">
       <label class="is-wide" data-event-row hidden><span data-label>Termin aus dem Kalender</span>
         <select data-event><option value="">Ohne Termin</option></select>
@@ -85,13 +91,19 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
       <label><span data-label>Betreuung</span><input name="supervisors" maxlength="300"></label>
       <fieldset class="is-wide">
         <legend>Heimwege zum Ankreuzen</legend>
-        <label class="outing-slip-check"><input type="checkbox" name="way_direct" checked> <span data-label>darf vom Ziel direkt nach Hause</span></label>
-        <label class="outing-slip-check"><input type="checkbox" name="way_alone" checked> <span data-label>geht von der Schule allein nach Hause</span></label>
-        <label class="outing-slip-check"><input type="checkbox" name="way_pickup" checked> <span data-label>wird an der Schule abgeholt</span></label>
+        <div data-ways-box></div>
+        <span class="outing-slip-hint">Die Liste änderst du oben unter „Deine Angaben“.</span>
       </fieldset>
-      <label class="is-wide"><span data-label>Weitere Heimwege (einer pro Zeile)</span><textarea name="ways_extra" rows="2" maxlength="300"></textarea></label>
+      <label class="is-wide"><span data-label>Weitere Heimwege, nur für diesen Zettel (einer pro Zeile)</span><textarea name="ways_extra" rows="2" maxlength="300"></textarea></label>
     </div>
-    <div class="outing-slip-actions"><button type="button" class="btn btn-small btn-ghost" data-clear-slip>Zettel leeren</button></div>
+    <div class="outing-slip-actions">
+      <button type="button" class="btn btn-small btn-ghost" data-export-slip>Zettel als Datei speichern</button>
+      <button type="button" class="btn btn-small btn-ghost" data-import-slip>Zettel laden</button>
+      <button type="button" class="btn btn-small btn-ghost" data-clear-slip>Zettel leeren</button>
+      <span data-slip-status role="status"></span>
+    </div>
+    <p class="outing-slip-hint">In der Datei stehen Treffpunkt und Treffzeit, aber keine Telefonnummer. „Zettel laden“ ersetzt, was hier gerade steht.</p>
+    <input type="file" accept=".json,application/json" data-import-slip-file hidden>
   </form>
 
   <h2 id="vorschau">Vorschau</h2>
@@ -100,8 +112,12 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
   <div class="outing-slip-actions">
     <button type="button" class="btn" data-print disabled>🖨️ Drucken</button>
     <label><span class="outing-slip-hint">Papier</span>
-      <select data-paper><option value="a4">A4, zwei Zettel</option><option value="a5">A5 quer, ein Zettel</option></select></label>
+      <select data-paper name="paper" form="outing-slip-form"><option value="a4">A4, zwei Zettel</option><option value="a5">A5 quer, ein Zettel</option></select></label>
   </div>
+
+  <template data-way-template>
+    <label class="outing-slip-check"><input type="checkbox"> <span data-label></span></label>
+  </template>
 
   <template data-slip-template>
     <article class="slip">
@@ -117,11 +133,7 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
       <p class="slip-small">Bitte für jeden Ausflug einen eigenen Zettel ausfüllen!</p>
       <p class="slip-line">Mein Kind <i></i> Klasse <i class="is-short"></i></p>
       <p class="slip-allow"><strong>darf mitkommen.</strong> Danach (bitte genau eins ankreuzen):</p>
-      <ul class="slip-ways" data-ways>
-        <li data-way="way_direct">darf vom Ziel direkt nach Hause</li>
-        <li data-way="way_alone">geht von der Schule allein nach Hause</li>
-        <li data-way="way_pickup">wird an der Schule abgeholt</li>
-      </ul>
+      <ul class="slip-ways" data-ways></ul>
       <p class="slip-line">Telefon für Notfälle am Ausflugstag <i></i></p>
       <p class="slip-line">Datum, Unterschrift Erziehungsberechtigte <i></i></p>
       <p class="slip-small slip-organizer">Veranstalter*in: <span data-slot="organizer"></span><span data-if="organizer_note"> (<span data-slot="organizer_note"></span>)</span></p>
@@ -151,7 +163,7 @@ uuid: f4807dfd-a7d3-4404-be22-7363d48901d2
 
 <h2 id="so-gehts">So geht's</h2>
 <ol>
-  <li>Beim ersten Mal deine Angaben eintragen oder die Datei laden, die du bekommen hast. Dein Browser merkt sie sich.</li>
+  <li>Beim ersten Mal deine Angaben eintragen oder die Datei laden, die du bekommen hast. Dein Browser merkt sie sich, jedes Gerät und jede Adresse für sich.</li>
   <li>Termin auswählen oder alles selbst eintragen. Treffpunkt und Treffzeit stehen absichtlich nicht im Kalender, denn der ist öffentlich.</li>
   <li>Drucken: Größe 100 %, Ränder „Keine“, Kopf- und Fußzeilen aus. Statt zu drucken, kannst du auch als PDF speichern.</li>
   <li>A4-Blätter in der Mitte durchschneiden. Den Streifen für zu Hause schneiden die Eltern ab.</li>

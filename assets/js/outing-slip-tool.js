@@ -13,8 +13,8 @@
   const slipForm = q("[data-slip-form]"), configForm = q("[data-config-form]");
   const eventSelect = q("[data-event]"), eventHint = q("[data-event-hint]"), configBox = q("[data-config-box]");
   const preview = q("[data-preview]"), problemBox = q("[data-problems]"), printButton = q("[data-print]");
-  const configStatus = q("[data-config-status]"), fileInput = q("[data-import-file]"), paper = q("[data-paper]");
-  const template = q("[data-slip-template]");
+  const configStatus = q("[data-config-status]"), slipStatus = q("[data-slip-status]"), paper = q("[data-paper]"), waysBox = q("[data-ways-box]");
+  const wayTemplate = q("[data-way-template]"), template = q("[data-slip-template]");
 
   // <body> is a flex column with header, page and footer – the sheet to print lives beside them
   const printArea = document.createElement("div");
@@ -35,15 +35,30 @@
 
   function read(form) {
     const values = {};
-    for (const el of form.elements) if (el.name) values[el.name] = el.type === "checkbox" ? el.checked : el.value;
+    for (const el of form.elements) if (el.name) values[el.name] = el.value;
     return values;
+  }
+
+  // the tick boxes have no name: they come from the settings, the slip only remembers which ones are off
+  function readSlip() {
+    const off = [...waysBox.querySelectorAll("input")].filter((el) => !el.checked).map((el) => el.value);
+    return Object.assign(read(slipForm), { ways_off: off });
+  }
+
+  function drawWays(off) {
+    waysBox.replaceChildren(...OutingSlip.list(configForm.elements.ways_home.value).map((way) => {
+      const row = wayTemplate.content.firstElementChild.cloneNode(true), box = row.querySelector("input");
+      box.value = way; box.checked = !off.includes(way);
+      row.querySelector("[data-label]").textContent = way;
+      return row;
+    }));
   }
 
   function write(form, values) {
     for (const el of form.elements) {
-      if (!el.name || !values || !(el.name in values)) continue;
-      if (el.type === "checkbox") el.checked = values[el.name] === true;
-      else if (typeof values[el.name] === "string") el.value = values[el.name];
+      const value = el.name && values ? values[el.name] : undefined;
+      if (Array.isArray(value)) el.value = value.join("\n");
+      else if (typeof value === "string" && (el.tagName !== "SELECT" || value)) el.value = value;
     }
   }
 
@@ -57,9 +72,7 @@
     const slip = template.content.firstElementChild.cloneNode(true);
     slip.querySelectorAll("[data-slot]").forEach((el) => { el.textContent = model[el.dataset.slot]; });
     slip.querySelectorAll("[data-if]").forEach((el) => { if (!model[el.dataset.if]) el.remove(); });
-    slip.querySelectorAll("[data-way]").forEach((el) => { if (!model.ways.includes(el.dataset.way)) el.remove(); });
-    const list = slip.querySelector("[data-ways]");
-    model.ways_extra.forEach((way) => { const li = document.createElement("li"); li.textContent = way; list.append(li); });
+    slip.querySelector("[data-ways]").replaceChildren(...model.ways.map((way) => { const li = document.createElement("li"); li.textContent = way; return li; }));
     return slip;
   }
 
@@ -72,7 +85,7 @@
   }
 
   function update() {
-    const slip = read(slipForm), config = read(configForm), model = OutingSlip.buildModel(slip, config);
+    const slip = readSlip(), config = read(configForm), model = OutingSlip.buildModel(slip, config);
     slipForm.elements.meeting_point.placeholder = config.default_meeting_point.trim();
     q("[data-weekday]").textContent = model.date;
 
@@ -118,50 +131,70 @@
       eventHint.textContent = message("msgDateOpen", { label: event.date_label || OutingSlip.formatDate(event.date) + " – " + OutingSlip.formatDate(event.end_date) });
       eventHint.hidden = false;
     }
-    save(DRAFT_KEY, read(slipForm));
+    save(DRAFT_KEY, readSlip());
     update();
   });
 
   // --- form, draft and private settings ---
-  slipForm.addEventListener("input", () => { save(DRAFT_KEY, read(slipForm)); update(); });
-  configForm.addEventListener("input", () => { save(CONFIG_KEY, OutingSlip.cleanConfig(read(configForm))); configStatus.textContent = ""; update(); });
+  slipForm.addEventListener("input", () => { save(DRAFT_KEY, readSlip()); slipStatus.textContent = ""; update(); });
+  configForm.addEventListener("input", () => { drawWays(readSlip().ways_off); save(CONFIG_KEY, OutingSlip.cleanConfig(read(configForm))); configStatus.textContent = ""; update(); });
   [slipForm, configForm].forEach((form) => form.addEventListener("submit", (e) => e.preventDefault()));
-  paper.addEventListener("change", update);
+  // outside the form element (form="…"), so its events do not bubble through the form
+  paper.addEventListener("change", () => { save(DRAFT_KEY, readSlip()); update(); });
 
   q("[data-clear-slip]").addEventListener("click", () => {
-    slipForm.reset(); eventSelect.value = ""; eventHint.hidden = true;
-    remove(DRAFT_KEY); update();
+    slipForm.reset(); eventSelect.value = ""; eventHint.hidden = true; slipStatus.textContent = "";
+    drawWays([]); remove(DRAFT_KEY); update();
   });
   q("[data-clear-config]").addEventListener("click", () => {
-    configForm.reset(); remove(CONFIG_KEY);
+    configForm.reset(); drawWays(readSlip().ways_off); remove(CONFIG_KEY);
     configStatus.textContent = message("msgConfigCleared"); update();
   });
 
-  q("[data-export]").addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([OutingSlip.exportConfig(read(configForm))], { type: "application/json" }));
+  // --- files: one for the private settings, one for the slip ---
+  function download(name, json) {
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
     const link = document.createElement("a");
-    link.href = url; link.download = root.dataset.exportName; link.click();
+    link.href = url; link.download = name; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function onFile(button, input, status, use) {
+    q(button).addEventListener("click", () => q(input).click());
+    q(input).addEventListener("change", async () => {
+      const file = q(input).files[0];
+      q(input).value = "";
+      if (!file) return;
+      try { use(await file.text()); status.textContent = message("msgImported"); }
+      catch (e) { status.textContent = message("msgImportFailed"); }
+      update();
+    });
+  }
+
+  q("[data-export]").addEventListener("click", () => download(root.dataset.configFile, OutingSlip.exportConfig(read(configForm))));
+  onFile("[data-import]", "[data-import-file]", configStatus, (json) => {
+    const config = OutingSlip.importConfig(json), off = readSlip().ways_off;
+    write(configForm, config); drawWays(off);
+    save(CONFIG_KEY, OutingSlip.cleanConfig(read(configForm)));
   });
-  q("[data-import]").addEventListener("click", () => fileInput.click());
-  fileInput.addEventListener("change", async () => {
-    const file = fileInput.files[0];
-    fileInput.value = "";
-    if (!file) return;
-    try {
-      const config = OutingSlip.importConfig(await file.text());
-      write(configForm, config); save(CONFIG_KEY, config);
-      configStatus.textContent = message("msgImported");
-    } catch (e) { configStatus.textContent = message("msgImportFailed"); }
-    update();
+
+  q("[data-export-slip]").addEventListener("click", () => {
+    const slip = readSlip();
+    download(OutingSlip.slipFileName(root.dataset.slipFile, slip), OutingSlip.exportSlip(slip, read(configForm)));
+  });
+  onFile("[data-import-slip]", "[data-import-slip-file]", slipStatus, (json) => {
+    const slip = OutingSlip.importSlip(json, read(configForm));
+    write(slipForm, slip); drawWays(slip.ways_off);
+    eventSelect.value = ""; eventHint.hidden = true;
+    save(DRAFT_KEY, readSlip());
   });
 
   printButton.addEventListener("click", () => window.print());
   window.addEventListener("resize", scalePreview);
 
-  write(slipForm, load(DRAFT_KEY));
-  const storedConfig = load(CONFIG_KEY);
+  const draft = load(DRAFT_KEY), storedConfig = load(CONFIG_KEY);
   write(configForm, storedConfig);
+  write(slipForm, draft);
+  drawWays(OutingSlip.list(draft && draft.ways_off));
   configBox.open = !storedConfig;
   update();
 })();

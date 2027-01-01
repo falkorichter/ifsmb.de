@@ -9,7 +9,7 @@ const { startEnv, hasPage } = require("./lib/helpers.js");
 
 const URL_PATH = "/muttizettel/";
 const skip = !hasPage(URL_PATH) && "kein Muttizettel auf dieser Instanz";
-const CONFIG = { version: 1, organizer: "Alex Beispiel", organizer_note: "Testverein", phone: "000 000", group_name: "Test-AG", default_meeting_point: "Raum 1", info_link: "example.org/s/x/" };
+const CONFIG = { kind: "outing-slip-config", version: 1, ways_home: ["allein", "abgeholt"], organizer: "Alex Beispiel", organizer_note: "Testverein", phone: "000 000", group_name: "Test-AG", default_meeting_point: "Raum 1", info_link: "example.org/s/x/" };
 const YEAR = new Date().getFullYear() + 1;
 let env, tmp;
 before(async () => { env = await startEnv(); tmp = fs.mkdtempSync(path.join(os.tmpdir(), "outing-slip-")); });
@@ -60,6 +60,43 @@ test("ausfüllen, Vorschau, neu laden, leeren und private Angaben löschen", { s
   assert.doesNotMatch(await page.text("[data-preview]"), /Museum|000 000/);
 });
 
+const waysOnSlip = (page) => page.evaluate(() => [...document.querySelectorAll("[data-preview] [data-ways] li")].map((e) => e.textContent));
+
+test("Heimwege aus den Angaben, abwählbar, und alles übersteht ein Neuladen", { skip }, async () => {
+  const { page } = await openFilled();
+  assert.deepEqual(await waysOnSlip(page), ["allein", "abgeholt"]);
+  await page.click('[data-ways-box] input[value="allein"]');
+  await page.fill(field("ways_home"), "allein\nabgeholt\nmit dem Rad");
+  await page.fill("[data-paper]", "a5");
+  assert.deepEqual(await waysOnSlip(page), ["abgeholt", "mit dem Rad"]);
+  await page.evaluate(() => { window.old = true; location.reload(); });
+  await page.waitFor(() => !window.old && document.querySelector("[data-print]")?.disabled === false);
+  assert.deepEqual(await waysOnSlip(page), ["abgeholt", "mit dem Rad"]);
+  assert.equal(await page.evaluate(() => document.querySelector("[data-paper]").value), "a5");
+});
+
+test("Zettel als Datei speichern, leeren und wieder laden", { skip }, async () => {
+  const { page } = await openFilled();
+  await page.click('[data-ways-box] input[value="allein"]');
+  await page.fill(field("ways_extra"), "mit Oma");
+  await page.evaluate(() => {
+    HTMLAnchorElement.prototype.click = function () { window.saved = { name: this.download, text: fetch(this.href).then((r) => r.text()) }; };
+  });
+  await page.click("[data-export-slip]");
+  const saved = await page.evaluate(async () => ({ name: window.saved.name, text: await window.saved.text }));
+  assert.equal(saved.name, "muttizettel-" + YEAR + "-03-15.json");
+  assert.ok(!saved.text.includes(CONFIG.phone), "keine Telefonnummer in der Zettel-Datei");
+  const before = await page.text("[data-preview]");
+  await page.click("[data-clear-slip]");
+  assert.notEqual(await page.text("[data-preview]"), before);
+  const file = path.join(tmp, "slip.json");
+  fs.writeFileSync(file, saved.text);
+  page.queueFiles([file]);
+  await page.click("[data-import-slip]");
+  await page.waitFor(() => document.querySelector("[data-print]").disabled === false);
+  assert.equal(await page.text("[data-preview]"), before);
+});
+
 test("Druck: eine Seite A4 mit zwei Zetteln oder A5 quer mit einem", { skip }, async () => {
   const { page } = await openFilled();
   assert.deepEqual(await pdf(page), { pages: 1, box: [595, 842] });
@@ -86,7 +123,7 @@ test("HTML bleibt Text, fremde Dateien werden abgelehnt, nichts geht hinaus", { 
   await page.fill(field("destination"), '<img src="/x.png" onerror="window.hacked=1">');
   assert.equal(await page.evaluate(() => document.querySelectorAll("[data-preview] img").length), 0);
   const file = path.join(tmp, "other.json");
-  fs.writeFileSync(file, '{"version":99,"phone":"1"}');
+  fs.writeFileSync(file, '{"kind":"outing-slip","version":1,"phone":"1"}');
   page.queueFiles([file]);
   await page.click("[data-import]");
   await page.waitFor(() => document.querySelector("[data-config-status]").textContent === document.getElementById("outing-slip").dataset.msgImportFailed);
