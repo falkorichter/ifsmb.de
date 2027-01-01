@@ -10,6 +10,7 @@ tags: [3d-drucker]
 team: [falko-richter]
 related: [modellbau-fundgrube, alternative-firmware-fur-den-snapmaker-u1, u1-mehrfarbdruck-schneller, rfid-tags-fuer-den-snapmaker-u1, nonplanarer-druck, recherche-ki-tools-cad-openscad]
 linked: [/projects/ornament-macher/, /news/2026/12/28/ornament-macher-bei-printables/, /ornament-macher/, /laser-bmp-konverter/, /project/ideas/, /equipment/snapmaker-u1-falko/]
+social_media_preview_image: /assets/images/projekte/3d-druck-fundgrube/01-social.jpg
 uuid: 76078460-be78-4c41-b596-ee7d52407705
 ---
 
@@ -26,6 +27,15 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** 
 - **[Autolack-Filamente](https://martincollar.github.io/car-paint-filaments/)** (Martin Collar) – welche Filamentfarbe passt zu welchem echten Autolack? Die Seite vergleicht Original-Farbkarten klassischer Autos mit PLA, PETG und ASA. Bisher für einige Modelle von 3DSets, die Filamente stammen aus tschechischen Onlineshops ([Quellcode](https://github.com/martincollar/car-paint-filaments))
 - **[Ornament-Macher]({{ '/ornament-macher/' | relative_url }})** (von uns) – macht aus einer SVG-Grafik einen mehrfarbigen Anhänger ([Projekt]({{ '/projects/ornament-macher/' | relative_url }}))
 - **[Laser-BMP-Konverter]({{ '/laser-bmp-konverter/' | relative_url }})** (von uns) – macht aus Bildern BMP-Dateien für das Lasermodul des Anycubic Mega Pro
+
+## Apps fürs Handy
+{: #apps}
+
+- **[Blendy](https://play.google.com/store/apps/details?id=app.blendy)** (Polasik Studio, Android) – 3D-Modelle direkt auf Handy oder Tablet bauen: Grundformen und 3D-Text kombinieren, Flächen ziehen, mit Pinseln formen und bemalen. Die App warnt vor zu dünnen Wänden und Teilen ohne Stütze und speichert als STL, 3MF, OBJ oder GLB. Kostenlos, ohne Werbung und Konto, läuft offline. Im Test von [Hackaday](https://hackaday.com/2027/01/01/blendy-cad-for-android/) (1.1.2027) kamen die Farben aus der 3MF-Datei in der Prusa-App nicht an. Die Screenshots zeigen einen ersten Versuch
+
+![Blendy im Modus „Build“: brauner Quader mit dem Schriftzug „Hallo Welt“ und einem schraffierten Zylinder, der senkrecht hindurchgeht](/assets/images/projekte/3d-druck-fundgrube/01.jpg)
+![Blendy im Modus „Sculpt“: derselbe Quader mit sichtbarem Dreiecksnetz und einer geformten Stelle an der Kante, unten die Pinsel Clay, Grab, Smooth, Pinch und Groove](/assets/images/projekte/3d-druck-fundgrube/02.jpg)
+{: .gallery .gallery-small}
 
 ## Websites und Verzeichnisse
 {: #websites}
