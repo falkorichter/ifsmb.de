@@ -109,6 +109,7 @@ Ankreuzfelder bisher: Kind kommt mit · darf vom Ziel direkt nach Hause (einmal 
 | Veranstalter | Falko Richter, namentlich auf dem Zettel; dazu das Logo des Instituts |
 | Kein Zettel dabei | Kind kommt nicht mit |
 | Telefonnummer | Falkos private Nummer auf dem Streifen, aus den privaten Angaben im Browser |
+| Nach dem Ausflug | Die unterschriebenen Zettel bekommt die Schule |
 | Format | A5 quer, nur Deutsch |
 | Link | Kurzlink statt QR-Code |
 
@@ -116,7 +117,7 @@ Vorschläge, die beim Bauen gelten, solange niemand widerspricht:
 
 - Die Unterschrift bedeutet „darf mitkommen“. Darunter kreuzen die Eltern genau einen Heimweg an.
 - Gedruckt werden zwei gleiche Zettel auf ein A4-Blatt, wahlweise einer auf A5.
-- Fotos unterschriebener Zettel kommen nie auf die Website oder ins Repository. Papier und Fotos werden zwei Wochen nach dem Ausflug vernichtet, außer die Schule verlangt etwas anderes.
+- Fotos unterschriebener Zettel kommen nie auf die Website oder ins Repository. Fotos werden zwei Wochen nach dem Ausflug gelöscht.
 
 ## Software-Plan
 
@@ -230,7 +231,7 @@ Alles kommt in einen Pull Request, getrennt von diesem Plan.
 
 - Die Seite schickt nichts ab. Private Angaben und Entwurf bleiben im Browser, bis man sie löscht.
 - Die Telefonnummer steht auf Papier bei den Eltern, aber weder im Repository noch in Tests, Screenshots oder Pull Requests. Beispiele nutzen erkennbar erfundene Werte.
-- Ausgefüllte Zettel enthalten Namen, Notfallnummern und Heimwege von Kindern. Sie bleiben auf Papier bei der AG-Leitung.
+- Ausgefüllte Zettel enthalten Namen, Notfallnummern und Heimwege von Kindern. Sie bleiben auf Papier bei der AG-Leitung und gehen nach dem Ausflug an die Schule.
 - Die Google-Docs der alten Zettel lassen sich ohne Anmeldung öffnen, wenn man den Link kennt. Sie enthalten eine Telefonnummer, deshalb sind sie hier nicht verlinkt. Die Freigabe sollte beendet werden.
 
 ## Offene Fragen
@@ -238,7 +239,7 @@ Alles kommt in einen Pull Request, getrennt von diesem Plan.
 1. **Max:** Passt der 18.01.2027, und um wie viel Uhr?
 2. **Schule:** Wohin geht ein Kind ohne Zettel, nach Hause oder in die Betreuung, und wer muss davon wissen? Bis das klar ist, sagt der Zettel dazu nichts.
 3. **Versicherung:** Deckt Falkos Haftpflicht die Ausflüge ab, wenn er selbst der Veranstalter ist?
-4. **Aufbewahrung:** Hat die Schule eine Vorgabe, wie lange Zettel aufgehoben werden?
+4. **Abholen an der Schule:** „Wird an der Schule abgeholt“ sagt indirekt zu, dass wir mit dem Kind warten. Wie lange, und was passiert, wenn niemand kommt? Denkbar: feste Abholzeit auf dem Zettel oder Übergabe an die Betreuung.
 
 ## Nächste Ausflüge
 
