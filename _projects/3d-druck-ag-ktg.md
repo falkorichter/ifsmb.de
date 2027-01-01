@@ -6,6 +6,7 @@ start: 2023-01-01
 period: seit 2023
 location: Kurt-Tucholsky-Grundschule, Moabit
 event_tag: ktg
+short_link: ktg
 team:
   - falko-richter
   - gregor-dill
@@ -15,6 +16,7 @@ partners:
   - Kurt-Tucholsky-Grundschule
   - 35 services e. V.
 linked: [https://35services.ifsmb.de/equipment/snapmaker-u1/]
+short_link: ktg
 uuid: 25935665-0ecf-425f-b139-831203fb98a9
 ---
 
