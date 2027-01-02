@@ -10,6 +10,7 @@ tags: [3d-drucker]
 team: [falko-richter]
 related: [modellbau-fundgrube, alternative-firmware-fur-den-snapmaker-u1, u1-mehrfarbdruck-schneller, rfid-tags-fuer-den-snapmaker-u1, nonplanarer-druck, recherche-ki-tools-cad-openscad]
 linked: [/projects/ornament-macher/, /news/2026/12/28/ornament-macher-bei-printables/, /ornament-macher/, /laser-bmp-konverter/, /project/ideas/, /equipment/snapmaker-u1-falko/]
+social_media_preview_image: /assets/images/projekte/3d-druck-fundgrube/03-social.jpg
 uuid: 76078460-be78-4c41-b596-ee7d52407705
 ---
 
