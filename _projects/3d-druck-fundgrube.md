@@ -47,6 +47,10 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** 
 ![DabbleCAD mit deutscher Oberfläche: gelbes Schild mit Loch und schwarzer Schrift „IfsMB“ auf der Arbeitsebene, rechts die Auswahl der Grundformen](/assets/images/projekte/3d-druck-fundgrube/03.jpg)
 {: .gallery .gallery-small}
 
+Das Testschild zum Drehen und Herunterladen, zweifarbig als 3MF und einfarbig als [STL zum Drucken](/assets/dateien/projekte/3d-druck-fundgrube/dabblecad-schild.stl) (70 × 24 × 4,4 mm):
+
+![Testschild „IfsMB“ aus DabbleCAD, gelbe Platte mit schwarzer Schrift](/assets/dateien/projekte/3d-druck-fundgrube/dabblecad-schild.3mf)
+
 ## Kalibrieren und Scannen
 {: #kalibrieren}
 
