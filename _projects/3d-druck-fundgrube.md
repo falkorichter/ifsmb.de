@@ -15,7 +15,7 @@ uuid: 76078460-be78-4c41-b596-ee7d52407705
 
 Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** für den 3D-Druck: Software, Websites und Mods für den Drucker. Die Liste fängt klein an und wächst. Modelle und Projekte zum **Nachbauen** stehen nicht hier, sondern bei den [Projekt-Ideen]({{ '/project/ideas/' | relative_url }}). Fundstücke zu RC-Modellen und FPV stehen in der [Modellbau-Fundgrube]({{ '/projects/modellbau-fundgrube/' | relative_url }}).
 
-*Stand: 28.12.2026. Die externen Tools sind gesammelt, aber noch nicht von uns getestet.*
+*Stand: 02.01.2027. Die externen Tools sind gesammelt, aber noch nicht von uns getestet – außer, es steht dabei.*
 
 ## Tools im Browser
 {: #tools}
@@ -32,6 +32,20 @@ Hier sammelt [Falko]({{ '/team/falko-richter/' | relative_url }}) **Werkzeuge** 
 
 - **[Printables Apps](https://www.printables.com/app)** (Prusa) – neues Verzeichnis für Web-Apps zum 3D-Druck, seit dem 15. Dezember 2026: Generatoren, Konverter, Kalibrierhilfen. Jede App ist als kostenlos oder (teilweise) kostenpflichtig markiert ([Ankündigung](https://www.printables.com/article/introducing-apps-a-new-home-for-3d-printing-tools-0dByyy5)). Unser Ornament-Macher ist dort [eingereicht]({{ '/news/2026/12/28/ornament-macher-bei-printables/' | relative_url }})
 - **[Raw Mechatronics](https://rawmechatronics.com/)** – offene Projekte, Werkzeuge und Bauberichte zu 3D-Druck, Motorsteuerung, Robotik und Computer Vision
+
+## Programme für den Rechner
+{: #programme}
+
+- **[DabbleCAD](https://github.com/DJMcNewgent/DabbleCAD)** (DJMcNewgent) – 3D-Modelle aus Grundformen bauen, ähnlich wie in Tinkercad, aber ohne Konto und offline. Importiert unter anderem STL, 3MF und STEP, speichert als STL, 3MF, OBJ oder GLB. Dazu kommen Bereiche für Laser und CNC-Fräse mit G-Code für GRBL. Für Windows, Mac, Linux und iPad, für Android noch experimentell. Kostenlos, Open Source (Apache 2.0), Oberfläche auch auf Deutsch. Gefunden bei [Hackaday](https://hackaday.com/2026/11/19/dabblecad-takes-design-offline/)
+
+**Ausprobiert am 02.01.2027** (Version 2.15.0 unter Linux, automatisiert mit Claude, noch nichts gedruckt): ein Schild mit Loch und aufgesetzter Schrift in zweiter Farbe.
+
+- **Klappt:** Das Programm läuft ohne Netz. Die STL-Datei ist geschlossen, maßhaltig und ließ sich in PrusaSlicer fehlerfrei slicen
+- **Aufpassen bei 3MF:** Platte und Schrift kommen als getrennte Teile an. PrusaSlicer 2.7.2 (Kommandozeile) setzte die Schrift deshalb aufs Druckbett statt auf die Platte, auch beim Export mit einem Teil pro Farbe. Für einfarbige Drucke lieber STL nehmen, bei 3MF vor dem Druck die Vorschau ansehen
+- **Nicht getestet:** Laser, CNC und der eingebaute Slicer an echten Geräten. Auch der Entwickler schreibt, dass G-Code aus dem Slicer und die CNC-Steuerung noch nicht an echten Maschinen liefen
+
+![DabbleCAD mit deutscher Oberfläche: gelbes Schild mit Loch und schwarzer Schrift „IfsMB“ auf der Arbeitsebene, rechts die Auswahl der Grundformen](/assets/images/projekte/3d-druck-fundgrube/03.jpg)
+{: .gallery .gallery-small}
 
 ## Kalibrieren und Scannen
 {: #kalibrieren}
