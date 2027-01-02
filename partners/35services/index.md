@@ -42,6 +42,7 @@ Wie das zusammenspielt, steht im Beitrag [3D-Druck für unsere offene Werkstatt]
 
 ### Werkstatt & Verein
 
+- **[Open Schweißtisch (`open-schweisstisch`)]({{ '/projects/open-schweisstisch/' | relative_url }})** – Schweißtisch mit Lochplatte und Auszügen von [Tobias]({{ '/team/tobias/' | relative_url }}), mit Bauplan, 3D-Modell und Laserdateien zum Nachbauen ([GitHub](https://github.com/35services/open-schweisstisch))
 - **[`fabacess-doku`](https://github.com/35services/fabacess-doku)** – unser FabAccess-Setup: Zugangssystem für offene Werkstätten, gefördert vom Verbund Offener Werkstätten
 - **[`drehbank-einweisung_35Services`](https://github.com/35services/drehbank-einweisung_35Services)** – Einweisung in die Drehbank, angepasst auf 35services (auf Basis der Einweisung des FAU FabLab, dessen Original als [Fork](https://github.com/35services/drehbank-einweisung) daneben liegt)
 - **[`carla-cargo-crowd`](https://github.com/35services/carla-cargo-crowd)** – Notizen zur Säge (Einstellungen, Kühlflüssigkeit, Ordnung an der Maschine)
