@@ -108,7 +108,15 @@ function createFakeGitHub(options) {
     return pr.headSha;
   }
   function blobText(sha) { const b = obj(sha, "blob"); return b && isText(b.data) ? b.data.toString("utf8") : null; }
-  // files changed between two trees, like GitHub's PR "files" list (incl. renames with identical content)
+  // like GitHub: a removed and an added file are a rename if at least half of the content is the same
+  function similar(shaA, shaB) {
+    if (shaA === shaB) return 1;
+    const a = blobText(shaA), b = blobText(shaB);
+    if (!a || !b) return 0;
+    const d = diffLines(a, b), size = (l) => l.reduce((n, x) => n + String(x).length + 1, 0);
+    return 1 - Math.max(size(d.added) / b.length, size(d.removed) / a.length);
+  }
+  // files changed between two trees, like GitHub's PR "files" list (incl. renames)
   function diffTrees(fromFiles, toFiles) {
     const out = [];
     const added = [], removed = [];
@@ -118,7 +126,8 @@ function createFakeGitHub(options) {
     }
     for (const p of Object.keys(fromFiles)) if (!toFiles[p]) removed.push(p);
     for (const p of added) {
-      const i = removed.findIndex((r) => fromFiles[r].sha === toFiles[p].sha);
+      let i = removed.findIndex((r) => fromFiles[r].sha === toFiles[p].sha);
+      if (i < 0) i = removed.findIndex((r) => similar(fromFiles[r].sha, toFiles[p].sha) >= 0.5);
       if (i >= 0) { const prev = removed.splice(i, 1)[0]; out.push(Object.assign(fileEntry(p, "renamed", fromFiles[prev].sha, toFiles[p].sha), { previous_filename: prev })); }
       else out.push(fileEntry(p, "added", null, toFiles[p].sha));
     }
@@ -539,6 +548,22 @@ function createFakeGitHub(options) {
       }
       i.updated_at = new Date().toISOString();
       return [201, issueJson(i)];
+    }
+    // commits that touched a path, newest first (first parents only)
+    if (method === "GET" && rest === "/commits") {
+      const wanted = q.get("path"), per = Math.min(+q.get("per_page") || 30, 100), out = [];
+      let s = resolve(q.get("sha") || st.base);
+      if (!s) throw new ApiError(404, "Not Found");
+      while (s && out.length < per) {
+        const parent = obj(s, "commit").parents[0], now = treeFiles(s)[wanted], then = parent ? treeFiles(parent)[wanted] : undefined;
+        if (!wanted || (now && now.sha) !== (then && then.sha)) out.push(commitJson(s));
+        s = parent;
+      }
+      return [200, out];
+    }
+    if (method === "GET" && (x = rest.match(/^\/commits\/([0-9a-f]{40})$/))) {
+      const c = obj(x[1], "commit"); if (!c) throw new ApiError(404, "Not Found");
+      return [200, Object.assign(commitJson(x[1]), { files: diffTrees(c.parents[0] ? treeFiles(c.parents[0]) : {}, treeFiles(x[1])) })];
     }
     if (method === "GET" && (x = rest.match(/^\/pulls\/(\d+)\/files$/))) {
       const per = Math.min(+q.get("per_page") || 30, 100), page = +q.get("page") || 1;

@@ -130,6 +130,13 @@ var Formular = (function () {
       },
       beschreibe: function (v) { return { name: v, url: /^https:/.test(v) ? v : null }; }
     },
+    // old_urls: former addresses of a page on this site, e.g. /projects/alter-name/
+    ownUrls: {
+      leer: 0,
+      treffer: function () { return []; },
+      neu: function (text) { return /^\/[^\s?#]+\/$/.test(text) && { wert: text, name: text, typ: "Adresse" }; },
+      beschreibe: function (v) { return { name: v }; }
+    },
     partner: {
       leer: true,
       treffer: function (nq) { return I("partner").filter(function (p) { return passt(nq, p.name); }).map(function (p) { return { wert: p.name, name: p.name, typ: "Partner" }; }); },

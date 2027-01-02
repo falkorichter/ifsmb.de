@@ -1493,6 +1493,12 @@ kbd { display: inline-block; font-family: var(--mono); font-size: .8em; line-hei
 .media-uses { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
 .media-chip { font: inherit; font-size: .75rem; padding: .1rem .45rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--bg); cursor: pointer; }
 .media-chip[aria-pressed="true"] { background: var(--accent); font-weight: 700; }
+.form-rename { margin: .35rem 0 .6rem; }
+.form-rename p { margin: .3rem 0; }
+.form-rename code { overflow-wrap: anywhere; }
+.form-rename .note { margin: .4rem 0; }
+.form-rename .btn + .btn { margin-left: .4rem; }
+.form-rename input { width: 100%; margin: .2rem 0 .3rem; padding: .45rem .6rem; border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: .85rem; }
 .form-pr-notice { margin: .25rem 0 .5rem; }
 .form-pr-notice ul { margin: .3rem 0; padding-left: 1.1rem; }
 .form-pr-notice li { margin: .2rem 0; }

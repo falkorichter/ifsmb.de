@@ -18,6 +18,7 @@ social_media_preview_image:   # Vorschaubild beim Teilen (1200×630 px, ohne Met
 short_link:   # Kurzlink /s/<code>/, z. B. ktg (Buchstaben, Ziffern, - und _) – leer = kein Kurzlink
 encrypted: false   # true = Inhalt der Seite im Browser mit Passwort verschlüsseln
 no_access_link: false   # true = bei verschlüsselten Seiten kein „🔗 Zugangslink“ (Passwort nie per URL)
+old_urls:   # alte Adressen dieser Seite nach einer Umbenennung, z. B. [/news/2026/12/06/alter-name/] – leiten hierher weiter; füllt „🔀 Adresse ändern“ im ✏️-Formular aus
 follow_up:   # Wiedervorlage: Datum (z. B. 2027-01-15), an dem du dir das wieder ansehen willst – erscheint auf /wiedervorlage/; leer = keine
 uuid: UUID-NEU   # zufällige Kennung für die Gelesen-Markierung – wird beim Klick erzeugt, nicht ändern
 ---
