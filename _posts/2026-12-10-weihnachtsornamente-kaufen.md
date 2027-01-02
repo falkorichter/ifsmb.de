@@ -2,7 +2,7 @@
 title: "Weihnachtsornamente – wollt ihr welche kaufen?!"
 date: 2026-12-10 12:00:00 +0100
 author: falko-richter
-tags: [ornament-macher, u1, mehrfarbdruck, ifsmb-tools]
+tags: [ornament-macher, u1, mehrfarbdruck]
 linked: [/ornament-macher/, /news/2026/12/01/ornament-macher/, /equipment/snapmaker-u1-falko/]
 uuid: e302e578-d65f-49b0-b6c5-23e4a86d2cf7
 ---
