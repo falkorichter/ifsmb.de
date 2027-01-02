@@ -1,6 +1,6 @@
 ---
 title: "Monocell – ein Text-Desktop für alte Rechner"
-summary: Ein vollständiger Desktop in ASCII-Zeichen – überlappende Fenster, Apps, Browser, sogar Video. Läuft in jedem Terminal und auf der Linux-Konsole, auch auf einem 19 Jahre alten ThinkPad.
+summary: Ein vollständiger Desktop in ASCII-Zeichen – überlappende Fenster, Apps, Browser, sogar Video. Läuft in jedem Terminal und auf der Linux-Konsole, auch auf einem ThinkPad von 2007.
 status: aktuell
 personal: true
 start: 2026-10-21
@@ -29,12 +29,13 @@ Dafür wird die ganze Maschine selbst gebaut: ein eigener Zellen-Compositor mit 
 
 ## Was drin ist
 
-- **Fenstermanager** mit Z-Order, Ziehen, Größe ändern, Andocken an Hälften und Viertel, Taskleiste, Uhranzeige, Akkustand
+- **Fenstermanager** mit Z-Order, Ziehen, Größe ändern, Andocken an Hälften und Viertel, Taskleiste, Uhranzeige, Akkustand, Drag & Drop zwischen Fenstern
 - **Writer** als WYSIWYG-Textverarbeitung mit Seitenansicht – und einer Druckausgabe im **PPDS-Format für Nadeldrucker**
 - **Sheets** mit Formeln, CSV/XLSX/ODS und ASCII-Diagrammen
-- **Browser** mit eigener Textansicht und einem Grafikmodus, in dem headless Chromium die Seite rendert und als Bild zurückschickt
-- **Bilder, Video, Musik, YouTube, Maps, PDF**
-- **System, Bluetooth, Netzwerk, Einstellungen** inklusive Themes, Schriftauswahl und Akkuwarnung
+- **Browser** mit eigener Textansicht und einem Grafikmodus, in dem headless Chromium die Seite rendert und als Bild zurückschickt; findet Captive-Portale und öffnet die Anmeldeseite
+- **Bilder, Video, Musik, YouTube, Maps, PDF** – Video mit Playlist und sechs Dither-Modi, Maps mit dem Regenradar des DWD, YouTube mit persönlichen Vorschlägen, **Flash Radio** als eigener Sender im Media-Menü
+- **Paint** als ASCII-Malprogramm für Maus, Stift und Touchscreen
+- **System, Bluetooth, Netzwerk, Einstellungen** inklusive Themes, Schriftauswahl, WLAN mit Captive-Portal-Erkennung und Akkuwarnung
 - **Spiele** – von Snake über JezzBall bis zu den klassischen Konsolenspielen
 
 ![Der Writer mit einem Geschäftsbrief auf einer A4-Seite, unten die Seitenzahl](/assets/images/projekte/monocell/02.png)
@@ -49,4 +50,4 @@ Entwickelt und täglich benutzt auf einem **ThinkPad X61s von 2007**: Core 2 Duo
 
 ## Stand
 
-Version 1.4.1, **877 Tests**, offen auf GitHub: **[3p1cball-code/monocell](https://github.com/3p1cball-code/monocell)** (MIT). Das Projekt ist aus einem verworfenen Anlauf entstanden – erst sollte ein fertiges TUI-Setup genügen, dann wurde klar, dass es einen eigenen Desktop braucht.
+Version 1.5.0, **991 Tests**, offen auf GitHub: **[3p1cball-code/monocell](https://github.com/3p1cball-code/monocell)** (MIT), die aktuelle Fassung als [Release 1.5.0](https://github.com/3p1cball-code/monocell/releases/tag/v1.5.0). Seit Version 1.4.1 kamen Paint, JezzBall, Flash Radio, das DWD-Regenradar in Maps, Drag & Drop zwischen Fenstern, eine Playlist im Videoplayer, persönliche YouTube-Vorschläge, WLAN mit Captive-Portal-Erkennung und der stehenbleibende Mauszeiger beim Scrollen dazu. Das Projekt ist aus einem verworfenen Anlauf entstanden – erst sollte ein fertiges TUI-Setup genügen, dann wurde klar, dass es einen eigenen Desktop braucht.
