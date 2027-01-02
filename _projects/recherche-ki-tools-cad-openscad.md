@@ -1,5 +1,5 @@
 ---
-title: "Recherche: KI-Tools für CAD mit OpenSCAD"
+title: "Recherche: KI-Tools für CAD"
 summary: Falko testet, wie gut KI-Agenten wie Claude Code 3D-Modelle konstruieren – erst mit OpenSCAD, dann im direkten Vergleich mit SolidCraft, Onshape FeatureScript und FreeCAD über MCP.
 status: aktuell
 start: 2026-11-01
